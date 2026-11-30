@@ -358,6 +358,24 @@
   .smeta{font-size:11px;color:var(--muted);margin-top:3px}
   .smeta span + span::before{content:" · ";color:var(--line)}
 
+  /* ── 캘린더 예약 항목 클릭 · 상세 팝업 ─────────────── */
+  #p-calendar .srow{cursor:pointer;position:relative;padding-right:56px}
+  #p-calendar .srow:hover,#p-calendar .srow:focus-visible{background:var(--card-soft)}
+  #p-calendar .srow:focus-visible{outline:2px solid var(--brown-line);outline-offset:-2px}
+  #p-calendar .srow::after{content:"상세 ›";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--brown-deep);white-space:nowrap}
+  .smodal-bg{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(59,44,30,.45)}
+  .smodal-bg[hidden]{display:none}
+  .smodal{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+  .smodal h3{font-size:15px;font-weight:800;line-height:1.4;margin:0 0 3px;word-break:keep-all}
+  .smodal .smd-sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .smodal dl{display:grid;grid-template-columns:86px 1fr;gap:7px 10px;font-size:13px;margin:0 0 12px}
+  .smodal dt{color:var(--muted);font-weight:700}
+  .smodal dd{margin:0;word-break:keep-all}
+  .smodal .smd-note{font-size:12px;line-height:1.6;color:var(--muted);background:var(--card-soft);border-radius:10px;padding:9px 11px;margin:0 0 12px}
+  .smodal .smd-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .smodal .smd-actions .pill{text-decoration:none;cursor:pointer}
+  @media (min-width:760px){.smodal-bg{align-items:center}}
+
   /* ── action rows ────────────────────────────────────── */
   .arow{display:grid;grid-template-columns:24px 1fr;gap:9px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
   .arow:first-child{padding-top:0}
@@ -948,6 +966,20 @@
 
 <noscript><style>.panel{display:block!important}.tabbar{display:none}</style></noscript>
 
+  <!-- ══════════ 캘린더 예약 상세 팝업 ══════════ -->
+  <div class="smodal-bg" id="smodalBg" role="dialog" aria-modal="true" aria-labelledby="smodalTitle" hidden>
+    <div class="smodal">
+      <h3 id="smodalTitle"></h3>
+      <p class="smd-sub" id="smodalSub"></p>
+      <dl id="smodalDl"></dl>
+      <p class="smd-note">예약 글 직접 링크는 대시보드 데이터에 없어요. 예약 글은 스레드 앱 · Meta Business Suite 예약함에서 확인해 주세요.</p>
+      <div class="smd-actions">
+        <a class="pill solid" id="smodalProfile" href="#" target="_blank" rel="noopener">스레드 계정 열기 ↗</a>
+        <button class="pill" type="button" id="smodalClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 (function(){
   /* ── 탭 전환 ─────────────────────────────────────── */
@@ -1027,6 +1059,50 @@
     });
     apply();
   }
+
+  /* ── 캘린더 예약 항목 상세 팝업 ─────────────────── */
+  var smBg = document.getElementById('smodalBg');
+  var smTitle = document.getElementById('smodalTitle');
+  var smSub = document.getElementById('smodalSub');
+  var smDl = document.getElementById('smodalDl');
+  var smProfile = document.getElementById('smodalProfile');
+  function smEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function openSmodal(row){
+    var card = row.closest('.daycard');
+    var day = card ? ((card.querySelector('.dayhead b') || {}).textContent || '') : '';
+    var time = (row.querySelector('.stime') || {}).textContent || '';
+    var acct = (row.querySelector('.acctn') || {}).textContent || '';
+    var badge = (row.querySelector('.st .b') || {}).textContent || '';
+    var topic = (row.querySelector('.stopic') || {}).textContent || '';
+    var metas = Array.prototype.slice.call(row.querySelectorAll('.smeta span')).map(function(s){ return s.textContent; });
+    smTitle.textContent = topic;
+    smSub.textContent = acct + ' · ' + day + ' ' + time + (badge ? ' · ' + badge : '');
+    var rows = [
+      ['계정', acct],
+      ['예약 시간', (day + ' ' + time).trim()],
+      ['유형', badge || '-'],
+      ['타래2 링크', metas[0] || '-'],
+      ['미디어', metas[1] || '-'],
+      ['본문', metas[2] || '-']
+    ];
+    if(metas.length > 3) rows.push(['비고', metas.slice(3).join(' · ')]);
+    smDl.innerHTML = rows.map(function(r){ return '<dt>' + smEsc(r[0]) + '</dt><dd>' + smEsc(r[1]) + '</dd>'; }).join('');
+    smProfile.href = 'https://www.threads.com/@' + acct.replace('@','').trim();
+    smBg.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSmodal(){ smBg.hidden = true; document.body.style.overflow = ''; }
+  Array.prototype.slice.call(document.querySelectorAll('#p-calendar .srow')).forEach(function(row){
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
+    row.addEventListener('click', function(){ openSmodal(row); });
+    row.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSmodal(row); }
+    });
+  });
+  document.getElementById('smodalClose').addEventListener('click', closeSmodal);
+  smBg.addEventListener('click', function(e){ if(e.target === smBg) closeSmodal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !smBg.hidden) closeSmodal(); });
 
 })();
 </script>
