@@ -2243,9 +2243,12 @@ function renderChannels(){
 function renderConnCard(){
   const el=document.getElementById('connRows');
   if(!el)return;
+  const todayState={};
+  (DATA.videos||[]).forEach(it=>{ if(it.published_at===TODAY)(it.posts||[]).forEach(p=>{ todayState[p.channel]=p.state; }); });
   el.innerHTML=(DATA.channels||[]).map(c=>{
     const v=CH_VIEW[c.id]||{};
-    const info=[c.handle||'', c.connected?(c.auto?'자동 게시':'연결됨'):(c.connect_state||'연결 전')].filter(Boolean).join(' · ');
+    const info=[c.handle||'', c.connected?(c.auto?'자동 게시':'연결됨'):(c.connect_state||'연결 전'),
+      todayState[c.id]?('오늘 '+todayState[c.id]):''].filter(Boolean).join(' · ');
     return `<div class="crow">
       <span class="cico ${v.ico||'ico-ig'}">${v.icoTxt||'IG'}</span>
       <span class="cinfo"><b>${esc(c.label||c.platform)}</b><span>${esc(info)}</span></span>
