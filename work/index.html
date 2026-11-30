@@ -151,6 +151,13 @@ button{font-family:inherit}
   font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;
 }
 .dfoot button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ── 한눈에 보기 스트립 ── */
+.strip{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:7px 10px 0;background:var(--bg);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:1 1 0;min-width:230px;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 10px;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;text-align:left;white-space:nowrap}
+.strip button b{color:var(--ink)}
+.strip button span:last-child{color:var(--ink3);font-weight:700;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -178,6 +185,12 @@ button{font-family:inherit}
     <span class="emoji">📝</span><span>메모</span><i class="dot"></i>
   </button>
 </header>
+
+<div class="strip" id="strip" aria-label="한눈에 보기">
+  <button type="button" data-room="deploy"><span class="emoji">🚀</span><b>한방배포</b><span>오늘 예약 3건 · 클립 공개 대기 2건</span></button>
+  <button type="button" data-room="store"><span class="emoji">🛍️</span><b>스토어방</b><span>아기목도리 31위 · 오늘출발 0/10</span></button>
+  <button type="button" data-room="reels"><span class="emoji">🎬</span><b>릴스·카드뉴스방</b><span>지비 카드 931~1,030회 · 하하 카드 21~124회</span></button>
+</div>
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
@@ -298,6 +311,16 @@ button{font-family:inherit}
     if(r === current){ return; }
     setRoom(r, {focus:true});
     if(!seen[r]){ seen[r] = true; toast(ROOMS[r].label + ' 열었어요'); }
+  });
+
+
+  var stripEl = document.getElementById('strip');
+  if(stripEl) stripEl.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-room]');
+    if(!b) return;
+    var r = b.getAttribute('data-room');
+    if(r === current){ return; }
+    setRoom(r, {focus:true});
   });
 
   window.addEventListener('hashchange', function(){
