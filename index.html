@@ -333,6 +333,11 @@
   details.homefold{margin-top:10px}
   details.homefold .fold-body > .kpis{margin-top:4px}
   details.homefold .fold-body > .todo{margin-top:9px}
+  @media (max-width:600px){
+    .sec{flex-wrap:wrap;row-gap:2px}
+    .sec h2{white-space:nowrap}
+    .sec .sub{flex:1 1 100%;margin-left:0;text-align:left;font-size:10px}
+  }
 
   /* ── 통합 작업실 안에서 열릴 때 ── */
   html.embed .app-header{display:none}
