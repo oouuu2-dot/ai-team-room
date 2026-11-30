@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>애플파이 스토어방 · 키워드 통합 (시안)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EE; --card:#fff; --ink:#1E2126; --ink2:#5B6472; --ink3:#8B93A1;
+  --line:#E9E5DD; --line2:#F1EEE8;
+  --brand:#FF5A36; --brand-d:#E8471F; --brand-soft:#FFF1EC;
+  --auto:#0E9F6E; --auto-bg:#E7F7F0;
+  --semi:#D98400; --semi-bg:#FFF4E0;
+  --sched:#2B6CF0; --sched-bg:#EAF1FF;
+  --priv:#7A5AF0; --priv-bg:#F0EDFF;
+  --r:16px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 420px at 10% -10%,#FFF1E8 0%,rgba(255,241,232,0) 62%),
+             radial-gradient(760px 340px at 94% -12%,#EAF3E9 0%,rgba(234,243,233,0) 58%);
+}
+.wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:18px 24px 44px}
+button{font-family:inherit}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
+
+/* ── header ── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:11px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:0 0 auto;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 8px 16px -8px rgba(255,90,54,.9)}
+.brand h1{font-size:17px;letter-spacing:-.4px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand h1 .vtag{font-size:9px;font-weight:800;color:#fff;background:#1E2126;border-radius:5px;padding:2px 5px;letter-spacing:0}
+.brand p{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.date-chip{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.avatar{width:32px;height:32px;border-radius:50%;background:#EAE6DE;color:var(--ink2);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+
+/* ── nav ── */
+.nav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;
+  margin-bottom:11px;overflow-x:auto;scrollbar-width:none;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.5)}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--ink3);
+  padding:8px 15px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:-.2px}
+.nav button .nb{font-size:9.5px;font-weight:800;background:#F1EEE8;color:#8B93A1;border-radius:5px;padding:1px 5px}
+.nav button.active{background:var(--ink);color:#fff}
+.nav button.active .nb{background:rgba(255,255,255,.18);color:#fff}
+.nav .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:6px;flex:0 0 auto}
+.nav .live{font-size:10px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border:1px solid #CBEBDC;border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+/* ── 실측/시안 배지 ── */
+.bdg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;letter-spacing:-.2px}
+.bdg.live{background:var(--auto-bg);color:#0A7A54;border:1px solid #C4E9D8}
+.bdg.demo{background:#FFF7EC;color:#A96400;border:1px dashed #E9C894}
+.bdg.sm{font-size:9px;padding:2px 6px}
+.legendbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:8px 11px;margin-bottom:11px;font-size:11px;color:var(--ink3);line-height:1.45}
+.legendbar b{color:var(--ink2);font-weight:700}
+.legendbar .sp{margin-left:auto;color:#A6ADB9;font-size:10.5px}
+.legendbar .lg{display:inline-flex;align-items:center;gap:5px;min-width:0}
+
+/* ── layout ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:13px;align-items:start}
+.side{display:flex;flex-direction:column;gap:11px;position:sticky;top:12px;min-width:0}
+
+/* ── cards ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 14px 30px -28px rgba(20,20,25,.45)}
+.step{margin-bottom:11px}
+.step-head{display:flex;align-items:flex-start;gap:9px;padding:13px 15px 0}
+.step-no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.step-head>div{min-width:0}
+.step-head>div:nth-child(2){flex:1 1 0}
+.step-head h2{font-size:14.5px;letter-spacing:-.3px;font-weight:800}
+.step-sub{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.step-head .spacer{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.step-body{padding:11px 15px 15px}
+
+.ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ghost:hover{border-color:#D8D2C8;color:var(--ink)}
+.ghost.solid{background:#FCFBF8}
+.primary{border:0;background:linear-gradient(135deg,#FF7A59,#FF4A25);color:#fff;font-size:12px;font-weight:800;
+  padding:9px 15px;border-radius:10px;cursor:pointer;white-space:nowrap;letter-spacing:-.2px;
+  box-shadow:0 8px 16px -10px rgba(255,90,54,.95)}
+.primary:hover{filter:brightness(1.03)}
+.primary.wide{width:100%}
+
+/* ── 합방 안내 ── */
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.flow .fi{display:inline-flex;gap:5px;align-items:center;font-size:11px;font-weight:800;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;letter-spacing:-.2px}
+.flow .fi.on{background:var(--brand-soft);border-color:#FFD3C6;color:var(--brand-d)}
+.flow .ar{color:#C9C3B7;font-size:11px}
+
+/* ── 1단계: 키워드 ── */
+.kwbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.kwinput{flex:1 1 240px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;
+  font-family:inherit;color:var(--ink);background:#FCFBF8}
+.kwinput:focus{outline:0;border-color:#FFC1AE;background:#fff;box-shadow:0 0 0 3px rgba(255,90,54,.08)}
+.quick{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.qchip{border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:10.5px;font-weight:700;
+  border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.qchip:hover{border-color:#D8D2C8;color:var(--ink2)}
+.qchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.kwsum{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--ink3);margin:2px 0 8px}
+.kwsum b{color:var(--ink);font-weight:800}
+.kwlist{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.kw{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px 8px;min-width:0}
+.kw .kname{font-size:11.5px;font-weight:800;letter-spacing:-.2px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
+.kw .kt{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:5px;padding:2px 5px;white-space:nowrap;letter-spacing:-.2px}
+.kt.hot{background:var(--auto-bg);color:#0A7A54}
+.kt.long{background:var(--sched-bg);color:#1E51C4}
+.kt.sit{background:var(--priv-bg);color:#5638C9}
+.kt.mat{background:var(--semi-bg);color:#A96400}
+.kw .vol{flex:0 0 auto;font-size:9px;color:#B3B9C3;white-space:nowrap}
+.kw .add{flex:0 0 auto;border:1px solid #FFD3C6;background:#FFF8F5;color:var(--brand-d);font-size:11px;font-weight:800;
+  width:20px;height:20px;border-radius:6px;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.kw .add:hover{background:var(--brand-soft)}
+
+.banned{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.banned-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.banned-h .n{font-size:9.5px;font-weight:800;background:#FDEDE8;color:#B4472A;border-radius:5px;padding:1px 5px}
+.bchips{display:flex;flex-wrap:wrap;gap:4px}
+.xch{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#8A8F9B;background:#FAF8F4;
+  border:1px dashed #E2DCD0;border-radius:8px;padding:4px 8px;min-width:0}
+.xch s{text-decoration:line-through;color:#A9AFB8;white-space:nowrap}
+.xch em{font-style:normal;font-size:9px;font-weight:800;color:#B4472A;background:#FDEDE8;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.notes{font-size:10px;color:#A6ADB9;line-height:1.5;margin-top:9px}
+.notes b{color:var(--ink2);font-weight:800}
+
+/* ── 2단계: 조합기 ── */
+.pools{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.pool{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.pool .plabel{width:60px;flex:0 0 auto;font-size:10px;font-weight:800;color:var(--ink3);padding-top:6px;letter-spacing:-.2px}
+.pool .pw{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.wchip{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11px;font-weight:700;
+  border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;letter-spacing:-.2px}
+.wchip:hover{border-color:#D8D2C8}
+.wchip.on{background:var(--brand-soft);border-color:#FFC9B9;color:var(--brand-d)}
+.wchip.bad{color:#ADB3BD;border-style:dashed;background:#FAF8F4;text-decoration:line-through}
+.namer{border:1.5px solid #FFD8CB;background:#FFFBF9;border-radius:12px;padding:11px 12px}
+.namer .nm{font-size:14px;font-weight:800;letter-spacing:-.3px;line-height:1.5;min-height:21px;word-break:keep-all}
+.namer .nm .ph{color:#C2B8AE;font-weight:700;font-size:12px}
+.nam-foot{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.count{font-size:10.5px;color:var(--ink3);font-weight:700;white-space:nowrap}
+.count b{font-size:12px;color:var(--ink);font-weight:800}
+.count.warn b{color:var(--brand-d)}
+.cntbar{flex:1 1 120px;min-width:90px;height:6px;background:#F2ECE6;border-radius:3px;position:relative;overflow:visible}
+.cntbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#FFB59F,#FF5A36);transition:width .2s}
+.cntbar .m30{position:absolute;left:60%;top:-4px;bottom:-4px;width:1px;background:#D9B48A}
+.nam-foot .btns{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+.mobtip{font-size:9.5px;color:#B08A5E;margin-top:6px;line-height:1.4}
+
+/* ── 3단계: 체크리스트 ── */
+.prog{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--ink3);margin-bottom:9px;font-weight:700}
+.prog .bb{flex:1;height:6px;background:#F1EEE8;border-radius:3px;overflow:hidden;min-width:60px}
+.prog .bb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8FE0BE,#0E9F6E);transition:width .2s}
+.prog b{color:var(--ink);font-weight:800;font-size:11.5px}
+.chk{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;
+  cursor:pointer;margin-bottom:5px;transition:.12s;min-width:0}
+.chk:hover{border-color:#DCD6CB}
+.chk .bx{width:16px;height:16px;border-radius:5px;border:1.5px solid #D8D2C6;flex:0 0 auto;margin-top:1px;background:#fff;position:relative;transition:.12s}
+.chk.on .bx{background:var(--auto);border-color:var(--auto)}
+.chk.on .bx::after{content:"";position:absolute;left:4.6px;top:2px;width:3.6px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg)}
+.chk .ct{min-width:0;flex:1}
+.chk b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.chk span{display:block;font-size:10.5px;color:var(--ink3);line-height:1.45;margin-top:1px}
+.chk .st{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:1px}
+.st.ok{background:var(--auto-bg);color:#0A7A54}
+.st.no{background:#FDEDE8;color:#B4472A}
+.st.warn{background:var(--semi-bg);color:#A96400}
+.actrow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.actrow .primary{flex:1 1 150px}
+.xls{display:none;margin-top:9px;border:1px solid var(--line);border-radius:11px;background:#FCFBF8;padding:9px 10px}
+.xls.on{display:block}
+.xls-h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.xls-h .bdg{margin-left:auto}
+.xrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line2);padding:5px 0;font-size:10.5px;min-width:0}
+.xrow:last-child{border-bottom:0}
+.xrow .c{width:52px;flex:0 0 auto;color:var(--ink3);font-weight:700}
+.xrow .xn{flex:1 1 auto;min-width:0;color:var(--ink2);font-weight:700;line-height:1.45;word-break:keep-all}
+.xls-f{font-size:9.5px;color:#A6ADB9;margin-top:6px;line-height:1.45}
+
+/* ── 사이드 ── */
+.sidecard{padding:12px 13px}
+.sidecard h3{font-size:12px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sidecard h3 .bdg{margin-left:auto}
+.shero{border:1px solid var(--line);border-radius:11px;background:#FCFBF8;padding:9px 10px;margin-bottom:8px}
+.shero .sname{font-size:11.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shero .srow{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:5px;font-size:10px;color:var(--ink3)}
+.shero .srow b{color:var(--ink2);font-weight:800}
+.slist{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--ink2);line-height:1.5}
+.slist div{padding-left:11px;position:relative}
+.slist div::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:#FFB59F}
+.slist b{color:var(--ink);font-weight:800}
+.sfoot{border-top:1px dashed var(--line);margin-top:9px;padding-top:8px;font-size:10px;color:#A6ADB9;line-height:1.5}
+
+/* ── 통계 ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 14px;
+  display:flex;align-items:center;gap:10px;min-width:0;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 10px 22px -20px rgba(20,20,25,.35)}
+.stat-label{font-size:11.5px;color:var(--ink3);line-height:1.3;min-width:0}
+.stat-label em{display:block;font-style:normal;font-size:9.5px;color:#B3B9C3;margin-top:1px}
+.stat-val{display:flex;align-items:baseline;gap:3px;margin-left:auto;white-space:nowrap}
+.stat-val b{font-size:22px;font-weight:800;letter-spacing:-1px}
+.stat-val span{font-size:10.5px;color:var(--ink3);font-weight:700}
+.stat.live{border-color:#CDEBDD;background:linear-gradient(180deg,#F8FEFB,#fff)}
+.stat.live .stat-val b{color:#0A7A54}
+
+/* ── 순위 진단 뷰 ── */
+.ih{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ih h2{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.ih p{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.ih .right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;gap:9px;align-items:center;width:100%;
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px;margin-bottom:6px;
+  cursor:pointer;text-align:left;font-family:inherit;transition:.12s}
+.prow:hover{border-color:#DAD4C9}
+.prow.open{border-color:#FFC9B9;box-shadow:0 0 0 3px rgba(255,90,54,.06)}
+.rno{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;
+  background:#F4F1EA;color:var(--ink2);flex:0 0 auto;letter-spacing:-.3px}
+.rno.top{background:var(--auto-bg);color:#0A7A54}
+.rno.out{background:#FDEDE8;color:#B4472A}
+.pinfo{min-width:0}
+.ptitle{font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{display:flex;align-items:center;gap:4px 8px;font-size:9.5px;color:var(--ink3);margin-top:2px;flex-wrap:wrap}
+.pmeta b{color:var(--ink2);font-weight:800}
+.pstat{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pv{text-align:right}
+.pv b{display:block;font-size:13px;font-weight:800;letter-spacing:-.4px;line-height:1.2;white-space:nowrap}
+.pv span{display:block;font-size:8.5px;color:#A6ADB9;font-weight:700;white-space:nowrap}
+.pv.warn b{color:#B4472A}
+.pv.good b{color:#0A7A54}
+.caret{font-size:10px;color:#B9BEC9;transition:.2s;text-align:center}
+.prow.open .caret{transform:rotate(180deg);color:var(--brand)}
+.pbody{display:none;padding:0 10px 10px}
+.prow-wrap{border:0}
+.prow-wrap.open .pbody{display:block}
+.dx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px dashed var(--line);padding-top:9px}
+.dxb{border-radius:10px;padding:8px 9px;background:#FCFBF8;border:1px solid var(--line2);min-width:0}
+.dxb b.h{display:block;font-size:9.5px;font-weight:800;margin-bottom:3px;color:var(--ink3);letter-spacing:-.2px}
+.dxb p{font-size:10.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.dxb.fix{background:#FFF9F6;border-color:#FFE3D9}
+.dxb.fix b.h{color:var(--brand-d)}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 11px}
+.why{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 13px;min-width:0;
+  box-shadow:0 1px 2px rgba(20,20,25,.03)}
+.why.miss{border-color:#F6DDAD;background:linear-gradient(180deg,#FFFCF4,#fff)}
+.why.hit{border-color:#CDEBDD;background:linear-gradient(180deg,#F8FEFB,#fff)}
+.why h3{font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:7px;letter-spacing:-.3px}
+.why h3 .ic{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10px;flex:0 0 auto;
+  background:var(--semi-bg);color:#A96400}
+.why.hit h3 .ic{background:var(--auto-bg);color:#0A7A54}
+.why p{font-size:11px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.why p+p{margin-top:5px}
+.why p b{color:var(--ink);font-weight:800}
+.why .fix{display:block;margin-top:7px;padding-top:6px;border-top:1px dashed #F0E6D6;font-size:10.5px;color:#8A6A2A;line-height:1.5}
+.why .fix b{color:#A96400}
+.why.hit .fix{border-top-color:#DFF0E8;color:#3D8A6C}
+.why.hit .fix b{color:#0A7A54}
+
+.top25wrap{padding:12px 13px}
+.t25head{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
+.t25head h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.t25head .sub{font-size:10.5px;color:var(--ink3)}
+.t25head .ghost{margin-left:auto}
+.t25{display:none;margin-top:8px;max-height:340px;overflow-y:auto;padding-right:3px}
+.t25.on{display:block}
+.t25::-webkit-scrollbar{width:5px}
+.t25::-webkit-scrollbar-thumb{background:#DED8CC;border-radius:3px}
+.t25row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line2);align-items:start}
+.t25row:last-child{border-bottom:0}
+.t25row .tn{min-width:0}
+.t25row .tb{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.4;letter-spacing:-.2px;word-break:keep-all}
+.t25row.mine{background:#FFFBF9;border-radius:8px;padding:6px 6px 6px 2px;border-bottom-color:#FFE7DE}
+.t25row.mine .tb{color:var(--brand-d);font-weight:800}
+.tmeta{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:9.5px;color:var(--ink3);margin-top:2px}
+.tmeta b{color:var(--ink2);font-weight:800}
+.tmeta .dt{color:#A6ADB9}
+.foot{border-top:1px solid var(--line);padding-top:9px;margin-top:11px;font-size:10.5px;color:var(--ink3);line-height:1.6}
+.foot b{display:block;font-size:11px;color:var(--ink2);font-weight:800;margin-bottom:3px}
+.foot p{padding-left:9px;position:relative}
+.foot p::before{content:"·";position:absolute;left:0;top:0;color:#C9C3B7}
+
+/* ── 매출연계 (목도리 구매전환) ── */
+.funnel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.fn{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;min-width:0}
+.fn .fnn{width:18px;height:18px;border-radius:6px;background:#F1EEE8;color:var(--ink2);font-size:10px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.fn .fnt{font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.fn .fnd{font-size:10px;color:var(--ink3);white-space:nowrap}
+.fn.on{background:var(--brand-soft);border-color:#FFD3C6}
+.fn.on .fnn{background:#fff;color:var(--brand-d)}
+.fn-ar{color:#C9C3B7;font-size:11px}
+
+.c3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cc{border:1px solid var(--line);border-radius:14px;background:#FCFBF8;padding:11px 12px;min-width:0;display:flex;flex-direction:column}
+.cc-h{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.cc-h .cn{width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.cc-h h3{font-size:12px;font-weight:800;letter-spacing:-.3px;line-height:1.35;min-width:0;word-break:keep-all}
+.cc .cnow{font-size:10.5px;color:var(--ink2);line-height:1.55;word-break:keep-all;margin-bottom:7px}
+.cc .cnow b{color:var(--ink);font-weight:800}
+.cc .egs{display:flex;flex-direction:column;gap:3px;margin-bottom:7px}
+.eg{display:flex;flex-direction:column;gap:1px;font-size:9.5px;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:4px 7px;min-width:0;line-height:1.35}
+.eg .en{min-width:0;color:var(--ink2);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg .ev{font-weight:700;color:var(--ink3);font-size:9px;word-break:keep-all}
+.eg .ev.no{color:#B4472A}
+.eg .ev.ok{color:#0A7A54}
+.cc .cdo{margin-top:auto;font-size:10px;line-height:1.5;color:#8A6A2A;background:#FFFCF4;border:1px dashed #F0DFC0;border-radius:9px;padding:6px 8px;word-break:keep-all}
+.cc .cdo b{color:#A96400;font-weight:800}
+
+.twoway{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.way{border:1px solid var(--line);border-radius:13px;background:#FCFBF8;padding:11px 12px;min-width:0}
+.way.pick{border-color:#FFD3C6;background:#FFFCFA}
+.way-h{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.way-n{width:19px;height:19px;border-radius:6px;background:#F1EEE8;color:var(--ink2);font-size:10px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.way.pick .way-n{background:var(--brand-soft);color:var(--brand-d)}
+.way-h b{font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;min-width:0;word-break:keep-all}
+.way p{font-size:10.5px;color:var(--ink3);line-height:1.55;word-break:keep-all}
+.way p+p{margin-top:4px}
+.way p b{color:var(--ink2);font-weight:800}
+.way .wlist{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.way .wlist span{font-size:10px;color:var(--ink2);line-height:1.45;padding-left:9px;position:relative;word-break:keep-all}
+.way .wlist span::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:#C9C3B7}
+
+.secsub{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:start}
+.chkgrid .chk{margin-bottom:0}
+.mwrap{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:6px;transition:.12s}
+.mwrap.open{border-color:#FFC9B9;box-shadow:0 0 0 3px rgba(255,90,54,.06)}
+.mwrap.hide{display:none}
+.mrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto 12px;gap:9px;align-items:center;width:100%;border:0;background:transparent;padding:8px 10px;cursor:pointer;text-align:left;font-family:inherit}
+.mi{width:24px;height:24px;border-radius:8px;background:#F4F1EA;color:var(--ink2);font-size:10px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;letter-spacing:-.3px}
+.mwrap.good .mi{background:var(--auto-bg);color:#0A7A54}
+.mwrap.warm .mi{background:var(--semi-bg);color:#A96400}
+.mmain{min-width:0}
+.mname{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.mname em{font-style:normal;font-weight:700;color:var(--ink3);font-size:10px}
+.mst{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.ms{font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap;letter-spacing:-.2px}
+.ms.no{background:#FDEDE8;color:#B4472A}
+.ms.ok{background:var(--auto-bg);color:#0A7A54}
+.ms.mid{background:var(--semi-bg);color:#A96400}
+.ms.nt{background:#F4F1EA;color:#7C828E}
+.mfix{display:block;font-size:10px;color:var(--ink2);line-height:1.45;margin-top:4px;word-break:keep-all}
+.mfix b{color:var(--brand-d);font-weight:800;margin-right:4px}
+.mprice{text-align:right;flex:0 0 auto}
+.mprice b{display:block;font-size:13px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;line-height:1.2}
+.mprice span{display:block;font-size:8.5px;color:#A6ADB9;font-weight:700;white-space:nowrap}
+.mbody{display:none;padding:0 10px 10px}
+.mwrap.open .mbody{display:block}
+.mlever{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:1px dashed var(--line);padding-top:9px}
+.mlever > div{border-radius:10px;padding:8px 9px;background:#FCFBF8;border:1px solid var(--line2);min-width:0}
+.mlever .h{display:block;font-size:9.5px;font-weight:800;color:var(--ink3);margin-bottom:3px;letter-spacing:-.2px}
+.mlever p{font-size:10.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.mlever .fx{background:#FFF9F6;border-color:#FFE3D9}
+.mlever .fx .h{color:var(--brand-d)}
+.mlever .fx p b{color:var(--brand-d);font-weight:800}
+.mcount{font-size:10px;color:var(--ink3);margin:2px 0 8px}
+.mcount b{color:var(--ink2);font-weight:800}
+
+.tipnote{font-size:10px;color:var(--ink3);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:7px 10px;line-height:1.55;margin-bottom:11px}
+.tipnote b{color:var(--ink2);font-weight:800}
+
+/* ── 사이드 실행 순서 ── */
+.wk{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line2);min-width:0}
+.wk:last-child{border-bottom:0}
+.wk .wd{flex:0 0 auto;width:38px;font-size:9.5px;font-weight:800;color:var(--brand-d);padding-top:2px;letter-spacing:-.2px}
+.wk.now .wd{color:#fff;background:var(--brand);border-radius:6px;text-align:center;padding:2px 0;width:34px}
+.wk .wc{min-width:0;flex:1}
+.wk b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
+.wk span{display:block;font-size:10px;color:var(--ink3);line-height:1.45;margin-top:1px}
+.decide{border:1px solid #F6DDAD;background:#FFFCF4;border-radius:11px;padding:9px 10px;margin-top:9px}
+.decide b{display:block;font-size:10.5px;font-weight:800;color:#A96400;margin-bottom:3px}
+.decide p{font-size:10.5px;color:#8A6A2A;line-height:1.5;word-break:keep-all}
+
+/* ── views / toast ── */
+.view{display:none}
+.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:#22262C;color:#fff;
+  font-size:12px;font-weight:700;padding:10px 15px;border-radius:11px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:60;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);max-width:calc(100vw - 36px);text-align:center;line-height:1.4}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── responsive ── */
+@media(max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+}
+@media(max-width:900px){
+  .why-grid{grid-template-columns:1fr 1fr}
+  .c3grid{grid-template-columns:1fr}
+  .twoway{grid-template-columns:1fr}
+  .dx{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .step-head{flex-wrap:wrap}
+  .step-head .spacer{flex:1 0 100%;justify-content:flex-start;margin-top:5px}
+  .nav .nav-right{display:none}
+  .legendbar .sp{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:13px 13px 28px}
+  .stats{gap:7px}
+  .stat{padding:9px 11px;flex-direction:column;align-items:flex-start;gap:2px}
+  .stat-label{font-size:10.5px}
+  .stat-val{margin-left:0}
+  .stat-val b{font-size:19px}
+  .brand h1{font-size:16px}
+  .brand p{font-size:10.5px}
+  .date-chip{display:none}
+  .step-head h2{font-size:13.5px}
+  .nav button{padding:7px 11px;font-size:11.5px}
+  .ih h2{font-size:15.5px}
+  .why-grid{grid-template-columns:1fr}
+  .pool{flex-direction:column;gap:4px}
+  .pool .plabel{width:auto;padding-top:0}
+  .prow{grid-template-columns:24px minmax(0,1fr) 10px;gap:8px}
+  .pstat{grid-column:2;justify-content:flex-start;margin-top:2px}
+  .pv{text-align:left;display:flex;align-items:baseline;gap:4px}
+  .pv b{font-size:12px}
+  .caret{grid-column:3;grid-row:1;align-self:center}
+  .namer .nm{font-size:13px}
+  .kw .vol{display:none}
+  .chk .st{margin-top:0}
+  .mrow{grid-template-columns:22px minmax(0,1fr) 10px;gap:8px}
+  .mprice{grid-column:2;grid-row:2;text-align:left;display:flex;align-items:baseline;gap:3px}
+  .mprice b{font-size:12.5px}
+  .mprice span{font-size:8.5px}
+  .caret{grid-column:3;grid-row:1;align-self:center}
+  .mlever{grid-template-columns:1fr}
+  .chkgrid{grid-template-columns:1fr}
+  .fn{padding:6px 9px}
+  .fn .fnd{font-size:9.5px}
+  .flow .ar{display:none}
+  .flow .fi{font-size:10.5px;padding:4px 9px}
+  .kwlist{grid-template-columns:1fr}
+}
+
+/* ── 통합 작업실(portal) 안에서 열릴 때: 방 자체 머리글 숨김 ── */
+html.embed header.top{display:none}
+html.embed .wrap{padding-top:12px}
+@media(max-width:720px){html.embed .wrap{padding:10px 12px 30px}}
+
+/* ── 대표님 확정 안내 ── */
+.fixedband{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;background:#FFFDF7;border:1px solid #F3E6C9;border-radius:13px;padding:9px 12px;margin-bottom:10px}
+.fixedband .fh{font-size:10.5px;font-weight:800;color:#8A5A00;white-space:nowrap}
+.fixedband span{font-size:10.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.fixedband span b{color:var(--ink);font-weight:800}
+.fixedband .bdg{flex:0 0 auto}
+.st.mid{background:var(--priv-bg);color:#5F49B8}
+.way.dim{border-style:dashed;background:#FBFAF7;opacity:.78}
+</style>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><span class="emoji">🛍️</span></div>
+      <div>
+        <h1>애플파이 스토어방 <span class="vtag">시안</span></h1>
+        <p>키워드 뽑기 → 상품명 다듬기 → 순위 진단 → 매출연계</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="date-chip">11월 29일 (일) · 실측 반영</span>
+      <div class="avatar">두</div>
+    </div>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button class="active" data-view="work"><span class="emoji">📝</span> 키워드 · 상품명 작업실 <span class="nb">키워드방 합침</span></button>
+    <button data-view="rank"><span class="emoji">📉</span> 순위 · 탈락 진단판 <span class="nb">실측</span></button>
+    <button data-view="sales"><span class="emoji">🔗</span> 매출연계 <span class="nb">목도리</span></button>
+    <span class="nav-right"><span class="live">● 실측 11/28~29</span></span>
+  </nav>
+
+  <!-- ══════════════ 1. 키워드 · 상품명 작업실 ══════════════ -->
+  <div class="view on" id="viewWork">
+
+    <div class="legendbar">
+      <span class="lg"><span class="bdg live">● 11/28~29 실측</span><b>네이버 쇼핑에서 직접 확인한 숫자</b></span>
+      <span class="lg"><span class="bdg demo">◇ 시안 예시</span><b>화면을 보여주려고 만든 가정값</b></span>
+      <span class="sp">표시가 없으면 실측이에요</span>
+    </div>
+
+    <div class="flow">
+      <span class="fi on"><span class="emoji">1</span> 키워드 뽑기</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">2</span> 상품명 다듬기</span><span class="ar">›</span>
+      <span class="fi"><span class="emoji">3</span> 빠짐 점검</span><span class="ar">›</span>
+      <span class="fi">순위 진단</span><span class="ar">›</span>
+      <span class="fi">매출연계</span>
+    </div>
+
+    <div class="layout">
+      <main>
+
+        <!-- 1단계 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">1</div>
+            <div>
+              <h2>키워드 뽑기</h2>
+              <div class="step-sub">상품명이나 핵심어를 넣으면 롱테일 후보를 뽑고, 금지어는 자동으로 빼요</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="kwbar">
+              <input class="kwinput" id="kwInput" type="text" value="아기목도리" placeholder="예) 아기목도리, 신생아 신발" autocomplete="off">
+              <button class="primary" id="kwBtn" type="button">키워드 뽑기</button>
+            </div>
+            <div class="quick" id="kwQuick">
+              <button class="qchip on" type="button">아기목도리</button>
+              <button class="qchip" type="button">아기 네키목도리</button>
+              <button class="qchip" type="button">신생아 신발</button>
+              <button class="qchip" type="button">유아 양말</button>
+            </div>
+
+            <div class="kwsum" id="kwSum"></div>
+            <div class="kwlist" id="kwList"></div>
+
+            <div class="banned">
+              <div class="banned-h">자동으로 뺀 단어 <span class="n" id="banCount">6</span>개</div>
+              <div class="bchips" id="banChips"></div>
+            </div>
+
+            <div class="notes">
+              <b>검색량은 아직 ‘미측정’이에요.</b> 네이버 검색광고 열쇠(키)가 없어서 월간 검색량을 못 받아와요.
+              대신 실제로 검색창에 잡히는 변형(네키·넥워머·머플러)을 먼저 뽑아 둡니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- 2단계 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">2</div>
+            <div>
+              <h2>상품명 조합기</h2>
+              <div class="step-sub">단어를 눌러 담으면 50자 한도 안에서 차례대로 이어 붙여요</div>
+            </div>
+            <div class="spacer">
+              <button class="ghost" id="nameReset" type="button">비우기</button>
+              <button class="ghost solid" id="namePick" type="button">추천 조합 넣기</button>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="pools" id="pools"></div>
+
+            <div class="namer">
+              <div class="nm" id="nameOut"><span class="ph">아래 단어를 눌러 상품명을 만들어 보세요</span></div>
+              <div class="nam-foot">
+                <span class="count" id="nameCount"><b>0</b>자 / 50자</span>
+                <span class="cntbar"><i id="nameBar" style="width:0%"></i><span class="m30" title="30자 지점"></span></span>
+                <span class="btns">
+                  <button class="ghost" id="nameCopy" type="button">복사하기</button>
+                  <button class="primary" id="nameCopy2" type="button">이 이름으로 정하기</button>
+                </span>
+              </div>
+              <div class="mobtip">▏30자 지점 — 모바일 목록에서 이름이 잘리기 시작하는 곳이에요. 50자가 한도예요.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3단계 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">3</div>
+            <div>
+              <h2>빠짐없이 채웠는지 점검</h2>
+              <div class="step-sub">카테고리·속성·태그가 비면 필터에서 아예 빠져요</div>
+            </div>
+            <div class="spacer"><span class="bdg live sm">● 실측 기준</span></div>
+          </div>
+          <div class="step-body">
+            <div class="prog"><span>채운 칸</span><b id="chkNum">3 / 8</b><span class="bb"><i id="chkBar" style="width:37.5%"></i></span></div>
+            <div id="chkList"></div>
+            <div class="actrow">
+              <button class="primary" id="xlsBtn" type="button">일괄수정 엑셀 만들기</button>
+              <button class="ghost" id="copyAll" type="button">상품명 전체 복사</button>
+            </div>
+            <div class="xls" id="xlsBox">
+              <div class="xls-h">미리보기 <span class="bdg demo sm">◇ 시안 예시</span></div>
+              <div class="xrow"><span class="c">상품코드</span><span class="xn">상품명 (50자 이내)</span></div>
+              <div id="xlsRows"></div>
+              <div class="xls-f">실제 올릴 때는 판매자센터에서 <b>최신 일괄수정 양식</b>을 내려받아 이 이름을 붙여 넣어요. 양식이 바뀌면 칸 이름이 달라질 수 있어요.</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="side">
+        <section class="card sidecard">
+          <h3>지금 우리 간판 <span class="bdg live sm">● 실측</span></h3>
+          <div class="shero">
+            <div class="sname">아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물</div>
+            <div class="srow"><span><b>6,400원</b></span><span>리뷰 <b>1,710</b></span><span>아기목도리 <b>31위</b></span></div>
+          </div>
+          <div class="slist">
+            <div>리뷰는 이미 상위 25곳 <b>평균(830건)</b>을 넘어요.</div>
+            <div>그런데도 31위 — 남은 차이는 <b>오늘출발</b>과 <b>광고 자리</b>예요.</div>
+          </div>
+          <div class="sfoot">11/28~29 네이버 쇼핑 직접 확인</div>
+        </section>
+
+        <section class="card sidecard">
+          <h3>상품명만 바꿔선 안 되는 이유</h3>
+          <div class="slist">
+            <div>리뷰 <b>0~6건</b> 신상품은 같은 검색어에서 비교 대상이 안 돼요.</div>
+            <div>1페이지 <b>1~9번이 전부 광고</b>예요. 우리 자리는 10번부터예요.</div>
+            <div>속성 칸이 비면 필터를 켠 손님에게 <b>아예 안 보여요</b>.</div>
+          </div>
+          <div class="sfoot"><button class="ghost" id="goRank" type="button" style="width:100%">진단판에서 자세히 보기 →</button></div>
+        </section>
+
+        <section class="card sidecard">
+          <h3>오늘 할 일</h3>
+          <div class="slist">
+            <div>간판 상품 이름에 <b>넥워머</b>를 앞쪽으로.</div>
+            <div>신발 속성 <b>네 칸</b>(소재·방식·발목·솔) 채우기.</div>
+            <div>목도리 10종 이름을 <b>서로 안 겹치게</b> 나누기.</div>
+          </div>
+          <div class="sfoot">이 화면은 눌러 보는 시안이에요. 실제 판매자센터에는 아직 반영 전이에요.</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ══════════════ 2. 순위 · 탈락 진단판 ══════════════ -->
+  <div class="view" id="viewRank">
+    <div class="ih">
+      <div>
+        <h2>순위 · 탈락 진단판</h2>
+        <p>11/28~29에 네이버 쇼핑에서 직접 확인한 숫자로 봐요</p>
+      </div>
+      <div class="right">
+        <span class="bdg live">● 11/28~29 실측</span>
+        <span class="bdg demo">◇ 시안 예시</span>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat live">
+        <span class="stat-label">아기목도리 우리 순위<em>간판 상품 · 실측</em></span>
+        <span class="stat-val"><b>31</b><span>위</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">상위 25곳 평균 리뷰<em>중앙값 830 · 실측</em></span>
+        <span class="stat-val"><b>830</b><span>건</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">상위 25곳 중 오늘출발<em>우리는 0곳 · 실측</em></span>
+        <span class="stat-val"><b>15</b><span>/25</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">1페이지 광고 자리<em>유기 1위는 10번째 · 실측</em></span>
+        <span class="stat-val"><b>1~9</b><span>번</span></span>
+      </div>
+    </section>
+
+    <section class="card" style="padding:12px 13px;margin-bottom:11px">
+      <div class="t25head">
+        <h3>우리 상품 줄 세우기</h3>
+        <span class="sub">줄을 누르면 왜 밀리는지 펼쳐져요</span>
+        <span class="bdg live sm" style="margin-left:auto">● 실측</span>
+      </div>
+      <div id="prodList"></div>
+      <div class="notes" style="margin-top:7px">
+        <b>순위는 재는 기준에 따라 달라요.</b> 광고를 넣고 재는지, PC인지 모바일인지에 따라 31·37·55위가 섞여 나왔어요.
+        여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요.
+      </div>
+    </section>
+
+    <h3 style="font-size:13px;font-weight:800;letter-spacing:-.3px;margin:14px 0 8px">왜 밀리는지 — 진단 6가지</h3>
+    <div class="why-grid">
+      <div class="why miss">
+        <h3><span class="ic">1</span> 속성 칸이 비면 필터에서 사라져요</h3>
+        <p>신발 상품은 <b>성별·연령·대상연령 3칸</b>만 채워져 있어요. 손님이 ‘소재: 메시’나 ‘방식: 벨크로’를 켜면 우리 상품은 후보에 없어요.</p>
+        <span class="fix"><b>고치기 —</b> 소재·방식·발목 높이·창(솔) 4칸을 채우면 그 필터 안에서 우리가 1등이에요.</span>
+      </div>
+      <div class="why miss">
+        <h3><span class="ic">2</span> 오늘출발 표기가 없어요</h3>
+        <p>상위 25곳 중 <b>15곳</b>이 ‘오늘출발’을 달고 있어요. 우리 목도리는 전부 <b>배송비 3,000원에 오늘출발 없음</b>이에요.</p>
+        <span class="fix"><b>고치기 —</b> 간판 1개만이라도 오늘출발(당일 출고 마감)을 켜서 나란히 세워요. 배송비는 문제가 아니에요 — 상위 25곳 중 13곳도 3,000원을 받아요.</span>
+      </div>
+      <div class="why miss">
+        <h3><span class="ic">3</span> 리뷰 격차 — 간판은 왔는데 신상품이 0건</h3>
+        <p>간판은 리뷰 <b>1,710건</b>인데도 31위예요. 신상품은 <b>0~6건</b>이라 같은 검색어에서 비교 대상조차 안 돼요.</p>
+        <span class="fix"><b>고치기 —</b> 신상품은 순위를 기대하지 말고 <b>첫 20건</b>부터 만들어요. 리뷰가 없으면 어떤 이름을 붙여도 순위가 안 올라요.</span>
+      </div>
+      <div class="why miss">
+        <h3><span class="ic">4</span> 같은 검색어를 우리끼리 나눠 써요</h3>
+        <p>목도리 <b>15~20개</b>가 ‘아기목도리·유아목도리’를 같이 쓰고, 브랜드 ‘미소’ 안에서도 <b>6~7개</b>가 서로 경쟁해요.</p>
+        <span class="fix"><b>고치기 —</b> 상품마다 롱테일을 하나씩 맡겨요. 루돌프·폼폼·곰돌이 세트는 각자 다른 검색어를 갖게요.</span>
+      </div>
+      <div class="why miss">
+        <h3><span class="ic">5</span> 여러 판매처 묶음에서 우리가 최저가가 아니에요</h3>
+        <p>‘미소 후드단가라목도리’는 <b>최저 8,000원</b>인데 우리는 8,000~9,600원, ‘양면후드목도리’는 <b>10,000원</b>인데 우리는 11,200원이에요.</p>
+        <span class="fix"><b>고치기 —</b> 묶음 화면에서는 싼 쪽이 클릭을 가져가요. 가격이나 구성을 맞춰 최저가 자리를 되찾거나, 묶음에서 빼고 우리 이름으로만 팔아요.</span>
+      </div>
+      <div class="why hit">
+        <h3><span class="ic">6</span> 브랜드 ‘미소’가 자리를 낭비해요</h3>
+        <p>‘미소·MISO’는 <b>10곳 넘는 판매자</b>가 같이 쓰는 이름이에요. 같은 상품을 우리보다 <b>1,000~3,200원 싸게</b> 올린 곳도 있어요.</p>
+        <span class="fix"><b>고치기 —</b> 이름 맨 앞에 ‘미소’를 두면 그 브랜드 안 경쟁자에게 클릭을 넘겨요. 빼고 검색어 자리로 바꿔요.</span>
+      </div>
+    </div>
+
+    <section class="card top25wrap">
+      <div class="t25head">
+        <h3>아기목도리 상위 25곳</h3>
+        <span class="sub">우리가 넘어야 할 벽</span>
+        <span class="bdg live sm">● 11/29 00:00 실측</span>
+        <button class="ghost" id="t25Btn" type="button">전체 보기</button>
+      </div>
+      <div class="t25" id="t25"></div>
+      <div class="foot" style="margin-top:9px">
+        <b>숫자 출처와 한계</b>
+        <p>실측: 네이버 쇼핑 PC·비로그인·‘네이버 랭킹순’·‘전체’, 2026-11-29 00:00 조회. 리뷰·구매는 그 시점 값이에요.</p>
+        <p>41위 아래는 네이버가 접속을 잠시 막아 1페이지만 확인했어요. 그래서 ‘80위 밖’은 직접 세어 본 값이 아니라 판매자센터 기준이에요.</p>
+        <p>시안 예시: 광고 예상치는 화면을 보여주려고 만든 가정값이에요(클릭 한 번 250~400원, 구매 전환 3~5%). 실제 성과와 달라요.</p>
+        <p>상위 25곳 중 카탈로그(여러 판매처 묶음) 상품이 4곳 — 리뷰 22~408건인데도 15~18위예요. 묶인 판매처가 많은 쪽이 개별 리뷰를 이기는 구간이 있어요.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════ 3. 매출연계 (목도리) ══════════════ -->
+  <div class="view" id="viewSales">
+    <div class="ih">
+      <div>
+        <h2>매출연계 — 상위노출 → 클릭 → 판매</h2>
+        <p>광고·블로그를 붙이는 게 아니라, 검색에서 우리 목도리를 눌러 사게 만드는 구조예요 — 목도리부터</p>
+      </div>
+      <div class="right">
+        <span class="bdg live">● 11/28~29 실측</span>
+        <span class="bdg demo">◇ 시안 예시</span>
+      </div>
+    </div>
+
+    <div class="legendbar">
+      <span class="lg"><span class="bdg live">● 11/28~29 실측</span><b>네이버 쇼핑 · 우리 스토어에서 직접 확인한 값</b></span>
+      <span class="lg"><span class="bdg demo">◇ 시안 예시</span><b>제안·가정으로 만든 값</b></span>
+      <span class="sp">표시가 없으면 실측이에요</span>
+    </div>
+
+    <div class="fixedband">
+      <span class="fh">📌 대표님 확정 (11/29 20:59)</span>
+      <span>포토리뷰 적립금 <b>100원</b></span>
+      <span>묶음 할인 <b>없음</b></span>
+      <span>옵션은 <b>지금 그대로 낱개</b> 유지 (합치기는 참고만)</span>
+      <span>첫 사진은 <b>대표 1~2색 크게 + 안감 클로즈업</b></span>
+    </div>
+
+    <div class="funnel">
+      <span class="fn"><span class="fnn">1</span><span class="fnt">노출</span><span class="fnd">목도리 10종 + 간판</span></span>
+      <span class="fn-ar">›</span>
+      <span class="fn on"><span class="fnn">2</span><span class="fnt">클릭</span><span class="fnd">사진 · 가격 · 오늘출발</span></span>
+      <span class="fn-ar">›</span>
+      <span class="fn on"><span class="fnn">3</span><span class="fnt">판매</span><span class="fnd">리뷰 · 상세 앞 3장</span></span>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-label">목도리 10종 평균 판매가<em>즉시할인 3,000원 뺀 값</em></span>
+        <span class="stat-val"><b>8,560</b><span>원</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">우리 목도리 오늘출발<em>상위 25곳은 15곳</em></span>
+        <span class="stat-val"><b>0</b><span>/10</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">리뷰 0건인 목도리<em>간판만 1,710건</em></span>
+        <span class="stat-val"><b>10</b><span>종</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">우리가 최저가가 아닌 묶음<em>묶음 3건 중</em></span>
+        <span class="stat-val"><b>2</b><span>/3</span></span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <main>
+
+        <!-- 1. 클릭 부르기 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">1</div>
+            <div>
+              <h2>클릭 부르기 — 검색 화면에서 우리 걸 누르게</h2>
+              <div class="step-sub">목록에서 손님이 보는 건 사진·가격·오늘출발 세 가지예요. 우리가 지는 칸부터 맞춰요</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="c3grid" id="clickCards"></div>
+          </div>
+        </section>
+
+        <!-- 2. 구매로 넘기기 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">2</div>
+            <div>
+              <h2>구매로 넘기기 — 눌러 온 손님이 사게</h2>
+              <div class="step-sub">리뷰가 없으면 눌러도 안 사요. 옵션은 지금 그대로 낱개로 두는 걸로 정했어요(합치기는 참고만)</div>
+            </div>
+            <div class="spacer"><span class="bdg live sm">● 지금 상태는 양식 실측</span></div>
+          </div>
+          <div class="step-body">
+
+            <div class="twoway">
+              <div class="way dim">
+                <div class="way-h"><span class="way-n">가</span><b>낱개 10종을 간판 옵션으로 합치기</b><span class="bdg demo sm">◇ 참고만</span></div>
+                <p>간판(리뷰 1,710건)에 색·사이즈 옵션으로 넣어요. 새로 파는 게 <b>간판 리뷰로 쌓여요</b>.</p>
+                <p>이미 쌓인 리뷰가 옮겨가지는 않아요 — 합친 뒤부터 쌓이는 구조예요.</p>
+                <div class="wlist">
+                  <span>10종이 검색에서 사라져요 (지금도 80위 밖이라 잃을 게 적어요)</span>
+                  <span>색 40개가 한 상품에 붙어 목록에서 고르기 어려워져요</span>
+                </div>
+              </div>
+              <div class="way pick">
+                <div class="way-h"><span class="way-n">나</span><b>낱개로 두고 첫 리뷰 10~20건 만들기</b><span class="bdg live sm">● 확정 · 낱개 유지</span></div>
+                <p>리뷰가 붙으면 이름을 바꾸지 않아도 그 상품이 살아나요. 아래 4개를 켜면 시작이에요.</p>
+                <p>지금은 4개 중 <b>0개</b>가 켜져 있어요 — 포토리뷰 100원만 정해 두고, 나머지는 판매자센터에 아직 안 넣었어요.</p>
+                <div class="wlist">
+                  <span>첫 10건이 붙으면 그때 이름과 광고를 봐요</span>
+                  <span>10건 전에는 가격을 올리지 않아요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="secsub">
+              <div class="prog"><span>리뷰 장치</span><b id="rvNum">0 / 5</b><span class="bb"><i id="rvBar" style="width:0%"></i></span></div>
+              <div class="chkgrid" id="rvList"></div>
+            </div>
+
+            <div class="secsub">
+              <div class="prog"><span>상세페이지 앞 3장</span><b id="dpNum">0 / 4</b><span class="bb"><i id="dpBar" style="width:0%"></i></span></div>
+              <div class="chkgrid" id="dpList"></div>
+              <div class="notes">
+                <b>모바일 첫 화면 기준이에요.</b> 손님은 스크롤을 두세 번 넘기면 나가요. 가격·사이즈표·착용컷이 앞 3장 안에 있어야 사요.
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. 점검표 -->
+        <section class="card">
+          <div class="t25head">
+            <h3>목도리 10종 매출 전환 점검표</h3>
+            <span class="sub">줄을 누르면 지금 상태와 근거가 펼쳐져요</span>
+            <span class="bdg live sm" style="margin-left:auto">● 실측</span>
+          </div>
+          <div class="quick" id="mFilter">
+            <button class="qchip on" type="button" data-g="all">전체</button>
+            <button class="qchip" type="button" data-g="xmas">크리스마스</button>
+            <button class="qchip" type="button" data-g="set">세트</button>
+            <button class="qchip" type="button" data-g="basic">낱개</button>
+          </div>
+          <div class="mcount" id="mCount"></div>
+          <div id="itemList"></div>
+          <div class="notes" style="margin-top:8px">
+            <b>가격은 손님이 보는 값으로 적었어요.</b> 판매가에서 즉시할인 3,000원을 뺀 값이고, 비교 기준은 <b>상위 25곳 가격 중앙값 7,900원</b>이에요.
+          </div>
+        </section>
+
+        <div class="foot" style="margin-top:11px">
+          <b>숫자 출처와 한계</b>
+          <p>실측: 2026-11-28~29 네이버 쇼핑 PC·비로그인·네이버 랭킹순, 애플 파이 스토어 공개 페이지, 일괄등록 양식(`스마트스토어_완성본_SEO.xlsx`)의 판매가·즉시할인·배송비·옵션·상세 이미지.</p>
+          <p>첫 사진: 스토어 상품 사진 6종(스위트·솜솜·라레·디씨믹스·도우·오잉곰)을 직접 열어 확인했어요. 스위트 상세 이미지 1~3장도 직접 열었어요.</p>
+          <p>시안 예시: ‘고칠 한 가지’와 실행 순서는 제안이에요. 실제 반영은 판매자센터에서 해야 해요.</p>
+          <p>확인 필요: 4종(폼폼·크리스마스퍼·루돌프·루돌프세트)과 간판의 첫 사진은 아직 안 봤어요. 쿠폰·적립금·오늘출발의 실제 설정값은 판매자센터에서만 보여요.</p>
+        </div>
+
+      </main>
+
+      <aside class="side">
+        <section class="card sidecard">
+          <h3>이번 주 실행 순서</h3>
+          <div class="wk now">
+            <span class="wd">오늘</span>
+            <div class="wc"><b>첫 리뷰 장치 3개 켜기</b><span>알림받기 쿠폰 · 포토리뷰 적립금 100원 · 무료배송 기준</span></div>
+          </div>
+          <div class="wk">
+            <span class="wd">오늘</span>
+            <div class="wc"><b>오늘출발 켤 1개 정하기</b><span>간판 상품부터 — 출고 마감 시각만 정하면 돼요</span></div>
+          </div>
+          <div class="wk">
+            <span class="wd">이번 주</span>
+            <div class="wc"><b>첫 사진을 대표 1~2색 크게 + 안감 클로즈업</b><span>확인한 6종부터 바꿔요(착용컷이 없는 상품)</span></div>
+          </div>
+          <div class="wk">
+            <span class="wd">이번 주</span>
+            <div class="wc"><b>최저가 아닌 묶음 2건 정리</b><span>가격을 맞추거나 묶음에서 빼요</span></div>
+          </div>
+          <div class="wk">
+            <span class="wd">다음 주</span>
+            <div class="wc"><b>첫 리뷰 10건 세어 보기</b><span>10건이 넘으면 그때 이름·광고를 봐요</span></div>
+          </div>
+          <div class="decide">
+            <b>대표님이 정해 주실 것</b>
+            <p>① 오늘출발 출고 마감 시각 ② 최저가 아닌 묶음 2건 가격(8,000원·10,000원에 맞출지)</p>
+            <p style="margin-top:4px;color:#0A7A54">정해 주신 것: 포토리뷰 100원 · 묶음 할인 없음 · 옵션 낱개 유지 · 첫 사진 대표 1~2색 + 안감 클로즈업</p>
+          </div>
+        </section>
+
+        <section class="card sidecard">
+          <h3>이 탭에서 뺀 것</h3>
+          <div class="slist">
+            <div>블로그·클립·스레드 자리 → <b>뺐어요.</b> 이번 목표가 ‘검색에서 눌러 사게’라서요.</div>
+            <div>소액 광고 계산기 → <b>뺐어요.</b> 광고는 리뷰가 붙은 뒤에 붙여요.</div>
+            <div>목도리 10종과 간판만 <b>한 줄로</b> 놓고 봐요.</div>
+          </div>
+          <div class="sfoot">목도리 말고 다른 상품으로 넓히는 건 목도리가 10건 팔린 뒤에.</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ── toast ── */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ── 화면 전환 ── */
+  var curView = 'work';
+  function navTo(view){
+    curView = view;
+    $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view' + view.charAt(0).toUpperCase() + view.slice(1)); });
+    var active = null;
+    $$('#nav button').forEach(function(b){
+      var on = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', on);
+      if(on) active = b;
+    });
+    if(active){ $('#nav').scrollLeft = Math.max(0, active.offsetLeft - 48); }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  $('#nav').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-view]');
+    if(b) navTo(b.getAttribute('data-view'));
+  });
+  $('#goRank').addEventListener('click', function(){ navTo('rank'); });
+
+  /* ══════════ 저장(localStorage) — 새로고침해도 체크·상품명·필터가 남아요 ══════════ */
+  var SKEY = 'portal.store.v1';
+  var sReady = false;
+  function sSave(){
+    if(!sReady) return;
+    try{
+      localStorage.setItem(SKEY, JSON.stringify({ v:1,
+        kwInput:$('#kwInput').value,
+        kw:{base:kwState.base, list:kwState.list, banned:kwState.banned},
+        picked:picked.slice(),
+        chk:CHECKS.map(function(c){ return !!c.on; }),
+        rv:REVIEW.map(function(c){ return !!c.on; }),
+        dp:DETAIL.map(function(c){ return !!c.on; }),
+        filter:mFilter, view:curView
+      }));
+    }catch(e){}
+  }
+  function sLoad(){
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem(SKEY) || 'null'); }catch(e){ s = null; }
+    if(!s || s.v !== 1) return false;
+    if(typeof s.kwInput === 'string') $('#kwInput').value = s.kwInput;
+    if(s.kw && s.kw.base){ kwState = { base:s.kw.base, list:s.kw.list || [], banned:s.kw.banned || [] }; }
+    if(Object.prototype.toString.call(s.picked) === '[object Array]') picked = s.picked.slice();
+    if(s.chk) CHECKS.forEach(function(c,i){ if(typeof s.chk[i] === 'boolean') c.on = s.chk[i]; });
+    if(s.rv) REVIEW.forEach(function(c,i){ if(typeof s.rv[i] === 'boolean') c.on = s.rv[i]; });
+    if(s.dp) DETAIL.forEach(function(c,i){ if(typeof s.dp[i] === 'boolean') c.on = s.dp[i]; });
+    if(typeof s.filter === 'string'){
+      mFilter = s.filter;
+      $$('#mFilter .qchip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-g') === mFilter); });
+    }
+    if(typeof s.view === 'string') curView = s.view;
+    return true;
+  }
+  ['click','change','input','keydown'].forEach(function(ev){
+    document.addEventListener(ev, function(){ setTimeout(sSave, 0); });
+  });
+
+  /* ══════════ 금지어 규칙 ══════════ */
+  var BAN = [
+    {w:'추천', why:'광고 문구로 걸러져요'},
+    {w:'가격', why:'가격은 이름에 안 써요'},
+    {w:'후기', why:'후기는 이름에 안 써요'},
+    {w:'미소', why:'같은 브랜드를 10곳 넘는 판매자가 같이 써요'}
+  ];
+  var DUPW = ['선물','코디'];
+
+  function hasBan(t){ return BAN.some(function(b){ return t.indexOf(b.w) >= 0; }); }
+
+  /* ══════════ 1단계: 키워드 뽑기 ══════════ */
+  var KW = {
+    '아기목도리': [
+      {k:'아기 넥워머', t:'hot', tag:'실제 검색어'},
+      {k:'네키목도리', t:'hot', tag:'실제 검색어'},
+      {k:'아기 머플러', t:'hot', tag:'실제 검색어'},
+      {k:'유아 넥워머', t:'hot', tag:'실제 검색어'},
+      {k:'아기 쁘띠 목도리', t:'long', tag:'롱테일'},
+      {k:'신생아 목도리', t:'long', tag:'롱테일'},
+      {k:'돌아기 목도리', t:'long', tag:'롱테일'},
+      {k:'아기 방한 목도리', t:'long', tag:'롱테일'},
+      {k:'아기 목도리 세트', t:'long', tag:'묶음'},
+      {k:'아기 니트 목도리', t:'mat', tag:'소재'},
+      {k:'어린이집 목도리', t:'sit', tag:'상황'},
+      {k:'겨울 등원 목도리', t:'sit', tag:'상황'}
+    ],
+    '아기 네키목도리': [
+      {k:'네키목도리', t:'hot', tag:'실제 검색어'},
+      {k:'아기 넥워머', t:'hot', tag:'실제 검색어'},
+      {k:'유아 네키목도리', t:'long', tag:'롱테일'},
+      {k:'아기 머플러', t:'hot', tag:'실제 검색어'},
+      {k:'뽀글이 목도리', t:'mat', tag:'소재'},
+      {k:'퍼 목도리 아기', t:'mat', tag:'소재'},
+      {k:'어린이집 등원 목도리', t:'sit', tag:'상황'},
+      {k:'유치원 목도리', t:'sit', tag:'상황'},
+      {k:'아기 목도리 크리스마스', t:'sit', tag:'상황'},
+      {k:'돌아기 목도리', t:'long', tag:'롱테일'},
+      {k:'아기 넥워머 니트', t:'mat', tag:'소재'},
+      {k:'신생아 넥워머', t:'long', tag:'롱테일'}
+    ],
+    '신생아 신발': [
+      {k:'신생아 신발', t:'hot', tag:'핵심'},
+      {k:'아기 첫 신발', t:'hot', tag:'실제 검색어'},
+      {k:'돌아기 신발', t:'hot', tag:'실제 검색어'},
+      {k:'아기 보행기화', t:'long', tag:'롱테일'},
+      {k:'유아 실내화', t:'long', tag:'롱테일'},
+      {k:'아기 신발 벨크로', t:'mat', tag:'소재'},
+      {k:'아기 신발 메시', t:'mat', tag:'소재'},
+      {k:'신생아 양말신발', t:'long', tag:'묶음'},
+      {k:'아기 돌선물 신발', t:'sit', tag:'상황'},
+      {k:'첫걸음 신발', t:'long', tag:'롱테일'},
+      {k:'아기 단화', t:'long', tag:'롱테일'},
+      {k:'유아 운동화', t:'hot', tag:'핵심'}
+    ],
+    '유아 양말': [
+      {k:'유아 양말', t:'hot', tag:'핵심'},
+      {k:'아기 양말', t:'hot', tag:'실제 검색어'},
+      {k:'돌아기 양말', t:'long', tag:'롱테일'},
+      {k:'유아 니삭스', t:'long', tag:'롱테일'},
+      {k:'아기 니삭스', t:'long', tag:'롱테일'},
+      {k:'유아 양말 세트', t:'long', tag:'묶음'},
+      {k:'아기 양말 선물', t:'sit', tag:'상황'},
+      {k:'어린이집 양말', t:'sit', tag:'상황'},
+      {k:'유아 미끄럼방지 양말', t:'mat', tag:'기능'},
+      {k:'아기 면 양말', t:'mat', tag:'소재'},
+      {k:'겨울 유아 양말', t:'long', tag:'롱테일'},
+      {k:'유아 발목 양말', t:'long', tag:'롱테일'}
+    ]
+  };
+
+  var kwState = { base:'아기목도리', list:[], banned:[] };
+
+  function buildKw(seed){
+    seed = (seed || '').trim().replace(/\s+/g, ' ');
+    if(!seed){ return null; }
+    if(KW[seed]){ return makeKw(seed, KW[seed]); }
+
+    /* 사전에 없는 말은 단어를 조합해서 뽑아요 */
+    var toks = seed.split(/[\s,·\/]+/).filter(function(t){
+      return t && !hasBan(t) && !DUPW.some(function(d){ return t.indexOf(d) >= 0; });
+    });
+    if(!toks.length){ return null; }
+    var base = toks.slice(0,2).join(' ');
+    var tails = ['넥워머','머플러','니트','방한','겨울','어린이집','유치원','돌아기','쁘띠','세트','선물','자수'];
+    var tags = ['hot','hot','long','long','long','sit','sit','long','long','long','sit','mat'];
+    var names = ['실제 검색어','실제 검색어','롱테일','롱테일','롱테일','상황','상황','롱테일','롱테일','묶음','상황','소재'];
+    var seen = {};
+    var arr = [];
+    tails.forEach(function(w, i){
+      var k = base + ' ' + w;
+      if(k.length > 42 || seen[k] || hasBan(k) || k === seed){ return; }
+      seen[k] = 1;
+      arr.push({k:k, t:tags[i], tag:names[i]});
+    });
+    if(!arr.length){ arr.push({k:base, t:'hot', tag:'핵심'}); }
+    return makeKw(base, arr);
+  }
+
+  function makeKw(base, list){
+    var banned = [
+      {k:base + ' 추천', w:'추천', why:'광고 문구'},
+      {k:base + ' 가격', w:'가격', why:'가격 문구'},
+      {k:base + ' 후기', w:'후기', why:'후기 문구'},
+      {k:'미소 ' + base, w:'미소', why:'같은 브랜드 10곳 이상'},
+      {k:base + ' 선물 선물', w:'선물', why:'같은 말 두 번'},
+      {k:base + ' 코디 코디', w:'코디', why:'같은 말 두 번'}
+    ];
+    return {base:base, list:list.slice(0,12), banned:banned};
+  }
+
+  function renderKw(){
+    var box = $('#kwList'), sum = $('#kwSum'), chips = $('#banChips');
+    if(!kwState.list.length){
+      box.innerHTML = '<div class="notes">상품명이나 핵심어를 넣고 <b>키워드 뽑기</b>를 눌러 주세요.</div>';
+      sum.textContent = '';
+      chips.innerHTML = '';
+      $('#banCount').textContent = '0';
+      return;
+    }
+    sum.innerHTML = '<span>후보 <b>' + (kwState.list.length + kwState.banned.length) + '개</b></span>' +
+      '<span>· 담을 만한 것 <b>' + kwState.list.length + '개</b></span>' +
+      '<span>· 금지어로 뺀 것 <b>' + kwState.banned.length + '개</b></span>' +
+      '<span class="bdg demo sm" style="margin-left:auto">◇ 검색량 미측정</span>';
+    box.innerHTML = kwState.list.map(function(o){
+      return '<div class="kw">' +
+        '<span class="kname" title="' + o.k + '">' + o.k + '</span>' +
+        '<span class="kt ' + o.t + '">' + o.tag + '</span>' +
+        '<span class="vol">미측정</span>' +
+        '<button class="add" type="button" data-word="' + o.k + '" aria-label="상품명에 담기">+</button>' +
+      '</div>';
+    }).join('');
+    chips.innerHTML = kwState.banned.map(function(o){
+      return '<span class="xch"><s>' + o.k + '</s><em>' + o.w + ' · ' + o.why + '</em></span>';
+    }).join('');
+    $('#banCount').textContent = kwState.banned.length;
+  }
+
+  function runKw(){
+    var r = buildKw($('#kwInput').value);
+    if(!r){ toast('넣을 수 있는 단어가 없어요 — 금지어만 있거나 비어 있어요'); return; }
+    kwState = r;
+    renderKw();
+  }
+  $('#kwBtn').addEventListener('click', runKw);
+  $('#kwInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') runKw(); });
+  $('#kwQuick').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#kwQuick .qchip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    $('#kwInput').value = b.textContent.trim();
+    runKw();
+  });
+  $('#kwList').addEventListener('click', function(e){
+    var b = e.target.closest('.add');
+    if(!b) return;
+    addWord(b.getAttribute('data-word'));
+  });
+
+  /* ══════════ 2단계: 상품명 조합기 ══════════ */
+  var POOLS = [
+    {label:'연령', words:['아기','유아','신생아','돌아기','어린이','아동']},
+    {label:'핵심어', words:['목도리','넥워머','머플러','네키목도리','쁘띠목도리']},
+    {label:'소재·기능', words:['니트','뽀글이','퍼','양털','누빔','자석','뜨개']},
+    {label:'계절', words:['겨울','가을겨울','방한']},
+    {label:'상황·대상', words:['어린이집','유치원','등원','돌','답례품','크리스마스','선물']},
+    {label:'빼는 단어', words:['미소','추천','가격','후기'], bad:true}
+  ];
+  var RECOMMEND = ['아기','넥워머','목도리','머플러','니트','겨울','방한'];
+  var picked = RECOMMEND.slice();
+
+  function renderPools(){
+    $('#pools').innerHTML = POOLS.map(function(p){
+      return '<div class="pool"><span class="plabel">' + p.label + '</span><span class="pw">' +
+        p.words.map(function(w){
+          var bad = p.bad || hasBan(w);
+          var on = picked.indexOf(w) >= 0;
+          return '<button class="wchip' + (bad ? ' bad' : '') + (on ? ' on' : '') + '" type="button" data-w="' + w + '">' + w + '</button>';
+        }).join('') + '</span></div>';
+    }).join('');
+  }
+
+  function nameStr(){ return picked.join(' '); }
+
+  function renderName(){
+    var s = nameStr(), len = s.length;
+    var out = $('#nameOut');
+    if(!s){
+      out.innerHTML = '<span class="ph">아래 단어를 눌러 상품명을 만들어 보세요</span>';
+    }else{
+      out.textContent = s;
+    }
+    $('#nameCount').innerHTML = '<b>' + len + '</b>자 / 50자';
+    $('#nameCount').classList.toggle('warn', len > 50);
+    $('#nameBar').style.width = Math.min(100, (len / 50) * 100) + '%';
+    $$('.wchip').forEach(function(b){
+      var w = b.getAttribute('data-w');
+      b.classList.toggle('on', picked.indexOf(w) >= 0);
+    });
+  }
+
+  function addWord(w){
+    w = (w || '').trim();
+    if(!w) return;
+    if(hasBan(w)){
+      var b = BAN.filter(function(x){ return w.indexOf(x.w) >= 0; })[0];
+      toast('‘' + b.w + '’는 담지 않아요 — ' + b.why);
+      return;
+    }
+    if(DUPW.indexOf(w) >= 0 && picked.some(function(p){ return p.indexOf(w) >= 0; })){
+      toast('이미 담은 말이에요 (' + w + ') — 두 번은 안 써요');
+      return;
+    }
+    if(picked.some(function(p){ return p === w || p.indexOf(w) >= 0 || w.indexOf(p) >= 0; })){
+      toast('이미 담은 말이 들어 있어요 (' + w + ')');
+      return;
+    }
+    if((nameStr() + ' ' + w).length > 50){
+      toast('50자를 넘어요 — 하나를 빼고 담아 주세요');
+      return;
+    }
+    picked.push(w);
+    renderName();
+  }
+
+  $('#pools').addEventListener('click', function(e){
+    var b = e.target.closest('.wchip');
+    if(!b) return;
+    var w = b.getAttribute('data-w');
+    if(b.classList.contains('bad')){
+      var hit = BAN.filter(function(x){ return w.indexOf(x.w) >= 0; })[0];
+      toast('‘' + w + '’는 뺐어요 — ' + (hit ? hit.why : '이름에 쓰지 않는 말이에요'));
+      return;
+    }
+    var i = picked.indexOf(w);
+    if(i >= 0){ picked.splice(i, 1); }
+    else {
+      if(DUPW.indexOf(w) >= 0 && picked.some(function(p){ return p.indexOf(w) >= 0; })){ toast('이미 담은 말이에요 (' + w + ') — 두 번은 안 써요'); return; }
+      if((nameStr() + ' ' + w).length > 50){ toast('50자를 넘어요 — 하나를 빼고 담아 주세요'); return; }
+      picked.push(w);
+    }
+    renderName();
+  });
+
+  $('#nameReset').addEventListener('click', function(){ picked = []; renderName(); toast('비웠어요'); });
+  $('#namePick').addEventListener('click', function(){ picked = RECOMMEND.slice(); renderName(); toast('추천 조합을 넣었어요'); });
+
+  function copyText(t, okMsg){
+    if(!t){ toast('먼저 상품명을 만들어 주세요'); return; }
+    var done = function(){ toast(okMsg || '복사했어요'); };
+    var fail = function(){
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(err){ toast('복사가 안 돼요 — 이름을 눌러 직접 골라 주세요'); }
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, fail);
+    } else { fail(); }
+  }
+  $('#nameCopy').addEventListener('click', function(){ copyText(nameStr(), '상품명을 복사했어요'); });
+  $('#nameCopy2').addEventListener('click', function(){
+    if(!nameStr()){ toast('먼저 상품명을 만들어 주세요'); return; }
+    toast('이 이름으로 정했어요 (시안 — 실제 반영은 아직)');
+  });
+
+  /* ══════════ 3단계: 체크리스트 ══════════ */
+  var CHECKS = [
+    {t:'카테고리 경로', d:'출산/육아 › 유아동잡화 › 목도리', on:true},
+    {t:'상품명', d:'50자 이내 · 금지어 없음 · 검색어 앞쪽', on:true},
+    {t:'대표 이미지', d:'흰 배경 + 실제 착용 컷 1장 이상', on:true},
+    {t:'성별·연령', d:'성별 / 연령 / 대상연령 — 필터에 쓰여요', on:false},
+    {t:'소재·방식', d:'소재 / 방식 / 발목 높이 / 솔 — 신발은 4칸 전부', on:false, warn:true},
+    {t:'검색태그 10개', d:'이름과 안 겹치는 연관어로 채우기', on:false},
+    {t:'오늘출발', d:'당일 출고 마감 시간 등록 (상위 25곳 중 15곳)', on:false, warn:true},
+    {t:'배송비·묶음배송', d:'3,000원 / 7만원 이상 무료 — 상위도 대부분 유료', on:false}
+  ];
+
+  function renderChecks(){
+    $('#chkList').innerHTML = CHECKS.map(function(c, i){
+      return '<div class="chk' + (c.on ? ' on' : '') + '" data-i="' + i + '" role="checkbox" aria-checked="' + c.on + '" tabindex="0">' +
+        '<span class="bx"></span>' +
+        '<span class="ct"><b>' + c.t + '</b><span>' + c.d + '</span></span>' +
+        '<span class="st ' + (c.on ? 'ok' : (c.warn ? 'warn' : 'no')) + '">' + (c.on ? '채움' : '비어 있음') + '</span>' +
+      '</div>';
+    }).join('');
+    var done = CHECKS.filter(function(c){ return c.on; }).length;
+    $('#chkNum').textContent = done + ' / ' + CHECKS.length;
+    $('#chkBar').style.width = (done / CHECKS.length * 100) + '%';
+  }
+  function toggleCheck(i){
+    CHECKS[i].on = !CHECKS[i].on;
+    renderChecks();
+  }
+  $('#chkList').addEventListener('click', function(e){
+    var r = e.target.closest('.chk');
+    if(r) toggleCheck(Number(r.getAttribute('data-i')));
+  });
+  $('#chkList').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var r = e.target.closest('.chk');
+    if(r){ e.preventDefault(); toggleCheck(Number(r.getAttribute('data-i'))); }
+  });
+
+  var NAME_ROWS = [
+    {c:'A-01', n:'아기 넥워머 목도리 머플러 니트 겨울 방한'},
+    {c:'A-02', n:'유아 목도리 단가라 방울 뽀글이 어린이 겨울 머플러'},
+    {c:'A-03', n:'아기 목도리 퍼 뽀글이 넥워머 겨울 등원'},
+    {c:'A-04', n:'신생아 목도리 쁘띠 머플러 니트 방한'},
+    {c:'A-05', n:'아기 크리스마스 목도리 루돌프 방한 넥워머'},
+    {c:'A-06', n:'아기 방한모자 목도리 세트 곰돌이 겨울'},
+    {c:'A-07', n:'유아 넥워머 자석 목도리 퍼 어린이 겨울'},
+    {c:'A-08', n:'아기 니트 목도리 돌아기 머플러 등원'},
+    {c:'A-09', n:'유아 목도리 누빔 패턴 고리형 방한'},
+    {c:'A-10', n:'아기 목도리 양털 퍼 머플러 어린이집'}
+  ];
+
+  $('#xlsBtn').addEventListener('click', function(){
+    $('#xlsRows').innerHTML = NAME_ROWS.map(function(r){
+      return '<div class="xrow"><span class="c">' + r.c + '</span><span class="xn">' + r.n + '</span></div>';
+    }).join('');
+    $('#xlsBox').classList.add('on');
+    toast('10개 상품 이름을 엑셀 모양으로 정리했어요 (시안)');
+    $('#xlsBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  $('#copyAll').addEventListener('click', function(){
+    copyText(NAME_ROWS.map(function(r){ return r.c + '\t' + r.n; }).join('\n'), '상품명 10개를 복사했어요');
+  });
+
+  /* ══════════ 2뷰: 순위 진단 ══════════ */
+  var PRODUCTS = [
+    {
+      name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물',
+      price:'6,400원', review:'1,710', buy:'177', rank:'31위', rclass:'', state:'간판 · 유기 25~30위',
+      why:'리뷰는 충분한데 오늘출발이 없고 광고 자리에 안 들어가요. 배송비는 문제가 아니에요.',
+      fix:'이름 맨 앞을 넥워머로 바꾸고, 오늘출발만 켜도 10위권 문턱이에요.',
+      gaps:[['있는 것','리뷰 1,710 · 평점 4.74 · 상위 평균 리뷰 넘김'],['빠진 것','오늘출발 없음 · 광고 없음'],['할 일','이름 앞자리 교체 → 오늘출발 등록 → 2주 관찰']]
+    },
+    {
+      name:'신생아 신발 (보행기화)',
+      price:'', review:'', buy:'', rank:'3위', rclass:'top', state:'속성 3칸뿐 · 필터에서 빠짐', extra:'가격·리뷰 확인 필요',
+      why:'필터를 안 쓰는 손님에게는 3위인데, 소재·방식 필터를 켜면 후보에서 빠져요.',
+      fix:'소재·방식·발목·솔 4칸을 채우면 그 필터 안에서 1등이에요. 지금 순위를 지키는 일이에요.',
+      gaps:[['있는 것','성별 · 연령 · 대상연령 3칸'],['빠진 것','소재(메시) · 방식(벨크로) · 발목 높이 · 솔'],['할 일','속성 4칸 채우기 (오늘)']]
+    },
+    {
+      name:'목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)',
+      price:'6,000~12,500원', review:'0~6', buy:'', rank:'80위 밖', rclass:'out', state:'리뷰 0건',
+      why:'같은 검색어 경쟁이 29,092개인데 리뷰가 0건이에요. 이름을 바꿔도 이 벽은 안 넘어가요.',
+      fix:'이름은 롱테일로 나눠 갖고, 첫 20건 리뷰를 만드는 데 집중해요.',
+      gaps:[['있는 것','이름만 롱테일로 정리됨'],['빠진 것','리뷰 · 찜 · 오늘출발'],['할 일','첫 리뷰 20건 → 그다음 순위']]
+    }
+  ];
+
+  function renderProducts(){
+    $('#prodList').innerHTML = PRODUCTS.map(function(p, i){
+      return '<div class="prow-wrap" data-i="' + i + '">' +
+        '<button class="prow" type="button" data-i="' + i + '">' +
+          '<span class="rno ' + p.rclass + '">' + (i + 1) + '</span>' +
+          '<span class="pinfo">' +
+            '<span class="ptitle">' + p.name + '</span>' +
+            '<span class="pmeta">' +
+              (p.price ? '<span>' + p.price + '</span>' : '') +
+              (p.review ? '<span>리뷰 <b>' + p.review + '</b></span>' : '') +
+              (p.buy ? '<span>구매 <b>' + p.buy + '</b></span>' : '') +
+              (p.extra ? '<span>' + p.extra + '</span>' : '') +
+              '<span class="bdg live sm">● 실측</span></span>' +
+          '</span>' +
+          '<span class="pstat"><span class="pv ' + (p.rclass === 'out' ? 'warn' : (p.rclass === 'top' ? 'good' : '')) + '">' +
+            '<b>' + p.rank + '</b><span>' + p.state + '</span></span></span>' +
+          '<span class="caret">▾</span>' +
+        '</button>' +
+        '<div class="pbody"><div class="dx">' +
+          p.gaps.map(function(g, gi){
+            return '<div class="dxb' + (gi === 2 ? ' fix' : '') + '"><b class="h">' + g[0] + '</b><p>' + g[1] + '</p></div>';
+          }).join('') +
+          '<div class="dxb fix" style="grid-column:1/-1"><b class="h">진단</b><p>' + p.why + '</p><p style="margin-top:4px"><b style="color:#E8471F">' + p.fix + '</b></p></div>' +
+        '</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  $('#prodList').addEventListener('click', function(e){
+    var b = e.target.closest('.prow');
+    if(!b) return;
+    b.parentElement.classList.toggle('open');
+    b.classList.toggle('open');
+  });
+
+  var TOP25 = [
+    ['주누하우스 국산 똑딱이 아동 페이크 목폴라 넥워머 턱받이 유아 아기 목도리 폴라','7,900','3,000','900','2,677','주누하우스'],
+    ['아기 목도리 쁘띠 유아 머플러 겨울 거즈 방한 넥워머','8,900','무료','4,541','1,755','무무레브'],
+    ['주누하우스 국산 아동 페이크 목폴라 넥워머 주니어 초등 아기 유아 머플러 폴라','4,900','3,000','1.3만','7,613','주누하우스'],
+    ['아기 유아 목도리 자수 이니셜 어린이 네키 넥워머 뽀글이 유치원 어린이집 크리스마스선물','9,500','3,000','588','-','헬로디데이'],
+    ['유아 네키목도리 뽀글이 아기 넥워머 이름자수 이니셜 어린이집 유치원 생일선물 답례품','6,800','3,000','829','-','자수한스푼'],
+    ['간편하게 쏙 유아 넥워머 겨울 목도리 쏙워머 아기 아동 머플러','12,500','무료','605','23','꿈두부'],
+    ['국산 페이크목폴라 아기목도리 유아머플러 키즈 넥워머 아동 답례품','5,900','3,000','6,018','5,775','더에르고'],
+    ['이니셜자수 아기목도리 유아 넥워머 아동 머플러','9,900','3,000','1,442','1,385','시리네핸드메이드'],
+    ['아기 쁘띠 머플러 동글 목도리 니트 겨울 미니','6,900','무료','507','552','유데이지'],
+    ['이중 요루거즈 유아동 레이어드 아기머플러','3,900','무료','451','40','꿈두부'],
+    ['핸드메이드 유아 네키목도리 아기 퍼 크로스 리본 넥워머','12,500','무료','720','23','꿈두부'],
+    ['아이데이지 뽀글이 어린이 키즈 네키 유아 아기 목도리 넥워머 머플러','3,600','3,000','541','165','아이데이지'],
+    ['유아 네키목도리 돌 아기 쁘띠 머플러 넥워머 겨울 끼우는목도리','3,900','3,000','1,568','-','에이로드몰'],
+    ['부드러운 거즈 네키 유아목도리 쁘띠 아기머플러','14,500','무료','175','84','꿈두부'],
+    ['콘 26겨울 푸들머플러 (여러 판매처 묶음)','15,800','3,500','22','-','판매처 67'],
+    ['메르베 페이크목폴라 아기목도리 유아머플러 신생아 넥워머 목토시','11,900','3,000','37','417','메르베'],
+    ['키즈트리 아동 니트 목도리 (여러 판매처 묶음)','2,290','2,500','408','-','판매처 85'],
+    ['해피프린스 라비 니트 아기 머플러 (브랜드 묶음)','11,140','무료','37','-','판매처 13'],
+    ['국내제작 페이크목폴라 성인용 공갈목티 아기 유아 초등 주니어','7,900','3,000','2,268','393','토마토맘'],
+    ['사계절 아기 넥워머 페이크목폴라 유아 어린이 넥워머','7,900','3,000','460','136','스윗붐'],
+    ['아기목도리 유아머플러 아동 넥워머 쁘띠 니트 미니 스카프 어린이','2,500','2,500','1,461','103','엔젤가드'],
+    ['페이크 목폴라 반목 유아 아동 아기 키즈 어린이 남아 여아 겨울 목도리 넥워머','3,800','3,000','7,184','2,367','어나덜드림'],
+    ['아기 목도리 유아 머플러 심플리 네키 거즈 패턴 쁘띠 스카프 고리형','8,900','무료','168','756','무무레브'],
+    ['아기페이크목폴라 유아 넥워머 아동 키즈 돌 폴라 여아 남아 주니어 목도리','3,200','3,000','4,116','506','365데이즈룩'],
+    ['아기 유아 목도리 자수 이니셜 머플러 후리스 뽀글이 크리스마스','9,500','3,000','863','-','지니지나']
+  ];
+
+  function renderT25(){
+    $('#t25').innerHTML = TOP25.map(function(r, i){
+      return '<div class="t25row' + (i === 5 ? ' mine' : '') + '">' +
+        '<span class="rno" style="width:24px;height:24px;font-size:10px">' + (i + 1) + '</span>' +
+        '<div class="tn"><div class="tb">' + r[0] + (i === 5 ? ' <span class="bdg live sm">● 우리처럼 리뷰 많은 셀러</span>' : '') + '</div>' +
+        '<div class="tmeta"><span><b>' + r[1] + '원</b></span><span>배송 ' + r[2] + '</span>' +
+        '<span>리뷰 <b>' + r[3] + '</b></span>' + (r[4] !== '-' ? '<span>구매 <b>' + r[4] + '</b></span>' : '') +
+        '<span class="dt">' + r[5] + '</span></div></div>' +
+      '</div>';
+    }).join('');
+  }
+  $('#t25Btn').addEventListener('click', function(){
+    var on = $('#t25').classList.toggle('on');
+    this.textContent = on ? '접기' : '전체 보기';
+  });
+
+  /* ══════════ 3뷰: 매출연계 (목도리 구매전환) ══════════ */
+
+  /* ── 1. 클릭 부르기 ── */
+  var CLICK = [
+    {
+      no:'1', t:'첫 사진 — 아이가 입은 컷인가',
+      now:'목록에서 손님이 제일 먼저 보는 건 사진 한 장이에요. 우리 목도리 사진 <b>6종</b>을 열어 보니 첫 사진이 <b>전부 제품만 놓은 컷</b>이었어요. 아이가 입은 컷은 <b>0장</b>이에요. 원도매 상세 42장도 다 바닥컷이었어요(11/29 확인).',
+      egs:[
+        ['스위트목도리','8색을 나란히 놓은 컷',''],
+        ['라레목도리','7색을 나란히 놓은 컷',''],
+        ['오잉곰 모자목도리','2벌만 놓은 컷','']
+      ],
+      do:'모델 착용컷이 없는 상품이라, <b>대표 1~2색만 크게 자르고 안감 클로즈업</b>을 함께 올려요. 색을 7~8개 줄 세우면 목도리가 작게 보여요.'
+    },
+    {
+      no:'2', t:'가격 — 묶음 화면에서 최저가인가',
+      now:'여러 판매처가 한 화면에 묶여 보이면 손님은 <b>가장 싼 곳</b>을 눌러요. 우리가 최저가가 아닌 묶음이 <b>2건</b> 나왔어요.',
+      egs:[
+        ['미소 후드단가라목도리','타사 8,000원 · 우리 8,000~9,600원','no'],
+        ['미소 양면후드목도리','타사 10,000원 · 우리 11,200원','no'],
+        ['미소 후드목도리 유아머플러','우리 11,200원 · 타사 12,300원','ok']
+      ],
+      do:'두 건은 가격을 맞추거나, 묶음에서 빼고 우리 이름으로만 팔아요.'
+    },
+    {
+      no:'3', t:'오늘출발 — 있고 없고',
+      now:'상위 25곳 중 <b>15곳</b>이 오늘출발을 달고 있어요. 우리 목도리 10종은 <b>0곳</b>이에요.',
+      egs:[
+        ['상위 25곳','15곳이 오늘출발','ok'],
+        ['우리 목도리 10종','0곳 (없음)','no'],
+        ['배송비 3,000원','상위 25곳 중 13곳도 받아요','']
+      ],
+      do:'간판 1개만이라도 오늘출발을 켜요. 출고 마감 시각은 대표님이 정해 주세요.'
+    }
+  ];
+
+  function renderClick(){
+    $('#clickCards').innerHTML = CLICK.map(function(c){
+      return '<div class="cc">' +
+        '<div class="cc-h"><span class="cn">' + c.no + '</span><h3>' + c.t + '</h3></div>' +
+        '<div class="cnow">' + c.now + '</div>' +
+        '<div class="egs">' + c.egs.map(function(e){
+          return '<div class="eg"><span class="en">' + e[0] + '</span>' +
+            '<span class="ev ' + e[2] + '">' + e[1] + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="cdo"><b>할 일 —</b> ' + c.do + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ── 2. 구매로 넘기기: 리뷰 / 상세 ── */
+  var REVIEW = [
+    {t:'알림받기 동의 손님 쿠폰', d:'지금 값이 비어 있어요. 다시 사러 온 손님에게만 주는 쿠폰이에요.', on:false, warn:true},
+    {t:'포토리뷰 적립금 100원', d:'11/29 20:59 확정 — 사진 후기 1건에 100원이에요. 판매자센터 리뷰 적립금 칸에 100을 넣으면 켜져요.', on:false, fixed:true},
+    {t:'텍스트리뷰 적립금', d:'지금 0원이에요. 사진 없이 짧게 남기는 후기에도 뭔가 있어야 해요.', on:false},
+    {t:'무료배송 기준 낮추기', d:'지금은 70,000원 이상만 무료예요. 값이 5,600~16,000원이라 사실상 못 채워요.', on:false, warn:true}
+  ];
+
+  var DETAIL = [
+    {t:'가격이 바로 보이나', d:'지금 상세는 도매처 이미지 3~20장뿐, 글자 안내가 한 줄도 없어요. 가격은 목록에서만 보여요.', on:false, warn:true},
+    {t:'사이즈·연령표가 있나', d:'10종 중 5종은 사이즈 칸이 FREE나 숫자(cm)뿐이라 몇 살까지인지 바로 안 보여요.', on:false, warn:true},
+    {t:'실제 아이 착용컷이 있나', d:'스위트 상세 앞 3장도 전부 제품 평면컷이에요(착용컷 0장). 착용컷이 없으니 대표 1~2색 크게 + 안감 클로즈업으로 대신해요.', on:false},
+    {t:'사진에 없는 옵션을 약속하지 않나', d:'스위트·도우 사진엔 장갑이 같이 나오는데 옵션엔 장갑이 없어요 — 같이 오는 줄 알 수 있어요.', on:false, warn:true}
+  ];
+
+  function mountChecks(list, hostSel, numSel, barSel){
+    var host = $(hostSel);
+    function draw(){
+      host.innerHTML = list.map(function(c, i){
+        var cls = c.on ? 'ok' : (c.fixed ? 'mid' : (c.warn ? 'warn' : 'no'));
+        var txt = c.on ? '준비됨' : (c.fixed ? '정함 · 반영 전' : (c.warn ? '안 됨' : '아직'));
+        return '<div class="chk' + (c.on ? ' on' : '') + '" data-i="' + i + '" role="checkbox" aria-checked="' + c.on + '" tabindex="0">' +
+          '<span class="bx"></span>' +
+          '<span class="ct"><b>' + c.t + '</b><span>' + c.d + '</span></span>' +
+          '<span class="st ' + cls + '">' + txt + '</span>' +
+        '</div>';
+      }).join('');
+      var done = list.filter(function(c){ return c.on; }).length;
+      $(numSel).textContent = done + ' / ' + list.length;
+      $(barSel).style.width = (done / list.length * 100) + '%';
+    }
+    function toggle(i){
+      list[i].on = !list[i].on;
+      draw();
+    }
+    host.addEventListener('click', function(e){
+      var r = e.target.closest('.chk');
+      if(r) toggle(Number(r.getAttribute('data-i')));
+    });
+    host.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      var r = e.target.closest('.chk');
+      if(r){ e.preventDefault(); toggle(Number(r.getAttribute('data-i'))); }
+    });
+    draw();
+  }
+
+  /* ── 3. 목도리 10종 + 간판 점검표 ── */
+  var ITEMS = [
+    {
+      n:'아기 네키목도리', sub:'간판 · 뜨개 니트 · 리뷰 1,710', price:'6,400', rank:'간', g:'main', cls:'good',
+      badges:[['리뷰 1,710','ok'],['31위','mid'],['오늘출발 없음','no'],['첫 사진 확인 필요','nt']],
+      fix:'오늘출발만 켜도 10위권 문턱',
+      now:['판매가 9,400원 → 31% 할인 6,400원','리뷰 1,710건 · 구매 177건 · 아기목도리 31위','배송비 3,000원 · 오늘출발 없음','첫 사진: 아직 확인 안 함'],
+      why:'리뷰는 상위 25곳 평균(830건)을 넘었는데도 31위예요. 남은 차이가 오늘출발이라 여기부터 봐요.'
+    },
+    {
+      n:'미소 스위트목도리', sub:'어린이 니트 · 8색', price:'8,000', g:'basic', cls:'',
+      badges:[['가격 비슷','mid'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'첫 사진은 대표 2색 크게 + 안감 클로즈업',
+      now:['판매가 11,000원 − 즉시할인 3,000원 = 8,000원','리뷰 0건 · 오늘출발 없음','첫 사진: 8색을 나란히 놓은 컷','사이즈 칸: FREE(숫자만)'],
+      why:'가격은 상위 25곳 중앙값(7,900원)과 거의 같아요. 안 눌리는 이유는 사진이에요. 8색을 한 컷에 넣으면 목도리가 작게 보이고, 착용컷이 없으니 대표 2색만 크게 자르고 안감을 클로즈업해요.'
+    },
+    {
+      n:'미소 솜솜단가라방울목도리', sub:'단가라 · 방울 · 4색', price:'9,600', g:'basic', cls:'warm',
+      badges:[['가격 높음','no'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'색 2개만 크게 보여주고 값을 다시 보기',
+      now:['판매가 12,600원 − 3,000원 = 9,600원','리뷰 0건 · 오늘출발 없음','사이즈 칸: FREE(3~14세)','첫 사진: 4색을 나란히 놓은 컷'],
+      why:'중앙값보다 1,700원 높아요. 묶음 할인은 안 하기로 했으니, 값은 그대로 두고 사진·색으로 먼저 눌러 보게 해요. 그래도 안 되면 8,000원대로 내리는 건 따로 정해요.'
+    },
+    {
+      n:'미소 라레목도리', sub:'니트 쁘띠 · 7색', price:'6,400', g:'basic', cls:'',
+      badges:[['가격 낮음','ok'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'대표 1색 크게 + 안감 클로즈업',
+      now:['판매가 9,400원 − 3,000원 = 6,400원','리뷰 0건 · 오늘출발 없음','사이즈 칸: FREE(2~10세)','첫 사진: 7색을 나란히 놓은 컷'],
+      why:'간판과 같은 6,400원에 같은 니트 계열이에요. 옵션 합치기는 참고만 하고(낱개 유지 확정), 지금은 첫 사진부터 고쳐요.'
+    },
+    {
+      n:'미소 디씨믹스단가라목도리', sub:'단가라 믹스 · 4색', price:'8,000', g:'basic', cls:'',
+      badges:[['가격 비슷','mid'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'이름에 초등을 넣어 형제 수요로 (지금은 아동)',
+      now:['판매가 11,000원 − 3,000원 = 8,000원','리뷰 0건 · 오늘출발 없음','사이즈 칸: FREE(3~14세)','첫 사진: 4색을 나란히 놓은 컷'],
+      why:'옵션은 3~14세까지인데 이름은 ‘아동’이라 초등 학부모가 찾을 때 덜 걸려요. 같은 값이면 넓은 쪽을 노려요.'
+    },
+    {
+      n:'미소 도우목도리', sub:'뽀글이 넥워머 · 3색', price:'5,600', g:'basic', cls:'',
+      badges:[['가장 쌈','ok'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'첫 리뷰 10건 1순위',
+      now:['판매가 8,600원 − 3,000원 = 5,600원','리뷰 0건 · 오늘출발 없음','사이즈 칸: FREE(2~10세)','첫 사진: 장갑과 함께 놓은 컷'],
+      why:'10종 중 가장 싸서 사기 쉬워요. 리뷰 1건만 붙어도 다음 손님이 눌러요. 사진에 장갑이 같이 나와 오해 소지가 있으니 안내 문구도 넣어요.'
+    },
+    {
+      n:'미소 오잉곰모자목도리', sub:'모자+목도리 세트 · 2색', price:'14,400', g:'set', cls:'warm',
+      badges:[['세트라 비쌈','no'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 제품만','nt']],
+      fix:'첫 사진에 모자+목도리를 같이 놓은 컷으로',
+      now:['판매가 17,400원 − 3,000원 = 14,400원','리뷰 0건 · 오늘출발 없음','사이즈 칸: FREE(46~50cm)','첫 사진: 2벌만 놓은 컷'],
+      why:'세트라 값이 14,400원으로 높아 보여요. 같이 입은 컷이 있어야 세트로 읽혀요. 목록에서는 목도리 하나로만 보여요.'
+    },
+    {
+      n:'미소 폼폼크리스마스목도리', sub:'크리스마스 · 폼폼 · 3색', price:'5,600', g:'xmas', cls:'',
+      badges:[['가장 쌈','ok'],['리뷰 0건','no'],['오늘출발 없음','no'],['시즌 임박','mid']],
+      fix:'12월 전에 첫 리뷰 만들기',
+      now:['판매가 8,600원 − 3,000원 = 5,600원','리뷰 0건 · 오늘출발 없음','이름에 ‘어린이집 선물’이 이미 들어 있어요','첫 사진: 아직 확인 안 함'],
+      why:'5,600원으로 싸고 시즌 상품이에요. 12월 전에 리뷰가 없으면 시즌을 그냥 보내요.'
+    },
+    {
+      n:'미소 크리스마스퍼목도리', sub:'크리스마스 · 퍼 · 2색', price:'5,600', g:'xmas', cls:'',
+      badges:[['가장 쌈','ok'],['리뷰 0건','no'],['상세 3장뿐','no'],['시즌 임박','mid']],
+      fix:'상세 앞 3장에 착용컷과 사이즈표 넣기',
+      now:['판매가 8,600원 − 3,000원 = 5,600원','리뷰 0건 · 오늘출발 없음','상세 이미지 3장 (10종 중 가장 적어요)','첫 사진: 아직 확인 안 함'],
+      why:'상세가 3장이면 스크롤 한 번에 끝나요. 그 안에 착용컷과 사이즈표가 없으면 손님은 판단을 못 하고 나가요.'
+    },
+    {
+      n:'미소 루돌프목도리', sub:'크리스마스 · 루돌프 · 5색', price:'6,400', g:'xmas', cls:'',
+      badges:[['가격 낮음','ok'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 확인 필요','nt']],
+      fix:'첫 사진은 대표 2색 크게 + 안감 클로즈업',
+      now:['판매가 9,400원 − 3,000원 = 6,400원','리뷰 0건 · 오늘출발 없음','색 5개','사이즈 칸: FREE(숫자만)'],
+      why:'5색이라 색 고르는 재미가 있어요. 다만 지금 사진은 색만 나열돼 있어 아이에게 어떻게 보이는지 안 보여요.'
+    },
+    {
+      n:'미소 루돌프모자목도리세트', sub:'모자+목도리 세트 · 2색', price:'16,000', g:'set xmas', cls:'warm',
+      badges:[['상위 최고가보다 비쌈','no'],['리뷰 0건','no'],['오늘출발 없음','no'],['첫 사진 확인 필요','nt']],
+      fix:'구성(모자+목도리)을 첫 장에서 설명하기',
+      now:['판매가 19,000원 − 3,000원 = 16,000원','리뷰 0건 · 오늘출발 없음','상위 25곳 최고가 15,800원보다 높아요','첫 사진: 아직 확인 안 함'],
+      why:'세트라서 1:1 비교는 어렵지만, 목록에서는 16,000원이 가장 비싸 보여요. 모자와 목도리를 같이 쓴 컷으로 값을 설명해야 해요.'
+    }
+  ];
+
+  var mFilter = 'all';
+
+  function renderItems(){
+    $('#itemList').innerHTML = ITEMS.map(function(p, i){
+      return '<div class="mwrap ' + (p.cls || '') + '" data-i="' + i + '" data-g="' + p.g + '">' +
+        '<button class="mrow" type="button" data-i="' + i + '">' +
+          '<span class="mi">' + (p.rank || (i)) + '</span>' +
+          '<span class="mmain">' +
+            '<span class="mname">' + p.n + ' <em>' + p.sub + '</em></span>' +
+            '<span class="mst">' + p.badges.map(function(b){
+              return '<span class="ms ' + b[1] + '">' + b[0] + '</span>';
+            }).join('') + '</span>' +
+            '<span class="mfix"><b>고칠 한 가지</b>' + p.fix + '</span>' +
+          '</span>' +
+          '<span class="mprice"><b>' + p.price + '</b><span>원</span></span>' +
+          '<span class="caret">▾</span>' +
+        '</button>' +
+        '<div class="mbody"><div class="mlever">' +
+          '<div><span class="h">지금</span><p>' + p.now.join('<br>') + '</p></div>' +
+          '<div class="fx"><span class="h">매출 연결을 위해 고칠 한 가지</span><p><b>' + p.fix + '</b></p></div>' +
+          '<div style="grid-column:1/-1"><span class="h">왜 이걸 먼저</span><p>' + p.why + '</p></div>' +
+        '</div></div>' +
+      '</div>';
+    }).join('');
+    applyFilter();
+  }
+
+  function applyFilter(){
+    var n = 0;
+    $$('#itemList .mwrap').forEach(function(w){
+      var g = (w.getAttribute('data-g') || '').split(' ');
+      var show = mFilter === 'all' || g.indexOf(mFilter) >= 0;
+      w.classList.toggle('hide', !show);
+      if(show) n++;
+    });
+    $('#mCount').innerHTML = '보이는 상품 <b>' + n + '</b>개 — 줄을 누르면 펼쳐져요';
+  }
+
+  $('#mFilter').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#mFilter .qchip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    mFilter = b.getAttribute('data-g');
+    applyFilter();
+  });
+
+  $('#itemList').addEventListener('click', function(e){
+    var b = e.target.closest('.mrow');
+    if(!b) return;
+    var wrap = b.parentElement;
+    wrap.classList.toggle('open');
+  });
+
+  /* ══════════ 시작 ══════════ */
+  sLoad();
+  if(!kwState.list.length) runKw(); else renderKw();
+  renderPools();
+  renderName();
+  renderChecks();
+  renderProducts();
+  renderT25();
+  renderClick();
+  mountChecks(REVIEW, '#rvList', '#rvNum', '#rvBar');
+  mountChecks(DETAIL, '#dpList', '#dpNum', '#dpBar');
+  renderItems();
+
+  var hash = (location.hash || '').replace('#','');
+  if(hash === 'rank' || hash === 'sales' || hash === 'work') navTo(hash);
+  else if(curView !== 'work') navTo(curView);
+  sReady = true;
+  sSave();
+})();
+</script>
+</body>
+</html>

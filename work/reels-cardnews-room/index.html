@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>릴스 · 카드뉴스방 (시안)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EE; --card:#fff; --ink:#1E2126; --ink2:#5B6472; --ink3:#8B93A1;
+  --line:#E9E5DD; --line2:#F1EEE8;
+  --brand:#FF5A36; --brand-d:#E8471F; --brand-soft:#FFF1EC;
+  --auto:#0E9F6E; --auto-bg:#E7F7F0;
+  --semi:#D98400; --semi-bg:#FFF4E0;
+  --sched:#2B6CF0; --sched-bg:#EAF1FF;
+  --priv:#7A5AF0; --priv-bg:#F0EDFF;
+  --r:16px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 420px at 10% -10%,#FFF1E8 0%,rgba(255,241,232,0) 62%),
+             radial-gradient(760px 340px at 94% -12%,#EDEDFB 0%,rgba(237,237,251,0) 58%);
+}
+.wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:18px 24px 44px}
+button{font-family:inherit}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
+
+/* ── header ── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:11px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:0 0 auto;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 8px 16px -8px rgba(255,90,54,.9)}
+.brand h1{font-size:17px;letter-spacing:-.4px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand h1 .vtag{font-size:9px;font-weight:800;color:#fff;background:#1E2126;border-radius:5px;padding:2px 5px;letter-spacing:0}
+.brand p{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.date-chip{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.avatar{width:32px;height:32px;border-radius:50%;background:#EAE6DE;color:var(--ink2);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+
+/* ── nav ── */
+.nav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;
+  margin-bottom:11px;overflow-x:auto;scrollbar-width:none;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.5)}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--ink3);
+  padding:8px 15px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:-.2px}
+.nav button .nb{font-size:9.5px;font-weight:800;background:#F1EEE8;color:#8B93A1;border-radius:5px;padding:1px 5px}
+.nav button.active{background:var(--ink);color:#fff}
+.nav button.active .nb{background:rgba(255,255,255,.18);color:#fff}
+.nav .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:6px;flex:0 0 auto}
+.nav .live{font-size:10px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border:1px solid #CBEBDC;border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+/* ── 실측/시안 배지 ── */
+.bdg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;letter-spacing:-.2px}
+.bdg.live{background:var(--auto-bg);color:#0A7A54;border:1px solid #C4E9D8}
+.bdg.demo{background:#FFF7EC;color:#A96400;border:1px dashed #E9C894}
+.bdg.sm{font-size:9px;padding:2px 6px}
+.legendbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:8px 11px;margin-bottom:11px;font-size:11px;color:var(--ink3);line-height:1.45}
+.legendbar b{color:var(--ink2);font-weight:700}
+.legendbar .sp{margin-left:auto;color:#A6ADB9;font-size:10.5px}
+.legendbar .lg{display:inline-flex;align-items:center;gap:5px;min-width:0}
+
+/* ── layout ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:13px;align-items:start}
+.side{display:flex;flex-direction:column;gap:11px;position:sticky;top:12px;min-width:0}
+
+/* ── cards ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 14px 30px -28px rgba(20,20,25,.45)}
+.step{margin-bottom:11px}
+.step-head{display:flex;align-items:flex-start;gap:9px;padding:13px 15px 0}
+.step-no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.step-head>div{min-width:0}
+.step-head>div:nth-child(2){flex:1 1 0}
+.step-head h2{font-size:14.5px;letter-spacing:-.3px;font-weight:800}
+.step-sub{font-size:11.5px;color:var(--ink3);margin-top:2px;line-height:1.45}
+.step-head .spacer{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+.step-body{padding:11px 15px 15px}
+
+.ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ghost:hover{border-color:#D8D2C8;color:var(--ink)}
+.ghost.solid{background:#FCFBF8}
+.primary{border:0;background:linear-gradient(135deg,#FF7A59,#FF4A25);color:#fff;font-size:12px;font-weight:800;
+  padding:9px 15px;border-radius:10px;cursor:pointer;white-space:nowrap;letter-spacing:-.2px;
+  box-shadow:0 8px 16px -10px rgba(255,90,54,.95)}
+.primary:hover{filter:brightness(1.03)}
+.primary:disabled{background:#E7E3DB;color:#A8A397;box-shadow:none;cursor:not-allowed;filter:none}
+.primary.wide{width:100%}
+
+/* ── 단계 흐름 ── */
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.flow .fi{display:inline-flex;gap:5px;align-items:center;font-size:11px;font-weight:800;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;letter-spacing:-.2px}
+.flow .fi.on{background:var(--brand-soft);border-color:#FFD3C6;color:var(--brand-d)}
+.flow .ar{color:#C9C3B7;font-size:11px}
+
+/* ── stats ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 14px;
+  display:flex;align-items:center;gap:10px;min-width:0;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 10px 22px -20px rgba(20,20,25,.35)}
+.stat-label{font-size:11.5px;color:var(--ink3);line-height:1.3;min-width:0}
+.stat-label em{display:block;font-style:normal;font-size:9.5px;color:#B3B9C3;margin-top:1px}
+.stat-val{display:flex;align-items:baseline;gap:3px;margin-left:auto;white-space:nowrap}
+.stat-val b{font-size:21px;font-weight:800;letter-spacing:-.9px}
+.stat-val span{font-size:10.5px;color:var(--ink3);font-weight:700}
+.stat.live{border-color:#CDEBDD;background:linear-gradient(180deg,#F8FEFB,#fff)}
+.stat.live .stat-val b{color:#0A7A54}
+.stat.plan{border-style:dashed;border-color:#E9C894;background:linear-gradient(180deg,#FFFCF4,#fff)}
+.stat.plan .stat-val b{color:#A96400}
+
+/* ── 필터 칩 ── */
+.quick{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.qchip{border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:10.5px;font-weight:700;
+  border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.qchip:hover{border-color:#D8D2C8;color:var(--ink2)}
+.qchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ── 후킹 카드 ── */
+.hooks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hook{border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:#fff;position:relative;transition:.15s;min-width:0}
+.hook:hover{border-color:#DAD4C9}
+.hook.on{border-color:var(--brand);background:#FFFBF9;box-shadow:0 0 0 3px rgba(255,90,54,.07)}
+.hook-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.hook-top .hn{width:20px;height:20px;border-radius:6px;background:var(--brand-soft);color:var(--brand-d);font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.hook-top h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.hook-top .bdg{margin-left:auto}
+.hook .lead{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-bottom:6px;word-break:keep-all}
+.hook .lead b{color:var(--ink);font-weight:800}
+.hrow{display:flex;gap:5px;font-size:10.5px;line-height:1.5;margin-bottom:3px;color:var(--ink2);min-width:0}
+.hrow .hk{flex:0 0 auto;font-weight:800;color:var(--ink3);font-size:9.5px;background:#F6F3EE;border-radius:5px;padding:1px 5px;height:17px;line-height:15px}
+.hrow .hv{min-width:0;word-break:keep-all}
+.hproof{display:flex;gap:5px;align-items:flex-start;font-size:10.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:6px;margin-top:6px;line-height:1.5;word-break:keep-all}
+.hproof .bdg{flex:0 0 auto;margin-top:1px}
+.hook .huse{width:100%;margin-top:7px;border:1px solid #F2D9CE;background:#FFFAF7;color:var(--brand-d);
+  font-size:10.5px;font-weight:800;border-radius:8px;padding:5px;cursor:pointer}
+.hook .huse:hover{background:var(--brand-soft)}
+.hook.on .huse{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.notes{font-size:10.5px;color:var(--ink3);line-height:1.55;margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;word-break:keep-all}
+.notes b{color:var(--ink2);font-weight:800}
+
+/* ── 진단 ── */
+.dgroup{display:flex;align-items:center;gap:6px;margin:10px 0 6px;font-size:10.5px;font-weight:800;color:var(--ink3)}
+.dgroup .cnt{font-size:9px;font-weight:800;border-radius:999px;padding:1px 6px}
+.dgroup.hit .cnt{background:var(--auto-bg);color:#0A7A54}
+.dgroup.miss .cnt{background:var(--semi-bg);color:#A96400}
+.dgroup .line{flex:1;height:1px;background:var(--line)}
+
+.drow{border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:5px;transition:.12s;min-width:0}
+.drow.open{border-color:#FFC9B9;box-shadow:0 0 0 3px rgba(255,90,54,.06)}
+.dhead{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:8px 9px;
+  cursor:pointer;text-align:left;font-family:inherit;font-size:inherit;min-width:0;flex-wrap:wrap}
+.dname{flex:1 1 120px;min-width:0;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dname em{font-style:normal;font-size:9.5px;color:var(--ink3);font-weight:600;margin-left:4px}
+.dview{flex:0 0 auto;font-size:9.5px;color:var(--ink3);white-space:nowrap}
+.dview b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.dret{flex:0 0 auto;display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--ink3);white-space:nowrap}
+.dret .rb{width:40px;height:4px;border-radius:3px;background:#EFECE5;overflow:hidden;display:block}
+.dret .rb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#FFC0AC,#FF6A45)}
+.dret b{font-size:10.5px;font-weight:800;color:#B4472A}
+.drow.hit .dret b{color:#0A7A54}
+.dshare{flex:0 0 auto;font-size:9.5px;color:var(--ink3);white-space:nowrap}
+.dshare b{font-size:10.5px;font-weight:800;color:var(--ink2)}
+.caret{font-size:10px;color:#B9BEC9;transition:.2s;text-align:center;flex:0 0 auto;width:10px}
+.drow.open .caret{transform:rotate(180deg);color:var(--brand)}
+
+.dbody{display:none;padding:0 10px 10px}
+.drow.open .dbody{display:block}
+.dmeta2{font-size:9.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:8px;margin-bottom:6px;line-height:1.5}
+.dwhy{background:#FFFCF4;border:1px solid #F6E7C8;border-radius:9px;padding:7px 9px;margin-bottom:7px}
+.dwhy b{display:block;font-size:9.5px;font-weight:800;color:#A96400;margin-bottom:2px}
+.dwhy p{font-size:10.5px;color:#7C6A3E;line-height:1.55;word-break:keep-all}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dc{border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fff;min-width:0}
+.dc .dh{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--ink2);margin-bottom:3px}
+.dc .dh .st{margin-left:auto;font-size:8.5px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.st.live{background:var(--auto-bg);color:#0A7A54}
+.st.none{background:#F1F1F4;color:#7C828E}
+.dc p{font-size:10px;color:var(--ink3);line-height:1.5;word-break:keep-all}
+
+.dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:4px}
+.dsum>div{border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:#FCFBF8;font-size:10.5px;color:var(--ink2);line-height:1.5;word-break:keep-all;min-width:0}
+.dsum>div b{display:block;font-size:11px;color:var(--ink);margin-bottom:2px}
+.dsum .hit{background:#F8FEFB;border-color:#CDEBDD}
+.dsum .miss{background:#FFFCF4;border-color:#F6DDAD}
+
+/* ── 계정 · 넘기기 ── */
+.accts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.ac{border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:#FCFBF8;display:flex;gap:7px;align-items:flex-start;min-width:0}
+.ac .aico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:900;
+  background:linear-gradient(135deg,#F9CE34,#EE2A7B 52%,#6228D7);flex:0 0 auto}
+.ac .ai{min-width:0;flex:1}
+.ac .an{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:-.2px;min-width:0}
+.ac .an span{font-size:9.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac .ast{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.ac .ast span{font-size:8.5px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.as.warn{background:var(--semi-bg);color:#A96400}
+.as.wait{background:#F1F1F4;color:#7C828E}
+.as.ok{background:var(--auto-bg);color:#0A7A54}
+.ac .anote{font-size:9.5px;color:var(--ink3);line-height:1.45;margin-top:3px;word-break:keep-all}
+
+.picks{display:flex;flex-direction:column;gap:5px;margin-bottom:9px}
+.pick{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:7px 9px;
+  background:#fff;cursor:pointer;transition:.12s;min-width:0;width:100%;text-align:left;font-family:inherit}
+.pick:hover{border-color:#DAD4C9}
+.pick.on{border-color:#FFC9B9;background:#FFFBF9}
+.pick.hide{display:none}
+.pick .bx{width:15px;height:15px;border-radius:5px;border:1.5px solid #D8D2C6;flex:0 0 auto;position:relative}
+.pick.on .bx{background:var(--brand);border-color:var(--brand)}
+.pick.on .bx::after{content:"";position:absolute;left:3.2px;top:1.9px;width:6.5px;height:3.4px;
+  border-left:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(-45deg)}
+.pick .pi{min-width:0;flex:1}
+.pick .pi b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pi span{display:block;font-size:9.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pick .pst{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.pst.fin{background:var(--auto-bg);color:#0A7A54}
+.pst.wip{background:var(--semi-bg);color:#A96400}
+.pst.wait{background:#F1F1F4;color:#7C828E}
+.actrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.actrow .sel{font-size:10.5px;color:var(--ink3);margin-right:auto}
+.actrow .sel b{color:var(--brand-d);font-weight:800}
+
+/* ── 사이드 ── */
+.scard{padding:13px}
+.shead{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.shead h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.shead .cnt{margin-left:auto;font-size:10px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border-radius:999px;padding:2px 7px}
+.qitem{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin-bottom:5px;background:#FCFBFF;min-width:0}
+.qitem .qi{min-width:0;flex:1}
+.qitem b{display:block;font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem span{display:block;font-size:9px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem button{border:0;background:none;color:#B3B9C3;font-size:13px;cursor:pointer;flex:0 0 auto;padding:0 2px;line-height:1}
+.qitem button:hover{color:#B4472A}
+.qitem.sent{border-color:#DCEFE4;background:#F7FCF9}
+.qitem.sent b::after{content:" ✓";color:#0A7A54;font-weight:800}
+.qitem.sent span{color:#4B8E70}
+.qempty{font-size:10.5px;color:#9AA0A8;text-align:center;padding:12px 4px;line-height:1.55}
+.sfoot{font-size:10px;color:var(--ink3);line-height:1.5;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;word-break:keep-all}
+.sfoot b{color:var(--ink2);font-weight:800}
+.tlist{display:flex;flex-direction:column;gap:7px}
+.tlist .ti{display:flex;gap:6px;font-size:10.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.tlist .ti i{font-style:normal;color:#C9A45E;flex:0 0 auto}
+.tlist .ti b{color:var(--ink);font-weight:800}
+.up{display:flex;flex-direction:column;gap:5px}
+.up .ui{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink2);min-width:0}
+.up .ui b{font-weight:800;color:var(--ink);min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.up .ui span{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--ink3)}
+.up .ui span.good{color:#0A7A54}
+.up .ui span.warn{color:#A96400}
+
+/* ── 가드 (카드뉴스: 링크·댓글·프로필 금지) ── */
+.guard{border:1px solid #FFD8CB;background:linear-gradient(180deg,#FFF8F5,#fff);border-radius:14px;padding:11px 13px;margin-bottom:11px;display:flex;gap:10px;align-items:flex-start}
+.guard .gi{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-d);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.guard .gt{min-width:0;flex:1}
+.guard .gt > b{font-size:12.5px;display:block;letter-spacing:-.2px}
+.guard p{font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:2px;word-break:keep-all}
+.guard .no{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.guard .no span{font-size:10px;font-weight:800;color:#B4472A;background:#FFEDE7;border-radius:6px;padding:2px 7px}
+.guard .no span.ok{color:#0A7A54;background:var(--auto-bg)}
+
+/* ── 카드 미리보기 ── */
+.pvwrap{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:13px;align-items:start}
+.pvleft{min-width:0}
+.pvstage{display:flex;gap:8px;align-items:stretch;justify-content:center}
+.pvcard{--w:250px;width:var(--w);flex:0 0 auto;position:relative;aspect-ratio:1080/1350;border-radius:14px;overflow:hidden;
+  background:#23262d;box-shadow:0 14px 30px -18px rgba(10,12,16,.65)}
+.pvcard .ph{position:absolute;inset:0;
+  background:
+   radial-gradient(120% 80% at 20% 8%, rgba(255,214,170,.5) 0%, rgba(255,214,170,0) 55%),
+   radial-gradient(90% 70% at 82% 30%, rgba(150,180,255,.22) 0%, rgba(150,180,255,0) 60%),
+   linear-gradient(160deg,#4a4038 0%,#2b2f36 46%,#1b1d22 100%)}
+.pvcard .ph::after{content:"";position:absolute;left:9%;right:9%;top:12%;bottom:40%;border-radius:7px;
+  background:linear-gradient(90deg,rgba(255,255,255,.17) 0 48.4%,rgba(0,0,0,.3) 48.4% 51.6%,rgba(255,255,255,.11) 51.6% 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15), 0 20px 44px -22px rgba(0,0,0,.75)}
+.pvcard .grad{position:absolute;left:0;right:0;bottom:0;height:66%;
+  background:linear-gradient(180deg,rgba(12,13,17,0),rgba(12,13,17,.72) 48%,rgba(12,13,17,.94))}
+.pvcard .zvt{position:absolute;left:13px;top:10px;font-size:calc(var(--w)*.024);font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.72)}
+.pvcard .cap{position:absolute;left:13px;right:13px;bottom:calc(var(--w)*.115);color:#fff;
+  font-size:calc(var(--w)*.072);line-height:1.22;font-weight:800;letter-spacing:-.02em;
+  text-shadow:0 2px 10px rgba(0,0,0,.55);word-break:keep-all}
+.pvcard .cap.sm{font-size:calc(var(--w)*.048)}
+.pvcard .cap.end{bottom:calc(var(--w)*.175)}
+.pvcard .lines{position:absolute;left:13px;right:13px;bottom:calc(var(--w)*.115);display:flex;flex-direction:column;gap:calc(var(--w)*.018)}
+.pvcard .lines .ln{display:flex;gap:calc(var(--w)*.016);color:#fff;font-size:calc(var(--w)*.04);line-height:1.35;
+  font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5);word-break:keep-all}
+.pvcard .lines .ln i{flex:0 0 auto;width:calc(var(--w)*.012);height:calc(var(--w)*.012);border-radius:50%;
+  background:rgba(255,255,255,.75);margin-top:calc(var(--w)*.017);font-style:normal}
+.pvcard .wm{position:absolute;left:13px;bottom:calc(var(--w)*.038);font-size:calc(var(--w)*.024);font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.06em}
+.pvcard .num{position:absolute;right:13px;bottom:calc(var(--w)*.038);font-size:calc(var(--w)*.024);font-weight:700;color:rgba(255,255,255,.45)}
+
+.pvnav{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.pvnav button{border:1px solid var(--line);background:#fff;color:var(--ink2);width:24px;height:24px;border-radius:7px;
+  cursor:pointer;font-size:11px;line-height:1;display:grid;place-items:center;padding:0}
+.pvnav button:hover{border-color:#D8D2C8;color:var(--ink)}
+.pvdots{display:flex;gap:4px;align-items:center}
+.pvdots i{width:5px;height:5px;border-radius:50%;background:#DDD7CC;display:block;transition:.15s}
+.pvdots i.on{background:var(--brand);width:14px;border-radius:3px}
+.pvlab{text-align:center;font-size:9.5px;color:var(--ink3);margin-top:5px;line-height:1.45}
+.pvlab b{color:var(--ink2);font-weight:800}
+.pvspec{font-size:9.5px;color:var(--ink3);line-height:1.6;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;word-break:keep-all}
+.pvspec b{color:var(--ink2);font-weight:800}
+
+/* ── 체크리스트 ── */
+.prog{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink3);margin-bottom:8px}
+.prog b{font-size:12px;font-weight:800;color:var(--ink)}
+.prog .bb{flex:1;height:5px;border-radius:3px;background:#EFECE5;overflow:hidden;min-width:40px}
+.prog .bb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#FFB49E,#FF5A36);transition:.25s}
+.clist{display:flex;flex-direction:column;gap:5px}
+.ck{display:flex;align-items:flex-start;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 8px;
+  background:#fff;cursor:pointer;transition:.12s;min-width:0}
+.ck:hover{border-color:#DAD4C9}
+.ck.on{border-color:#CDEBDD;background:#FBFFFD}
+.ck .bx{width:15px;height:15px;border-radius:5px;border:1.5px solid #D8D2C6;flex:0 0 auto;position:relative;margin-top:1px}
+.ck.on .bx{background:var(--auto);border-color:var(--auto)}
+.ck.on .bx::after{content:"";position:absolute;left:3.2px;top:1.9px;width:6.5px;height:3.4px;
+  border-left:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(-45deg)}
+.ck .ct{min-width:0;flex:1}
+.ck .ct b{display:block;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.ck .ct span{display:block;font-size:9.5px;color:var(--ink3);line-height:1.45;margin-top:1px;word-break:keep-all}
+.ck .st{flex:0 0 auto;font-size:8.5px;font-weight:800;border-radius:5px;padding:2px 5px;white-space:nowrap;margin-top:1px}
+.st.fix{background:var(--priv-bg);color:#5638C9}
+.st.idea{background:#FFF7EC;color:#A96400}
+
+/* ── 카드뉴스 비교 ── */
+.cmp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:9px;background:#FCFBF8}
+.cmp-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.cmp-h b{font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.cmp-h span{font-size:10px;color:var(--ink3)}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.ccol{background:#fff;padding:9px 10px;min-width:0}
+.ccol.hit{background:#F9FEFC}
+.ccol.miss{background:#FFFCF5}
+.ccol h4{font-size:11px;font-weight:800;display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.ccol h4 em{font-style:normal;font-size:9px;color:var(--ink3);font-weight:600}
+.ccol .l{display:flex;align-items:baseline;gap:5px;font-size:10px;color:var(--ink3);margin-bottom:3px}
+.ccol .l b{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.ccol.miss .l b.bad{color:#B4472A}
+
+.rz{display:flex;flex-direction:column;gap:5px}
+.rzrow{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;min-width:0}
+.rzrow.open{border-color:#FFC9B9;background:#FFFCFB}
+.rzhead{display:flex;align-items:center;gap:7px;width:100%;border:0;background:transparent;padding:7px 9px;
+  cursor:pointer;text-align:left;font-family:inherit;font-size:inherit;min-width:0}
+.rzhead .rt{flex:1 1 0;min-width:0;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.rzk{flex:0 0 auto;font-size:8.5px;font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.rzk.no{background:#FDEDE8;color:#B4472A}
+.rzk.sig{background:var(--semi-bg);color:#A96400}
+.rzk.unk{background:#F1F1F4;color:#7C828E}
+.rzbody{display:none;padding:0 9px 9px;font-size:10.5px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.rzrow.open .rzbody{display:block}
+.rzbody b{color:var(--ink);font-weight:800}
+
+/* ── 주제 패턴 ── */
+.pats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pat{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;cursor:pointer;
+  text-align:left;font-family:inherit;transition:.12s;min-width:0}
+.pat:hover{border-color:#DAD4C9}
+.pat.on{border-color:var(--brand);background:#FFFBF9;box-shadow:0 0 0 3px rgba(255,90,54,.07)}
+.pat h4{font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;letter-spacing:-.2px}
+.pat h4 .pn{width:18px;height:18px;border-radius:6px;background:#F4F1EA;color:var(--ink2);font-size:9.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.pat.on h4 .pn{background:var(--brand-soft);color:var(--brand-d)}
+.pat .who{font-size:9.5px;color:var(--ink3);margin:2px 0 4px}
+.pat p{font-size:10px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.pat .tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}
+.pat .tags span{font-size:9px;font-weight:700;background:#F6F3EE;color:var(--ink3);border-radius:5px;padding:1px 5px;white-space:nowrap}
+
+.genbox{border:1px dashed #E9C894;background:#FFFCF4;border-radius:12px;padding:10px 11px;margin-top:9px;min-width:0}
+.genbox .gh{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.genbox .gh span{font-size:9.5px;font-weight:800;color:#A96400}
+.genbox .gh .bdg{margin-left:auto}
+.genbox .gtitle{font-size:14px;font-weight:800;letter-spacing:-.4px;line-height:1.35;color:#3A3327;word-break:keep-all;margin-bottom:6px}
+.genbox .gl{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.genbox .gl .r{display:flex;gap:6px;font-size:10.5px;color:#7C6A3E;line-height:1.5;word-break:keep-all}
+.genbox .gl .r b{flex:0 0 auto;font-size:9px;font-weight:800;color:#A96400;background:#FFF4E0;border-radius:5px;padding:1px 5px;height:16px;line-height:14px}
+.genbox .gbtn{display:flex;gap:6px;flex-wrap:wrap}
+.genbox .gbtn .ghost{border-color:#E9C894;background:#fff;color:#A96400}
+.genbox .gbtn .primary{background:linear-gradient(135deg,#FF7A59,#FF4A25)}
+.gempty{border:1px dashed var(--line);border-radius:12px;padding:14px 12px;text-align:center;font-size:10.5px;color:#9AA0A8;line-height:1.6;margin-top:9px}
+
+/* ── 탭 공통 뷰 ── */
+.view{display:none}
+.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:#22262C;color:#fff;
+  font-size:12px;font-weight:700;padding:10px 15px;border-radius:11px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:60;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);max-width:calc(100vw - 36px);
+  text-align:center;line-height:1.4}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── responsive ── */
+@media(max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+}
+@media(max-width:900px){
+  .dsum{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .pvwrap{grid-template-columns:minmax(0,1fr)}
+  .pvcard{--w:min(250px,64vw)}
+}
+@media(max-width:720px){
+  .step-head{flex-wrap:wrap}
+  .step-head .spacer{flex:1 0 100%;justify-content:flex-start;margin-top:5px}
+  .nav .nav-right{display:none}
+  .legendbar .sp{display:none}
+  .hooks{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr}
+  .accts{grid-template-columns:1fr}
+  .cmp-cols{grid-template-columns:1fr}
+  .pats{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:13px 13px 28px}
+  .stats{gap:7px}
+  .stat{padding:9px 11px;flex-direction:column;align-items:flex-start;gap:2px}
+  .stat-label{font-size:10.5px}
+  .stat-val{margin-left:0}
+  .stat-val b{font-size:18px}
+  .brand h1{font-size:16px}
+  .brand p{font-size:10.5px}
+  .date-chip{display:none}
+  .step-head h2{font-size:13.5px}
+  .nav button{padding:7px 11px;font-size:11.5px}
+  .flow .ar{display:none}
+  .flow .fi{font-size:10.5px;padding:4px 9px}
+  .dsum{grid-template-columns:1fr}
+  .dhead{gap:6px}
+  .dname{flex:1 1 100%}
+  .dview{margin-left:auto}
+  .hook-top h3{font-size:12px}
+  .pvcard{--w:min(250px,72vw)}
+  .actrow .sel{flex:1 0 100%;margin-right:0}
+  .actrow .primary{width:100%}
+  .pick{align-items:flex-start}
+  .pick .pi b,.pick .pi span{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+  .pick .pst{margin-top:1px}
+}
+
+/* ── 통합 작업실(portal) 안에서 열릴 때: 방 자체 머리글 숨김 ── */
+html.embed header.top{display:none}
+html.embed .wrap{padding-top:12px}
+@media(max-width:720px){html.embed .wrap{padding:10px 12px 30px}}
+</style>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><span class="emoji">🎬</span></div>
+      <div>
+        <h1>릴스 · 카드뉴스방 <span class="vtag">시안</span></h1>
+        <p>첫 3초로 붙잡기 → 잘 된 것만 남기기 → 계정 골라 한방배포로</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="date-chip">11월 29일 (일) · 실측 11/24까지</span>
+      <div class="avatar">두</div>
+    </div>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button class="active" data-view="reels"><span class="emoji">🎬</span> 릴스방 <span class="nb">상위노출 · 조회수</span></button>
+    <button data-view="cardnews"><span class="emoji">🖼️</span> 카드뉴스방 <span class="nb">조회 · 저장 · 공유</span></button>
+    <span class="nav-right"><span class="live">● 실측 11/24까지 90일</span></span>
+  </nav>
+
+  <!-- ══════════════════════ 1. 릴스방 ══════════════════════ -->
+  <div class="view on" id="viewReels">
+
+    <div class="legendbar">
+      <span class="lg"><span class="bdg live">● 실측</span><b>인스타 원자료(8/25~11/24)에서 직접 확인한 숫자</b></span>
+      <span class="lg"><span class="bdg demo">◇ 시안 예시</span><b>보여주려고 만든 값·제안</b></span>
+      <span class="sp">규격·확정안은 글자로 ‘확정’이라고 적었어요</span>
+    </div>
+
+    <div class="flow">
+      <span class="fi on"><span class="emoji">1</span> 뜨는 소재 · 첫 3초</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">2</span> 잘 된 것 vs 묻힌 것</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">3</span> 계정 골라 한방배포로</span>
+    </div>
+
+    <section class="stats">
+      <div class="stat live">
+        <span class="stat-label">잘 된 10건 중 제일 낮은 안착률<em>끝까지 본 비율 · 실측</em></span>
+        <span class="stat-val"><b>52.9</b><span>%</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">묻힌 10건 중 제일 높은 안착률<em>한 건도 안 겹쳐요 · 실측</em></span>
+        <span class="stat-val"><b>50.0</b><span>%</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">1만 회를 넘은 3건의 공유<em>1,000회당 1.4~2.4건 · 실측</em></span>
+        <span class="stat-val"><b>100</b><span>건+</span></span>
+      </div>
+      <div class="stat plan">
+        <span class="stat-label">다음에 노릴 안착률<em>제안 목표 · 시안</em></span>
+        <span class="stat-val"><b>53</b><span>%</span></span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <main>
+
+        <!-- 1. 뜨는 소재 · 첫 3초 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">1</div>
+            <div>
+              <h2>뜨는 소재 · 첫 3초 후킹</h2>
+              <div class="step-sub">3초 안에 ‘뭔지’와 ‘결과’가 보이게. 글씨는 위쪽 4:5 안에 크게.</div>
+            </div>
+            <div class="spacer"><span class="bdg demo sm">◇ 시안 — 구성 제안</span></div>
+          </div>
+          <div class="step-body">
+            <div class="quick" id="hookFilter">
+              <button class="qchip on" data-k="all" type="button">전체</button>
+              <button class="qchip" data-k="ba" type="button">3초 전→후</button>
+              <button class="qchip" data-k="num" type="button">감탄·숫자</button>
+              <button class="qchip" data-k="end" type="button">결말 먼저</button>
+              <button class="qchip" data-k="cap" type="button">큰 자막</button>
+            </div>
+            <div class="hooks" id="hookGrid"></div>
+            <div class="notes">
+              <b>자막 규격은 확정이에요.</b> 1080×1920에서 후킹 자막은 위쪽 4:5 안전영역(y 296~586)에 두 줄까지,
+              흰 글씨에 얇은 검은 외곽선과 그림자 — 실링홈 숏츠에서 쓰는 방식 그대로예요.
+              지비 릴스도 가로 영상은 후킹을 이 안으로 내렸어요.
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 진단 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">2</div>
+            <div>
+              <h2>잘 된 릴스 vs 묻힌 릴스</h2>
+              <div class="step-sub">줄을 누르면 첫 3초·길이·자막·해시태그를 하나씩 짚어 펼쳐져요</div>
+            </div>
+            <div class="spacer">
+              <div class="quick" id="diagSeg" style="margin-bottom:0">
+                <button class="qchip on" data-a="haha" type="button">하하</button>
+                <button class="qchip" data-a="zibi" type="button">지비</button>
+              </div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="dsum">
+              <div class="hit"><b>갈림은 길이가 아니에요</b>안착률 52.9% 위·50.0% 아래로 정확히 갈렸어요. 0:10·0:11·0:16이 이겼고 0:21·0:26은 바닥이었어요.</div>
+              <div class="miss"><b>1만 회는 공유가 열어요</b>공유 100건이 넘은 3건이 전부 7.9만~26.2만 회였어요. 나머지 17건은 공유 0~15건이에요.</div>
+              <div><b>좋아요는 안 갈라요</b>바닥 10건의 좋아요 비율이 오히려 더 높았어요. “보긴 했는데 남에게 안 보낸” 상태가 바닥이에요.</div>
+            </div>
+            <div id="diagList"></div>
+            <div class="notes">
+              <b>아직 못 잰 것:</b> 첫 3초만의 이탈, 자막이 읽히는 정도, 해시태그별 성과는 원자료에 숫자가 없어요.
+              그래서 지금은 <b>안착률</b>로 대신 봐요 — 3초에 끊겼다면 나올 수 없는 값이거든요. 다음에 인사이트에 들어가면 이 셋을 먼저 받아 와요.
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 계정 · 한방배포 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">3</div>
+            <div>
+              <h2>계정별 연결 &amp; 한방배포로 넘기기</h2>
+              <div class="step-sub">계정을 고르고 → 올릴 릴스를 고르고 → 한방배포 예약 줄로 넘겨요</div>
+            </div>
+            <div class="spacer"><span class="bdg live sm">● 연결 상태 11/29 확인</span></div>
+          </div>
+          <div class="step-body">
+            <div class="accts" id="acctGrid"></div>
+            <div class="quick" id="acctFilter">
+              <button class="qchip on" data-a="all" type="button">전체</button>
+              <button class="qchip" data-a="silring" type="button">실링홈</button>
+              <button class="qchip" data-a="haha" type="button">하하</button>
+              <button class="qchip" data-a="zibi" type="button">지비</button>
+              <button class="qchip" data-a="unic" type="button">유닉</button>
+            </div>
+            <div class="picks" id="pickList"></div>
+            <div class="actrow">
+              <span class="sel" id="pickCount">고른 것 <b>0</b>편</span>
+              <button class="ghost" id="pickAll" type="button">전체 고르기</button>
+              <button class="primary" id="sendBtn" type="button">한방배포로 넘기기</button>
+            </div>
+            <div class="notes">
+              <b>한방배포는 아직 안 붙였어요.</b> 인스타 계정이 연결되기 전이라 넘겨도 예약이 걸리지 않아요.
+              대신 넘길 목록에 담아 두고, 연결되면 그대로 예약으로 넘어가게 만들 거예요.
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="side">
+        <section class="card scard">
+          <div class="shead">
+            <h3>넘길 목록</h3>
+            <span class="cnt" id="qCount">0편</span>
+          </div>
+          <div id="queue"></div>
+          <div class="sfoot">한방배포 화면의 <b>대기 목록</b>으로 실제로 넘어가요 — 넘기면 한방배포 제목·설명 칸도 추워요. (실제 업로드는 아직 안 해요)</div>
+        </section>
+
+        <section class="card scard">
+          <div class="shead"><h3>먼저 볼 것</h3></div>
+          <div class="tlist">
+            <div class="ti"><i>1</i><span>지금 하하 완성본 4편 중 <b>3편이 0:57~1:00</b>이에요. 1분짜리는 <b>안착률</b>을 먼저 재고 올려요.</span></div>
+            <div class="ti"><i>2</i><span>하하 카드뉴스는 <b>하루 1장 이하</b>로 — 도달이 9~58명까지 떨어졌어요.</span></div>
+            <div class="ti"><i>3</i><span>올린 직후 <b>스토리로 한 번 더</b> (11/24에 정한 방식).</span></div>
+          </div>
+          <div class="sfoot">1·2번은 확인된 숫자에 따른 <b>제안</b>이고, 3번은 11/24에 정한 방식이에요.</div>
+        </section>
+
+        <section class="card scard">
+          <div class="shead"><h3>지금 올릴 하하 4편</h3><span class="cnt">실측</span></div>
+          <div class="up">
+            <div class="ui"><b>도로에서 도끼 든 운전자</b><span class="good">0:16 · 좋음</span></div>
+            <div class="ui"><b>경광등 달고 따라온 흰 차</b><span class="warn">0:57 · 재보기</span></div>
+            <div class="ui"><b>좌회전 금지 무시한 운전자</b><span class="warn">1:00 · 재보기</span></div>
+            <div class="ui"><b>고속도로 컨테이너 보험사</b><span class="warn">1:00 · 재보기</span></div>
+          </div>
+          <div class="sfoot">드라이브에서 확인한 완성본이에요. 이 자료에서 크게 터진 길이는 <b>0:10~0:16</b>이었어요.</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ 2. 카드뉴스방 ══════════════════════ -->
+  <div class="view" id="viewCardnews">
+
+    <div class="guard">
+      <div class="gi"><span class="emoji">🔒</span></div>
+      <div class="gt">
+        <b>링크·댓글·프로필로 보내지 않아요</b>
+        <p>카드뉴스는 <b>조회수·저장·공유</b>가 목표예요. 손님을 다른 곳으로 보내는 문구는 한 줄도 넣지 않아요.</p>
+        <div class="no">
+          <span>링크 없음</span><span>댓글 유도 없음</span><span>프로필 유도 없음</span><span>구매 유도 없음</span>
+          <span class="ok">마지막 장은 저장·공유만</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legendbar">
+      <span class="lg"><span class="bdg live">● 실측</span><b>인스타 원자료(8/25~11/24)에서 직접 확인한 숫자</b></span>
+      <span class="lg"><span class="bdg demo">◇ 시안 예시</span><b>보여주려고 만든 값·제안</b></span>
+      <span class="sp">규격·확정안은 글자로 ‘확정’이라고 적었어요</span>
+    </div>
+
+    <div class="flow">
+      <span class="fi on"><span class="emoji">1</span> 카드 틀</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">2</span> 터진 카드 vs 묻힌 카드</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">3</span> 주제 복제</span>
+    </div>
+
+    <section class="stats">
+      <div class="stat live">
+        <span class="stat-label">지비 카드뉴스 조회<em>10/16 · 10/27 · 11/10 실측</em></span>
+        <span class="stat-val"><b>931~1,030</b><span>회</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">그 카드가 닿은 사람<em>팔로워 711명 중 61~69%</em></span>
+        <span class="stat-val"><b>431~490</b><span>명</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">하하 11월 카드뉴스 조회<em>도달 9~58명 · 실측</em></span>
+        <span class="stat-val"><b>21~124</b><span>회</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">저장·공유로 터진 카드<em>90일 원자료 · 상위도 0~2건</em></span>
+        <span class="stat-val"><b>0</b><span>장</span></span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <main>
+
+        <!-- 1. 카드 틀 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">1</div>
+            <div>
+              <h2>첫 장에서 멈추고, 끝까지 넘기게 하는 틀</h2>
+              <div class="step-sub">표지 후킹 → 본문 요약 → 마지막 장 저장·공유. 3장이면 충분해요.</div>
+            </div>
+            <div class="spacer"><span class="bdg demo sm">◇ 시안 — 글씨는 예시</span></div>
+          </div>
+          <div class="step-body">
+            <div class="pvwrap">
+              <div class="pvleft">
+                <div class="pvstage">
+                  <div class="pvcard" id="pvCard"></div>
+                </div>
+                <div class="pvnav">
+                  <button id="pvPrev" type="button" aria-label="이전 장">‹</button>
+                  <div class="pvdots" id="pvDots"></div>
+                  <button id="pvNext" type="button" aria-label="다음 장">›</button>
+                </div>
+                <div class="pvlab" id="pvLab"></div>
+                <div class="pvspec">
+                  지비 확정 규격 — <b>1080×1350</b> · 좌상단 <b>ZIVI 26pt</b> ·
+                  하단 굵은 흰 글씨 두 줄 <b>78pt</b>(y≈930부터) · 맨 아래 워터마크 <b>24pt</b> · 형광 박스 없이 어두운 그라데이션
+                </div>
+              </div>
+              <div class="pvleft">
+                <div class="prog"><span>채운 칸</span><b id="ckNum">0 / 7</b><span class="bb"><i id="ckBar" style="width:0%"></i></span></div>
+                <div class="clist" id="ckList"></div>
+                <div class="notes" style="margin-top:8px">
+                  <b>글씨·여백·색만 봐도 절반은 돼요.</b> 첫 장에서 멈추지 않으면 뒤 장은 아무도 안 봐요.
+                  마지막 장은 저장과 공유만 말해요.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 원인 분석 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">2</div>
+            <div>
+              <h2>터진 카드 vs 묻힌 카드</h2>
+              <div class="step-sub">도달·저장·공유가 어디서 갈렸는지, 원인 후보를 하나씩 눌러 확인해요</div>
+            </div>
+            <div class="spacer">
+              <div class="quick" id="cardSeg" style="margin-bottom:0">
+                <button class="qchip on" data-c="haha" type="button">하하</button>
+                <button class="qchip" data-c="zibi" type="button">지비</button>
+              </div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div id="cmpBox"></div>
+            <div class="rz" id="rzList"></div>
+            <div class="notes">
+              <b>정직하게 말하면 —</b> 90일 원자료에 ‘저장·공유가 눈에 띄게 높은 카드’는 한 장도 없어요.
+              상위 5장도 저장·공유가 0~2건이에요. 그래서 지금 갈린 건 <b>도달</b>이에요.
+              마지막 장에 저장·공유 문구를 넣고 2주 재면 그때부터 저장·공유로 비교할 수 있어요(시안).
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 주제 복제 -->
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">3</div>
+            <div>
+              <h2>조회수가 나온 주제를 그대로 복제</h2>
+              <div class="step-sub">패턴을 고르고 ‘이 틀로 새 주제 만들기’를 누르면 3장 뼈대가 나와요</div>
+            </div>
+            <div class="spacer"><span class="bdg demo sm">◇ 시안 — 눌러서 확인</span></div>
+          </div>
+          <div class="step-body">
+            <div class="pats" id="patGrid"></div>
+            <div id="genHost"></div>
+            <div class="notes">
+              <b>패턴이 같아도 소재가 이기지는 않아요.</b> 하하 상위 5건에도 도로 장면이, 하위 5건에도 도로 장면이 있어요.
+              갈린 건 그 장면에 <b>결말</b>이 있느냐였어요. 그래서 새 주제를 뽑을 때도 결말이 있는 것만 남겨요.
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="side">
+        <section class="card scard">
+          <div class="shead"><h3>넣지 않는 것</h3><span class="cnt" style="background:#FFEDE7;color:#B4472A">확정</span></div>
+          <div class="tlist">
+            <div class="ti"><i>✕</i><span>외부 링크, 프로필 링크 안내</span></div>
+            <div class="ti"><i>✕</i><span>“댓글로 알려 주세요” 같은 댓글 유도</span></div>
+            <div class="ti"><i>✕</i><span>“프로필에서 확인” 같은 이동 유도</span></div>
+            <div class="ti"><i>○</i><span>마지막 장은 <b>저장해 두세요 / 친구에게 보내 주세요</b>까지만</span></div>
+          </div>
+          <div class="sfoot">카드뉴스는 조회수 수익이 목표 — 대표님이 정한 방향이에요.</div>
+        </section>
+
+        <section class="card scard">
+          <div class="shead"><h3>3장 뼈대</h3></div>
+          <div class="up">
+            <div class="ui"><b>1장 표지</b><span>한 문장 후킹</span></div>
+            <div class="ui"><b>2장 본문</b><span>3줄까지만</span></div>
+            <div class="ui"><b>3장 마지막</b><span>저장 · 공유</span></div>
+          </div>
+          <div class="sfoot">한 장에 한 줄. 두 줄이 되면 다음 장으로 넘겨요.</div>
+        </section>
+
+        <section class="card scard">
+          <div class="shead"><h3>이번 주 카드</h3></div>
+          <div class="tlist">
+            <div class="ti"><i>1</i><span>하하는 <b>하루 1장 이하</b> — 도달이 9~58명까지 떨어졌어요.</span></div>
+            <div class="ti"><i>2</i><span>지비는 <b>같은 형식 유지</b> — 11월에도 931~1,030회로 버텼어요.</span></div>
+            <div class="ti"><i>3</i><span>두 계정 <b>같은 시각에 몰아 올리지 않기</b> — 확인된 원인은 아니지만 피할 수 있는 건 피해요.</span></div>
+          </div>
+          <div class="sfoot">1·3번은 <b>제안</b>이고, 2번은 원자료로 확인된 상태예요. 첫 지표는 <b>2주 뒤 도달</b>로 다시 봐요.</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function num(n){ return Number(n).toLocaleString('en-US'); }
+
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
+  }
+
+  /* ══════════ 저장(localStorage) — 새로고침해도 체크·목록·필터가 남아요 ══════════ */
+  var SKEY = 'portal.reels.v1';
+  var sReady = false;
+  function qSave(){ sSave(); }
+  function sSave(){
+    if(!sReady) return;
+    try{
+      localStorage.setItem(SKEY, JSON.stringify({ v:1,
+        queue: queue,
+        checks: CHECKS.map(function(c){ return !!c.on; }),
+        view: curView,
+        hookFilter: hookFilter, hookPicked: hookPicked,
+        diagKey: diagKey,
+        acctFilter: acctFilter, selected: selected,
+        slideIdx: slideIdx, cmpKey: cmpKey,
+        patPick: patPick, seedIdx: seedIdx, genDone: genDone
+      }));
+    }catch(e){}
+  }
+  function sLoad(){
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem(SKEY) || 'null'); }catch(e){ s = null; }
+    if(!s || s.v !== 1) return false;
+    if(Object.prototype.toString.call(s.queue) === '[object Array]') queue = s.queue.map(function(q){
+      return { id:q.id || ('h_' + Math.random().toString(36).slice(2,8)), title:q.title || q.name || '', desc:q.desc || '', where:q.where || '', tags:q.tags || '', from:'reels', sent:!!q.sent };
+    });
+    if(s.checks) CHECKS.forEach(function(c,i){ if(typeof s.checks[i] === 'boolean') c.on = s.checks[i]; });
+    if(typeof s.view === 'string') curView = s.view;
+    if(typeof s.hookFilter === 'string'){ hookFilter = s.hookFilter; }
+    if(typeof s.hookPicked === 'string' || s.hookPicked === null) hookPicked = s.hookPicked || null;
+    if(typeof s.diagKey === 'string') diagKey = s.diagKey;
+    if(typeof s.acctFilter === 'string') acctFilter = s.acctFilter;
+    if(s.selected && typeof s.selected === 'object') selected = s.selected;
+    if(typeof s.slideIdx === 'number') slideIdx = s.slideIdx;
+    if(typeof s.cmpKey === 'string') cmpKey = s.cmpKey;
+    if(typeof s.patPick === 'string') patPick = s.patPick;
+    if(typeof s.seedIdx === 'number') seedIdx = s.seedIdx;
+    if(typeof s.genDone === 'boolean') genDone = s.genDone;
+    return true;
+  }
+  function syncChips(){
+    $$('#diagSeg .qchip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-a') === diagKey); });
+    $$('#acctFilter .qchip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-a') === acctFilter); });
+    $$('#hookFilter .qchip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-k') === hookFilter); });
+    $$('#cardSeg .qchip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-c') === cmpKey); });
+  }
+  ['click','change','input','keydown'].forEach(function(ev){
+    document.addEventListener(ev, function(){ setTimeout(sSave, 0); });
+  });
+
+  /* ══════════ 탭 ══════════ */
+  var curView = 'reels';
+  function navTo(view){
+    curView = view;
+    $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view' + view.charAt(0).toUpperCase() + view.slice(1)); });
+    var active = null;
+    $$('#nav button').forEach(function(b){
+      var on = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', on);
+      if(on) active = b;
+    });
+    if(active){ $('#nav').scrollLeft = Math.max(0, active.offsetLeft - 48); }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  $('#nav').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-view]');
+    if(b) navTo(b.getAttribute('data-view'));
+  });
+
+  /* ══════════ 넘길 목록 ══════════ */
+  var queue = [];
+  function renderQueue(){
+    var host = $('#queue');
+    if(!queue.length){
+      host.innerHTML = '<div class="qempty">아직 담긴 게 없어요.<br>아래에서 릴스를 고르거나, 카드뉴스 주제를 뽑아 담아 보세요.</div>';
+    } else {
+      host.innerHTML = queue.map(function(q, i){
+        var nm = q.title || q.name || '';
+        return '<div class="qitem' + (q.sent ? ' sent' : '') + '"><div class="qi"><b>' + esc(nm) + '</b><span>' + esc(q.where || '') + (q.sent ? ' · 한방배포로 넘김' : '') + '</span></div>' +
+          '<button type="button" data-qi="' + i + '" aria-label="빼기">×</button></div>';
+      }).join('');
+    }
+    $('#qCount').textContent = queue.length + '편';
+  }
+  $('#queue').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-qi]');
+    if(!b) return;
+    var i = Number(b.getAttribute('data-qi'));
+    var gone = queue.splice(i, 1)[0];
+    renderQueue(); qSave();
+    toast('넘길 목록에서 뺐어요 — ' + (gone.title || gone.name || ''));
+  });
+
+  /* 넘길 목록을 한방배포 대기 목록(localStorage)에 직접 써 둠 — 통합 작업실 밖에서 열어도 이어짐 */
+  var QKEY = 'portal.queue.v1';
+  function qWritePortal(items){
+    try{
+      var q = JSON.parse(localStorage.getItem(QKEY) || '[]');
+      if(Object.prototype.toString.call(q) !== '[object Array]') q = [];
+      items.forEach(function(it){
+        var k = -1;
+        q.forEach(function(x, i){ if(x && x.id === it.id) k = i; });
+        if(k >= 0) q[k] = it; else q.unshift(it);
+      });
+      localStorage.setItem(QKEY, JSON.stringify(q.slice(0, 40)));
+    }catch(e){}
+  }
+  function sendToDeploy(items){
+    if(!items || !items.length) return;
+    items.forEach(function(it){ it.sent = true; });
+    renderQueue();
+    qSave();
+    qWritePortal(items.map(function(it){
+      return { id:it.id, title:it.title, desc:it.desc || '', where:it.where || '', tags:it.tags || '', from:'reels' };
+    }));
+    var embedded = false;
+    try{
+      if(window.parent && window.parent !== window){
+        embedded = true;
+        window.parent.postMessage({ type:'portal:handoff', items:items.map(function(it){
+          return { id:it.id, title:it.title, desc:it.desc || '', where:it.where || '', tags:it.tags || '', from:'reels' };
+        }), from:'reels' }, '*');
+      }
+    }catch(err){ embedded = false; }
+    toast(embedded
+      ? '한방배포로 넘겼어요 — 대기 목록에 담고 제목·설명을 채웠어요'
+      : '한방배포로 넘겼어요 — 한방배포 화면을 열면 대기 목록에 있어요');
+  }
+  function addQueue(name, where, extra){
+    extra = extra || {};
+    var exist = queue.some(function(q){ return (q.title || q.name) === name; });
+    if(exist){ toast('이미 담겨 있어요 — ' + name); return null; }
+    var it = {
+      id:'h_' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
+      title:name, desc:extra.desc || '', where:where, tags:extra.tags || '', from:'reels', sent:false
+    };
+    queue.push(it);
+    renderQueue(); qSave();
+    return it;
+  }
+
+  /* ══════════════════════ 릴스방 ══════════════════════ */
+
+  /* ── 1. 후킹 카드 ── */
+  var HOOKS = [
+    {
+      k:'ba', n:'①', t:'3초 전→후',
+      lead:'엉망인 화면에서 시작해 <b>3초 안에 바뀐 화면</b>을 보여줘요. 결과를 먼저 봤으니 “어떻게?”가 남아요.',
+      cap:'‘정리 전’ → ‘정리 후’ 두 단어만, 위쪽 4:5 안에 두 줄',
+      who:'실링홈 · 하하',
+      note:'결과를 먼저 보여주면 끝까지 볼 이유가 남아요.'
+    },
+    {
+      k:'num', n:'②', t:'감탄·숫자',
+      lead:'첫 화면에 <b>숫자 하나를 크게</b>. ‘3,000원’ ‘3초’ ‘한 달에 한 번’처럼 바로 셀 수 있는 값이 좋아요.',
+      cap:'숫자 + 한 단어. 예) ‘한 달에 한 번이면 끝’',
+      who:'실링홈 · 지비',
+      note:'숫자는 눈이 먼저 읽어서 손이 멈춰요.'
+    },
+    {
+      k:'end', n:'③', t:'결말 먼저',
+      lead:'마지막 장면을 <b>0.5초 먼저</b> 보여주고 처음으로 돌아가요. 11/24에 정한 “결말 있는 릴스만”과 같은 방향이에요.',
+      cap:'결말 한 줄 → 다시 처음. 자막은 “이렇게 됩니다” 한 줄',
+      who:'하하',
+      note:'답을 이미 봤는데 과정이 남아서 넘기지 않아요.'
+    },
+    {
+      k:'cap', n:'④', t:'큰 자막 · 짧은 줄',
+      lead:'한 줄에 <b>8~10자, 두 줄까지</b>. 흰 글씨에 얇은 검은 외곽선과 그림자. 실링홈 숏츠에서 쓰는 방식 그대로예요.',
+      cap:'위쪽 4:5 안전영역(1080×1920에서 y 296~586)에 두 줄',
+      who:'실링홈 · 유닉',
+      note:'작은 글씨는 넘기는 순간 안 읽혀요.'
+    }
+  ];
+  var HOOK_PROOF = {
+    ba:{type:'live', txt:'이 자료에서 갈린 건 길이가 아니라 끝까지 본 비율이었어요 — 안착률 52.9% ↔ 50.0%.'},
+    num:{type:'demo', txt:'24.7만 회 릴스(0:41 · 안착 65.9% · 공유 357)는 끝까지 본 비율이 높았어요. 숫자 후킹이 그걸 만들었다는 근거는 아직 없어요.'},
+    end:{type:'live', txt:'“결말 있는 릴스만”은 11/24 확정안이에요(대표님 OK). 확산 효과 수치는 아직 없어요.'},
+    cap:{type:'live', txt:'자막 규격은 실링홈 숏츠에서 확정. 다만 큰 자막이 조회수를 올린다는 수치는 아직 안 쟀어요.'}
+  };
+
+  var hookFilter = 'all', hookPicked = null;
+  function renderHooks(){
+    $('#hookGrid').innerHTML = HOOKS.map(function(h){
+      var p = HOOK_PROOF[h.k];
+      return '<article class="hook' + (hookPicked === h.k ? ' on' : '') + '" data-hook="' + h.k + '" data-k="' + h.k + '">' +
+        '<div class="hook-top"><span class="hn">' + h.n + '</span><h3>' + h.t + '</h3>' +
+          '<span class="bdg demo sm">◇ 시안</span></div>' +
+        '<div class="lead">' + h.lead + '</div>' +
+        '<div class="hrow"><span class="hk">자막</span><span class="hv">' + h.cap + '</span></div>' +
+        '<div class="hrow"><span class="hk">어디에</span><span class="hv">' + h.who + '</span></div>' +
+        '<div class="hrow"><span class="hk">왜</span><span class="hv">' + h.note + '</span></div>' +
+        '<div class="hproof"><span class="bdg ' + (p.type === 'live' ? 'live' : 'demo') + ' sm">' +
+          (p.type === 'live' ? '● 실측·확정' : '◇ 시안') + '</span><span>' + p.txt + '</span></div>' +
+        '<button class="huse" type="button" data-use="' + h.k + '">이 틀로 잡기</button>' +
+      '</article>';
+    }).join('');
+    applyHookFilter();
+  }
+  function applyHookFilter(){
+    $$('#hookGrid .hook').forEach(function(el){
+      var k = el.getAttribute('data-k');
+      el.style.display = (hookFilter === 'all' || hookFilter === k) ? '' : 'none';
+    });
+  }
+  $('#hookFilter').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#hookFilter .qchip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    hookFilter = b.getAttribute('data-k');
+    applyHookFilter();
+  });
+  $('#hookGrid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-use]');
+    if(!b) return;
+    var k = b.getAttribute('data-use');
+    hookPicked = (hookPicked === k) ? null : k;
+    renderHooks();
+    if(hookPicked){
+      var h = HOOKS.filter(function(x){ return x.k === k; })[0];
+      toast('“' + h.t + '” 틀을 골랐어요 — 이 틀로 소재를 잡아 볼게요');
+    }
+  });
+
+  /* ── 2. 진단 ── */
+  var DIAG = {
+    haha:{
+      label:'하하 @hahah.zip',
+      hit:[
+        {t:'보복운전', d:'10/26', dur:'0:41', avg:'27초', ret:65.9, views:247798, share:357, save:167,
+         why:'41초짜리인데 41초 중 27초를 봤어요. 그리고 공유가 357건 — 1,000회당 1.44건이에요. 이 자료에서 1만 회를 넘은 3건은 전부 공유가 100건을 넘었어요.',
+         len:'0:41. 이 자료에서 제일 긴 편인데도 이겼어요. 길이는 갈림이 아니었어요.'},
+        {t:'멕시코 벌떼', d:'08/28', dur:'0:16', avg:'15초', ret:93.8, views:63334, share:4, save:12,
+         why:'16초 중 15초를 봤어요 — 거의 다 본 거예요. 공유는 4건뿐인데도 6.3만 회가 나왔어요. 완주하고 다시 돌려 본 힘이에요.',
+         len:'0:16. 짧고 끝까지 본 영상이 공유 없이도 밀렸던 유일한 예외예요.'},
+        {t:'해운대 열차', d:'10/05', dur:'0:10', avg:'10초', ret:100, views:9321, share:8, save:2,
+         why:'10초를 한 번도 안 끊고 다 봤어요(안착 100%). 짧아도 마지막까지 보면 9,000회가 넘어요.',
+         len:'0:10. 이 자료에서 가장 짧은 편인데 조회는 하위 10건의 20배가 넘었어요.'}
+      ],
+      miss:[
+        {t:'BMW 저녁', d:'09/09', dur:'0:12', avg:'6초', ret:50.0, views:303, share:5, save:1,
+         why:'12초 중 6초만 봤어요. 절반에서 넘어갔다는 뜻이에요. 공유 5건은 있었지만 303회로 끝났어요.',
+         len:'0:12. 비슷한 0:11짜리(벤틀리)가 9,120회, 이 건은 303회 — 길이로는 설명이 안 돼요.'},
+        {t:'군사훈련', d:'10/27', dur:'0:26', avg:'9초', ret:34.6, views:329, share:0, save:1,
+         why:'평균 시청이 9초예요. 0:11짜리 벤틀리도 평균 9초였는데 9,120회였어요. 같은 9초라도 26초 중 9초면 34.6%, 11초 중 9초면 81.8%예요.',
+         len:'0:26. 평균 시청은 벤틀리와 똑같이 9초인데 조회는 28배 차이예요.'},
+        {t:'도로 한복판', d:'11/23', dur:'0:15', avg:'6초', ret:40.0, views:206, share:0, save:1,
+         why:'15초 중 6초만 봤어요. 게시 이틀째라 아직 오를 수 있지만, 공유가 0이라 확산 신호는 없어요.',
+         len:'0:15. 게시 2일 누적이라 다른 건과 같은 자로 재기 어려워요.'}
+      ]
+    },
+    zibi:{
+      label:'지비 @zivizizi',
+      hit:[
+        {t:'(8/28 올린 릴스)', d:'08/28', dur:'—', avg:'—', ret:64.7, views:262518, share:624, save:null,
+         why:'공유 624건이 붙은 한 건이에요. 공유 100건을 넘은 3건이 전부 7.9만~26.2만 회 — 확산은 공유가 열었어요.',
+         len:'원자료에 길이 칸이 비어 있어요.'},
+        {t:'(10/02 올린 릴스)', d:'10/02', dur:'—', avg:'—', ret:76.0, views:79304, share:115, save:null,
+         why:'안착률 76.0%로 끝까지 봤고, 공유 115건이 붙었어요. 지비에서 두 번째로 큰 값이에요.',
+         len:'원자료에 길이 칸이 비어 있어요.'},
+        {t:'(8/25 올린 릴스)', d:'08/25', dur:'0:11', avg:'—', ret:63.6, views:5898, share:null, save:null,
+         why:'같은 0:11짜리 405회(안착 45.5%)와 정확히 갈렸어요. 길이가 같아도 끝까지 본 비율이 달랐어요.',
+         len:'0:11. 같은 0:11이 5,898회와 405회로 갈렸어요.'}
+      ],
+      miss:[
+        {t:'(11/23 올린 릴스)', d:'11/23', dur:'0:11', avg:'—', ret:45.5, views:405, share:0, save:null,
+         why:'0:11인데 안착률 45.5%. 같은 길이의 5,898회와 갈린 건 이 값 하나예요.',
+         len:'0:11. 길이가 같아도 45.5%라 바닥이 됐어요.'},
+        {t:'(11/19 올린 릴스)', d:'11/19', dur:'—', avg:'—', ret:null, views:400, share:0, save:null,
+         why:'11월 바닥 4건(341~405) 중 하나예요. 하하 바닥(206~329)보다 30~40% 높지만 “공유 0”은 같아요.',
+         len:'원자료에 길이 칸이 비어 있어요.'},
+        {t:'(11/05 올린 릴스)', d:'11/05', dur:'—', avg:'—', ret:null, views:352, share:0, save:null,
+         why:'지비의 90일 바닥과 같은 수준이에요. 공유가 0이면 이 선을 못 넘어요.',
+         len:'원자료에 길이 칸이 비어 있어요.'}
+      ]
+    }
+  };
+  var diagKey = 'haha';
+
+  function retBlock(r){
+    if(r.ret === null || r.ret === undefined){
+      return '<div class="dc"><div class="dh">첫 3초<span class="st none">못 잼</span></div><p>원자료에 이 값이 비어 있어요.</p></div>';
+    }
+    var tail = r.ret >= 52.9 ? ' 앞에서 끊기지 않고 붙잡았다는 뜻이에요.' : ' 앞부분에서 넘어갔다는 뜻이에요.';
+    var body = '안착률 ' + r.ret.toFixed(1) + '%';
+    if(r.dur !== '—' && r.avg !== '—'){ body += ' — ' + r.dur + ' 중 ' + r.avg + '를 봤어요.'; }
+    return '<div class="dc"><div class="dh">첫 3초<span class="st live">실측</span></div><p>' + body + tail + '</p></div>';
+  }
+  function rowHtml(r, g){
+    var retTxt = (r.ret === null || r.ret === undefined) ? '—' : r.ret.toFixed(1) + '%';
+    var w = (r.ret === null || r.ret === undefined) ? 0 : Math.max(3, r.ret);
+    var meta = '길이 ' + r.dur + ' · 평균 시청 ' + r.avg + ' · 공유 ' + (r.share === null ? '—' : r.share) + '건 · 저장 ' + (r.save === null ? '—' : r.save) + '건';
+    return '<div class="drow ' + g + '">' +
+      '<button class="dhead" type="button">' +
+        '<span class="dname">' + esc(r.t) + '<em>' + r.d + '</em></span>' +
+        '<span class="dview"><b>' + num(r.views) + '</b>회</span>' +
+        '<span class="dret"><span class="rb"><i style="width:' + w + '%"></i></span><b>' + retTxt + '</b></span>' +
+        '<span class="dshare">공유 <b>' + (r.share === null ? '—' : r.share) + '</b></span>' +
+        '<span class="caret">▾</span>' +
+      '</button>' +
+      '<div class="dbody">' +
+        '<div class="dmeta2">' + meta + '</div>' +
+        '<div class="dwhy"><b>왜 이렇게 갈렸나</b><p>' + r.why + '</p></div>' +
+        '<div class="dgrid">' +
+          retBlock(r) +
+          '<div class="dc"><div class="dh">길이<span class="st live">실측</span></div><p>' + r.len + '</p></div>' +
+          '<div class="dc"><div class="dh">자막 가독성<span class="st none">못 잼</span></div><p>자막 크기와 읽히는 정도는 원자료에 숫자가 없어요. 다음에 잴 항목이에요.</p></div>' +
+          '<div class="dc"><div class="dh">해시태그<span class="st none">못 잼</span></div><p>태그별 숫자도 없어요. “소재가 결말로 끝나서” 같은 설명은 해석이지 확인된 원인은 아니에요.</p></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderDiag(){
+    var d = DIAG[diagKey];
+    $('#diagList').innerHTML =
+      '<div class="dgroup hit"><span>잘 된 릴스</span><span class="cnt">' + d.hit.length + '편</span><span class="line"></span></div>' +
+      d.hit.map(function(r){ return rowHtml(r, 'hit'); }).join('') +
+      '<div class="dgroup miss"><span>묻힌 릴스</span><span class="cnt">' + d.miss.length + '편</span><span class="line"></span></div>' +
+      d.miss.map(function(r){ return rowHtml(r, 'miss'); }).join('');
+  }
+  $('#diagSeg').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#diagSeg .qchip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    diagKey = b.getAttribute('data-a');
+    renderDiag();
+  });
+  $('#diagList').addEventListener('click', function(e){
+    var b = e.target.closest('.dhead');
+    if(!b) return;
+    b.parentElement.classList.toggle('open');
+  });
+
+  /* ── 3. 계정 · 넘기기 ── */
+  var ACCTS = [
+    {k:'silring', n:'실링홈', h:'@silring.h', st:['연결 대기','warn'], note:'비밀번호는 저장돼 있고 로그인만 확인하면 돼요'},
+    {k:'haha', n:'하하', h:'@hahah.zip', st:['계정 추가 전','wait'], note:'팔로워 570명 · 한방배포에 아직 안 넣었어요'},
+    {k:'zibi', n:'지비', h:'@zivizizi', st:['계정 추가 전','wait'], note:'팔로워 711명 · 한방배포에 아직 안 넣었어요'},
+    {k:'unic', n:'유닉', h:'@unic.130', st:['계정 추가 전','wait'], note:'11/28~12/04 신규 7편을 만든 계정이에요'}
+  ];
+  var PICKS = [
+    {id:'s1', a:'silring', name:'냉장고 정리 (한국어 최종본)', meta:'0:21 · 유튜브·클립엔 이미 올림 · 인스타만 남았어요', st:['완성','fin']},
+    {id:'s2', a:'silring', name:'창문 단열필름 (실링홈 5번)', meta:'소스 3개만 있음 · 나레이션과 렌더는 클로드 PC', st:['만드는 중','wip']},
+    {id:'h1', a:'haha', name:'도로에서 도끼 든 운전자', meta:'0:16 · 완성본 4편 중 하나', st:['완성','fin']},
+    {id:'h2', a:'haha', name:'경광등 달고 따라온 흰 차', meta:'0:57 · 안착률 먼저 재보기', st:['완성','fin']},
+    {id:'h3', a:'haha', name:'좌회전 금지 무시한 운전자', meta:'1:00 · 안착률 먼저 재보기', st:['완성','fin']},
+    {id:'h4', a:'haha', name:'고속도로 컨테이너 보험사', meta:'1:00 · 안착률 먼저 재보기', st:['완성','fin']},
+    {id:'z1', a:'zibi', name:'12/04 릴스', meta:'30초 이내 · 완성', st:['완성','fin']},
+    {id:'z2', a:'zibi', name:'12/05 릴스', meta:'30초 이내 · 완성', st:['완성','fin']},
+    {id:'u1', a:'unic', name:'11/28~12/04 신규 7편', meta:'드라이브에 올림 · 피드백 아직', st:['확인 대기','wait']}
+  ];
+  var acctFilter = 'all', selected = {};
+
+  function renderAccts(){
+    $('#acctGrid').innerHTML = ACCTS.map(function(a){
+      return '<div class="ac"><div class="aico">' + a.n.charAt(0) + '</div>' +
+        '<div class="ai"><div class="an">' + a.n + ' <span>' + a.h + '</span></div>' +
+        '<div class="ast"><span class="as ' + a.st[1] + '">' + a.st[0] + '</span></div>' +
+        '<div class="anote">' + a.note + '</div></div></div>';
+    }).join('');
+  }
+  function renderPicks(){
+    $('#pickList').innerHTML = PICKS.map(function(p){
+      var hide = (acctFilter !== 'all' && p.a !== acctFilter) ? ' hide' : '';
+      var on = selected[p.id] ? ' on' : '';
+      return '<button class="pick' + on + hide + '" type="button" data-id="' + p.id + '" data-a="' + p.a + '" aria-pressed="' + (selected[p.id] ? 'true' : 'false') + '">' +
+        '<span class="bx"></span>' +
+        '<span class="pi"><b>' + esc(p.name) + '</b><span>' + esc(p.meta) + '</span></span>' +
+        '<span class="pst ' + p.st[1] + '">' + p.st[0] + '</span>' +
+      '</button>';
+    }).join('');
+    updatePickCount();
+  }
+  function shownPicks(){
+    return PICKS.filter(function(p){ return acctFilter === 'all' || p.a === acctFilter; });
+  }
+  function updatePickCount(){
+    var n = Object.keys(selected).filter(function(k){ return selected[k]; }).length;
+    $('#pickCount').innerHTML = '고른 것 <b>' + n + '</b>편';
+    $('#sendBtn').disabled = n === 0;
+  }
+  $('#acctFilter').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#acctFilter .qchip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    acctFilter = b.getAttribute('data-a');
+    renderPicks();
+  });
+  $('#pickList').addEventListener('click', function(e){
+    var b = e.target.closest('.pick');
+    if(!b) return;
+    var id = b.getAttribute('data-id');
+    selected[id] = !selected[id];
+    b.classList.toggle('on', !!selected[id]);
+    b.setAttribute('aria-pressed', selected[id] ? 'true' : 'false');
+    updatePickCount();
+  });
+  $('#pickAll').addEventListener('click', function(){
+    var list = shownPicks();
+    var allOn = list.every(function(p){ return selected[p.id]; });
+    list.forEach(function(p){ selected[p.id] = !allOn; });
+    renderPicks();
+    toast(allOn ? '이 계정 것을 다 뺐어요' : '보이는 것 ' + list.length + '편을 다 골랐어요');
+  });
+  $('#sendBtn').addEventListener('click', function(){
+    var picks = PICKS.filter(function(p){ return selected[p.id]; });
+    if(!picks.length) return;
+    var added = [];
+    picks.forEach(function(p){
+      var acct = ACCTS.filter(function(a){ return a.k === p.a; })[0] || {};
+      var it = addQueue(p.name, '릴스 · ' + (acct.n || ''), {
+        desc: p.meta + (acct.h ? ' · ' + acct.h : ''),
+        tags: ''
+      });
+      if(it) added.push(it);
+    });
+    selected = {};
+    renderPicks();
+    if(added.length) sendToDeploy(added);
+    else toast('이미 다 담겨 있어요 — 넘기기도 이미 했어요');
+  });
+
+  /* ══════════════════════ 카드뉴스방 ══════════════════════ */
+
+  /* ── 1. 카드 미리보기 ── */
+  var SLIDES = [
+    {k:'1장 표지', lab:'<b>1장 표지</b> — 손을 멈추게 하는 장. 한 문장, 큰 글씨.', type:'title', cap:'냉장고 문만\n열어도 보이는 이것'},
+    {k:'2장 본문', lab:'<b>2장 본문</b> — 왜 그런지 3줄까지만. 한 줄에 하나.', type:'lines',
+     head:'문 선반에는', lines:['문은 여닫을 때 흔들려요','키 큰 병은 칸 안쪽으로','문에는 작은 것만']},
+    {k:'3장 마지막', lab:'<b>3장 마지막</b> — 저장과 공유만. 링크·댓글·프로필은 없어요.', type:'end',
+     cap:'저장해 두면\n다음에 바로 써요', sub:'친구에게 보내 주세요'}
+  ];
+  var slideIdx = 0;
+  function renderSlide(){
+    var s = SLIDES[slideIdx], host = $('#pvCard');
+    var inner = '<div class="ph"></div><div class="grad"></div>' +
+      '<div class="zvt">ZIVI</div>';
+    if(s.type === 'title'){
+      inner += '<div class="cap">' + s.cap.replace(/\n/g,'<br>') + '</div>';
+    } else if(s.type === 'lines'){
+      inner += '<div class="lines"><div class="ln" style="font-weight:800;margin-bottom:calc(var(--w)*.012)">' + s.head + '</div>' +
+        s.lines.map(function(l){ return '<div class="ln"><i></i><span>' + l + '</span></div>'; }).join('') + '</div>';
+    } else {
+      inner += '<div class="cap end">' + s.cap.replace(/\n/g,'<br>') + '</div>';
+      inner += '<div class="lines" style="bottom:calc(var(--w)*.1)"><div class="ln" style="font-size:calc(var(--w)*.032);font-weight:700;color:rgba(255,255,255,.7)">' + s.sub + '</div></div>';
+    }
+    inner += '<div class="wm">zivizizi</div><div class="num">' + (slideIdx + 1) + ' / 3</div>';
+    host.innerHTML = inner;
+    $('#pvLab').innerHTML = s.lab;
+    $('#pvDots').innerHTML = SLIDES.map(function(_, i){ return '<i class="' + (i === slideIdx ? 'on' : '') + '"></i>'; }).join('');
+  }
+  $('#pvPrev').addEventListener('click', function(){ slideIdx = (slideIdx + SLIDES.length - 1) % SLIDES.length; renderSlide(); });
+  $('#pvNext').addEventListener('click', function(){ slideIdx = (slideIdx + 1) % SLIDES.length; renderSlide(); });
+
+  /* ── 체크리스트 ── */
+  var CHECKS = [
+    {t:'첫 장 글씨가 화면에서 제일 큰가', d:'78pt. 다른 글씨는 이보다 작아야 해요.', tag:['확정','fix'], on:true},
+    {t:'글씨를 맨 아래에 붙이지 않았나', d:'y≈930부터 시작하고, 맨 아래 24pt는 워터마크 자리로 비워요.', tag:['확정','fix'], on:true},
+    {t:'한 장에 한 줄만 있는가', d:'두 줄이 되면 다음 장으로 넘겨요.', tag:['확정','fix'], on:false},
+    {t:'사진 가장자리 여백이 60px 이상인가', d:'글씨가 사진 끝에 붙으면 급해 보여요.', tag:['시안','idea'], on:false},
+    {t:'흰 글씨 + 어두운 그라데이션인가', d:'형광 박스는 쓰지 않아요(지비 확정).', tag:['확정','fix'], on:true},
+    {t:'마지막 장이 저장·공유만 말하는가', d:'링크·댓글·프로필 유도가 한 줄도 없어야 해요.', tag:['확정','fix'], on:false},
+    {t:'크기가 1080×1350인가', d:'지비 카드뉴스 확정 규격이에요.', tag:['확정','fix'], on:true}
+  ];
+  function renderChecks(){
+    $('#ckList').innerHTML = CHECKS.map(function(c, i){
+      return '<div class="ck' + (c.on ? ' on' : '') + '" role="checkbox" aria-checked="' + (c.on ? 'true' : 'false') + '" tabindex="0" data-i="' + i + '">' +
+        '<span class="bx"></span>' +
+        '<span class="ct"><b>' + c.t + '</b><span>' + c.d + '</span></span>' +
+        '<span class="st ' + c.tag[1] + '">' + c.tag[0] + '</span>' +
+      '</div>';
+    }).join('');
+    var done = CHECKS.filter(function(c){ return c.on; }).length;
+    $('#ckNum').textContent = done + ' / ' + CHECKS.length;
+    $('#ckBar').style.width = (done / CHECKS.length * 100) + '%';
+  }
+  $('#ckList').addEventListener('click', function(e){
+    var r = e.target.closest('.ck');
+    if(!r) return;
+    var i = Number(r.getAttribute('data-i'));
+    CHECKS[i].on = !CHECKS[i].on;
+    renderChecks();
+  });
+  $('#ckList').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var r = e.target.closest('.ck');
+    if(!r) return;
+    e.preventDefault();
+    var i = Number(r.getAttribute('data-i'));
+    CHECKS[i].on = !CHECKS[i].on;
+    renderChecks();
+  });
+
+  /* ── 2. 비교 진단 ── */
+  var CMP = {
+    haha:{
+      title:'같은 계정 · 같은 형식인데 조회가 5~6배 갈렸어요',
+      sub:'형식이 아니라 배포가 끊긴 쪽으로 봐요',
+      left:{cls:'hit', t:'잘 나온 5장', d:'08/25~10/26',
+        rows:[['조회','563~671회 (가운데 597)'],['도달','212~312명'],['팔로워 대비 도달','37~55%'],['반응','좋아요 1~4 · 나머지 0~2']]},
+      right:{cls:'miss', t:'묻힌 5장', d:'11/19~11/24',
+        rows:[['조회','21~124회 (가운데 98)'],['도달','9~58명'],['팔로워 대비 도달','1.6~10.2%'],['반응','전부 0']]}
+    },
+    zibi:{
+      title:'지비 카드뉴스는 11월에도 버텼어요',
+      sub:'그래서 플랫폼 공통 현상이 아니라 하하 계정 쪽 문제예요',
+      left:{cls:'hit', t:'11월 카드뉴스', d:'11/10',
+        rows:[['조회','972회'],['도달','490명'],['팔로워 대비 도달','69%'],['반응','좋아요 3']]},
+      right:{cls:'miss', t:'그 전 카드뉴스', d:'10/16 · 10/27',
+        rows:[['조회','1,030 · 931회'],['도달','431~490명'],['팔로워 대비 도달','61~69%'],['반응','좋아요 3']]}
+    }
+  };
+  var RZ = {
+    haha:[
+      {t:'형식(포맷)이 바뀌어서?', k:['아님','no'], b:'11/19 이전 카드뉴스가 같은 형식으로 <b>563~671회</b>였어요. 11/19 이후에 21~124회로 떨어졌으니 형식은 원인이 아니에요. (실측)'},
+      {t:'예약으로 한꺼번에 올려서?', k:['정황','sig'], b:'11/19 · 11/23 · 11/24 세 장이 <b>08:20 정각</b>에 올라갔어요. 눈에 띄지만 원인이라고 확정은 못 해요.'},
+      {t:'하루에 두 장 올려서 피드가 나뉘어서?', k:['아직 모름','unk'], b:'11/24에 08:20과 12:20 두 장을 올렸어요. 확인할 숫자가 없어요.'},
+      {t:'해시태그를 10개 붙여서?', k:['아직 모름','unk'], b:'태그별 성과 숫자가 없어요. 판단을 미뤄요.'},
+      {t:'같은 기기·같은 시각에 두 계정을 올려서?', k:['아직 모름','unk'], b:'앞서 세운 가설인데 원자료로 확인이 안 돼요.'},
+      {t:'계정 자체가 제한을 받아서?', k:['아직 모름','unk'], b:'도달 9명은 팔로워 570명의 <b>1.6%</b>예요. 계정 상태 알림을 먼저 봐야 해요.'}
+    ],
+    zibi:[
+      {t:'지비도 같이 떨어졌나?', k:['아님','no'], b:'같은 기간 지비 카드뉴스는 <b>972회 · 도달 490</b>으로 유지됐어요. 플랫폼 전체 문제가 아니에요. (실측)'},
+      {t:'지비 카드뉴스도 형식이 같나?', k:['같음','sig'], b:'지비는 1080×1350 매거진형 한 가지 형식을 계속 써요. 형식이 달라서 갈린 게 아니에요.'},
+      {t:'지비도 저장·공유가 높았나?', k:['아님','no'], b:'지비 상위 카드도 저장·공유는 0~2건이에요. 지비가 이긴 건 <b>도달</b>이에요.'},
+      {t:'그럼 지비에서 배울 건?', k:['정황','sig'], b:'지비 카드뉴스 세 장이 <b>10/16 · 10/27 · 11/10</b>으로 10~20일 간격이에요. 하루에 두 장 올린 기록이 없고 형식도 계속 같았어요. 다만 이건 정황이라 원인이라고 확정은 못 해요.'}
+    ]
+  };
+  var cmpKey = 'haha';
+  function renderCmp(){
+    var c = CMP[cmpKey];
+    function col(o){
+      var cls = o.cls;
+      return '<div class="ccol ' + cls + '"><h4>' + o.t + ' <em>' + o.d + '</em></h4>' +
+        o.rows.map(function(r){
+          var bad = (cls === 'miss' && (r[0] === '조회' || r[0] === '도달' || r[0] === '반응'));
+          return '<div class="l"><span>' + r[0] + '</span><b class="' + (bad ? 'bad' : '') + '">' + r[1] + '</b></div>';
+        }).join('') + '</div>';
+    }
+    $('#cmpBox').innerHTML =
+      '<div class="cmp"><div class="cmp-h"><b>' + c.title + '</b><span>' + c.sub + '</span>' +
+        '<span class="bdg live sm" style="margin-left:auto">● 실측</span></div>' +
+        '<div class="cmp-cols">' + col(c.left) + col(c.right) + '</div></div>';
+    $('#rzList').innerHTML = RZ[cmpKey].map(function(r){
+      return '<div class="rzrow"><button class="rzhead" type="button">' +
+        '<span class="rt">' + r.t + '</span><span class="rzk ' + r.k[1] + '">' + r.k[0] + '</span>' +
+        '<span class="caret">▾</span></button>' +
+        '<div class="rzbody">' + r.b + '</div></div>';
+    }).join('');
+  }
+  $('#cardSeg').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    $$('#cardSeg .qchip').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    cmpKey = b.getAttribute('data-c');
+    renderCmp();
+  });
+  $('#rzList').addEventListener('click', function(e){
+    var b = e.target.closest('.rzhead');
+    if(!b) return;
+    b.parentElement.classList.toggle('open');
+  });
+
+  /* ── 3. 주제 패턴 · 만들기 ── */
+  var PATS = [
+    {
+      k:'salim', n:'1', t:'살림 한 가지 바꾸기', who:'실링홈 @silring.h',
+      why:'집에서 바로 해 볼 수 있는 한 가지. 전→후가 한 장면에 나와서 3장이면 끝나요.',
+      tags:['냉장고','단열','수납'],
+      seeds:[
+        {t:'현관 신발장, 순서만 바꿔도 넓어져요', lines:['자주 신는 신발은 아래 두 칸','안 신는 신발은 위로 올리기','현관에 두는 건 두 켤레까지']},
+        {t:'냉장고 문 선반, 여기만 비우면 돼요', lines:['문에는 작은 것만 두기','키 큰 병은 칸 안쪽으로','무거운 건 문에 두지 않기']},
+        {t:'세탁기 고무패킹, 한 달에 한 번만', lines:['문을 닫기 전에 물기 닦기','한 달에 한 번 안쪽 닦기','세제는 표시선까지만']},
+        {t:'창문 단열필름, 기포 없이 붙이는 순서', lines:['유리를 먼저 물로 닦기','필름 앞면에 물 뿌리기','가운데서 바깥으로 밀기']}
+      ]
+    },
+    {
+      k:'doro', n:'2', t:'도로에서 결말 있는 장면', who:'하하 @hahah.zip',
+      why:'90일 상위 5건 중 도로·차 장면이 2건이었어요. 다만 하위에도 도로 장면이 있어서 소재만으로는 안 갈렸어요.',
+      tags:['운전','참교육','블랙박스'],
+      seeds:[
+        {t:'비보호 좌회전, 이 순서면 안 놀라요', lines:['멈춤선에서 한 번 더 확인','반대편 직진 차 먼저 보내기','차례가 오면 한 번에']},
+        {t:'회전교차로, 들어갈 때가 아니라 나올 때 봐요', lines:['들어가기 전 왼쪽 확인','안에서는 속도 그대로','나올 때 오른쪽 확인']},
+        {t:'어린이보호구역, 브레이크보다 먼저 할 것', lines:['표지 보이면 발부터 떼기','아이 키 높이만큼 앞 확인','정지선 앞에서 멈추기']},
+        {t:'빗길 고속도로, 앞차와 이만큼 벌려요', lines:['평소보다 두 배 간격','와이퍼보다 앞차 먼저 보기','급제동 대신 미리 감속']}
+      ]
+    },
+    {
+      k:'issue', n:'3', t:'이슈·유머 30초 압축', who:'지비 @zivizizi',
+      why:'지비는 30초 이내로 정했어요. 짧게 끊고 마지막에 한 번 웃기는 구조가 반복에 강해요.',
+      tags:['출근길','월요일','공감'],
+      seeds:[
+        {t:'출근길 4연타, 오늘도 같은 순서', lines:['엘리베이터는 눈앞에서 닫힘','신호는 내 앞에서 바뀜','커피는 방금 떨어짐']},
+        {t:'월요일 아침에만 생기는 일', lines:['알람을 다섯 번 더 누름','버스는 두 대 연달아 지나감','회의는 9시 정각에 시작']},
+        {t:'편의점에서만 보이는 사람 유형', lines:['계산대 앞에서 지갑 찾기','봉투는 늘 한 개 더','마지막에 “영수증은요”']}
+      ]
+    },
+    {
+      k:'sci', n:'4', t:'한 장면 자연·우주·인체', who:'유닉 @unic.130',
+      why:'무자막 원본 위에 위쪽 후킹 자막만 얹는 형식이에요. 장면이 조용해도 자막이 이유를 만들어요.',
+      tags:['심해','우주','몸'],
+      seeds:[
+        {t:'심해 3,000m, 빛이 닿지 않는 곳', lines:['빛이 거의 닿지 않는 깊이','물의 무게가 겹겹이 쌓여 있어요','그곳에도 사는 생물이 있어요']},
+        {t:'우주에서 소리가 안 들리는 이유', lines:['소리는 공기를 타고 가요','우주는 거의 비어 있어요','그래서 아무 소리도 없어요']},
+        {t:'우리 몸의 물, 하루에 얼마나 나갈까', lines:['숨쉬기만 해도 조금씩 나가요','땀과 소변으로도 나가요','그래서 물을 마셔요']}
+      ]
+    }
+  ];
+  var patPick = 'salim', seedIdx = 0, genDone = false;
+  function renderPats(){
+    $('#patGrid').innerHTML = PATS.map(function(p){
+      return '<button class="pat' + (patPick === p.k ? ' on' : '') + '" type="button" data-p="' + p.k + '">' +
+        '<h4><span class="pn">' + p.n + '</span>' + p.t + '</h4>' +
+        '<div class="who">' + p.who + '</div>' +
+        '<p>' + p.why + '</p>' +
+        '<div class="tags">' + p.tags.map(function(t){ return '<span>#' + t + '</span>'; }).join('') + '</div>' +
+      '</button>';
+    }).join('');
+  }
+  function curPat(){ return PATS.filter(function(p){ return p.k === patPick; })[0]; }
+  function renderGen(){
+    var host = $('#genHost');
+    if(!genDone){
+      host.innerHTML = '<div class="gempty">위에서 패턴을 고르고 <b>아래 버튼</b>을 누르면<br>1장·2장·3장 문구가 나와요.</div>' +
+        '<div class="genbox" style="text-align:center"><div class="gbtn" style="justify-content:center">' +
+        '<button class="primary" id="genBtn" type="button">이 틀로 새 주제 만들기</button></div></div>';
+      bindGen();
+      return;
+    }
+    var p = curPat(), s = p.seeds[seedIdx % p.seeds.length];
+    host.innerHTML = '<div class="genbox">' +
+      '<div class="gh"><span>새 주제 후보 · ' + p.t + '</span><span class="bdg demo sm">◇ 시안</span></div>' +
+      '<div class="gtitle">' + s.t + '</div>' +
+      '<div class="gl">' +
+        '<div class="r"><b>1장</b><span>' + s.t + '</span></div>' +
+        '<div class="r"><b>2장</b><span>' + s.lines.join(' / ') + '</span></div>' +
+        '<div class="r"><b>3장</b><span>저장해 두면 다음에 바로 써요 · 친구에게 보내 주세요</span></div>' +
+      '</div>' +
+      '<div class="gbtn">' +
+        '<button class="primary" id="genSend" type="button">한방배포로 넘기기</button>' +
+        '<button class="ghost" id="genAgain" type="button">다시 뽑기</button>' +
+      '</div>' +
+    '</div>';
+    bindGen();
+  }
+  function bindGen(){
+    var g = $('#genBtn');
+    if(g){ g.addEventListener('click', function(){ genDone = true; seedIdx = 0; renderGen(); toast('3장 뼈대를 만들었어요 — 문구는 그대로 쓰거나 고쳐도 돼요'); }); }
+    var a = $('#genAgain');
+    if(a){ a.addEventListener('click', function(){ seedIdx = (seedIdx + 1) % curPat().seeds.length; renderGen(); }); }
+    var s = $('#genSend');
+    if(s){ s.addEventListener('click', function(){
+      var p = curPat(), sd = p.seeds[seedIdx % p.seeds.length];
+      var it = addQueue(sd.t, '카드뉴스 · ' + p.t, {
+        desc: '1장: ' + sd.t + ' / 2장: ' + sd.lines.join(' / ') + ' / 3장: 저장해 두면 다음에 바로 써요 · 굥구에게 보내 주세요',
+        tags: p.tags.map(function(t){ return '#' + t; }).join(' ')
+      });
+      if(it) sendToDeploy([it]);
+    }); }
+  }
+  $('#patGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.pat');
+    if(!b) return;
+    patPick = b.getAttribute('data-p');
+    seedIdx = 0; genDone = false;
+    renderPats();
+    renderGen();
+  });
+
+  /* ══════════ 시작 ══════════ */
+  sLoad();
+  syncChips();
+  renderHooks();
+  renderDiag();
+  renderAccts();
+  renderPicks();
+  renderQueue();
+  renderSlide();
+  renderChecks();
+  renderCmp();
+  renderPats();
+  renderGen();
+
+  var hash = (location.hash || '').replace('#','');
+  if(hash === 'cardnews' || hash === 'reels') navTo(hash);
+  else if(curView !== 'reels') navTo(curView);
+  sReady = true;
+  sSave();
+})();
+</script>
+</body>
+</html>

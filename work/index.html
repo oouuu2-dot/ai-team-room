@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F3EE">
+<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스방</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EE; --card:#fff; --ink:#1E2126; --ink2:#5B6472; --ink3:#8B93A1;
+  --line:#E9E5DD; --line2:#F1EEE8;
+  --brand:#FF5A36; --brand-d:#E8471F; --brand-soft:#FFF1EC;
+  --priv:#7A5AF0; --priv-bg:#F0EDFF;
+  --r:16px;
+}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+  height:100vh;height:100dvh;overflow:hidden;
+}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
+button{font-family:inherit}
+
+/* ── 상단 공용 헤더 ── */
+.pbar{
+  position:relative;z-index:6;flex:0 0 auto;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:6px 10px;background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 20px -22px rgba(20,20,25,.55);
+}
+.pbrand{display:flex;align-items:center;gap:7px;min-width:0;order:1;flex:0 1 auto}
+.plogo{width:23px;height:23px;border-radius:7px;flex:0 0 auto;display:grid;place-items:center;font-size:13px;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 6px 12px -8px rgba(255,90,54,.95)}
+.pbrand b{font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbrand span{font-size:10px;color:var(--ink3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+.pmemo{
+  order:2;margin-left:auto;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 9px;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;position:relative;
+}
+.pmemo:hover{border-color:#DED8CD}
+.pmemo .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);display:none}
+.pmemo.has .dot{display:block}
+
+.pnav{order:3;flex:1 1 100%;display:flex;gap:6px;min-width:0}
+.pnav button{
+  flex:1 1 0;min-width:0;height:44px;padding:0 6px;
+  flex-direction:column;gap:2px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:#fff;border-radius:12px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink2);
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.pnav button .ic{font-size:15px;line-height:1}
+.pnav button .lb{overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:normal;line-height:1.12;word-break:keep-all;text-align:center}
+.pnav button .sn{display:none}
+.pnav button:hover{border-color:#DED8CD;color:var(--ink)}
+.pnav button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -14px rgba(255,90,54,1)}
+.pnav button.on .sn{color:rgba(255,255,255,.82)}
+@media(min-width:520px){
+  .pbrand span{display:inline}
+}
+
+@media(min-width:820px){
+  .pbar{padding:9px 16px;gap:14px}
+  .plogo{width:26px;height:26px;border-radius:8px;font-size:14px}
+  .pmemo{height:32px;padding:0 11px;font-size:11.5px}
+  .pbrand b{font-size:13.5px}
+  .pbrand span{font-size:11.5px}
+  .pnav{order:2;flex:0 1 auto;margin-left:6px}
+  .pnav button{flex:0 0 auto;height:40px;padding:0 16px;font-size:13px;gap:7px;flex-direction:row}
+  .pnav button.on{box-shadow:0 12px 22px -16px rgba(255,90,54,1)}
+  .pmemo{order:3;margin-left:0}
+  .pnav button .sn{display:inline;font-size:10.5px;font-weight:700;color:var(--ink3);margin-left:2px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:1140px){
+  .pbrand span{display:inline}
+}
+
+/* ── 방(iframe) 무대 ── */
+.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--bg)}
+.pane{position:absolute;inset:0;display:none}
+.pane.on{display:block}
+.pane iframe{display:block;width:100%;height:100%;border:0;background:var(--bg);opacity:0;transition:opacity .18s}
+.pane.ready iframe{opacity:1}
+.pload{
+  position:absolute;inset:0;display:grid;place-items:center;gap:10px;
+  font-size:12.5px;font-weight:700;color:var(--ink3);background:var(--bg);
+  text-align:center;padding:20px;line-height:1.7;
+}
+.pane.ready .pload{display:none}
+.pload .spin{
+  width:22px;height:22px;border-radius:50%;margin:0 auto 10px;
+  border:2.5px solid #E4DFD5;border-top-color:var(--brand);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pload a{color:var(--brand-d);font-weight:800}
+
+/* ── 토스트 ── */
+.ptoast{
+  position:fixed;left:50%;bottom:78px;transform:translate(-50%,14px);
+  background:#22262C;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;
+  padding:10px 15px;border-radius:12px;max-width:min(92vw,460px);text-align:center;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.55);
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:40;
+}
+.ptoast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:820px){.ptoast{bottom:26px}}
+
+/* ── 메모 서랍 ── */
+.dwrap{position:fixed;inset:0;z-index:50;display:none}
+.dwrap.on{display:block}
+.dmask{position:absolute;inset:0;background:rgba(24,26,30,.34)}
+.drawer{
+  position:absolute;left:0;right:0;bottom:0;max-height:78vh;
+  background:#fff;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:9px;
+  box-shadow:0 -18px 40px -24px rgba(0,0,0,.5);
+  transform:translateY(12px);opacity:0;transition:.18s;
+}
+.dwrap.on .drawer{transform:none;opacity:1}
+@media(min-width:820px){
+  .drawer{left:auto;right:18px;bottom:18px;width:420px;border-radius:16px;max-height:70vh}
+}
+.dhead{display:flex;align-items:center;gap:8px}
+.dhead b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+.dhead .droom{font-size:10.5px;font-weight:800;color:var(--priv);background:var(--priv-bg);border-radius:999px;padding:2px 8px}
+.dhead .x{margin-left:auto;border:0;background:#F4F1EA;color:var(--ink2);width:28px;height:28px;border-radius:9px;font-size:15px;cursor:pointer;line-height:1}
+.dhint{font-size:11px;color:var(--ink3);line-height:1.55;word-break:keep-all}
+#dText{
+  width:100%;min-height:132px;resize:vertical;border:1px solid var(--line);border-radius:12px;
+  padding:10px 11px;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);outline:none;
+  background:#FCFBF8;
+}
+#dText:focus{border-color:#FFC9BB;background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+.dfoot{display:flex;align-items:center;gap:8px}
+.dfoot .saved{font-size:10.5px;color:var(--ink3);font-weight:700}
+.dfoot .sp{margin-left:auto}
+.dfoot button{
+  height:32px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;
+}
+.dfoot button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="pbar">
+  <div class="pbrand">
+    <span class="plogo emoji">🛠️</span>
+    <b>두두리 작업실</b>
+    <span>한 화면에서 세 방을 오가요</span>
+  </div>
+
+  <nav class="pnav" id="pnav" aria-label="작업방">
+    <button type="button" data-room="deploy" class="on" aria-current="page">
+      <span class="ic emoji">🚀</span><span class="lb">한방배포</span><span class="sn">SNS 3곳</span>
+    </button>
+    <button type="button" data-room="store">
+      <span class="ic emoji">🛍️</span><span class="lb">애플파이 스토어방</span><span class="sn">키워드·순위</span>
+    </button>
+    <button type="button" data-room="reels">
+      <span class="ic emoji">🎬</span><span class="lb">릴스·카드뉴스방</span><span class="sn">인스타</span>
+    </button>
+  </nav>
+
+  <button type="button" class="pmemo" id="memoBtn" aria-haspopup="dialog">
+    <span class="emoji">📝</span><span>메모</span><i class="dot"></i>
+  </button>
+</header>
+
+<div class="stage" id="stage">
+  <section class="pane on" data-room="deploy" aria-label="한방배포">
+    <iframe data-src="./sns-deployer/index.html?embed=1" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
+    <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
+  </section>
+  <section class="pane" data-room="store" aria-label="애플파이 스토어방">
+    <iframe data-src="./store-room/index.html?embed=1" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
+  </section>
+  <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
+  </section>
+</div>
+
+<div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
+
+<div class="dwrap" id="dwrap" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dmask" id="dMask"></div>
+  <div class="drawer">
+    <div class="dhead">
+      <b id="dTitle">📝 고칠 점 메모</b>
+      <span class="droom" id="dRoom">한방배포</span>
+      <button class="x" id="dClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="dhint">써 보시고 고칠 점을 적어 두면 방마다 따로 남아요(이 기기에 저장). 복사해서 채팅에 붙여 주시면 그대로 반영할게요.</p>
+    <textarea id="dText" placeholder="예) 매출연계 탭 글씨가 너무 작아요 / 넘어온 목록 순서를 바꾸고 싶어요 / 넘기기 누르면 바로 제목이 채워지면 좋겠어요"></textarea>
+    <div class="dfoot">
+      <span class="saved" id="dSaved">자동 저장</span>
+      <span class="sp"></span>
+      <button type="button" id="dCopy">메모 복사</button>
+      <button type="button" class="primary" id="dDone">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var ROOMS = {
+    deploy:{label:'한방배포', short:'한방배포', title:'한방배포'},
+    store:{label:'애플파이 스토어방', short:'스토어방', title:'애플파이 스토어방'},
+    reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'}
+  };
+  var ORDER = ['deploy','store','reels'];
+  var KEY = {
+    room:'portal.room.v1',
+    queue:'portal.queue.v1',
+    memo:function(r){ return 'portal.memo.' + r + '.v1'; }
+  };
+  var QMAX = 40;
+
+  function read(key, fallback){
+    try{ var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
+    catch(e){ return fallback; }
+  }
+  function write(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* ── 토스트 ── */
+  var toastEl = $('#ptoast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ── 방 전환 ── */
+  var frames = {};
+    ORDER.forEach(function(r){ frames[r] = $('.pane[data-room="' + r + '"] iframe'); });
+  var current = 'deploy';
+
+  function paneOf(r){ return $('.pane[data-room="' + r + '"]'); }
+
+  function ensureLoaded(r){
+    var f = frames[r];
+    if(!f) return;
+    if(!f.getAttribute('src')){
+      f.setAttribute('src', f.getAttribute('data-src'));
+    }
+  }
+
+  function setRoom(r, opt){
+    opt = opt || {};
+    if(ORDER.indexOf(r) < 0) r = 'deploy';
+    current = r;
+    ORDER.forEach(function(k){
+      var on = k === r;
+      paneOf(k).classList.toggle('on', on);
+      var b = $('#pnav button[data-room="' + k + '"]');
+      b.classList.toggle('on', on);
+      if(on){ b.setAttribute('aria-current','page'); } else { b.removeAttribute('aria-current'); }
+    });
+    ensureLoaded(r);
+    write(KEY.room, r);
+    if(opt.hash !== false && ('#' + r) !== location.hash){
+      try{ history.replaceState(null, '', '#' + r); }catch(e){ location.hash = r; }
+    }
+    paintMemoState();
+    if(opt.focus){
+      var b = $('#pnav button[data-room="' + r + '"]');
+      if(b && b.focus) b.focus({preventScroll:true});
+    }
+  }
+
+  var seen = {};
+  $('#pnav').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-room]');
+    if(!b) return;
+    var r = b.getAttribute('data-room');
+    if(r === current){ return; }
+    setRoom(r, {focus:true});
+    if(!seen[r]){ seen[r] = true; toast(ROOMS[r].label + ' 열었어요'); }
+  });
+
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#','');
+    if(ORDER.indexOf(h) >= 0 && h !== current) setRoom(h, {hash:false});
+  });
+
+  /* ── 넘어온 대기 목록(릴스·카드뉴스방 → 한방배포) ── */
+  function readQueue(){
+    var q = read(KEY.queue, []);
+    return Array.isArray(q) ? q : [];
+  }
+  function writeQueue(q){
+    write(KEY.queue, q.slice(0, QMAX));
+  }
+  function pushToDeployer(items){
+    var f = frames.deploy;
+    if(!f) return;
+    var send = function(){
+      try{
+        if(f.contentWindow) f.contentWindow.postMessage({type:'portal:handoff', items:items}, '*');
+      }catch(e){}
+    };
+    send();
+    setTimeout(send, 350);
+    setTimeout(send, 1000);
+    setTimeout(send, 2000);
+  }
+  function receiveHandoff(items, from){
+    if(!items || !items.length) return;
+    var q = readQueue();
+    items.forEach(function(it){
+      if(!it || !it.title) return;
+      if(!it.id) it.id = 'h_' + Math.random().toString(36).slice(2, 9);
+      if(!it.from) it.from = from || 'reels';
+      var i = -1;
+      q.forEach(function(x, k){ if(x.id === it.id) i = k; });
+      if(i >= 0){ q[i] = it; } else { q.unshift(it); }
+    });
+    writeQueue(q);
+    setRoom('deploy');
+    ensureLoaded('deploy');
+    pushToDeployer(items);
+    var label = ROOMS[from] ? ROOMS[from].short : '릴스·카드뉴스방';
+    toast('📥 ' + label + '에서 ' + items.length + '편을 넘겼어요 — 한방배포 대기 목록에 담고 제목·설명을 채웠어요');
+  }
+
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || typeof d !== 'object') return;
+    if(d.type === 'portal:handoff'){ receiveHandoff(d.items || [], d.from || 'reels'); }
+    else if(d.type === 'portal:toast'){ toast(String(d.text || '')); }
+    else if(d.type === 'portal:setQty'){ /* 자리 비움 */ }
+  });
+
+  /* 방이 로드되면 준비 표시 */
+  ORDER.forEach(function(r){
+    var f = frames[r];
+    f.addEventListener('load', function(){
+      if(!f.getAttribute('src')) return;
+      paneOf(r).classList.add('ready');
+      try{
+        f.contentWindow.postMessage({type:'portal:hello', room:r}, '*');
+      }catch(e){}
+    });
+  });
+
+  /* ── 메모 ── */
+  var dwrap = $('#dwrap'), dText = $('#dText'), dSaved = $('#dSaved'), dRoom = $('#dRoom');
+  var saveTimer = null, memoRoom = 'deploy';
+
+  function stamp(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function loadMemo(r){
+    memoRoom = r;
+    dRoom.textContent = ROOMS[r].label;
+    var v = read(KEY.memo(r), '');
+    dText.value = typeof v === 'string' ? v : '';
+    dSaved.textContent = dText.value ? '저장됨 · 자동 저장' : '자동 저장';
+  }
+  function saveMemo(){
+    var ok = write(KEY.memo(memoRoom), dText.value);
+    dSaved.textContent = ok ? '저장됨 ' + stamp() : '저장 못 함 (브라우저 저장 공간)';
+    paintMemoState();
+  }
+  function paintMemoState(){
+    var v = read(KEY.memo(current), '');
+    $('#memoBtn').classList.toggle('has', !!(v && String(v).trim()));
+  }
+  dText.addEventListener('input', function(){
+    clearTimeout(saveTimer);
+    dSaved.textContent = '저장하는 중…';
+    saveTimer = setTimeout(saveMemo, 250);
+  });
+  function openMemo(){
+    loadMemo(current);
+    dwrap.classList.add('on');
+    setTimeout(function(){ dText.focus(); }, 60);
+  }
+  function closeMemo(){
+    if(saveTimer){ clearTimeout(saveTimer); saveMemo(); saveTimer = null; }
+    dwrap.classList.remove('on');
+  }
+  $('#memoBtn').addEventListener('click', openMemo);
+  $('#dClose').addEventListener('click', closeMemo);
+  $('#dDone').addEventListener('click', closeMemo);
+  $('#dMask').addEventListener('click', closeMemo);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && dwrap.classList.contains('on')) closeMemo();
+  });
+  $('#dCopy').addEventListener('click', function(){
+    saveMemo();
+    var txt = '[' + ROOMS[memoRoom].label + ' 메모]\n' + (dText.value.trim() || '(비어 있음)');
+    var done = function(){ toast('메모를 복사했어요 — 채팅에 붙여 주세요'); };
+    var fail = function(){ toast('복사가 안 돼요 — 메모를 길게 눌러 직접 복사해 주세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fail);
+    } else {
+      try{
+        dText.select();
+        document.execCommand('copy');
+        done();
+      }catch(err){ fail(); }
+    }
+  });
+
+  /* ── 시작 ── */
+  var start = (location.hash || '').replace('#','');
+  if(ORDER.indexOf(start) < 0) start = read(KEY.room, 'deploy');
+  if(ORDER.indexOf(start) < 0) start = 'deploy';
+  setRoom(start);
+  paintMemoState();
+})();
+</script>
+</body>
+</html>
