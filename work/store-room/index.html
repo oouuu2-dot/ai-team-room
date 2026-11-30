@@ -256,7 +256,7 @@ a{color:var(--brand-d)}
 .dt .pno b{color:var(--brand-d)}
 .dt th.c-page{white-space:nowrap}
 .dt td.c-page{white-space:nowrap}
-@media(max-width:480px){.dt .c-page{display:none}}
+@media(max-width:480px){.dt .c-no{display:none}}
 @media(max-width:479px){.qlink .full{display:none}.qlink .mini{display:inline}.qlink{padding:2px 5px}}
 .pr2 .clk input{width:90px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:10.5px;color:var(--ink);background:#FCFBF8;text-align:right}
 .pr2 .clk input:focus{outline:0;border-color:#FFC1AE;background:#fff}
@@ -420,7 +420,7 @@ html.embed .wrap{padding-top:12px}
       </div>
       <div class="tscroll">
         <table class="dt">
-          <thead><tr><th>#</th><th>노출 상품명 · 주 키워드 · 상품번호</th><th>주간 순위</th><th>주간 클릭</th><th>11/29</th><th class="c-page">노출 페이지</th></tr></thead>
+          <thead><tr><th class="c-no">#</th><th>노출 상품명 · 주 키워드 · 상품번호</th><th>주간 순위</th><th>주간 클릭</th><th>11/29</th><th class="c-page">노출 페이지</th></tr></thead>
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
@@ -1447,7 +1447,7 @@ html.embed .wrap{padding-top:12px}
   function renderTgt10(){
     $('#tgt10Body').innerHTML = TGT10.map(function(r, i){
       return '<tr>' +
-        '<td>' + (i + 1) + '</td>' +
+        '<td class="c-no">' + (i + 1) + '</td>' +
         '<td><b style="font-weight:700">' + esc(r.name) + '</b>' +
           (r.note ? ' <span class="rk x" title="중복 등록">중복</span>' : '') +
           '<div class="kwline">' +
