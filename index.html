@@ -12,7 +12,7 @@
   :root{
     --page:#F8F2E7;
     --page-2:#F3EADB;
-    --topbar:rgba(248,242,231,.94);
+    --topbar:#F8F2E7;
     --card:#FDFBF5;
     --card-soft:#F6ECDC;
     --line:#EBE0CD;
@@ -44,7 +44,7 @@
     :root{
       --page:#1B1511;
       --page-2:#221A14;
-      --topbar:rgba(27,21,17,.94);
+      --topbar:#1B1511;
       --card:#261E17;
       --card-soft:#2F251C;
       --line:#3B2E22;
@@ -142,6 +142,7 @@
     color:#FFF7EA;box-shadow:0 5px 12px rgba(150,80,15,.26);
   }
   @media (max-width:380px){.tab{font-size:10.5px;height:50px}.tab .ico{font-size:14px}}
+  @media (max-width:559px){.kpis.five .kpi:last-child{grid-column:1/-1}}
 
   /* ── layout ─────────────────────────────────────────── */
   main{max-width:860px;margin:0 auto;padding:10px 14px 34px}
@@ -254,7 +255,7 @@
     .cmp-h{display:none}
     .cmp-r{grid-template-columns:1fr;gap:3px;padding:10px 0}
     .cmp-k{font-size:11px;color:var(--muted);letter-spacing:.04em}
-    .cmp-good::before,.cmp-bad::before{font-size:10px;font-weight:800;color:var(--muted);margin-right:5px;letter-spacing:.02em}
+    .cmp-good::before,.cmp-bad::before{font-size:10.5px;font-weight:800;color:var(--text-2);margin-right:5px;letter-spacing:.02em}
     .cmp-good::before{content:"상위노출"}
     .cmp-bad::before{content:"우리 7계정"}
     .cmp-good,.cmp-bad{line-height:1.55}
@@ -442,7 +443,7 @@
   <section class="panel on" id="p-summary" role="tabpanel" aria-labelledby="tab-summary">
     <p class="lead">7계정 7일 조회 80,274회 중 <b>86%</b>가 계정 1개의 인기글 1건에서 나왔습니다. 나머지 6계정은 글당 조회 139회 · 좋아요 0.15개입니다.</p>
 
-    <div class="kpis">
+    <div class="kpis five">
       <div class="kpi accent">
         <div class="k">7일 총 조회 (7계정 · 96건)</div>
         <div class="v">80,274<small>회</small></div>
@@ -518,7 +519,7 @@
 
     <div class="card">
       <div class="prow">
-        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">성장 견인</span><span class="b dec">+980%</span></div>
+        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">성장 견인</span><span class="b inc">+980%</span></div>
         <div class="track"><i style="width:100%"></i></div>
         <div class="prow-n">
           <span><em>글</em><b>15</b></span><span><em>조회</em><b>69,000</b></span><span><em>좋아요</em><b>63</b></span><span><em>답글</em><b>5</b></span><span><em>리포스트</em><b>2</b></span><span><em>링크 클릭</em><b>35</b></span><span><em>팔로워</em><b class="dec">−2</b></span>
