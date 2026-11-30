@@ -176,24 +176,56 @@ button{font-family:inherit;color:inherit}
 .cm .cmh .rl{font-size:9px;font-weight:700;color:var(--ink3);background:#F6F3ED;border-radius:5px;padding:1px 5px;
   white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .cm .cmh time{font-size:9.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
-.cm .cmh .ckb{flex:0 0 auto;font-size:9px;font-weight:900;line-height:1.35;letter-spacing:-.2px;
-  color:#fff;border-radius:999px;padding:1px 6px;white-space:nowrap;
-  background:linear-gradient(135deg,#FF6B35,#E5484D);box-shadow:0 1px 2px rgba(229,72,77,.28)}
+.cm .cmh .ckb{flex:0 0 auto;font-size:13px;font-weight:900;line-height:1.2;letter-spacing:-.3px;
+  color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap;
+  background:linear-gradient(135deg,#EA580C,#DC2626);
+  box-shadow:0 3px 9px -3px rgba(220,38,38,.65),inset 0 -1px 0 rgba(0,0,0,.12);
+  text-shadow:0 1px 1px rgba(0,0,0,.18)}
 .cm.needs .cav{background:#FFE9E1}
 .cm.needs .ctx{border-color:#FFAE97;background:#FFF8F5;
   box-shadow:0 0 0 3px rgba(255,107,53,.08)}
+.cm.hl .ctx{animation:chHl 2s ease-out}
+.cm.hl .cav{background:#FFD9C2}
+.cm.hl .cmh b{color:var(--brand-d)}
+@keyframes chHl{
+  0%{background:#FFE2C4;border-color:#FB923C;box-shadow:0 0 0 5px rgba(251,146,60,.3)}
+  60%{background:#FFF4E6;border-color:#FDBA74;box-shadow:0 0 0 5px rgba(251,146,60,.16)}
+  100%{background:#fff;border-color:var(--line);box-shadow:none}
+}
+.creadbar{flex:0 0 auto;padding:6px 10px 0;background:#fff}
+.creadbar[hidden]{display:none}
+.creadbar button{width:100%;min-height:32px;padding:5px 12px;border:1px solid #FFB59E;border-radius:999px;
+  background:linear-gradient(135deg,#FFF4EF,#FFE9E2);color:#B42318;font-size:12px;font-weight:900;
+  letter-spacing:-.2px;cursor:pointer;line-height:1.3}
+.creadbar button:hover,.creadbar button:active{background:#FFE1D6;border-color:#FF8A70}
+.creadbar button b{font-weight:900;font-variant-numeric:tabular-nums}
+.creadline{display:flex;align-items:center;gap:7px;margin:3px 0 4px;padding:0 2px}
+.creadline:before,.creadline:after{content:"";flex:1 1 auto;height:0;border-top:1px dashed #FFB59E}
+.creadline span{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#B42318;letter-spacing:-.2px;white-space:nowrap}
 .cm .creply{display:flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;
   font-size:10px;font-weight:700;color:var(--ink3);background:#FAF8F4;border-left:2.5px solid #FFC9BB;
-  padding:3px 7px;border-radius:4px 7px 7px 4px;overflow:hidden;white-space:nowrap}
+  padding:3px 7px;border-radius:4px 7px 7px 4px;overflow:hidden;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .14s,border-color .14s,box-shadow .14s}
+.cm .creply:hover,.cm .creply:focus-visible{background:#FFF1EC;border-left-color:var(--brand);
+  box-shadow:0 0 0 2px rgba(255,90,54,.14);outline:none}
+.cm .creply:active{background:#FFE7DE}
+.cm .creply .go{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:-.2px;color:#fff;
+  background:#FF8A6B;border-radius:999px;padding:1px 6px;line-height:1.35}
+.cm .creply:hover .go{background:var(--brand)}
 .cm .creply .who{flex:0 0 auto;max-width:46%;font-weight:800;color:var(--brand-d);
   overflow:hidden;text-overflow:ellipsis}
 .cm .creply .sn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cm .creply.gone{border-left-color:#E4DFD5;color:var(--ink3);font-weight:700}
+.cm .creply.gone .go{display:none}
 .cm .cacts{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:1px}
 .cm .cacts button{flex:0 0 auto;height:21px;padding:0 8px;border:1px solid var(--line2);
   border-radius:999px;background:#fff;font-size:9.5px;font-weight:800;color:var(--ink3);
   cursor:pointer;line-height:1;white-space:nowrap}
 .cm .cacts button:hover{border-color:#FFC9BB;background:var(--brand-soft);color:var(--brand-d)}
+.cm .cacts button.creadto{color:#B42318;border-color:#FFD0C4;background:#FFF7F4}
+.cm .cacts button.creadto:hover{border-color:#FF8A70;background:#FFEEE8;color:#B42318}
+.cm .cacts button.creadto.on{border-color:#B42318;background:#B42318;color:#fff}
 .cm .cacts .cfold{align-self:auto;margin-top:0;height:21px;padding:0 8px;font-size:9.5px}
 .cm .ctx{background:#fff;border:1px solid var(--line);border-radius:4px 12px 12px 12px;
   padding:7px 10px;font-size:12.5px;line-height:1.55;color:var(--ink);
@@ -279,6 +311,45 @@ button{font-family:inherit;color:inherit}
 }
 .ptoast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:820px){.ptoast{bottom:26px}}
+
+/* ── 원본 글 팝업 ── */
+.cqwrap{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.cqwrap.on{display:flex}
+.cqmask{position:absolute;inset:0;background:rgba(24,26,30,.42)}
+.cqbox{position:relative;width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;
+  background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 44px -22px rgba(0,0,0,.55);animation:cqUp .18s ease-out}
+@keyframes cqUp{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:760px){.cqwrap{align-items:center;padding:18px}
+  .cqbox{border-radius:16px;max-height:76vh;box-shadow:0 24px 60px -26px rgba(0,0,0,.55)}}
+.cqhead{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line2)}
+.cqhead b{font-size:13px;font-weight:900;letter-spacing:-.3px}
+.cqhead .x{margin-left:auto;flex:0 0 auto;width:30px;height:30px;border:0;border-radius:9px;
+  background:#F4F1EA;color:var(--ink2);font-size:16px;line-height:1;cursor:pointer}
+.cqhead .x:hover{background:#EDE8DF}
+.cqbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding-top:10px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.cqmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.cqmeta b{font-size:12.5px;font-weight:900;letter-spacing:-.2px}
+.cqmeta .cqid{font-size:9.5px;font-weight:900;color:var(--ink3);background:#F4F1EA;border-radius:999px;padding:1px 7px;
+  font-variant-numeric:tabular-nums}
+.cqmeta .cqrole{font-size:9px;font-weight:800;color:var(--ink3);background:#F6F3ED;border-radius:5px;padding:1px 5px}
+.cqmeta time{font-size:10px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cqtext{font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;
+  word-break:break-word;background:#FCFBF8;border:1px solid var(--line2);border-radius:11px;padding:9px 11px}
+.cqn{font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.55;word-break:keep-all}
+.cqbox .catt{display:flex;flex-direction:column;gap:6px}
+.cqbox .catt a{display:block;text-decoration:none;max-width:100%}
+.cqbox .catt img{max-width:100%;max-height:46vh;border-radius:10px;border:1px solid var(--line);
+  display:block;background:#fff}
+.cqbox .catt .f{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line);
+  border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;color:var(--brand-d);background:#FAF8F4}
+.cqbox .catt .f b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqbox .catt .f em{font-style:normal;color:var(--ink3);font-weight:700;flex:0 0 auto}
+.cqfoot{flex:0 0 auto;padding-top:9px}
+.cqfoot button{width:100%;height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-size:12px;font-weight:900;color:var(--ink2);cursor:pointer}
+.cqfoot button:hover{border-color:#DCD5C9;background:#FAF8F4}
 
 /* ── 메모 서랍 ── */
 .dwrap{position:fixed;inset:0;z-index:50;display:none}
@@ -423,6 +494,9 @@ button{font-family:inherit;color:inherit}
       <button type="button" class="fb needs" id="cFCheck" title="똑똑이 확인·결정이 필요한 글만">🔥 확인 필요만</button>
       <span class="cnum" id="cFNum"></span>
     </div>
+    <div class="creadbar" id="cReadBar" hidden>
+      <button type="button" id="cReadGo">⬇️ 안 읽은 글 <b id="cReadN">0</b>개 · 이어 읽기</button>
+    </div>
     <div class="cmsgs" id="cMsgs" aria-live="polite">
       <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
     </div>
@@ -456,6 +530,16 @@ button{font-family:inherit;color:inherit}
 </div>
 
 <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
+
+<div class="cqwrap" id="cQuote" role="dialog" aria-modal="true" aria-labelledby="cqTitle">
+  <div class="cqmask" id="cqMask"></div>
+  <div class="cqbox" role="document">
+    <div class="cqhead"><b id="cqTitle">↩️ 원본 글</b>
+      <button type="button" class="x" id="cqClose" aria-label="닫기">×</button></div>
+    <div class="cqbody" id="cqBody"></div>
+    <div class="cqfoot"><button type="button" id="cqDone">닫기</button></div>
+  </div>
+</div>
 
 <div class="dwrap" id="dwrap" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="dmask" id="dMask"></div>
@@ -739,7 +823,7 @@ button{font-family:inherit;color:inherit}
   /* ── 소통방(to-me · 가자상노!!방) ── */
   var CHAT_API = 'https://ai-team-room.oouuu2.workers.dev';
   var CHAT_ROOM = 'to-me';
-  var CK = { key:'portal.chat.key.v1', sender:'portal.chat.sender.v1' };
+  var CK = { key:'portal.chat.key.v1', sender:'portal.chat.sender.v1', readTo:'portal.chat.readTo.v1' };
   var CH_SENDERS = [
     {name:'똑똑이', emoji:'👑'},
     {name:'피클1', emoji:'🦉'},
@@ -761,7 +845,10 @@ button{font-family:inherit;color:inherit}
       elCInput = $('#cInput'), elCSend = $('#cSend'),
       elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFCheck = $('#cFCheck'), elFNum = $('#cFNum'),
       elCTray = $('#cTray'), elCAttach = $('#cAttach'), elCFile = $('#cFile'), elCDrop = $('#cDrop'),
-      elCReply = $('#cReply'), elCReplyTx = $('#cReplyTx'), elCReplyCancel = $('#cReplyCancel');
+      elCReply = $('#cReply'), elCReplyTx = $('#cReplyTx'), elCReplyCancel = $('#cReplyCancel'),
+      elCReadBar = $('#cReadBar'), elCReadGo = $('#cReadGo'), elCReadN = $('#cReadN'),
+      elCQ = $('#cQuote'), elCQBody = $('#cqBody'), elCQClose = $('#cqClose'), elCQMask = $('#cqMask'),
+      elCQDone = $('#cqDone');
 
   /* 15개씩 끊어 보기 · '오늘·핵심만' 필터 · 4줄 넘으면 접기 */
   var CH_LOAD_LIMIT = 200;    // 한 번에 받아 두는 메시지 수
@@ -780,6 +867,11 @@ button{font-family:inherit;color:inherit}
   if(typeof chKey !== 'string') chKey = '';
   var chList = [], chBusy = false, chLastAt = '', chSig = '';
   var chReply = null;   /* {id, sender} — 지금 답글 중인 원본 메시지 */
+  var chReadTo = read(CK.readTo, '');   /* 📌 여기까지 읽음 기준선(메시지 id) */
+  if(chReadTo == null || typeof chReadTo === 'object') chReadTo = '';
+  chReadTo = String(chReadTo);
+  var chReadMute = '';                 /* 이어 읽기 직후 숨김 기준이 된 최신 id */
+  var chHlNode = null, chHlTimer = null;
 
   CH_SENDERS.forEach(function(s){
     var o = document.createElement('option');
@@ -1009,20 +1101,166 @@ button{font-family:inherit;color:inherit}
     }
     return null;
   }
-  /* 답글 원본 인용 박스: reply_to.sender + 요약 1줄 */
+  /* 화면(#cMsgs)에 그려진 메시지 노드 */
+  function chMsgNode(id){
+    var n = String(id == null ? '' : id);
+    var ns = elCMsgs.querySelectorAll('.cm[data-mid]');
+    for(var i = 0; i < ns.length; i++){
+      if(ns[i].getAttribute('data-mid') === n) return ns[i];
+    }
+    return null;
+  }
+  /* 부드럽게 이동 + 2초 하이라이트 */
+  function chScrollHl(node){
+    if(!node) return;
+    var olds = elCMsgs.querySelectorAll('.cm.hl');
+    for(var i = 0; i < olds.length; i++) olds[i].classList.remove('hl');
+    try{ node.scrollIntoView({behavior:'smooth', block:'center'}); }
+    catch(e){ try{ node.scrollIntoView(); }catch(e2){} }
+    node.classList.add('hl');
+    chHlNode = node;
+    clearTimeout(chHlTimer);
+    chHlTimer = setTimeout(function(){
+      try{ node.classList.remove('hl'); }catch(e){}
+      if(chHlNode === node) chHlNode = null;
+    }, 2000);
+  }
+  /* ── 원본 글 보기 (인용 박스 클릭) ──
+     화면에 있으면 그 자리로 이동+하이라이트, 없으면 팝업으로 전문을 보여준다. */
+  function chOpenQuote(rid, fromEl){
+    var id = String(rid == null ? '' : rid);
+    if(!id){ toast('원본 메시지를 찾을 수 없어요'); return; }
+    var inline = chMsgNode(id);
+    if(inline){ chScrollHl(inline); return; }
+    var m = chFindMsg(id), partial = false;
+    if(!m){
+      var host = fromEl && fromEl.closest ? fromEl.closest('.cm[data-mid]') : null;
+      var hm = host ? chFindMsg(host.getAttribute('data-mid')) : null;
+      var r = hm && hm.reply_to;
+      if(r){
+        m = {id:id, sender:r.sender, content:r.content, created_at:r.created_at,
+             role:r.role, emoji:r.emoji, attachment:r.attachment};
+        partial = true;
+      }
+    }
+    if(!m){ toast('원본 메시지는 지금 불러온 목록에 없어요'); return; }
+    chQuoteModal(m, partial);
+  }
+  function chQuoteModal(m, partial){
+    if(!m || !elCQ) return;
+    var info = chInfo(m.sender);
+    var emo = m.emoji || info.emoji || '';
+    var when = '';
+    try{
+      when = new Date(m.created_at).toLocaleString('ko-KR', {timeZone:'Asia/Seoul',
+        month:'long', day:'numeric', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false});
+    }catch(e){ when = chTime(m.created_at); }
+    var body = String(m.content == null ? '' : m.content);
+    elCQBody.innerHTML =
+      '<div class="cqmeta"><span class="cqid">#' + escHtml(String(m.id)) + '</span>' +
+        '<b>' + escHtml((emo ? emo + ' ' : '') + (m.sender || '알 수 없음')) + '</b>' +
+        (m.role ? '<span class="cqrole">' + escHtml(m.role) + '</span>' : '') +
+        (when ? '<time>' + escHtml(when) + '</time>' : '') + '</div>' +
+      (partial ? '<p class="cqn">지금 화면에 없는 글이라 저장된 인용 정보로 보여드려요. 본문이 짧게 줄어 있을 수 있어요.</p>' : '') +
+      (body ? '<div class="cqtext">' + escHtml(body) + '</div>' : '') +
+      chAttHtml(m);
+    elCQ.classList.add('on');
+    try{ elCQClose.focus(); }catch(e){}
+  }
+  function chCloseQuote(){
+    if(!elCQ) return;
+    elCQ.classList.remove('on');
+    elCQBody.innerHTML = '';
+  }
+  /* ── 📌 여기까지 읽음 ── */
+  function chUnread(){
+    var out = {n:0, first:null, found:false};
+    if(!chReadTo || !chList.length) return out;
+    var base = String(chReadTo), bi = -1, i;
+    for(i = chList.length - 1; i >= 0; i--){
+      if(String(chList[i].id) === base){ bi = i; break; }
+    }
+    var all = chFiltered();
+    if(bi < 0){
+      /* 기준선이 불러온 범위보다 오래됨 → 숫자 id 로 비교해 어디까지인지 판단 */
+      var b = Number(base), min = null, max = null;
+      if(!isFinite(b)) return out;
+      for(i = 0; i < chList.length; i++){
+        var v = Number(chList[i].id);
+        if(isFinite(v)){ if(min == null || v < min) min = v; if(max == null || v > max) max = v; }
+      }
+      if(max != null && b >= max) return out;   /* 이미 최신까지 읽음 */
+      if(min != null && b >= min){
+        /* 범위 사이(중간에 같은 필터로 안 잡힌 글) → 불러온 것보다 많은지는 알 수 없으니 0으로 */
+        return out;
+      }
+      out.n = all.length;
+      out.first = all.length ? all[0].id : null;
+      return out;
+    }
+    var n = 0, first = null;
+    for(i = 0; i < all.length; i++){
+      if(chList.indexOf(all[i]) > bi){ n++; if(first == null) first = all[i].id; }
+    }
+    out.n = n; out.first = first; out.found = true;
+    return out;
+  }
+  function chReadBarUpdate(){
+    if(!elCReadBar) return;
+    var u = chUnread();
+    var newest = chList.length ? String(chList[chList.length - 1].id) : '';
+    if(!u.n || (chReadMute && chReadMute === newest)){ elCReadBar.hidden = true; return; }
+    elCReadN.textContent = u.n;
+    elCReadBar.hidden = false;
+  }
+  function chMarkRead(id){
+    id = String(id == null ? '' : id);
+    if(!id) return;
+    if(String(chReadTo) === id){ toast('이미 여기까지 읽음으로 표시돼 있어요'); return; }
+    chReadTo = id;
+    write(CK.readTo, id);
+    chReadMute = '';
+    var keep = elCMsgs.scrollTop;
+    chRender(false);
+    try{ elCMsgs.scrollTop = keep; }catch(e){}
+    toast('📌 여기까지 읽음으로 표시했어요');
+  }
+  function chGoUnread(){
+    var u = chUnread();
+    if(!u.n || u.first == null){ chReadBarUpdate(); return; }
+    var all = chFiltered(), target = String(u.first), idx = -1, i;
+    for(i = 0; i < all.length; i++){ if(String(all[i].id) === target){ idx = i; break; } }
+    chReadMute = chList.length ? String(chList[chList.length - 1].id) : '';
+    if(idx > -1){
+      var need = all.length - idx;
+      if(need > Math.min(Math.max(chShown, CH_PAGE_FIRST), all.length)){
+        chShown = Math.min(all.length, need + 2);
+        chRender(false);
+      }
+      var node = chMsgNode(target);
+      chReadBarUpdate();
+      if(node){ chScrollHl(node); return; }
+    }
+    chReadBarUpdate();
+    toast('안 읽은 글까지 펼쳤어요');
+  }
+  /* 답글 원본 인용 박스: reply_to.sender + 요약 1줄 → 클릭하면 원본 글로 이동/팝업 */
   function chQuoteHtml(m){
     if(!m || typeof m !== 'object') return '';
     var r = m.reply_to || null;
+    var rid = (m.reply_to_id != null && m.reply_to_id !== '') ? String(m.reply_to_id)
+      : (r && r.id != null ? String(r.id) : '');
+    var ridAttr = ' data-rid="' + escHtml(rid) + '" role="button" tabindex="0" title="원본 글 보기"';
     if(!r){
       if(!m.reply_to_id) return '';
-      return '<div class="creply gone">원본 메시지를 찾을 수 없어요</div>';
+      return '<div class="creply gone"' + ridAttr + '>원본 메시지를 찾을 수 없어요</div>';
     }
     var who = String(r.sender || '');
     var em = who ? (chInfo(who).emoji || '') : '';
     var one = String(r.content == null ? '' : r.content).replace(/\s+/g, ' ').trim();
     if(!one) one = '\ud83d\udcce \ucca8\ubd80';
-    return '<div class="creply"><span class="who">\u21a9\ufe0f ' + escHtml((em ? em + ' ' : '') + who) +
-      '</span><span class="sn">' + escHtml(one) + '</span></div>';
+    return '<div class="creply"' + ridAttr + '><span class="who">\u21a9\ufe0f ' + escHtml((em ? em + ' ' : '') + who) +
+      '</span><span class="sn">' + escHtml(one) + '</span><span class="go">원본</span></div>';
   }
   function chShowReply(m){
     if(!m || m.id == null) return;
@@ -1062,7 +1300,7 @@ button{font-family:inherit;color:inherit}
     elCMsgs.scrollTop = top + (elCMsgs.scrollHeight - before);
   }
   function chSigOf(){
-    var parts = [chFilter, chShown, Object.keys(chExpanded).join(',')];
+    var parts = [chFilter, chShown, String(chReadTo || ''), Object.keys(chExpanded).join(',')];
     for(var i=0;i<chList.length;i++){
       var m = chList[i];
       parts.push(m.id, m.sender, String(m.content || '').length, m.created_at);
@@ -1075,11 +1313,13 @@ button{font-family:inherit;color:inherit}
     var sig = chSigOf();
     if(sig === chSig){
       if(stick) elCMsgs.scrollTop = elCMsgs.scrollHeight;
+      chReadBarUpdate();
       return;
     }
     chSig = sig;
     if(!chList.length){
       elCMsgs.innerHTML = '<div class="cempty"><div>💬<br>아직 메시지가 없어요.<br>완료 보고나 OK 확인을 남겨 보세요.</div></div>';
+      chReadBarUpdate();
       return;
     }
     var all = chFiltered();
@@ -1118,7 +1358,8 @@ button{font-family:inherit;color:inherit}
         chDay(prev.created_at) === day;
       var foldable = chNeedFold(body);
       var folded = foldable && !chExpanded[id];
-      html += '<div class="cm' + (cont ? ' cont' : '') + (needs ? ' needs' : '') + '" data-id="' + escHtml(id) + '">' +
+      html += '<div class="cm' + (cont ? ' cont' : '') + (needs ? ' needs' : '') + '" data-id="' + escHtml(id) +
+        '" data-mid="' + escHtml(id) + '">' +
         '<span class="cav">' + escHtml(emoji) + '</span>' +
         '<div class="cb"><div class="cmh"><b' + color + '>' +
           escHtml((emoji ? emoji + ' ' : '') + (m.sender || '')) + '</b>' +
@@ -1131,14 +1372,22 @@ button{font-family:inherit;color:inherit}
         '<div class="cacts">' +
           '<button type="button" data-act="reply" data-mid="' + escHtml(id) + '" title="이 메시지에 답글"' +
             (id ? '' : ' disabled') + '>\u21a9\ufe0f 답글</button>' +
+          '<button type="button" class="creadto' + (String(chReadTo) === id ? ' on' : '') +
+            '" data-act="readto" data-mid="' + escHtml(id) + '" title="여기까지 읽음으로 표시"' +
+            (id ? '' : ' disabled') + '>📌 여기까지 읽음</button>' +
           (foldable ? '<button type="button" class="cfold" data-act="fold" data-mid="' + escHtml(id) + '">' +
             (folded ? '더보기' : '접기') + '</button>' : '') +
         '</div>' +
         '</div></div>';
       prev = m;
+      if(chReadTo && String(chReadTo) === id){
+        html += '<div class="creadline" data-readline><span>── 여기까지 읽음 ──</span></div>';
+        prev = null;   /* 구분선이 들어가면 다음 글은 이어지는 글로 묶지 않는다 */
+      }
     });
     elCMsgs.innerHTML = html;
     if(stick) elCMsgs.scrollTop = elCMsgs.scrollHeight;
+    chReadBarUpdate();
   }
   function chLoad(silent){
     if(!chKey){
@@ -1269,11 +1518,15 @@ button{font-family:inherit;color:inherit}
   if(elFCheck) elFCheck.addEventListener('click', function(){ chSetFilter('check'); });
   elCMsgs.addEventListener('click', function(e){
     var t = e.target;
+    /* 인용 박스 클릭 → 원본 글 보기 */
+    var q = t && t.closest ? t.closest('.creply') : null;
+    if(q){ chOpenQuote(q.getAttribute('data-rid'), q); return; }
     var b = t && t.closest ? t.closest('button[data-act]') : null;
     if(!b) return;
     var act = b.getAttribute('data-act');
     if(act === 'more'){ chMore(); return; }
     if(act === 'all'){ chSetFilter('all'); return; }
+    if(act === 'readto'){ chMarkRead(b.getAttribute('data-mid') || ''); return; }
     if(act === 'reply'){
       var rm = chFindMsg(b.getAttribute('data-mid') || '');
       if(rm) chShowReply(rm);
@@ -1289,6 +1542,23 @@ button{font-family:inherit;color:inherit}
       b.textContent = chExpanded[mid] ? '접기' : '더보기';
     }
   });
+  /* 인용 박스 키보드(Enter/Space) */
+  elCMsgs.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var t = e.target;
+    var q = t && t.closest ? t.closest('.creply') : null;
+    if(!q) return;
+    e.preventDefault();
+    chOpenQuote(q.getAttribute('data-rid'), q);
+  });
+  /* 원본 글 팝업 닫기: 버튼·배경·Esc */
+  if(elCQClose) elCQClose.addEventListener('click', chCloseQuote);
+  if(elCQDone) elCQDone.addEventListener('click', chCloseQuote);
+  if(elCQMask) elCQMask.addEventListener('click', chCloseQuote);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && elCQ && elCQ.classList.contains('on')){ e.preventDefault(); chCloseQuote(); }
+  });
+  if(elCReadGo) elCReadGo.addEventListener('click', chGoUnread);
   $('#cKeyClear').addEventListener('click', function(){
     chKey = '';
     write(CK.key, '');
