@@ -690,7 +690,6 @@ button{font-family:inherit;color:inherit}
         var t0 = todays[0];
         parts.push(String(t0.series || '') + (t0.ep ? ' #' + t0.ep : '') + (t0.title ? ' · ' + t0.title : ''));
       }
-      parts.push('연결 ' + conn + '/' + chs.length);
       if(queue.length) parts.push('대기 ' + queue.length + '건');
       note.textContent = parts.join(' · ');
       if(card) card.setAttribute('title', note.textContent);
