@@ -191,10 +191,16 @@ a{color:var(--brand-d)}
 .tile.warn{background:linear-gradient(180deg,#FFFCF4,#fff);border-color:#F6DDAD}
 .tile.warn .v b{color:#B06C05}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
-.dt{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
-.dt th{font-size:9px;font-weight:800;color:var(--ink3);text-align:left;padding:5px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
-.dt td{padding:6px 5px;border-bottom:1px solid var(--line2);vertical-align:middle;line-height:1.4}
+.dt{width:100%;border-collapse:collapse;font-size:11px;min-width:0;table-layout:auto}
+.dt th{font-size:9px;font-weight:800;color:var(--ink3);text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:6px 4px;border-bottom:1px solid var(--line2);vertical-align:middle;line-height:1.4;word-break:keep-all}
 .dt td b{font-weight:800}
+@media(max-width:480px){
+  .dt{font-size:10px}
+  .dt th{font-size:8.5px;padding:4px 3px}
+  .dt td{padding:5px 3px}
+  .clkin{width:48px;padding:3px 4px;font-size:10px}
+}
 .dt .rk{font-weight:800;color:#0A7A54;white-space:nowrap}
 .dt .rk.x{color:#B4472A}
 .dt tr.out td{background:#FFFBF9}
@@ -361,7 +367,7 @@ html.embed .wrap{padding-top:12px}
           <tbody id="kw17Body"></tbody>
         </table>
       </div>
-      <p class="notes">클릭수는 판매자센터에만 있어서 <b>비워 두었어요.</b> 아는 숫자를 그대로 적으면 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).</p>
+      <p class="notes">이 표의 클릭수는 키워드 단위라 비워 두었어요 — 상품 단위 클릭수는 아래 <b>수정 대상 10건</b>에 있어요. 직접 적은 값은 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).</p>
     </section>
 
     <section class="card">
@@ -375,7 +381,7 @@ html.embed .wrap{padding-top:12px}
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
-      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. ‘이번 주 방문 0’은 상품명이 아니라 판매자센터 표기 그래로 적었어요.</p>
+      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 판매자센터 원본에 상품명 대신 ‘(이번 주 방문 0)’으로 적혀 있던 줄은 이름을 지어내지 않고 상품번호만 적었어요.</p>
     </section>
 
     <section class="card">
