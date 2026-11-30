@@ -744,6 +744,7 @@ button{font-family:inherit;color:inherit}
 
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
+    if(h === 'sns') h = 'deploy';
     if(ORDER.indexOf(h) >= 0 && h !== current) setRoom(h, {hash:false});
   });
 
@@ -1422,6 +1423,7 @@ button{font-family:inherit;color:inherit}
 
   /* ── 시작 ── */
   var start = (location.hash || '').replace('#','');
+  if(start === 'sns') start = 'deploy';
   if(ORDER.indexOf(start) < 0) start = read(KEY.room, 'deploy');
   if(ORDER.indexOf(start) < 0) start = 'deploy';
   setRoom(start);
