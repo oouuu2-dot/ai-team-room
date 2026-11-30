@@ -299,14 +299,14 @@ html.embed .wrap{padding-top:12px}
       <div class="ih">
         <div>
           <h2>단어 → 노출에 유리한 키워드</h2>
-          <p>단어를 넣으면 메인 키워드·서브 키워드와 상품명 2~3안을 만들어요</p>
+          <p>단어를 넣으면 메인 키워드와 서브 키워드 10~12개를 보여줘요</p>
         </div>
         <div class="right"><span class="bdg live">● 실측 DB 적용</span></div>
       </div>
 
       <textarea class="seoinput" id="kwInput" rows="2" placeholder="예) 유아 양말 · 아기 레깅스 · 아기 목도리 · 신생아 신발 · 보행기화 · 보넷  (상품 링크를 넣어도 돼요)">유아 양말</textarea>
       <div class="seobar">
-        <button class="btn primary" id="kwBtn" type="button">키워드·상품명 추천</button>
+        <button class="btn primary" id="kwBtn" type="button">키워드 추천</button>
         <span class="seometa" id="kwMeta"></span>
       </div>
       <div class="quick" id="kwQuick">
@@ -867,8 +867,7 @@ html.embed .wrap{padding-top:12px}
     if(!String(raw || '').trim()){ toast('단어나 링크를 넣어 주세요'); return; }
     var s = seedFromInput(raw);
     var e = matchDb(s.seed);
-    var names = e ? dbNames(e, s.seed) : genericNames(s.seed);
-    kwState = {seed:s.seed, how:s.how, entry:e, names:names};
+    kwState = {seed:s.seed, how:s.how, entry:e};
     renderKw();
   }
 
@@ -890,28 +889,11 @@ html.embed .wrap{padding-top:12px}
       h += '<div class="cand-b"><button class="btn ghost sm" type="button" data-act="copykws">서브 키워드 복사</button></div>';
     }
     h += '</div>';
-
-    if(!s.names.length){
+    if(!subs.length){
       h += '<div class="empty">상품 종류를 나타내는 단어를 하나 넣어 주세요 (예: 유아 양말).</div>';
-    }else{
-      h += '<div class="cands">' + s.names.map(function(c, i){
-        var len = c.name.length;
-        var nm = len > 30
-          ? '<mark title="모바일 목록에서 보이는 30자">' + esc(c.name.slice(0, 30)) + '</mark>' + esc(c.name.slice(30))
-          : esc(c.name);
-        return '<div class="cand' + (i === 0 ? ' best' : '') + '">' +
-          '<div class="cand-h"><span class="cand-no">' + 'ABC'.charAt(i) + '</span><span class="cand-t">' + esc(c.label) + '</span>' +
-            '<span class="cand-len"><b>' + len + '</b>자</span></div>' +
-          '<div class="cand-nm">' + nm + '</div>' +
-          '<div class="cand-m">' + nameChecks(c.name, c.core, c.target).map(function(k){
-            return '<span class="cchk ' + (k.ok ? 'ok' : 'no') + '">' + (k.ok ? '✓ ' : '! ') + esc(k.t) + ' · ' + esc(k.d) + '</span>';
-          }).join('') + '</div>' +
-          '<div class="cand-b"><button class="btn ghost sm" type="button" data-act="copy" data-name="' + esc(c.name) + '">상품명 복사</button></div>' +
-        '</div>';
-      }).join('') + '</div>';
     }
     box.innerHTML = h;
-    $('#kwMeta').textContent = (e ? e.label + ' 실측 DB' : '기본 규칙') + ' · 상품명 ' + s.names.length + '안';
+    $('#kwMeta').textContent = e ? e.label + ' 실측 DB' : '기본 규칙';
   }
 
   $('#kwBtn').addEventListener('click', runKw);
