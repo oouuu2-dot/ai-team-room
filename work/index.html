@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="data:,">
 <title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 드레쓰분석 · 카톡압축 · 소통방</title>
@@ -456,10 +456,10 @@ button{font-family:inherit;color:inherit}
       </span>
     </div>
     <div class="cmsgs" id="cMsgs" aria-live="polite">
-      <div class="cempty">💬<br>소통방을 불러오는 중…</div>
+      <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
     </div>
     <div class="cform">
-      <textarea id="cInput" rows="1" placeholder="완료 보고 · OK 확인 · 지시를 남겨요 (Enter 전송 / Shift+Enter 줄바꿈)"></textarea>
+      <textarea id="cInput" rows="1" placeholder="완료 보고 · OK 확인 · 지시" title="Enter 전송 · Shift+Enter 줄바꿈"></textarea>
       <div class="crow">
         <select id="cSender" aria-label="보내는 사람"></select>
         <button type="button" id="cSend">보내기</button>
@@ -797,9 +797,11 @@ button{font-family:inherit;color:inherit}
     elCStat.textContent = text;
   }
   function chShowGate(msg){
+    var was = elCGate.classList.contains('on');
     elCGate.classList.add('on');
-    elCKeyErr.textContent = msg || '';
-    setTimeout(function(){ try{ elCKey.focus(); }catch(e){} }, 80);
+    if(msg){ elCKeyErr.textContent = msg; }
+    else if(!was){ elCKeyErr.textContent = ''; }
+    if(!was){ setTimeout(function(){ try{ elCKey.focus(); }catch(e){} }, 80); }
   }
   function chHideGate(){
     elCGate.classList.remove('on');
@@ -868,7 +870,7 @@ button{font-family:inherit;color:inherit}
   function chLoad(silent){
     if(!chKey){
       chStatus('', '🔑 방 키를 넣어 주세요');
-      chShowGate('');
+      chShowGate();
       chNote();
       return Promise.resolve();
     }

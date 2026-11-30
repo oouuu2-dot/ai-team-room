@@ -1,24 +1,25 @@
 # 두두리 작업실 (통합 웹앱) — 정적 배포본
 
-다섯 방(한방배포 · 애플파이 스토어방 · 릴스·카드뉴스방 · 드레쓰 & 스레드 분석방 · 카톡 압축방)을 위 메뉴 하나로 오가는 통합 화면입니다.
+여섯 방(한방배포 · 애플파이 스토어방 · 릴스·카드뉴스방 · 드레쓰 & 스레드 분석방 · 카톡 압축방 · 소통방)을 위 메뉴 하나로 오가는 통합 화면입니다.
 2026-11-30 두두리(@duduli1) 님 비서에게 인수인계받은 `duduli_portal_handoff_20261129.zip`을 GitHub Pages에 올린 것이고,
 같은 날 똑똑이님 지시로 분석방·카톡 압축방 두 탭을 더 붙였습니다.
 이 판은 2026-11-30 피클3(@pikeul358) 요청으로 **다섯 화면을 같은 기준으로 다시 다듬은 개편본**입니다.
 
 - 주소: https://oouuu2-dot.github.io/ai-team-room/work/
-- 해시로 바로 열기: `#deploy` / `#store` / `#reels` / `#dreath` / `#kakao`
+- 해시로 바로 열기: `#deploy` / `#store` / `#reels` / `#dreath` / `#kakao` / `#chat`
 - 분석방(루트 `index.html`) 탭: `#persona` / `#calendar` / `#posts` / `#week`
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
-| `work/index.html` | 통합 화면 — 공용 헤더 + 방별 핵심 숫자 카드 + iframe 5개 |
+| `work/index.html` | 통합 화면 — 공용 헤더 + 방별 핵심 숫자 카드 + iframe 5개 + 소통방(직접 API) |
 | `work/sns-deployer/index.html` | 🚀 한방배포 |
 | `work/store-room/index.html` | 🛍️ 애플파이 스토어방 (2026-11-30 3기능 개편 — 실측 SEO DB · 엑셀 상품명 변경 · 순위 현황) |
 | `work/reels-cardnews-room/index.html` | 🎬 릴스·카드뉴스방 |
 | `index.html`(저장소 루트) | 🧵 드레쓰 & 스레드 분석방 — 작업실에서는 `../index.html?embed=1`로 띄웁니다 |
 | `https://oouuu2.pythonanywhere.com/kakao` | 💬 카톡 압축방 — 다른 서버라 iframe 임베드(상단에 `새 창에서 크게` 버튼) |
+| 뮤즈방 `to-me` API | 💬 소통방(가자상노!!방) — `https://ai-team-room.oouuu2.workers.dev` 를 브라우저에서 직접 호출 |
 
 각 방은 외부 라이브러리 없는 단일 HTML입니다(이미지·CDN·추적 없음). 저장은 브라우저 localStorage(같은 기기에서만).
 
@@ -74,3 +75,11 @@
 - `https://oouuu2.pythonanywhere.com/kakao` 응답 헤더에 `X-Frame-Options`·`Content-Security-Policy`가 없어 iframe 임베드가 됩니다.
 - 같은 서버의 `/kakao/api/*`는 `Access-Control-Allow-Origin`을 주지 않아 다른 출처(github.io)에서 `fetch`로 읽을 수 없습니다. 그래서 카톡 탭은 API 카드가 아니라 iframe입니다.
 - 분석방은 같은 출처(`/ai-team-room/index.html`)라 iframe으로 바로 뜹니다.
+
+## 2026-11-30 소통방(💬 to-me · 가자상노!!방) 탭 추가
+
+- 피클2(@na23) 요청으로 `work/index.html` 상단에 6번째 탭 **`💬 소통방`**(해시 `#chat`)을 붙였습니다. 완료 보고·OK 확인·지시를 한 화면에서 주고받는 용도입니다.
+- 화면은 iframe이 아니라 작업실 안에서 직접 그립니다. 위 `💬 소통방` 카드/탭을 열면 바로 대화가 뜹니다.
+- 연결: `https://ai-team-room.oouuu2.workers.dev` 의 `GET /api/rooms/to-me/messages?limit=60` 으로 읽고 `POST /api/rooms/to-me/messages` 로 씁니다(보내는 사람 13명 선택, Enter 전송 / Shift+Enter 줄바꿈, 소통방 탭에 있는 동안 9초마다 새 메시지 확인).
+- **보안**: 이 저장소는 공개라 방 키(`X-Room-Key`)·토큰·이메일·실명은 코드에 넣지 않았습니다. 키가 필요하면 화면 위 `🔑 방 키가 필요해요` 입력란에 한 번 넣고, 값은 그 브라우저의 `localStorage`(`portal.chat.key.v1`)에만 남습니다(키가 틀리면 401 → 입력란 다시 표시). 키 없이 보려면 상단 `↗ 새 창` 버튼으로 뮤즈방을 엽니다.
+- 390px 모바일에서 가로 스크롤 0, 탭 줄은 기존처럼 가로 스크롤입니다.
