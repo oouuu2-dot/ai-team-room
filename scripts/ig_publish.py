@@ -108,7 +108,7 @@ chosen_host = None
 account = None
 attempts = []
 for host in HOSTS:
-    status, payload = call(host, "GET", user_id, {"fields": "id,username,account_type,media_count"})
+    status, payload = call(host, "GET", user_id, {"fields": "id,username"})
     attempts.append({"host": host, "http_status": status, "response": payload})
     log(f"[token test] {host} -> HTTP {status}: {json.dumps(payload, ensure_ascii=False)}")
     if status == 200 and isinstance(payload, dict) and "error" not in payload:
@@ -121,8 +121,7 @@ if not chosen_host:
 
 emit_output("host", chosen_host)
 emit_output("username", account.get("username", ""))
-log(f"OK: using {chosen_host}, account @{account.get('username')} (id {account.get('id')}, type {account.get('account_type')}), "
-    f"media_count={account.get('media_count')}")
+log(f"OK: using {chosen_host}, account @{account.get('username')} (id {account.get('id')})")
 log(f"VIDEO_URL={video_url}")
 if video_url:
     try:
