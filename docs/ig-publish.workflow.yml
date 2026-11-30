@@ -1,100 +1,34 @@
-# Copy of .github/workflows/ig-publish.yml (kept here because the GitHub App
-# used by Pickle may not create files under .github/workflows/).
-# It works only at .github/workflows/ig-publish.yml.
+# 이 파일은 .github/workflows/ig-publish.yml 로 복사해서 쓰는 사본입니다.
+# (Pickle의 GitHub 앱은 .github/workflows 아래 파일을 직접 만들 수 없습니다.)
 name: IG Publish (Reels)
-
-# Reusable Instagram Reels upload through the Instagram Graph API.
-#   1) token/endpoint check -> check_only: true  (account info only, no publish)
-#   2) real publish         -> check_only: false
-#
-# Meta downloads the video itself, so video_url must be a public HTTPS URL
-# (a public GitHub Release asset of this repository works). The script first
-# probes graph.facebook.com, then graph.instagram.com, and uses whichever one
-# accepts the token.
-#
-# Tokens live in Actions secrets. Actions cannot read a secret by a dynamic
-# name, so each token is mapped statically in the env block below and
-# secret_name picks which one to use. To add an account, add its secret
-# there under the same name as in repository secrets.
-#
-# Run it:
-#   gh workflow run ig-publish.yml --ref main \
-#     -f video_url=https://... -f caption="..." -f first_comment="..."
-
 on:
   workflow_dispatch:
     inputs:
       ig_user_id:
-        description: 'Instagram Business/Creator account ID'
-        required: false
         default: '17841414671431516'
       video_url:
-        description: 'Public HTTPS URL of the mp4 (Meta downloads it)'
-        required: false
         default: ''
       caption:
-        description: 'Reel caption'
-        required: false
         default: ''
       first_comment:
-        description: 'First comment to post after publishing (optional)'
-        required: false
         default: ''
       secret_name:
-        description: 'Actions secret holding the access token'
-        required: false
         default: 'IG_TOKEN_SILRING_H'
       check_only:
-        description: 'true = only verify token and endpoint, do not publish'
-        required: false
         default: 'false'
-      skip_publish:
-        description: 'true = build the container and wait for FINISHED, but do not publish'
-        required: false
-        default: 'false'
-
-concurrency:
-  group: ig-publish-${{ inputs.ig_user_id }}
-  cancel-in-progress: false
-
-permissions:
-  contents: read
-
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SECRET_NAME: ${{ inputs.secret_name }}
-      IG_USER_ID: ${{ inputs.ig_user_id }}
-      VIDEO_URL: ${{ inputs.video_url }}
-      CAPTION: ${{ inputs.caption }}
-      FIRST_COMMENT: ${{ inputs.first_comment }}
-      CHECK_ONLY: ${{ inputs.check_only }}
-      SKIP_PUBLISH: ${{ inputs.skip_publish }}
-      IG_API_VERSION: v22.0
-      # static secret map: env var name == repository secret name
-      IG_TOKEN_SILRING_H: ${{ secrets.IG_TOKEN_SILRING_H }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Resolve token
-        shell: bash
-        run: |
-          set -euo pipefail
-          NAME=$(printf '%s' "${SECRET_NAME:-}" | tr '[:lower:]' '[:upper:]')
-          if [ -z "$NAME" ]; then
-            echo "::error::secret_name is empty"; exit 1
-          fi
-          TOKEN="${!NAME-}"
-          if [ -z "${TOKEN:-}" ]; then
-            echo "::error::secret '$NAME' is empty or not mapped in this workflow; mapped: $(env | grep -o '^IG_TOKEN_[A-Z0-9_]*' | tr '\n' ' ')"
-            exit 1
-          fi
-          echo "::add-mask::$TOKEN"
-          echo "Resolved secret '$NAME' (length ${#TOKEN}, prefix ${TOKEN:0:4}****)"
-          echo "IG_TOKEN=$TOKEN" >> "$GITHUB_ENV"
-
-      - name: Token / endpoint check and publish
-        shell: bash
-        run: python3 scripts/ig_publish.py
+      - run: python3 scripts/ig_publish.py
+        env:
+          IG_USER_ID: ${{ inputs.ig_user_id }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          CAPTION: ${{ inputs.caption }}
+          FIRST_COMMENT: ${{ inputs.first_comment }}
+          SECRET_NAME: ${{ inputs.secret_name }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+          IG_API_VERSION: v22.0
+          IG_TOKEN_SILRING_H: ${{ secrets.IG_TOKEN_SILRING_H }}

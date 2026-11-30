@@ -29,7 +29,17 @@ import urllib.request
 API_VERSION = os.environ.get("IG_API_VERSION", "v22.0")
 HOSTS = ["graph.facebook.com", "graph.instagram.com"]
 
+# The workflow passes only IG_TOKEN=<value> here; when IG_TOKEN is not set, the
+# token is looked up by SECRET_NAME (e.g. SECRET_NAME=IG_TOKEN_SILRING_H reads
+# the env var IG_TOKEN_SILRING_H that the workflow maps from repository secrets).
 token = os.environ.get("IG_TOKEN", "").strip()
+if not token:
+    _name = os.environ.get("SECRET_NAME", "").strip().upper()
+    if _name:
+        token = os.environ.get(_name, "").strip()
+        if token:
+            print(f"token resolved from env {_name} (length {len(token)})", flush=True)
+
 user_id = os.environ.get("IG_USER_ID", "").strip()
 video_url = os.environ.get("VIDEO_URL", "").strip()
 caption = os.environ.get("CAPTION", "")
