@@ -37,6 +37,10 @@
         content:'지난 기록 '+i+'번 자료 정리해서 보관했습니다.',
         created_at:new Date(n-(72*3600e3)+(i*600e3)).toISOString()});
     }
+    m.push({id:'a1', sender:'피클3', content:'첨부가 붙은 글', created_at:new Date(n-600e3).toISOString(),
+      attachment:{id:1, filename:'첨부-미리보기.png', mime_type:'image/png', size:48194, url:'https://oouuu2-dot.github.io/ai-team-room/work/portal_chat_tab.png'}});
+    m.push({id:'a2', sender:'피클3', content:'', created_at:new Date(n-300e3).toISOString(),
+      attachment:{id:2, filename:'릴스-대본-최종.docx', mime_type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', size:184320, url:'https://oouuu2-dot.github.io/ai-team-room/work/README.md'}});
     return Promise.resolve(new Response(JSON.stringify({ok:true, messages:m}), {status:200, headers:{'Content-Type':'application/json'}}));
   }
 
