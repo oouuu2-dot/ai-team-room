@@ -87,6 +87,9 @@ button{font-family:inherit}
 .todo .ti{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2);
   background:#FCFBF8;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .todo .ti em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:0 5px;line-height:1.5}
+.todo-why{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.todo-why div{font-size:11px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.todo-why b{color:var(--brand-d);font-weight:800}
 
 /* ── 배지 ── */
 .bdg{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap;letter-spacing:-.2px}
@@ -590,7 +593,7 @@ html.embed .wrap{padding-top:12px}
       </div>
     </div>
     <div class="top-right">
-      <span class="date-chip">11/29 · 실측 11/24까지</span>
+      <span class="date-chip">11/30 · 실측 11/24까지</span>
       <div class="avatar">두</div>
     </div>
   </header>
@@ -637,6 +640,11 @@ html.embed .wrap{padding-top:12px}
       <span class="ti"><em>1</em> 하하 4편 중 3편이 0:57~1:00</span>
       <span class="ti"><em>2</em> 하하 카드 하루 1장 이하</span>
       <span class="ti"><em>3</em> 올린 직후 스토리 한 번</span>
+    </div>
+    <div class="todo-why">
+      <div><b>1</b> 1분짜리는 사람들이 5~11초만 보고 나가요. 끝까지 보는 비율을 먼저 재보고 올려요.</div>
+      <div><b>2</b> 원래 하루 3장인데 1장 이하로만 올라가요. 보는 사람이 9~58명까지 줄었어요.</div>
+      <div><b>3</b> 올리고 바로 스토리에 공유하면 보는 사람이 늘어요. 잘 된 글은 스토리에서 20%가 들어왔어요.</div>
     </div>
 
     <div class="layout">
@@ -1763,7 +1771,7 @@ html.embed .wrap{padding-top:12px}
         memo:'두 채널 모두 12/08 19:20까지 예약 완료 · 12/09 08:20이 비어 있어요 (11/29 확인)' },
       { id:'r_unic', name:'유닉', handle:'@unic.130', kind:'릴스 · 캐러셀',
         last:'2026-11-27', count:'', next:'', state:'none', src:'live', edited:false,
-        memo:'11/27 예약 종료 · 11/28~12/04 릴스 7편 + 주제2 1편은 Drive 보관 대기에요 (예약은 안 걸려 있어요)' },
+        memo:'11/27 예약 종료. 보낼 5편(11/30·12/01~12/04)은 Drive에 있어요 (11/30 복원). 지난 날짜(11/26·11/28·11/29)는 휴지통에 있어요. 예약은 안 걸려 있어요 (직접 올리기)' },
       { id:'r_silring', name:'실링홈', handle:'@silring.h', kind:'—',
         last:'', count:'', next:'', state:'wait', src:'live', edited:false,
         memo:'한방배포 계정 연결 대기 · 인스타 로그인 확인 전' }
