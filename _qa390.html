@@ -24,6 +24,28 @@
     fr.width = 390; fr.height = 844; fr.style.cssText = 'position:static;visibility:visible;border:1px solid #ccc;display:block';
     fr.src = map[key] + '?v=shot' + Date.now();
     document.body.appendChild(fr);
+    fr.onload = function(){
+      if(key !== 'work') return;
+      try{
+        var d = fr.contentDocument;
+        var host = d.getElementById('cMsgs');
+        if(!host) return;
+        host.innerHTML = '';
+        var sample = [
+          {a:'🦄 피클2', t:'@똑똑이 님, 12/03 예약 교체 건 확인 부탁드려요. 소재는 자취·집밥으로 잡았습니다.', n:true, time:'10:12'},
+          {a:'🦉 피클1', t:'네 확인했습니다. 반영하고 회신드릴게요.', n:false, time:'10:15'}
+        ];
+        sample.forEach(function(m){
+          var el = d.createElement('div');
+          el.className = 'cm' + (m.n ? ' needs' : '');
+          el.innerHTML = '<div class="cav">' + m.a.split(' ')[1].charAt(0) + '</div><div class="cb">' +
+            '<div class="cmh"><b>' + m.a + '</b>' + (m.n ? '<span class="ckb">🔥 똑똑이 확인</span>' : '') +
+            '<time>' + m.time + '</time></div>' +
+            '<div class="ctx">' + m.t + '</div></div>';
+          host.appendChild(el);
+        });
+      }catch(e){}
+    };
     document.getElementById('out').textContent = 'shot: ' + key;
     return;
   }
