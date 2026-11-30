@@ -1,1 +1,32 @@
-
+name: IG Publish (Reels)
+on:
+  workflow_dispatch:
+    inputs:
+      ig_user_id:
+        default: '17841414671431516'
+      video_url:
+        default: ''
+      caption:
+        default: ''
+      first_comment:
+        default: ''
+      secret_name:
+        default: 'IG_TOKEN_SILRING_H'
+      check_only:
+        default: 'false'
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ig_publish.py
+        env:
+          IG_USER_ID: ${{ inputs.ig_user_id }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          CAPTION: ${{ inputs.caption }}
+          FIRST_COMMENT: ${{ inputs.first_comment }}
+          SECRET_NAME: ${{ inputs.secret_name }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+          IG_API_VERSION: v22.0
+          IG_TOKEN_SILRING_H: ${{ secrets.IG_TOKEN_SILRING_H }}
