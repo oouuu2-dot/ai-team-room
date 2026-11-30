@@ -47,7 +47,7 @@ b{color:#FFB49E}
     '  });',
     '  var ce = console.error;',
     '  console.error = function(){ try{ __QA.errs.push("console.error: " + Array.prototype.join.call(arguments, " ")); }catch(x){} ce.apply(console, arguments); };',
-    '  try{ localStorage.setItem("portal.chat.key.v1", "qa-mock-key"); }catch(e){}',
+    '  try{ localStorage.setItem("portal.chat.key.v1", JSON.stringify("qa-mock-key")); }catch(e){}',
     '  var MOCK = ' + JSON.stringify(MOCK) + ';',
     '  window.fetch = function(url, opts){',
     '    var u = String(url || ""), method = (opts && opts.method) || "GET";',
@@ -82,7 +82,7 @@ b{color:#FFB49E}
     .then(function(r){ return r.text(); })
     .then(function(html){
       var boot = '<script>' + BOOT + '<' + '/script>';
-      html = html.replace('<head>', '<head>\n' + boot);
+      html = html.replace('<head>', '<head>\n<base href="/ai-team-room/work/">\n' + boot);
       var d = fr.contentDocument;
       d.open(); d.write(html); d.close();
       var tries = 0;
