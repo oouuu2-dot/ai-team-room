@@ -109,7 +109,7 @@
   .mono{font:12.5px/1.5 var(--mono)}
 
   /* KPI */
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
   .kpi{padding:16px 18px;position:relative;overflow:hidden}
   .kpi .label{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
   .kpi .value{font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:6px 0 2px}
@@ -225,6 +225,7 @@
   .pros,.cons{font-size:12.8px;margin:0;padding-left:0;list-style:none}
   .pros li,.cons li{position:relative;padding-left:15px;margin-bottom:3px;color:var(--ink-2)}
   .pros li::before{content:"+";position:absolute;left:2px;color:var(--green);font-weight:800}
+  .plain li::before{content:"·";position:absolute;left:3px;color:var(--ink-3);font-weight:800}
   .cons li::before{content:"–";position:absolute;left:3px;color:var(--red);font-weight:800}
   .next{background:var(--bg-soft);border-radius:10px;padding:9px 11px;font-size:12.8px;color:var(--ink)}
   .next b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
@@ -889,7 +890,7 @@
     <div class="split" style="margin-top:14px">
       <div class="card pad">
         <div class="small muted" style="font-weight:700;margin-bottom:8px">구성 요약</div>
-        <ul class="pros" style="font-size:13.3px">
+        <ul class="pros plain" style="font-size:13.3px">
           <li>11/30~12/03 일반(정보형) 10건 — 7계정에 1~2건씩 고르게 배분</li>
           <li>@apple_2rang 반복 8건 — 코인 키링 4 · 립에센스 4 (147~159자)</li>
           <li>타래1 외부 링크 0건 · 타래2는 공정위 문구 + 단축링크 · 링크 미리보기 꺼짐(18/18)</li>
@@ -928,7 +929,7 @@
     <div class="split" style="margin-top:14px">
       <div class="card pad">
         <div class="small muted" style="font-weight:700;margin-bottom:8px">글쓰기 공통 규칙</div>
-        <ul class="pros" style="font-size:13.3px">
+        <ul class="pros plain" style="font-size:13.3px">
           <li>본문·타래 외부 링크 0건 (단축 URL·제휴 링크 포함)</li>
           <li>첫 줄 제품명·가격 금지 / 3~6줄 · 500자 이내</li>
           <li>계정 시그니처 1문장 고정 / 이모지 계정별 1개 이하</li>
@@ -938,7 +939,7 @@
       </div>
       <div class="card pad">
         <div class="small muted" style="font-weight:700;margin-bottom:8px">하루 루틴</div>
-        <ul class="pros" style="font-size:13.3px">
+        <ul class="pros plain" style="font-size:13.3px">
           <li>발행 후 1시간 내 내 글 댓글 전부 답글</li>
           <li>하루 5건 이상 같은 니치 계정에 답글</li>
           <li>예약 30분 전까지 타래·시각 수정 가능 → 임박 건은 미리 손댐</li>
@@ -954,7 +955,7 @@
     <div class="split">
       <div class="card pad">
         <div class="small muted" style="font-weight:700;margin-bottom:8px">수치 출처</div>
-        <ul class="pros" style="font-size:13.3px">
+        <ul class="pros plain" style="font-size:13.3px">
           <li>드레쓰 인사이트 · 보관함 · 게시글 관리 (7계정 연결, 읽기 전용 점검 2026-11-29 21:00)</li>
           <li>인사이트 기간 11/23~11/29, 마지막 수집 11/29 12:06 / 쿠팡 파트너스는 11/27 실적까지</li>
           <li>threads.com 비로그인 검색 실측 (육아템·살림템·핫딜·고양이 집사, 11/29 20:56~21:05)</li>
