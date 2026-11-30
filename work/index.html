@@ -379,7 +379,7 @@ button{font-family:inherit;color:inherit}
 
   <nav class="pnav" id="pnav" aria-label="작업방">
     <button type="button" data-room="deploy" class="on" aria-current="page">
-      <span class="ic emoji">🚀</span><span class="lb">한방배포</span><span class="nb">3</span>
+      <span class="ic emoji">🚀</span><span class="lb">한방배포</span><span class="nb" id="ovDepNav">—</span>
     </button>
     <button type="button" data-room="store">
       <span class="ic emoji">🛍️</span><span class="lb">스토어방</span><span class="nb">31위</span>
@@ -694,6 +694,8 @@ button{font-family:inherit;color:inherit}
       if(queue.length) parts.push('대기 ' + queue.length + '건');
       note.textContent = parts.join(' · ');
       if(card) card.setAttribute('title', note.textContent);
+      var navb = $('#ovDepNav');
+      if(navb) navb.textContent = String(todays.length ? posts : doneToday);
     }).catch(function(){});
   }
 
