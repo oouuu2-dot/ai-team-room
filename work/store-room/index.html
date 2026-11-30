@@ -466,6 +466,19 @@ html.embed .wrap{padding-top:12px}
 .fixedband .bdg{flex:0 0 auto}
 .st.mid{background:var(--priv-bg);color:#5F49B8}
 .way.dim{border-style:dashed;background:#FBFAF7;opacity:.78}
+
+/* ── 접기(읽기 쉽게 · 기본 닫힘) ── */
+details.fold{margin-top:9px}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:800;color:var(--ink2);font-size:11px;line-height:1.5;display:flex;align-items:flex-start;gap:5px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'▸';color:var(--brand-d);font-size:11px;line-height:1.5;flex:0 0 auto}
+details.fold[open]>summary::before{content:'▾'}
+details.fold .notes{margin-top:7px}
+
+details.why-d{margin-top:6px}
+details.why-d p{margin-top:5px}
+details.foot-d{margin-top:9px}
+details.foot-d .foot{margin-top:6px;border-top:0;padding-top:0}
 </style>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
 </head>
@@ -510,6 +523,25 @@ html.embed .wrap{padding-top:12px}
       <span class="fi">매출연계</span>
     </div>
 
+    <section class="stats">
+      <div class="stat live">
+        <span class="stat-label">간판 아기목도리 순위<em>11/28~29 실측</em></span>
+        <span class="stat-val"><b>31</b><span>위</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">간판 리뷰<em>상위 25곳 평균 830건</em></span>
+        <span class="stat-val"><b>1,710</b><span>건</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">상위 25곳 중 오늘출발<em>우리는 0곳</em></span>
+        <span class="stat-val"><b>15</b><span>/25</span></span>
+      </div>
+      <div class="stat live">
+        <span class="stat-label">목도리 오늘출발<em>10종 중</em></span>
+        <span class="stat-val"><b>0</b><span>/10</span></span>
+      </div>
+    </section>
+
     <div class="layout">
       <main>
 
@@ -542,10 +574,13 @@ html.embed .wrap{padding-top:12px}
               <div class="bchips" id="banChips"></div>
             </div>
 
-            <div class="notes">
+                        <details class="fold">
+              <summary>검색량은 왜 '미측정'인지</summary>
+<div class="notes">
               <b>검색량은 아직 ‘미측정’이에요.</b> 네이버 검색광고 열쇠(키)가 없어서 월간 검색량을 못 받아와요.
               대신 실제로 검색창에 잡히는 변형(네키·넥워머·머플러)을 먼저 뽑아 둡니다.
             </div>
+            </details>
           </div>
         </section>
 
@@ -684,42 +719,45 @@ html.embed .wrap{padding-top:12px}
         <span class="bdg live sm" style="margin-left:auto">● 실측</span>
       </div>
       <div id="prodList"></div>
-      <div class="notes" style="margin-top:7px">
+            <details class="fold">
+        <summary>순위가 31·37·55위로 다르게 나오는 이유</summary>
+<div class="notes" style="margin-top:7px">
         <b>순위는 재는 기준에 따라 달라요.</b> 광고를 넣고 재는지, PC인지 모바일인지에 따라 31·37·55위가 섞여 나왔어요.
         여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요.
       </div>
+      </details>
     </section>
 
     <h3 style="font-size:13px;font-weight:800;letter-spacing:-.3px;margin:14px 0 8px">왜 밀리는지 — 진단 6가지</h3>
     <div class="why-grid">
       <div class="why miss">
         <h3><span class="ic">1</span> 속성 칸이 비면 필터에서 사라져요</h3>
-        <p>신발 상품은 <b>성별·연령·대상연령 3칸</b>만 채워져 있어요. 손님이 ‘소재: 메시’나 ‘방식: 벨크로’를 켜면 우리 상품은 후보에 없어요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>신발 상품은 <b>성별·연령·대상연령 3칸</b>만 채워져 있어요. 손님이 ‘소재: 메시’나 ‘방식: 벨크로’를 켜면 우리 상품은 후보에 없어요.</p></details>
         <span class="fix"><b>고치기 —</b> 소재·방식·발목 높이·창(솔) 4칸을 채우면 그 필터 안에서 우리가 1등이에요.</span>
       </div>
       <div class="why miss">
         <h3><span class="ic">2</span> 오늘출발 표기가 없어요</h3>
-        <p>상위 25곳 중 <b>15곳</b>이 ‘오늘출발’을 달고 있어요. 우리 목도리는 전부 <b>배송비 3,000원에 오늘출발 없음</b>이에요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>상위 25곳 중 <b>15곳</b>이 ‘오늘출발’을 달고 있어요. 우리 목도리는 전부 <b>배송비 3,000원에 오늘출발 없음</b>이에요.</p></details>
         <span class="fix"><b>고치기 —</b> 간판 1개만이라도 오늘출발(당일 출고 마감)을 켜서 나란히 세워요. 배송비는 문제가 아니에요 — 상위 25곳 중 13곳도 3,000원을 받아요.</span>
       </div>
       <div class="why miss">
         <h3><span class="ic">3</span> 리뷰 격차 — 간판은 왔는데 신상품이 0건</h3>
-        <p>간판은 리뷰 <b>1,710건</b>인데도 31위예요. 신상품은 <b>0~6건</b>이라 같은 검색어에서 비교 대상조차 안 돼요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>간판은 리뷰 <b>1,710건</b>인데도 31위예요. 신상품은 <b>0~6건</b>이라 같은 검색어에서 비교 대상조차 안 돼요.</p></details>
         <span class="fix"><b>고치기 —</b> 신상품은 순위를 기대하지 말고 <b>첫 20건</b>부터 만들어요. 리뷰가 없으면 어떤 이름을 붙여도 순위가 안 올라요.</span>
       </div>
       <div class="why miss">
         <h3><span class="ic">4</span> 같은 검색어를 우리끼리 나눠 써요</h3>
-        <p>목도리 <b>15~20개</b>가 ‘아기목도리·유아목도리’를 같이 쓰고, 브랜드 ‘미소’ 안에서도 <b>6~7개</b>가 서로 경쟁해요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>목도리 <b>15~20개</b>가 ‘아기목도리·유아목도리’를 같이 쓰고, 브랜드 ‘미소’ 안에서도 <b>6~7개</b>가 서로 경쟁해요.</p></details>
         <span class="fix"><b>고치기 —</b> 상품마다 롱테일을 하나씩 맡겨요. 루돌프·폼폼·곰돌이 세트는 각자 다른 검색어를 갖게요.</span>
       </div>
       <div class="why miss">
         <h3><span class="ic">5</span> 여러 판매처 묶음에서 우리가 최저가가 아니에요</h3>
-        <p>‘미소 후드단가라목도리’는 <b>최저 8,000원</b>인데 우리는 8,000~9,600원, ‘양면후드목도리’는 <b>10,000원</b>인데 우리는 11,200원이에요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>‘미소 후드단가라목도리’는 <b>최저 8,000원</b>인데 우리는 8,000~9,600원, ‘양면후드목도리’는 <b>10,000원</b>인데 우리는 11,200원이에요.</p></details>
         <span class="fix"><b>고치기 —</b> 묶음 화면에서는 싼 쪽이 클릭을 가져가요. 가격이나 구성을 맞춰 최저가 자리를 되찾거나, 묶음에서 빼고 우리 이름으로만 팔아요.</span>
       </div>
       <div class="why hit">
         <h3><span class="ic">6</span> 브랜드 ‘미소’가 자리를 낭비해요</h3>
-        <p>‘미소·MISO’는 <b>10곳 넘는 판매자</b>가 같이 쓰는 이름이에요. 같은 상품을 우리보다 <b>1,000~3,200원 싸게</b> 올린 곳도 있어요.</p>
+        <details class="fold why-d"><summary>왜 그런지 보기</summary><p>‘미소·MISO’는 <b>10곳 넘는 판매자</b>가 같이 쓰는 이름이에요. 같은 상품을 우리보다 <b>1,000~3,200원 싸게</b> 올린 곳도 있어요.</p></details>
         <span class="fix"><b>고치기 —</b> 이름 맨 앞에 ‘미소’를 두면 그 브랜드 안 경쟁자에게 클릭을 넘겨요. 빼고 검색어 자리로 바꿔요.</span>
       </div>
     </div>
@@ -732,13 +770,15 @@ html.embed .wrap{padding-top:12px}
         <button class="ghost" id="t25Btn" type="button">전체 보기</button>
       </div>
       <div class="t25" id="t25"></div>
-      <div class="foot" style="margin-top:9px">
-        <b>숫자 출처와 한계</b>
+            <details class="fold foot-d">
+        <summary>숫자 출처와 한계</summary>
+<div class="foot" style="margin-top:9px">
         <p>실측: 네이버 쇼핑 PC·비로그인·‘네이버 랭킹순’·‘전체’, 2026-11-29 00:00 조회. 리뷰·구매는 그 시점 값이에요.</p>
         <p>41위 아래는 네이버가 접속을 잠시 막아 1페이지만 확인했어요. 그래서 ‘80위 밖’은 직접 세어 본 값이 아니라 판매자센터 기준이에요.</p>
         <p>시안 예시: 광고 예상치는 화면을 보여주려고 만든 가정값이에요(클릭 한 번 250~400원, 구매 전환 3~5%). 실제 성과와 달라요.</p>
         <p>상위 25곳 중 카탈로그(여러 판매처 묶음) 상품이 4곳 — 리뷰 22~408건인데도 15~18위예요. 묶인 판매처가 많은 쪽이 개별 리뷰를 이기는 구간이 있어요.</p>
       </div>
+      </details>
     </section>
   </div>
 
@@ -854,9 +894,12 @@ html.embed .wrap{padding-top:12px}
             <div class="secsub">
               <div class="prog"><span>상세페이지 앞 3장</span><b id="dpNum">0 / 4</b><span class="bb"><i id="dpBar" style="width:0%"></i></span></div>
               <div class="chkgrid" id="dpList"></div>
-              <div class="notes">
+                            <details class="fold">
+                <summary>상세 앞 3장이 중요한 이유</summary>
+<div class="notes">
                 <b>모바일 첫 화면 기준이에요.</b> 손님은 스크롤을 두세 번 넘기면 나가요. 가격·사이즈표·착용컷이 앞 3장 안에 있어야 사요.
               </div>
+              </details>
             </div>
 
           </div>
@@ -877,18 +920,23 @@ html.embed .wrap{padding-top:12px}
           </div>
           <div class="mcount" id="mCount"></div>
           <div id="itemList"></div>
-          <div class="notes" style="margin-top:8px">
+                    <details class="fold">
+            <summary>가격 기준 — 즉시할인 뺀 값</summary>
+<div class="notes" style="margin-top:8px">
             <b>가격은 손님이 보는 값으로 적었어요.</b> 판매가에서 즉시할인 3,000원을 뺀 값이고, 비교 기준은 <b>상위 25곳 가격 중앙값 7,900원</b>이에요.
           </div>
+          </details>
         </section>
 
-        <div class="foot" style="margin-top:11px">
-          <b>숫자 출처와 한계</b>
-          <p>실측: 2026-11-28~29 네이버 쇼핑 PC·비로그인·네이버 랭킹순, 애플 파이 스토어 공개 페이지, 일괄등록 양식(`스마트스토어_완성본_SEO.xlsx`)의 판매가·즉시할인·배송비·옵션·상세 이미지.</p>
+                <details class="fold foot-d">
+          <summary>숫자 출처와 한계</summary>
+<div class="foot" style="margin-top:11px">
+            <p>실측: 2026-11-28~29 네이버 쇼핑 PC·비로그인·네이버 랭킹순, 애플 파이 스토어 공개 페이지, 일괄등록 양식(`스마트스토어_완성본_SEO.xlsx`)의 판매가·즉시할인·배송비·옵션·상세 이미지.</p>
           <p>첫 사진: 스토어 상품 사진 6종(스위트·솜솜·라레·디씨믹스·도우·오잉곰)을 직접 열어 확인했어요. 스위트 상세 이미지 1~3장도 직접 열었어요.</p>
           <p>시안 예시: ‘고칠 한 가지’와 실행 순서는 제안이에요. 실제 반영은 판매자센터에서 해야 해요.</p>
           <p>확인 필요: 4종(폼폼·크리스마스퍼·루돌프·루돌프세트)과 간판의 첫 사진은 아직 안 봤어요. 쿠폰·적립금·오늘출발의 실제 설정값은 판매자센터에서만 보여요.</p>
         </div>
+        </details>
 
       </main>
 
@@ -924,11 +972,14 @@ html.embed .wrap{padding-top:12px}
 
         <section class="card sidecard">
           <h3>이 탭에서 뺀 것</h3>
-          <div class="slist">
+                    <details class="fold">
+            <summary>뭘 뺐는지 보기</summary>
+<div class="slist">
             <div>블로그·클립·스레드 자리 → <b>뺐어요.</b> 이번 목표가 ‘검색에서 눌러 사게’라서요.</div>
             <div>소액 광고 계산기 → <b>뺐어요.</b> 광고는 리뷰가 붙은 뒤에 붙여요.</div>
             <div>목도리 10종과 간판만 <b>한 줄로</b> 놓고 봐요.</div>
           </div>
+          </details>
           <div class="sfoot">목도리 말고 다른 상품으로 넓히는 건 목도리가 10건 팔린 뒤에.</div>
         </section>
       </aside>
