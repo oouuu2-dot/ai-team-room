@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 390 · 소통방 답글</title>
+<style>
+body{margin:0;background:#22262C;color:#F5F3EE;font:12px/1.5 system-ui,sans-serif;display:flex;gap:14px;padding:10px}
+#stage{flex:0 0 auto;width:390px;height:820px;background:#fff;box-shadow:0 0 0 2px #FF5A36}
+#fr{width:390px;height:820px;border:0;display:block}
+#out{flex:1 1 auto;white-space:pre-wrap;font:11px/1.45 ui-monospace,monospace;color:#D7F3E6;overflow:auto;max-height:820px}
+b{color:#FFB49E}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="fr" title="390px 검증"></iframe></div>
+<pre id="out">준비 중…</pre>
+<script>
+(function(){
+  var MOCK = { ok:true, messages:[
+    { id:9001, room:'to-me', sender:'똑똑이', role:'대표', color:'#E8471F', emoji:'👑',
+      content:'오늘 숏츠 대본 확인 부탁해요. 특히 첫 3초 훅이랑 자막 크기 봐주세요.', reply_to_id:null, reply_to:null,
+      created_at:'2026-11-30T08:00:00.000Z' },
+    { id:9002, room:'to-me', sender:'피클3', role:'', color:'', emoji:'🐥',
+      content:'네 확인했습니다. 0.8초 안에 훅 들어가게 다시 잡았어요.', reply_to_id:9001,
+      reply_to:{ id:9001, sender:'똑똑이', content:'오늘 숏츠 대본 확인 부탁해요. 특히 첫 3초 훅이랑 자막 크기 봐주세요.' },
+      created_at:'2026-11-30T08:05:00.000Z' },
+    { id:9003, room:'to-me', sender:'피클1', role:'', color:'', emoji:'🦉',
+      content:'릴스 3편 검수 결과 공유합니다. 1편은 자막 위치가 안전영역을 넘어서 아래로 12px 내렸고, 2편은 오디오 레벨이 -3dB 정도 낮아서 다시 뽑았습니다. 3편은 훅이 0.9초라 조금 느린 편이라 앞 0.3초를 잘라 붙였어요. 납품은 오늘 18시 전에 드라이브에 올립니다.', reply_to_id:null, reply_to:null,
+      created_at:'2026-11-30T08:10:00.000Z' },
+    { id:9004, room:'to-me', sender:'피클2', role:'', color:'', emoji:'🦄',
+      content:'', reply_to_id:9003,
+      reply_to:{ id:9003, sender:'피클1', content:'릴스 3편 검수 결과 공유합니다. 1편은 자막 위치가 안전영역을 넘어서 아래로 12px 내렸고, 2편은 오디오 레벨이 -3dB 정도 낮아서 다시 뽑았습니다.' },
+      attachment:{ id:7, filename:'reels_check_1130.png', mime_type:'image/png', size:204800, url:'/api/attachments/7' },
+      created_at:'2026-11-30T08:20:00.000Z' }
+  ]};
+
+  var BOOT = [
+    '(function(){',
+    '  window.__QA = { errs:[], reqs:[], loaded:false };',
+    '  window.addEventListener("error", function(e){',
+    '    __QA.errs.push("error: " + (e.message || "") + " @" + String(e.filename || "").split("/").pop() + ":" + (e.lineno || 0));',
+    '  });',
+    '  window.addEventListener("unhandledrejection", function(e){',
+    '    var r = e.reason ? (e.reason.message || String(e.reason)) : "";',
+    '    __QA.errs.push("rejection: " + r);',
+    '  });',
+    '  var ce = console.error;',
+    '  console.error = function(){ try{ __QA.errs.push("console.error: " + Array.prototype.join.call(arguments, " ")); }catch(x){} ce.apply(console, arguments); };',
+    '  try{ localStorage.setItem("portal.chat.key.v1", "qa-mock-key"); }catch(e){}',
+    '  var MOCK = ' + JSON.stringify(MOCK) + ';',
+    '  window.fetch = function(url, opts){',
+    '    var u = String(url || ""), method = (opts && opts.method) || "GET";',
+    '    var body = opts && opts.body ? String(opts.body) : "";',
+    '    __QA.reqs.push({ url:u, method:method, body:body });',
+    '    var payload;',
+    '    if(method === "POST"){',
+    '      var b = {}; try{ b = JSON.parse(body); }catch(e){}',
+    '      var parent = null;',
+    '      if(b.reply_to_id){ for(var i=0;i<MOCK.messages.length;i++){ if(MOCK.messages[i].id === b.reply_to_id){ var p = MOCK.messages[i]; parent = { id:p.id, sender:p.sender, content:String(p.content || "").slice(0,300) }; } } }',
+    '      var m = { id:9100 + __QA.reqs.length, room:"to-me", sender:b.sender || "", role:"", color:"", emoji:"", content:b.content || "", reply_to_id:b.reply_to_id || null, reply_to:parent, created_at:new Date().toISOString() };',
+    '      if(b.attachment){ m.attachment = { id:1, filename:b.attachment.filename, mime_type:b.attachment.mime_type, size:1234, url:"/api/attachments/1" }; }',
+    '      MOCK.messages.push(m);',
+    '      payload = { ok:true, message:m };',
+    '    } else if(u.indexOf("/api/rooms/") === 0 && u.indexOf("/messages") > -1){',
+    '      payload = MOCK;',
+    '    } else {',
+    '      payload = { ok:true, rooms:[] };',
+    '    }',
+    '    return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve(payload); } });',
+    '  };',
+    '  window.addEventListener("load", function(){ __QA.loaded = true; });',
+    '})();'
+  ].join('\n');
+
+  var out = document.getElementById('out');
+  var fr = document.getElementById('fr');
+
+  function say(lines){ out.textContent = lines.join('\n'); }
+
+  fetch('/ai-team-room/work/index.html?qa=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.text(); })
+    .then(function(html){
+      var boot = '<script>' + BOOT + '<' + '/script>';
+      html = html.replace('<head>', '<head>\n' + boot);
+      var d = fr.contentDocument;
+      d.open(); d.write(html); d.close();
+      var tries = 0;
+      var t = setInterval(function(){
+        tries++;
+        var idoc = fr.contentDocument;
+        var n = idoc ? idoc.querySelectorAll('.cm').length : 0;
+        var qa = fr.contentWindow.__QA || {};
+        if(n > 0 || tries > 60){
+          clearInterval(t);
+          say(['mock 준비 완료 · 메시지 ' + n + '개 · errs ' + ((qa.errs || []).length)]);
+        }
+      }, 200);
+    })
+    .catch(function(e){ say(['불러오기 실패: ' + e.message]); });
+
+  /* 390px 가로 넘침 · 오류 · 답글 상태 계측 (부모에서 읽기) */
+  window.qaMetrics = function(){
+    var w = fr.contentWindow, d = fr.contentDocument;
+    if(!d) return { error:'no iframe doc' };
+    var W = fr.getBoundingClientRect().width;
+    var qa = w.__QA || { errs:[], reqs:[] };
+    var check = '.cm, .cb, .creply, .cacts, .ctx, .cform, #cMsgs, .crepbar, .crow, .cform textarea';
+    var els = d.querySelectorAll(check);
+    var over = [];
+    for(var i=0;i<els.length;i++){
+      var el = els[i], r = el.getBoundingClientRect();
+      if(!r.width && !r.height) continue;
+      if(r.right > W + 0.6 || r.left < -0.6 || el.scrollWidth > el.clientWidth + 1){
+        over.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + String(el.className || '').split(' ').join('.')) +
+          ' [r=' + r.right.toFixed(1) + ' sw=' + el.scrollWidth + '/' + el.clientWidth + ']');
+      }
+    }
+    var banner = d.getElementById('cReply');
+    var posts = (qa.reqs || []).filter(function(r){ return r.method === 'POST'; });
+    return {
+      width: W,
+      docScrollWidth: d.documentElement.scrollWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      offenders: over,
+      offenderCount: over.length,
+      errors: qa.errs || [],
+      replyButtons: d.querySelectorAll('.cacts button[data-act="reply"]').length,
+      messages: d.querySelectorAll('.cm').length,
+      quoteBoxes: d.querySelectorAll('.creply').length,
+      quotes: Array.prototype.map.call(d.querySelectorAll('.creply'), function(e){ return e.textContent.trim().slice(0,60); }),
+      bannerHidden: banner ? banner.hasAttribute('hidden') : null,
+      bannerText: banner ? banner.textContent.replace(/\s+/g,' ').trim() : '',
+      inputFocused: d.activeElement ? (d.activeElement.id || d.activeElement.tagName) : '',
+      drafts: d.getElementById('cInput') ? d.getElementById('cInput').value : '',
+      postCount: posts.length,
+      lastPost: posts.length ? posts[posts.length-1].body : ''
+    };
+  };
+
+  window.qaClearDraft = function(){ var d = fr.contentDocument; if(d && d.getElementById('cInput')) d.getElementById('cInput').value = ''; };
+})();
+</script>
+</body>
+</html>
