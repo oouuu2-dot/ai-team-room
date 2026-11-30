@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>390 QA</title>
+<style>body{font:12px/1.5 monospace;margin:0}iframe{border:0;position:fixed;left:-4000px;top:0;visibility:hidden}pre{white-space:pre-wrap}</style>
+</head><body>
+<pre id="out">running…</pre>
+<script>
+(async function(){
+  var base = 'https://oouuu2-dot.github.io/ai-team-room/';
+  var v = '?v=qa' + Date.now();
+  var pages = {
+    dreaths: base + v,
+    work: base + 'work/' + v,
+    store: base + 'work/store-room/' + v,
+    reels: base + 'work/reels-cardnews-room/' + v,
+    deploy: base + 'work/sns-deployer/' + v
+  };
+  var out = {}, errors = [];
+  window.addEventListener('error', function(e){ errors.push(String(e.message)); });
+
+  function load(url, w){
+    return new Promise(function(res){
+      var f = document.createElement('iframe');
+      f.width = w; f.height = 844;
+      f.src = url;
+      var done = false;
+      f.onload = function(){ if(!done){ done = true; setTimeout(function(){ res(f); }, 500); } };
+      document.body.appendChild(f);
+      setTimeout(function(){ if(!done){ done = true; res(f); } }, 15000);
+    });
+  }
+  function wide(d){
+    var lim = d.documentElement.clientWidth, bad = [];
+    d.querySelectorAll('body *').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.width > 0 && (r.right > lim + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed'){
+        bad.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0] + ' r=' + Math.round(r.right));
+      }
+    });
+    return bad.slice(0, 6);
+  }
+
+  for (var k in pages){
+    var f, r = {};
+    try{
+      f = await load(pages[k], 390);
+      var d = f.contentDocument, w = f.contentWindow;
+      r.url = pages[k].split('?')[0].replace(base, '/');
+      r.sw = d.documentElement.scrollWidth;
+      r.cw = d.documentElement.clientWidth;
+      r.overflow = Math.max(0, d.documentElement.scrollWidth - d.documentElement.clientWidth);
+      r.wide = wide(d);
+      r.title = d.title;
+      if(k === 'dreaths'){
+        r.calCells = d.querySelectorAll('.cd[data-date]').length;
+        r.acctRows = d.querySelectorAll('#p-calendar .prow[data-acct]').length;
+        r.items = w.RESV_ITEMS ? w.RESV_ITEMS.length : -1;
+        var cell = d.querySelector('.cd[data-date="2026-12-04"]');
+        if(cell){ cell.click(); await new Promise(function(x){ setTimeout(x, 250); }); }
+        r.drawerOpen = !d.getElementById('rdBg').hidden;
+        r.drawerTitle = d.getElementById('rdTitle').textContent;
+        r.drawerItems = d.querySelectorAll('#rdBody .rd-item').length;
+        r.drawerFoot = d.getElementById('rdFoot').textContent.slice(0, 90);
+        r.drawerOverflow = Math.max(0, d.getElementById('rdBg').scrollWidth - d.documentElement.clientWidth);
+        d.getElementById('rdClose').click();
+        var prow = d.querySelector('#p-calendar .prow[data-acct="@silring.h"]');
+        if(prow){ prow.click(); await new Promise(function(x){ setTimeout(x, 200); }); }
+        r.acctDrawer = d.getElementById('rdTitle').textContent;
+        r.acctRowsShown = d.querySelectorAll('#rdBody .rd-item').length;
+        r.dupAcctmin = !!d.querySelector('.acctmin');
+        r.dupCalStrip = d.querySelectorAll('#p-calendar .strip').length;
+        r.dupCalKpi = d.querySelectorAll('#p-calendar .kpis').length;
+        r.homeSecs = Array.prototype.map.call(d.querySelectorAll('main > .sec h2'), function(h){ return h.textContent; });
+      }
+      if(k === 'work'){
+        r.chatFilter = !!d.getElementById('cFCheck');
+        var host = d.createElement('div');
+        host.className = 'cm needs';
+        host.innerHTML = '<div class="cav">x</div><div class="cb"><div class="cmh"><b>x</b><span class="ckb">🔥 똑똑이 확인</span></div><div class="ctx">t</div></div>';
+        d.body.appendChild(host);
+        var cb = w.getComputedStyle(host.querySelector('.ckb'));
+        var cc = w.getComputedStyle(host.querySelector('.ctx'));
+        r.badge = {bg:cb.backgroundColor, color:cb.color, size:cb.fontSize, weight:cb.fontWeight,
+                   borderLeft:cc.borderLeftWidth + ' ' + cc.borderLeftColor, ctxBg:cc.backgroundColor};
+        host.remove();
+      }
+      if(k === 'store'){
+        r.tgtRows = d.querySelectorAll('#tgt10Body tr').length;
+        r.prodLinks = d.querySelectorAll('#tgt10Body a[href*="/apie/products/"]').length;
+        r.pageChips = Array.prototype.map.call(d.querySelectorAll('#tgt10Body .c-page .rk'), function(e){ return e.textContent; });
+        r.nos = Array.prototype.map.call(d.querySelectorAll('#tgt10Body .pno b'), function(e){ return e.textContent; });
+        d.querySelectorAll('.nav button')[2].click();
+        await new Promise(function(x){ setTimeout(x, 300); });
+        r.kw17 = d.querySelectorAll('#kw17Body tr').length;
+        r.prodList = d.querySelectorAll('#prodList .pr2').length;
+        r.prodLinks2 = d.querySelectorAll('#prodList a[href*="/apie/products/"]').length;
+        r.rankOverflow = Math.max(0, d.documentElement.scrollWidth - d.documentElement.clientWidth);
+        r.wide2 = wide(d);
+      }
+      if(k === 'reels'){
+        r.rvRows = d.querySelectorAll('#rvTable .rvrow').length;
+        r.drvRows = d.querySelectorAll('.drvrow').length;
+        r.pats = d.querySelectorAll('#patGrid .pat').length;
+        var txt = d.body.innerText;
+        r.hasSilring = /실링홈/.test(txt);
+        r.hasFridge = /냉장고/.test(txt);
+        d.querySelectorAll('.nav button')[2].click();
+        await new Promise(function(x){ setTimeout(x, 300); });
+        r.boardOn = !!d.querySelector('#viewBoard.on');
+        r.boardH2 = Array.prototype.map.call(d.querySelectorAll('#viewBoard h2'), function(e){ return e.textContent; });
+        r.rvRows2 = d.querySelectorAll('#rvTable .rvrow').length;
+        r.boardOverflow = Math.max(0, d.documentElement.scrollWidth - d.documentElement.clientWidth);
+        r.wide2 = wide(d);
+      }
+    }catch(e){ r.err = String(e).slice(0, 160); }
+    out[k] = r;
+    if(f) f.remove();
+  }
+  out._errors = errors;
+  document.getElementById('out').textContent = JSON.stringify(out, null, 1);
+})();
+</script>
+</body></html>
