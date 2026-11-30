@@ -193,6 +193,7 @@ button{font-family:inherit;color:inherit}
   100%{background:#fff;border-color:var(--line);box-shadow:none}
 }
 .creadbar{flex:0 0 auto;padding:6px 10px 0;background:#fff}
+@media(min-width:860px){.creadbar{padding:8px max(16px,calc((100% - 860px)/2)) 0}}
 .creadbar[hidden]{display:none}
 .creadbar button{width:100%;min-height:32px;padding:5px 12px;border:1px solid #FFB59E;border-radius:999px;
   background:linear-gradient(135deg,#FFF4EF,#FFE9E2);color:#B42318;font-size:12px;font-weight:900;
@@ -1228,20 +1229,23 @@ button{font-family:inherit;color:inherit}
   function chGoUnread(){
     var u = chUnread();
     if(!u.n || u.first == null){ chReadBarUpdate(); return; }
-    var all = chFiltered(), target = String(u.first), idx = -1, i;
-    for(i = 0; i < all.length; i++){ if(String(all[i].id) === target){ idx = i; break; } }
+    var all = chFiltered(), target = String(u.first), idx = -1, baseIdx = -1, i;
+    for(i = 0; i < all.length; i++){
+      var mid = String(all[i].id);
+      if(mid === target && idx < 0) idx = i;
+      if(chReadTo && mid === String(chReadTo)) baseIdx = i;
+    }
     chReadMute = chList.length ? String(chList[chList.length - 1].id) : '';
-    if(idx > -1){
-      var need = all.length - idx;
-      if(need > Math.min(Math.max(chShown, CH_PAGE_FIRST), all.length)){
-        chShown = Math.min(all.length, need + 2);
-        chRender(false);
-      }
-      var node = chMsgNode(target);
-      chReadBarUpdate();
-      if(node){ chScrollHl(node); return; }
+    var need = idx > -1 ? all.length - idx : 0;
+    /* 기준선도 함께 보이게 펼쳐서 구분선 바로 아래부터 이어 읽게 한다 */
+    if(baseIdx > -1 && (all.length - baseIdx + 1) > need) need = all.length - baseIdx + 1;
+    if(need > Math.min(Math.max(chShown, CH_PAGE_FIRST), all.length)){
+      chShown = Math.min(all.length, need + 2);
+      chRender(false);
     }
     chReadBarUpdate();
+    var node = idx > -1 ? chMsgNode(target) : null;
+    if(node){ chScrollHl(node); return; }
     toast('안 읽은 글까지 펼쳤어요');
   }
   /* 답글 원본 인용 박스: reply_to.sender + 요약 1줄 → 클릭하면 원본 글로 이동/팝업 */
