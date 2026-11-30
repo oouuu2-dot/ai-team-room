@@ -183,6 +183,30 @@ button{font-family:inherit;color:inherit}
   cursor:pointer;white-space:nowrap;
 }
 .ctop .btns button:hover,.ctop .btns a:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.cfilter{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:5px 8px;
+  background:#fff;border-bottom:1px solid var(--line)}
+.cfilter .fb{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cfilter .fb:hover{border-color:#FFC9BB}
+.cfilter .fb.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-d)}
+.cfilter .cnum{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmorebar{flex:0 0 auto;display:flex;justify-content:center;padding:0 0 2px}
+.cmorebar button{height:26px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:10.5px;font-weight:800;color:var(--brand-d);cursor:pointer;white-space:nowrap}
+.cmorebar button:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.cm .ctx.fold{max-height:calc(1.55em * 4 + 16px);overflow:hidden;position:relative}
+.cm .ctx.fold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;
+  background:linear-gradient(rgba(255,255,255,0),#fff)}
+.cfold{align-self:flex-start;height:22px;padding:0 9px;margin-top:1px;border:1px solid var(--line);
+  border-radius:999px;background:#fff;font-size:10px;font-weight:800;color:var(--brand-d);cursor:pointer}
+.cfold:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.cguide{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  text-align:center;color:var(--ink3);font-size:11.5px;font-weight:700;line-height:1.75;padding:22px 12px}
+.cguide b{color:var(--ink2)}
+.cguide button{height:30px;padding:0 14px;border:1px solid var(--brand);background:var(--brand);color:#fff;
+  border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer}
 
 .cmsgs{
   flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
@@ -457,6 +481,11 @@ button{font-family:inherit;color:inherit}
         <button type="button" id="cReload" title="새로고침">↻</button>
         <a href="https://ai-team-room.oouuu2.workers.dev/" target="_blank" rel="noopener">↗ 새 창</a>
       </span>
+    </div>
+    <div class="cfilter" id="cFilter" role="group" aria-label="소통방 필터">
+      <button type="button" class="fb" id="cFAll">전체</button>
+      <button type="button" class="fb on" id="cFCore">오늘·핵심만</button>
+      <span class="cnum" id="cFNum"></span>
     </div>
     <div class="cmsgs" id="cMsgs" aria-live="polite">
       <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
@@ -763,7 +792,17 @@ button{font-family:inherit;color:inherit}
 
   var elCMsgs = $('#cMsgs'), elCGate = $('#cGate'), elCKey = $('#cKey'), elCKeyErr = $('#cKeyErr'),
       elCStat = $('#cStat'), elCDot = $('#cDot'), elCSender = $('#cSender'),
-      elCInput = $('#cInput'), elCSend = $('#cSend');
+      elCInput = $('#cInput'), elCSend = $('#cSend'),
+      elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFNum = $('#cFNum');
+
+  /* 15개씩 끊어 보기 · '오늘·핵심만' 필터 · 4줄 넘으면 접기 */
+  var CH_LOAD_LIMIT = 200;    // 한 번에 받아 두는 메시지 수
+  var CH_PAGE_FIRST = 15;     // 처음에 보여줄 개수
+  var CH_PAGE_MORE = 20;      // '이전 글 더 보기' 한 번에 더 볼 개수
+  var CH_FOLD_CHARS = 200;    // 이 글자 수를 넘으면 접기
+  var CH_FOLD_LINES = 4;      // 이 줄 수를 넘으면 접기
+  var CH_CORE_WORDS = ['@똑똑이', '대표님', '결정', '승인', '완료'];
+  var chFilter = 'core', chShown = CH_PAGE_FIRST, chExpanded = {};
 
   var chKey = read(CK.key, '');
   if(typeof chKey !== 'string') chKey = '';
@@ -833,14 +872,83 @@ button{font-family:inherit;color:inherit}
   function chNearBottom(){
     return elCMsgs.scrollHeight - elCMsgs.scrollTop - elCMsgs.clientHeight < 90;
   }
-  function chRender(){
-    var stick = chNearBottom();
+  /* ── 오늘·핵심 필터 ── */
+  function chYMD(iso){
+    var d = iso ? new Date(iso) : new Date();
+    if(isNaN(d.getTime())) return '';
+    try{
+      var p = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(d);
+      var o = {};
+      for(var i=0;i<p.length;i++){ o[p[i].type] = p[i].value; }
+      if(o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    }catch(e){}
+    try{ return d.toISOString().slice(0,10); }catch(e){ return ''; }
+  }
+  function chIsCore(m){
+    if(!m) return false;
+    if(m.sender === '똑똑이') return true;
+    if(chYMD(m.created_at) === chYMD()) return true;
+    var c = String(m.content || '');
+    for(var i=0;i<CH_CORE_WORDS.length;i++){
+      if(c.indexOf(CH_CORE_WORDS[i]) > -1) return true;
+    }
+    if(m.reply_to && String(m.reply_to.content || '').indexOf('@똑똑이') > -1) return true;
+    return false;
+  }
+  function chFiltered(){
+    if(chFilter === 'all') return chList;
+    return chList.filter(chIsCore);
+  }
+  function chNeedFold(text){
+    var t = String(text == null ? '' : text);
+    if(t.length > CH_FOLD_CHARS) return true;
+    return t.split('\n').length > CH_FOLD_LINES;
+  }
+  function chFilterBar(){
+    if(!elFCore || !elFAll) return;
+    elFCore.classList.toggle('on', chFilter === 'core');
+    elFAll.classList.toggle('on', chFilter === 'all');
+    if(!chList.length){ elFNum.textContent = ''; return; }
+    elFNum.textContent = chFilter === 'core'
+      ? '핵심 ' + chFiltered().length + ' · 전체 ' + chList.length
+      : '전체 ' + chList.length;
+  }
+  function chSetFilter(f){
+    if(f !== 'core' && f !== 'all') return;
+    chFilter = f;
+    chShown = CH_PAGE_FIRST;
+    chExpanded = {};
+    chRender(true);
+  }
+  function chMore(){
+    var before = elCMsgs.scrollHeight, top = elCMsgs.scrollTop;
+    chShown += CH_PAGE_MORE;
+    chRender(false);
+    elCMsgs.scrollTop = top + (elCMsgs.scrollHeight - before);
+  }
+  function chRender(stick){
+    if(typeof stick !== 'boolean') stick = chNearBottom();
+    chFilterBar();
     if(!chList.length){
       elCMsgs.innerHTML = '<div class="cempty"><div>💬<br>아직 메시지가 없어요.<br>완료 보고나 OK 확인을 남겨 보세요.</div></div>';
       return;
     }
-    var html = '', prevDay = '', prev = null;
-    chList.forEach(function(m){
+    var all = chFiltered();
+    if(!all.length){
+      elCMsgs.innerHTML = '<div class="cguide"><div>🕊️ <b>오늘·핵심 글이 아직 없어요.</b><br>' +
+        '오늘 올라온 글이나 <b>@똑똑이·대표님·결정·승인·완료</b>가 들어간 글,<br>똑똑이 님이 쓴 글만 골라 보는 중이에요.</div>' +
+        '<button type="button" data-act="all">전체 보기 (' + chList.length + '개)</button></div>';
+      return;
+    }
+    var shown = Math.min(Math.max(chShown, CH_PAGE_FIRST), all.length);
+    var rows = all.slice(all.length - shown);
+    var hidden = all.length - rows.length;
+    var html = '';
+    if(hidden > 0){
+      html += '<div class="cmorebar"><button type="button" data-act="more">이전 글 더 보기 (' + hidden + '개)</button></div>';
+    }
+    var prevDay = '', prev = null;
+    rows.forEach(function(m){
       var day = chDay(m.created_at);
       if(day && day !== prevDay){
         html += '<div class="cday"><span>' + escHtml(day) + '</span></div>';
@@ -852,7 +960,11 @@ button{font-family:inherit;color:inherit}
       var cont = prev && prev.sender === m.sender && !m.reply_to &&
         (new Date(m.created_at) - new Date(prev.created_at)) < 5 * 60 * 1000 &&
         chDay(prev.created_at) === day;
-      html += '<div class="cm' + (cont ? ' cont' : '') + '" data-id="' + escHtml(m.id) + '">' +
+      var id = String(m.id == null ? '' : m.id);
+      var body = String(m.content || '');
+      var foldable = chNeedFold(body);
+      var folded = foldable && !chExpanded[id];
+      html += '<div class="cm' + (cont ? ' cont' : '') + '" data-id="' + escHtml(id) + '">' +
         '<span class="cav">' + escHtml(emoji) + '</span>' +
         '<div class="cb"><div class="cmh"><b' + color + '>' +
           escHtml((emoji ? emoji + ' ' : '') + (m.sender || '')) + '</b>' +
@@ -860,7 +972,10 @@ button{font-family:inherit;color:inherit}
           '<time>' + escHtml(chTime(m.created_at)) + '</time></div>' +
         (m.reply_to ? '<div class="creply"><b>' + escHtml(m.reply_to.sender) + '</b>' +
           escHtml(String(m.reply_to.content || '').slice(0, 80)) + '</div>' : '') +
-        '<div class="ctx">' + escHtml(m.content || '') + '</div></div></div>';
+        '<div class="ctx' + (folded ? ' fold' : '') + '">' + escHtml(body) + '</div>' +
+        (foldable ? '<button type="button" class="cfold" data-act="fold" data-mid="' + escHtml(id) + '">' +
+          (folded ? '더보기' : '접기') + '</button>' : '') +
+        '</div></div>';
       prev = m;
     });
     elCMsgs.innerHTML = html;
@@ -883,13 +998,17 @@ button{font-family:inherit;color:inherit}
     if(chBusy) return Promise.resolve();
     chBusy = true;
     if(!silent) chStatus('', '불러오는 중…');
-    return chApi('/api/rooms/' + CHAT_ROOM + '/messages?limit=60').then(function(d){
+    var stick = chNearBottom();
+    var prevN = chList.length ? chFiltered().length : 0;
+    return chApi('/api/rooms/' + CHAT_ROOM + '/messages?limit=' + CH_LOAD_LIMIT).then(function(d){
       chBusy = false;
       chList = d.messages || [];
+      var grow = chFiltered().length - prevN;
+      if(prevN > 0 && grow > 0 && !stick) chShown += grow;
       chLastAt = new Date().toISOString();
       chHideGate();
       chStatus('ok', '연결됨 · ' + chTime(chLastAt));
-      chRender();
+      chRender(stick);
       chNote();
     }).catch(function(err){
       chBusy = false;
@@ -933,7 +1052,8 @@ button{font-family:inherit;color:inherit}
       elCInput.style.height = 'auto';
       if(d.message){
         chList = chList.concat([d.message]);
-        chRender();
+        if(chShown < CH_PAGE_FIRST) chShown = CH_PAGE_FIRST;
+        chRender(true);
         elCMsgs.scrollTop = elCMsgs.scrollHeight;
       }
       toast('💬 소통방에 남겼어요');
@@ -950,11 +1070,31 @@ button{font-family:inherit;color:inherit}
 
   $('#cKeyBtn').addEventListener('click', function(){ chShowGate(''); });
   $('#cKeySave').addEventListener('click', chSaveKey);
+  elFCore.addEventListener('click', function(){ chSetFilter('core'); });
+  elFAll.addEventListener('click', function(){ chSetFilter('all'); });
+  elCMsgs.addEventListener('click', function(e){
+    var t = e.target;
+    var b = t && t.closest ? t.closest('button[data-act]') : null;
+    if(!b) return;
+    var act = b.getAttribute('data-act');
+    if(act === 'more'){ chMore(); return; }
+    if(act === 'all'){ chSetFilter('all'); return; }
+    if(act === 'fold'){
+      var mid = b.getAttribute('data-mid') || '';
+      var open = !!chExpanded[mid];
+      if(open) delete chExpanded[mid]; else chExpanded[mid] = true;
+      var box = b.parentNode ? b.parentNode.querySelector('.ctx') : null;
+      if(box) box.classList.toggle('fold', !chExpanded[mid]);
+      b.textContent = chExpanded[mid] ? '접기' : '더보기';
+    }
+  });
   $('#cKeyClear').addEventListener('click', function(){
     chKey = '';
     write(CK.key, '');
     chList = [];
-    chRender();
+    chShown = CH_PAGE_FIRST;
+    chExpanded = {};
+    chRender(false);
     chStatus('', '🔑 방 키를 넣어 주세요');
     chNote();
     elCKeyErr.textContent = '저장된 키를 지웠어요.';
