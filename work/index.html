@@ -801,7 +801,9 @@ button{font-family:inherit;color:inherit}
     elCGate.classList.add('on');
     if(msg){ elCKeyErr.textContent = msg; }
     else if(!was){ elCKeyErr.textContent = ''; }
-    if(!was){ setTimeout(function(){ try{ elCKey.focus(); }catch(e){} }, 80); }
+    if(!was && window.matchMedia && window.matchMedia('(pointer:fine)').matches){
+      setTimeout(function(){ try{ elCKey.focus(); }catch(e){} }, 80);
+    }
   }
   function chHideGate(){
     elCGate.classList.remove('on');
