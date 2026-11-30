@@ -1353,11 +1353,11 @@
   }
   function openDay(d){
     var rows = RESV_ITEMS.filter(function(it){ return it.d === d; });
-    var hasTopic = rows.some(function(it){ return !!it.topic; });
-    rdTitle.textContent = dLabel(d) + ' 예약 ' + rows.length + '건';
-    rdSub.textContent = hasTopic
-      ? '시각 목록(15:12 기준) + 11/29 발췌를 합쳐 보여 줘요'
-      : '15:12에 보관함에서 읽은 시각 목록이에요';
+    var now = rows.filter(function(it){ return it.src !== '발췌'; }).length;
+    var old = rows.length - now;
+    rdTitle.textContent = dLabel(d) + ' 예약 ' + now + '건';
+    rdSub.textContent = (old ? '15:12 시각 목록 + 11/29 발췌 ' + old + '건(그때 시각이라 지금과 다를 수 있어요)' : '15:12에 보관함에서 읽은 시각 목록이에요');
+    rows.sort(function(a,b){ return (a.t < b.t ? -1 : a.t > b.t ? 1 : 0); });
     rdBody.innerHTML = rows.length ? rows.map(itemHtml).join('')
       : '<div class="rd-empty">이 날은 적어 둔 예약이 없어요. 예약이 0건인 날이거나 시각을 아직 못 읽은 날이에요.</div>';
     footHtml();

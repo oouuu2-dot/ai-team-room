@@ -15,6 +15,19 @@
     reels: base + 'work/reels-cardnews-room/' + v,
     deploy: base + 'work/sns-deployer/' + v
   };
+
+  var sp = new URLSearchParams(location.search);
+  if(sp.get('show')){
+    var map = {dreaths: base, work: base+'work/', store: base+'work/store-room/', reels: base+'work/reels-cardnews-room/', deploy: base+'work/sns-deployer/'};
+    var key = sp.get('show');
+    var fr = document.createElement('iframe');
+    fr.width = 390; fr.height = 844; fr.style.cssText = 'position:static;visibility:visible;border:1px solid #ccc;display:block';
+    fr.src = map[key] + '?v=shot' + Date.now();
+    document.body.appendChild(fr);
+    document.getElementById('out').textContent = 'shot: ' + key;
+    return;
+  }
+
   var out = {}, errors = [];
   window.addEventListener('error', function(e){ errors.push(String(e.message)); });
 
