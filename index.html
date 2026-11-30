@@ -292,6 +292,48 @@
   .strip .d .g{height:14px}
   .strip .d .g i{width:68%;max-width:16px}
 
+  /* ── 첫 화면: 월간 예약 캘린더 + 발행 조회수 ── */
+  .homecard{padding:12px 13px}
+  .hc-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .hc-h h2{font-size:14px;font-weight:800;letter-spacing:-.3px}
+  .hc-h .cnt{font-size:11px;color:var(--muted);font-weight:700}
+  .hc-h .sub{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700;text-align:right;line-height:1.35}
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .cal .wd{font-size:9px;font-weight:800;color:var(--muted);text-align:center;padding:0 0 1px;line-height:1.4}
+  .cal .wd.sun{color:var(--dec)}
+  .cal .cd{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 2px 5px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:44px}
+  .cal .cd .dn{font-size:9px;color:var(--text-2);font-weight:800;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+  .cal .cd .dc{font-size:16px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+  .cal .cd .dl{font-size:8px;color:var(--muted);font-weight:700;line-height:1}
+  .cal .cd.full{background:linear-gradient(180deg,var(--brown-soft),var(--card) 80%)}
+  .cal .cd.zero{background:transparent;border-style:dashed;opacity:.78}
+  .cal .cd.zero .dc{color:var(--muted);font-weight:700}
+  .cal .cd.today{border-color:var(--brown);box-shadow:0 0 0 2px var(--brown-soft)}
+  .cal .cd.today .dl{color:var(--brown-deep);font-weight:800}
+  .cal .cd.off{border:0;background:transparent}
+  .cal-leg{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:7px}
+  .cal-leg b{color:var(--text-2)}
+  .acctmin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:9px}
+  @media (min-width:640px){.acctmin{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .am{border:1px solid var(--line-soft);border-radius:10px;background:var(--card-soft);padding:5px 7px;min-width:0}
+  .am .am-n{display:flex;align-items:baseline;gap:4px;min-width:0}
+  .am .am-n b{font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .am .am-n span{margin-left:auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .am .am-d{font-size:9px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .am .am-d .b{font-size:8.5px;padding:0 5px}
+  .vtotal{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin:1px 0 9px}
+  .vtotal b{font-size:26px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .vtotal .u{font-size:12px;font-weight:700;color:var(--text-2)}
+  .vtotal .s{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700;text-align:right;line-height:1.4}
+  .vrow{display:grid;grid-template-columns:84px minmax(0,1fr) 54px;gap:6px;align-items:center;font-size:10.5px;margin-bottom:4px}
+  .vrow > b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vrow .hbar{height:5px}
+  .vrow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;color:var(--text-2);font-size:10.5px}
+  details.homefold{margin-top:10px}
+  details.homefold .fold-body > .kpis{margin-top:4px}
+  details.homefold .fold-body > .todo{margin-top:9px}
+
   /* ── 통합 작업실 안에서 열릴 때 ── */
   html.embed .app-header{display:none}
   html.embed .top{padding-top:6px}
@@ -306,7 +348,7 @@
     <div class="avatar" aria-hidden="true">🧵</div>
     <div class="brand">
       <h1>드레쓰 &amp; 스레드 분석방</h1>
-      <p>7계정 · 인사이트 11/29 · 예약 11/30 15:26</p>
+      <p>7계정 · 예약 108건 · 7일 조회 80,274회</p>
     </div>
     <div class="h-actions">
       <a class="pill solid" href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 ↗</a>
@@ -323,8 +365,60 @@
 
 <main>
 
-  <!-- ══════════ 한눈에 보기 ══════════ -->
-  <div class="sec"><h2>한눈에 보기</h2><span class="cnt">실측 11/30 15:26 · 예약 11/30~12/10</span></div>
+  <!-- ══════════ 첫 화면: 예약 캘린더 + 발행 조회수 ══════════ -->
+  <div class="sec"><h2>예약 캘린더</h2><span class="cnt">11/30~12/10 · 108건</span><span class="sub">drt.agczero.com 실측 11/30 15:26</span></div>
+
+  <section class="card homecard" aria-labelledby="homeCalT">
+    <div class="hc-h"><h2 id="homeCalT">이번 달 남은 예약</h2><span class="cnt">7계정</span><span class="sub">12/04~10 매일 2건씩 · 실패 5건</span></div>
+    <div class="cal" aria-label="11월 30일부터 12월 12일까지 날짜별 남은 예약 건수">
+      <div class="wd sun">일</div><div class="wd">월</div><div class="wd">화</div><div class="wd">수</div><div class="wd">목</div><div class="wd">금</div><div class="wd">토</div>
+      <div class="cd off" aria-hidden="true"></div>
+      <div class="cd today" aria-label="11월 30일 월요일, 오늘, 남은 예약 1건"><span class="dn">11/30</span><span class="dc">1</span><span class="dl">오늘</span></div>
+      <div class="cd" aria-label="12월 1일 화요일, 남은 예약 4건"><span class="dn">12/01</span><span class="dc">4</span><span class="dl">화</span></div>
+      <div class="cd" aria-label="12월 2일 수요일, 남은 예약 3건"><span class="dn">12/02</span><span class="dc">3</span><span class="dl">수</span></div>
+      <div class="cd" aria-label="12월 3일 목요일, 남은 예약 2건"><span class="dn">12/03</span><span class="dc">2</span><span class="dl">목</span></div>
+      <div class="cd full" aria-label="12월 4일 금요일, 남은 예약 14건"><span class="dn">12/04</span><span class="dc">14</span><span class="dl">금</span></div>
+      <div class="cd full" aria-label="12월 5일 토요일, 남은 예약 14건"><span class="dn">12/05</span><span class="dc">14</span><span class="dl">토</span></div>
+      <div class="cd full" aria-label="12월 6일 일요일, 남은 예약 14건"><span class="dn">12/06</span><span class="dc">14</span><span class="dl">일</span></div>
+      <div class="cd full" aria-label="12월 7일 월요일, 남은 예약 14건"><span class="dn">12/07</span><span class="dc">14</span><span class="dl">월</span></div>
+      <div class="cd full" aria-label="12월 8일 화요일, 남은 예약 14건"><span class="dn">12/08</span><span class="dc">14</span><span class="dl">화</span></div>
+      <div class="cd full" aria-label="12월 9일 수요일, 남은 예약 14건"><span class="dn">12/09</span><span class="dc">14</span><span class="dl">수</span></div>
+      <div class="cd full" aria-label="12월 10일 목요일, 남은 예약 14건"><span class="dn">12/10</span><span class="dc">14</span><span class="dl">목</span></div>
+      <div class="cd zero" aria-label="12월 11일 금요일, 남은 예약 0건"><span class="dn">12/11</span><span class="dc">0</span><span class="dl">금</span></div>
+      <div class="cd zero" aria-label="12월 12일 토요일, 남은 예약 0건"><span class="dn">12/12</span><span class="dc">0</span><span class="dl">토</span></div>
+    </div>
+    <p class="cal-leg">숫자 = 그날 남은 예약 건수 · <b>0</b> = 예약 없음 · 7계정 모두 <b>12/10</b>이 마지막 예약이에요.</p>
+
+    <div class="acctmin" aria-label="계정별 남은 예약 요약">
+      <div class="am"><div class="am-n"><b>@gracemama0</b><span>16</span></div><div class="am-d">빈 날 12/03</div></div>
+      <div class="am"><div class="am-n"><b>@nan10102222</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 1</span> 빈 날 12/01·03</div></div>
+      <div class="am"><div class="am-n"><b>@apple_2rang</b><span>17</span></div><div class="am-d">빈 날 없음</div></div>
+      <div class="am"><div class="am-n"><b>@unic.130</b><span>15</span></div><div class="am-d">빈 날 12/02·03</div></div>
+      <div class="am"><div class="am-n"><b>@nadoongdoo</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 3</span> 빈 날 오늘·12/01·02</div></div>
+      <div class="am"><div class="am-n"><b>@silring.h</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 1</span> 빈 날 12/01~03</div></div>
+      <div class="am"><div class="am-n"><b>@oouuua1</b><span>15</span></div><div class="am-d">빈 날 12/02·03</div></div>
+      <div class="am"><div class="am-n"><b>7계정 합계</b><span>108</span></div><div class="am-d">오늘 발행 6건</div></div>
+    </div>
+  </section>
+
+  <div class="sec"><h2>발행 게시물 조회수</h2><span class="cnt">최근 7일 11/23~29 · 96건</span><span class="sub">드레쓰 인사이트 11/29 실측</span></div>
+
+  <section class="card homecard" aria-labelledby="homeViewT">
+    <div class="hc-h"><h2 id="homeViewT">계정별 조회수</h2><span class="cnt">합계</span><span class="sub">좋아요 75 · 답글 10 · 링크 클릭 54</span></div>
+    <div class="vtotal"><b>80,274</b><span class="u">회</span><span class="s">한 계정(@apple_2rang) 86%<br>나머지 6계정 14%</span></div>
+    <div class="vrow"><b>@apple_2rang</b><span class="hbar"><i style="width:100%"></i></span><span class="n">69,000</span></div>
+    <div class="vrow"><b>@nan10102222</b><span class="hbar"><i style="width:8.5%"></i></span><span class="n">5,821</span></div>
+    <div class="vrow"><b>@nadoongdoo</b><span class="hbar"><i style="width:3.5%"></i></span><span class="n">2,445</span></div>
+    <div class="vrow"><b>@unic.130</b><span class="hbar"><i style="width:1.9%"></i></span><span class="n">1,318</span></div>
+    <div class="vrow"><b>@oouuua1</b><span class="hbar"><i style="width:1.3%"></i></span><span class="n">880</span></div>
+    <div class="vrow"><b>@gracemama0</b><span class="hbar"><i style="width:.7%"></i></span><span class="n">443</span></div>
+    <div class="vrow"><b>@silring.h</b><span class="hbar"><i style="width:.5%"></i></span><span class="n">367</span></div>
+    <p class="note">최근 3일(11/27~29) 발행 42건은 합계 <b>3,263회</b> · 글당 78회 · 3,000회 넘은 글 <b>0건</b>이에요. 계정별 상세는 <b>상품 반응</b>·<b>7일 성과</b> 탭에 있어요.</p>
+  </section>
+
+  <details class="fold homefold">
+    <summary>전체 KPI 4개 · 오늘 손댈 것 3개</summary>
+    <div class="fold-body">
 
   <div class="kpis">
     <div class="kpi accent">
@@ -383,6 +477,9 @@
       <li><em>3</em><div><b>프로필 6계정</b> 이름·소개글 정비 <span class="muted">대표님</span></div></li>
     </ol>
   </div>
+
+    </div>
+  </details>
 
   <!-- ══════════ 페르소나 ══════════ -->
   <section class="panel on" id="p-persona" role="tabpanel" aria-labelledby="tab-persona">
