@@ -236,12 +236,13 @@ a{color:var(--brand-d)}
   background:var(--brand-soft);border:1px solid #FFD9CD;border-radius:7px;padding:2px 6px;text-decoration:none;white-space:nowrap}
 .qlink:hover{background:#FFE3DA;border-color:#FFC1AE}
 .qlink.dead{color:#B3B9C3;background:#F7F6F3;border-style:dashed}
+.qlink .mini{display:none}
 .dt th.c-live{white-space:nowrap}
 .dt td.c-live{white-space:nowrap}
 .dt .kwline{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;font-size:9px;color:var(--ink3);line-height:1.35}
 .dt .kwline .kw b{font-weight:800;color:var(--ink2)}
 .dt .kwline .kw.dash{color:#B9BEC9}
-@media(max-width:479px){.qlink .full{display:none}.qlink{padding:2px 5px}}
+@media(max-width:479px){.qlink .full{display:none}.qlink .mini{display:inline}.qlink{padding:2px 5px}}
 .pr2 .clk input{width:90px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:10.5px;color:var(--ink);background:#FCFBF8;text-align:right}
 .pr2 .clk input:focus{outline:0;border-color:#FFC1AE;background:#fff}
 footer{margin-top:14px;font-size:10px;color:var(--ink3);line-height:1.6;text-align:center}
@@ -1388,7 +1389,7 @@ html.embed .wrap{padding-top:12px}
   function liveLink(kw){
     if(!kw || !String(kw).trim()) return '<span class="qlink dead" title="주 키워드를 찾지 못했어요">—</span>';
     return '<a class="qlink" href="' + shopUrl(String(kw).trim()) + '" target="_blank" rel="noopener"' +
-      ' title="' + esc(String(kw).trim()) + ' · 네이버 쇼핑 실시간 순위">🔍 <span class="full">실시간 확인</span></a>';
+      ' title="' + esc(String(kw).trim()) + ' · 네이버 쇼핑 실시간 순위">🔍 <span class="full">실시간 확인</span><span class="mini">확인</span></a>';
   }
 
   /* ══════════ 3뷰: 순위·노출 현황 ══════════ */
