@@ -197,9 +197,10 @@ a{color:var(--brand-d)}
 .dt td b{font-weight:800}
 @media(max-width:480px){
   .dt{font-size:10px}
-  .dt th{font-size:8.5px;padding:4px 3px}
-  .dt td{padding:5px 3px}
-  .clkin{width:48px;padding:3px 4px;font-size:10px}
+  .dt th{font-size:8.5px;padding:4px 3px;white-space:normal}
+  .dt td{padding:5px 3px;word-break:break-all}
+  .dt .c-cnt{display:none}
+  .clkin{width:44px;padding:3px 4px;font-size:10px}
 }
 .dt .rk{font-weight:800;color:#0A7A54;white-space:nowrap}
 .dt .rk.x{color:#B4472A}
@@ -363,7 +364,7 @@ html.embed .wrap{padding-top:12px}
       </div>
       <div class="tscroll">
         <table class="dt">
-          <thead><tr><th>#</th><th>주 키워드</th><th>경쟁 상품수</th><th>노출(유기 순위)</th><th>클릭수</th></tr></thead>
+          <thead><tr><th>#</th><th>주 키워드</th><th class="c-cnt">경쟁 상품수</th><th>노출(유기 순위)</th><th>클릭수</th></tr></thead>
           <tbody id="kw17Body"></tbody>
         </table>
       </div>
@@ -1444,7 +1445,7 @@ html.embed .wrap{padding-top:12px}
       return '<tr' + (r.inn ? '' : ' class="out"') + '>' +
         '<td>' + (i + 1) + '</td>' +
         '<td><b>' + esc(r.k) + '</b></td>' +
-        '<td>' + r.n.toLocaleString('ko-KR') + '</td>' +
+        '<td class="c-cnt">' + r.n.toLocaleString('ko-KR') + '</td>' +
         '<td>' + (r.inn ? '<span class="rk">' + esc(r.rk) + '</span>' + (r.cnt > 1 ? ' <span class="rk">' + r.cnt + '건</span>' : '') : '<span class="rk x">80위 밖</span>') + '</td>' +
         '<td><input class="clkin" type="text" inputmode="numeric" data-ki="' + i + '" value="' + esc(r.click) + '" placeholder="미측정" aria-label="' + esc(r.k) + ' 클릭수"></td>' +
       '</tr>';
