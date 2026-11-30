@@ -40,12 +40,12 @@
       "platform": "Instagram",
       "label": "인스타그램 한국",
       "handle": "@silring.h",
-      "connected": false,
+      "connected": true,
       "auto": true,
       "last_post": "2026-11-30",
       "state": "게시 완료",
       "url": "https://www.instagram.com/reel/DgWp572Tip2/",
-      "connect_state": "비번 확인 필요"
+      "connect_state": "Meta Graph API 연결"
     },
     {
       "id": "ig-jp",
@@ -69,7 +69,7 @@
       "last_post": "2026-11-30",
       "state": "비공개 업로드",
       "url": "https://www.tiktok.com/@a6060102/video/7713801486152633601",
-      "connect_state": "1클릭 연결 대기"
+      "connect_state": "연결 전"
     }
   ],
   "note": "connected = 한방배포방 채널 연결 상태(자동/연결됨). 오늘 게시 여부는 videos.json의 posts를 봅니다."
