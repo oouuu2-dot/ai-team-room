@@ -51,6 +51,8 @@ a{color:var(--brand-d)}
 .nav button.active .nb{background:rgba(255,255,255,.18);color:#fff}
 .nav .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:6px;flex:0 0 auto}
 .nav .live{font-size:9.5px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.nav .sm{display:none}
+@media(max-width:520px){.nav .lg{display:none}.nav .sm{display:inline}.nav .nav-right{display:none}}
 
 /* 공통 */
 .view{display:none}
@@ -254,9 +256,9 @@ html.embed .wrap{padding-top:12px}
   </header>
 
   <nav class="nav" id="nav">
-    <button class="active" data-view="kw"><span class="emoji">🔎</span> 키워드 추천</button>
-    <button data-view="xls"><span class="emoji">📄</span> 엑셀 상품명 변경</button>
-    <button data-view="rank"><span class="emoji">📊</span> 순위·노출 현황 <span class="nb">17</span></button>
+    <button class="active" data-view="kw"><span class="emoji">🔎</span><span class="lg">키워드 추천</span><span class="sm">키워드</span></button>
+    <button data-view="xls"><span class="emoji">📄</span><span class="lg">엑셀 상품명 변경</span><span class="sm">엑셀</span></button>
+    <button data-view="rank"><span class="emoji">📊</span><span class="lg">순위·노출 현황</span><span class="sm">순위</span> <span class="nb">17</span></button>
     <span class="nav-right"><span class="live">● 11/28~30 실측</span></span>
   </nav>
 
