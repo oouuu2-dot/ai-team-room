@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>390px 임시 검증 · 한방배포</title>
+<style>body{font:12px/1.5 system-ui,sans-serif;margin:0;padding:8px;background:#eee}
+iframe{width:390px;height:900px;border:1px solid #999;background:#fff}
+pre{background:#fff;padding:8px;border:1px solid #ccc;white-space:pre-wrap;margin:4px 0 10px}</style>
+</head><body>
+<div><b>sns-deployer @390px</b><iframe id="f1" src="./sns-deployer/index.html?embed=1&v=20261130i"></iframe></div>
+<pre id="out">측정 중…</pre>
+<script>
+function measure(f){
+  var d=f.contentDocument, w=f.contentWindow;
+  var res={vw:w.innerWidth, htmlSW:d.documentElement.scrollWidth, bodySW:d.body.scrollWidth, wide:[]};
+  var all=d.querySelectorAll('*');
+  for(var i=0;i<all.length;i++){
+    var el=all[i], r=el.getBoundingClientRect();
+    if(r.width===0&&r.height===0) continue;
+    if(r.right>res.vw+1){
+      var p=el.parentElement, clip=false;
+      while(p){ var ox=w.getComputedStyle(p).overflowX; if(ox==='auto'||ox==='scroll'||ox==='hidden'){clip=true;break;} p=p.parentElement; }
+      if(clip) continue;
+      res.wide.push({tag:el.tagName.toLowerCase(), cls:String(el.className).slice(0,40), w:Math.round(r.width), right:Math.round(r.right)});
+    }
+  }
+  res.wide=res.wide.slice(0,8);
+  return res;
+}
+function run(){
+  var f=document.getElementById('f1'), d=f.contentDocument, w=f.contentWindow;
+  var errs=[];
+  if(!w.__probe){
+    w.__probe=1;
+    var ce=w.console.error;
+    w.console.error=function(){ errs.push([].slice.call(arguments).join(' ')); try{ce.apply(w.console,arguments);}catch(e){} };
+    w.addEventListener('error',function(e){ errs.push('err: '+(e.message||'')); });
+  }
+  var res={};
+  ['deploy','sched','insight'].forEach(function(tab){
+    var b=d.querySelector('[data-view="'+tab+'"]'); if(b)b.click();
+    var m=measure(f);
+    res[tab]={vw:m.vw,htmlSW:m.htmlSW,bodySW:m.bodySW,wide:m.wide};
+  });
+  var bd=d.querySelector('[data-view="deploy"]'); if(bd)bd.click();
+  var g=function(id){ var e=d.getElementById(id); return e?e.textContent:null; };
+  res.counts={
+    badges:d.querySelectorAll('#badgeRow .badge').length,
+    videos:d.querySelectorAll('#videoList .video').length,
+    queued:d.querySelectorAll('#videoList .video.queued').length,
+    boardPosts:d.querySelectorAll('#boardList .post').length,
+    chips:d.querySelectorAll('#boardList .chip').length,
+    links:d.querySelectorAll('#boardList .plinks a').length,
+    rrows:d.querySelectorAll('#realTodayList .rrow').length,
+    rtiles:d.querySelectorAll('#realTodayTiles .rt').length,
+    conn:d.querySelectorAll('#connRows .crow').length,
+    tl:d.querySelectorAll('#weekTl .tl-row').length,
+    clipq:d.querySelectorAll('#clipQueue .qrow').length,
+    koTitle:(d.getElementById('koTitle')||{}).value,
+    koCap:(d.getElementById('koCaption')||{}).value,
+    jaTitle:(d.getElementById('jaTitle')||{}).value,
+    tileConn:g('tileConn')+'/'+g('tileConnAll'),
+    tilePosts:g('tilePosts'),
+    tilePostsNote:g('tilePostsNote'),
+    dataBadge:g('dataBadge'),
+    navLive:g('navLive'),
+    schedToday:g('schedToday'),
+    schedDone:g('schedDone'),
+    schedClip:g('schedClipQ'),
+    firstLink:(d.querySelector('#realTodayList a.rlink')||{}).href,
+    igState:(d.querySelector('#igTtCard .chc-num')||{}).textContent,
+    errors:errs
+  };
+  document.getElementById('out').textContent='RESULT '+JSON.stringify(res,null,1);
+}
+window.addEventListener('load',function(){
+  var f=document.getElementById('f1');
+  f.addEventListener('load',function(){ setTimeout(run,2000); });
+});
+</script>
+</body></html>
