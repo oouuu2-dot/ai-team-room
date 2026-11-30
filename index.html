@@ -376,6 +376,7 @@
   .who{font-size:10.5px;font-weight:800;color:var(--text-2);background:var(--mute-bg);border-radius:999px;padding:1px 8px;white-space:nowrap}
   .due{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   .due::before{content:"기한 ";font-size:10px;color:var(--muted)}
+  .due.plain::before{content:none}
 
   /* ── checklist ──────────────────────────────────────── */
   .check li{border-bottom:1px dashed var(--line-soft)}
@@ -899,67 +900,67 @@
   <section class="panel" id="p-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
     <p class="lead">2026-11-29 threads.com 비로그인 검색 실측(육아템 · 살림템 · 핫딜 · 고양이 집사). 숫자는 [좋아요 / 댓글 / 리포스트 / 공유].</p>
 
-    <div class="sec"><h2>벤치마크</h2><span class="cnt">10건</span><span class="sub">❤ 좋아요 · 💬 댓글 · 🔁 리포스트 · ↗ 공유</span></div>
+    <div class="sec"><h2>벤치마크</h2><span class="cnt">10건</span><span class="sub">숫자 = 좋아요 / 댓글 / 리포스트 / 공유</span></div>
 
     <div class="bench-grid">
       <article class="bench">
         <div class="bench-h"><span class="kw">고양이 집사</span><b class="nick">kkomi5508</b><span class="fmt">2줄 이분법 질문</span></div>
         <p class="quote">“빠진 수염이랑 발톱까지 모으는 집사님들 있다? 없다?”</p>
-        <div class="met"><span>❤ <b>757</b></span><span>💬 <b>196</b></span><span>🔁 <b>20</b></span><span>↗ <b>687</b></span></div>
+        <div class="met"><span>좋아요 <b>757</b></span><span>댓글 <b>196</b></span><span>리포스트 <b>20</b></span><span>공유 <b>687</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">고양이 집사</span><b class="nick">jj3onghee</b><span class="fmt">1줄 관찰 유머</span></div>
         <p class="quote">“라면 끓이는데 저멀리서 우웩.. 헤어볼 뱉는중.. 🤦”</p>
-        <div class="met"><span>❤ <b>298</b></span><span>💬 <b>128</b></span><span>🔁 <b>–</b></span><span>↗ <b>8</b></span></div>
+        <div class="met"><span>좋아요 <b>298</b></span><span>댓글 <b>128</b></span><span>리포스트 <b>–</b></span><span>공유 <b>8</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">육아템</span><b class="nick">sweet_life0713</b><span class="fmt">3줄 감탄</span></div>
         <p class="quote">“내가 가장 잘 산 육아템 / 체력 빼는 덴 최고” (제품명 없음)</p>
-        <div class="met"><span>❤ <b>228</b></span><span>💬 <b>16</b></span><span>🔁 <b>5</b></span><span>↗ <b>106</b></span></div>
+        <div class="met"><span>좋아요 <b>228</b></span><span>댓글 <b>16</b></span><span>리포스트 <b>5</b></span><span>공유 <b>106</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">살림템</span><b class="nick">salimlab15</b><span class="fmt">자기소개 + 대화</span></div>
         <p class="quote">자취 12년차 자기소개 + “스하리 = 반하리 무조건 갑니다”</p>
-        <div class="met"><span>❤ <b>118</b></span><span>💬 <b>108</b></span><span>🔁 <b>74</b></span><span>↗ <b>–</b></span></div>
+        <div class="met"><span>좋아요 <b>118</b></span><span>댓글 <b>108</b></span><span>리포스트 <b>74</b></span><span>공유 <b>–</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">살림템</span><b class="nick">ddeogu_zip</b><span class="fmt">질문형 소개</span></div>
         <p class="quote">“스레드 처음인데 스하리 천명 이거부터 하면 좋은건가?”</p>
-        <div class="met"><span>❤ <b>53</b></span><span>💬 <b>88</b></span><span>🔁 <b>38</b></span><span>↗ <b>–</b></span></div>
+        <div class="met"><span>좋아요 <b>53</b></span><span>댓글 <b>88</b></span><span>리포스트 <b>38</b></span><span>공유 <b>–</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">핫딜</span><b class="nick">esoccer161</b><span class="fmt">2줄 감탄</span></div>
         <p class="quote">“와 토스 핫딜 가격 진짜? 이렇게 다 주는데 남는게 있나!!”</p>
-        <div class="met"><span>❤ <b>83</b></span><span>💬 <b>6</b></span><span>🔁 <b>1</b></span><span>↗ <b>3</b></span></div>
+        <div class="met"><span>좋아요 <b>83</b></span><span>댓글 <b>6</b></span><span>리포스트 <b>1</b></span><span>공유 <b>3</b></span></div>
       </article>
 
       <article class="bench">
         <div class="bench-h"><span class="kw">핫딜</span><b class="nick">chcusi</b><span class="fmt">조건·가격 정리</span></div>
         <p class="quote">Walmart $35 이상 $10 할인, 코드 TRIPLE10 — 링크 없이 조건만</p>
-        <div class="met"><span>❤ <b>41</b></span><span>💬 <b>3</b></span><span>🔁 <b>5</b></span><span>↗ <b>21</b></span></div>
+        <div class="met"><span>좋아요 <b>41</b></span><span>댓글 <b>3</b></span><span>리포스트 <b>5</b></span><span>공유 <b>21</b></span></div>
       </article>
 
       <article class="bench low">
         <div class="bench-h"><span class="kw">살림템</span><b class="nick">wani198303</b><span class="b b-danger">최하위</span><span class="fmt">본문 링크 홍보</span></div>
         <p class="quote">진공포장기 홍보 + <b>본문에 구매 링크</b> + 해시태그 10개</p>
-        <div class="met"><span>❤ <b>6</b></span><span>💬 <b>2</b></span><span>🔁 <b>3</b></span><span>↗ <b>–</b></span></div>
+        <div class="met"><span>좋아요 <b>6</b></span><span>댓글 <b>2</b></span><span>리포스트 <b>3</b></span><span>공유 <b>–</b></span></div>
       </article>
 
       <article class="bench low">
         <div class="bench-h"><span class="kw">육아템</span><b class="nick">meongunnya</b><span class="b b-danger">최하위</span><span class="fmt">AI 표시 + 댓글 링크</span></div>
         <p class="quote">수건걸이 + “제품 정보는 댓글에” (<b>AI 콘텐츠 라벨</b>)</p>
-        <div class="met"><span>❤ <b>2</b></span><span>💬 <b>–</b></span><span>🔁 <b>–</b></span><span>↗ <b>–</b></span></div>
+        <div class="met"><span>좋아요 <b>2</b></span><span>댓글 <b>–</b></span><span>리포스트 <b>–</b></span><span>공유 <b>–</b></span></div>
       </article>
 
       <article class="bench low">
         <div class="bench-h"><span class="kw">살림템</span><b class="nick">zzang__house</b><span class="b b-danger">최하위</span><span class="fmt">AI 표시 제품글</span></div>
         <p class="quote">수전 물때 매트 설명 + 해시태그 (<b>AI 콘텐츠 라벨</b>)</p>
-        <div class="met"><span>❤ <b>1</b></span><span>💬 <b>3</b></span><span>🔁 <b>–</b></span><span>↗ <b>–</b></span></div>
+        <div class="met"><span>좋아요 <b>1</b></span><span>댓글 <b>3</b></span><span>리포스트 <b>–</b></span><span>공유 <b>–</b></span></div>
       </article>
     </div>
     <p class="note">‘최하위’ 3건 = 최하위 그룹. 본문 링크 홍보(6) · AI 콘텐츠 라벨 제품글(1~2)이 바닥이고, 링크 없이 짧게 던진 글(757 · 298 · 228)이 정점입니다.</p>
@@ -1118,11 +1119,11 @@
       </div>
       <div class="arow">
         <div class="anum">2</div>
-        <div><div class="at">프로필 고정 URL 방향 결정</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">확정 · 현행 유지</span><span class="due">완료</span></div></div>
+        <div><div class="at">프로필 고정 URL 방향 결정</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">확정 · 현행 유지</span><span class="due plain">완료</span></div></div>
       </div>
       <div class="arow">
         <div class="anum">3</div>
-        <div><div class="at">@oouuua1 실명 표시이름 → 오우 | 홈트·일상</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">변경 완료</span><span class="due">완료</span></div></div>
+        <div><div class="at">@oouuua1 실명 표시이름 → 오우 | 홈트·일상</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">변경 완료</span><span class="due plain">완료</span></div></div>
       </div>
       <div class="arow">
         <div class="anum">4</div>
@@ -1134,7 +1135,7 @@
       </div>
       <div class="arow">
         <div class="anum">6</div>
-        <div><div class="at">초기 4계정 자기소개 + 맞팔 첫 글 1회</div><div class="ameta"><span class="who">피클2</span><span class="b b-ok">승인 완료 · 1회만</span><span class="due">—</span></div></div>
+        <div><div class="at">초기 4계정 자기소개 + 맞팔 첫 글 1회</div><div class="ameta"><span class="who">피클2</span><span class="b b-ok">승인 완료 · 1회만</span><span class="due plain">—</span></div></div>
       </div>
       <div class="arow">
         <div class="anum">7</div>
