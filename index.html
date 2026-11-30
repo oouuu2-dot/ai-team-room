@@ -142,6 +142,7 @@
     color:#FFF7EA;box-shadow:0 5px 12px rgba(150,80,15,.26);
   }
   @media (max-width:380px){.tab{font-size:10.5px;height:50px}.tab .ico{font-size:14px}}
+  @media (min-width:560px){.tab{font-size:12.5px;height:54px}.tab .ico{font-size:16px}}
   @media (max-width:559px){.kpis.five .kpi:last-child{grid-column:1/-1}}
 
   /* ── layout ─────────────────────────────────────────── */
@@ -221,6 +222,13 @@
   .legend{flex:1 1 190px;min-width:0}
   .legend li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);margin-bottom:5px;line-height:1.5}
   .dot{flex:0 0 auto;width:9px;height:9px;border-radius:3px}
+  @media (min-width:720px){
+    .donut{width:146px;height:146px}
+    .donut::after{inset:28px}
+    .donut .mid b{font-size:24px}
+    .legend{max-width:430px}
+    .legend li{font-size:13px;margin-bottom:6px}
+  }
 
   /* ── bars ───────────────────────────────────────────── */
   .bars li{margin-bottom:10px}
