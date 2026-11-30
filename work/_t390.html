@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>390px 임시 검증</title>
+<style>body{font:12px/1.5 system-ui,sans-serif;margin:0;padding:8px;background:#eee}
+.row{display:flex;gap:8px;align-items:flex-start}
+iframe{width:390px;height:900px;border:1px solid #999;background:#fff}
+pre{background:#fff;padding:8px;border:1px solid #ccc;white-space:pre-wrap;margin:4px 0 10px}</style>
+</head><body>
+<div class="row">
+  <div><b>store-room</b><iframe id="f1" src="./store-room/index.html?embed=1&v=20261130g"></iframe></div>
+  <div><b>reels-cardnews-room</b><iframe id="f2" src="./reels-cardnews-room/index.html?embed=1&v=20261130d"></iframe></div>
+</div>
+<pre id="out">측정 중…</pre>
+<script>
+function probe(id){
+  var f = document.getElementById(id);
+  var d = f.contentDocument, w = f.contentWindow;
+  if(!d || !d.documentElement) return {id:id, err:'no-doc'};
+  var res = {id:id, vw:w.innerWidth, htmlSW:d.documentElement.scrollWidth, bodySW:d.body.scrollWidth, wide:[]};
+  var all = d.querySelectorAll('*');
+  for(var i=0;i<all.length;i++){
+    var el = all[i], r = el.getBoundingClientRect();
+    if(r.width > res.vw + 1 || r.right > res.vw + 1){
+      // 스크롤 컨테이너 안쪽(overflow-x:auto)은 페이지 가로 오버플로가 아님
+      var p = el.parentElement, clip = false;
+      while(p){ var ox = w.getComputedStyle(p).overflowX; if(ox === 'auto' || ox === 'scroll' || ox === 'hidden'){ clip = true; break; } p = p.parentElement; }
+      if(clip) continue;
+      res.wide.push({tag:el.tagName.toLowerCase(), cls:String(el.className).slice(0,50), w:Math.round(r.width), right:Math.round(r.right)});
+    }
+  }
+  res.wide = res.wide.slice(0, 8);
+  res.counts = {
+    qlink: d.querySelectorAll('a.qlink').length,
+    kw: d.querySelectorAll('#hkwGrid .kw').length,
+    lnk: d.querySelectorAll('#hkwGrid a.lnk').length,
+    hkc: d.querySelectorAll('#hkwGrid .hkc').length
+  };
+  return res;
+}
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var out = [probe('f1'), probe('f2')];
+    document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(out, null, 1);
+  }, 2500);
+});
+</script>
+</body></html>
