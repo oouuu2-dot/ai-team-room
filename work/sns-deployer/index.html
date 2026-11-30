@@ -563,6 +563,40 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:4px}
   .todo .ti{font-size:10.5px}
 }
 
+/* ── 실데이터 · 오늘 배포 ── */
+.real-today{padding:12px;margin-bottom:9px}
+.rt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 9px}
+.rt{background:#FCFBF8;border:1px solid var(--line2);border-radius:10px;padding:7px 9px;min-width:0}
+.rt .k{font-size:10px;font-weight:800;color:var(--ink3)}
+.rt .v{font-size:16px;font-weight:800;letter-spacing:-.5px;margin-top:1px}
+.rt .n{font-size:9.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-list{display:flex;flex-direction:column;gap:4px}
+.rrow{display:grid;grid-template-columns:92px minmax(0,1fr) auto auto;align-items:center;gap:7px;
+  border:1px solid var(--line2);border-radius:9px;padding:6px 8px;background:#fff;font-size:10.5px;min-width:0}
+.rrow .rch{font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .rtitle{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rrow .rlink{color:#2B6CF0;font-weight:700;text-decoration:none;white-space:nowrap;font-size:10px}
+.rrow .rnone{color:#9AA0A8;font-size:9.5px;white-space:nowrap}
+.rrow .rst{font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.rst.done{background:var(--done-bg);color:#0A7A54}
+.rst.priv{background:var(--priv-bg);color:#5638C9}
+.rst.wait{background:#F1F1F4;color:#7C828E}
+.rt-empty{font-size:10px;color:#9AA0A8;padding:6px 0}
+@media(max-width:560px){.rt-tiles{grid-template-columns:1fr 1fr}.rrow{grid-template-columns:62px minmax(0,1fr) auto auto;gap:5px;font-size:10px}.rrow .rst{font-size:8.5px;padding:2px 4px}.rrow .rlink,.rrow .rnone{font-size:9px}}
+
+/* ── 실데이터 링크·대기 영상 ── */
+a.chip{text-decoration:none}
+.post .plinks{display:flex;flex-wrap:wrap;gap:3px 8px;margin-top:4px}
+.post .plinks a{font-size:9px;font-weight:700;color:#2B6CF0;text-decoration:none;white-space:nowrap}
+.video.queued{cursor:default;background:#FBFAF7;border-style:dashed}
+.video.queued:hover{border-color:var(--line)}
+.video.queued .thumb{background:linear-gradient(135deg,#E8E2D6,#C4BCAC);color:#7C828E}
+.video.queued .check{display:none}
+.badge .bstate{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;background:#F1F1F4;color:#7C828E}
+.badge .bstate.done{background:var(--auto-bg);color:#0A7A54}
+.badge .bstate.priv{background:var(--priv-bg);color:#5638C9}
+.badge .bstate.wait{background:#FFF4E0;color:#A96400}
+
 /* ── 통합 작업실 안에서 열릴 때 ── */
 html.embed header.top{display:none}
 html.embed .wrap{padding-top:12px}
@@ -598,7 +632,7 @@ html.embed body{padding-bottom:0}
       </div>
     </div>
     <div class="top-right">
-      <span class="date-chip">11월 29일 (일)</span>
+      <span class="date-chip" id="topDate">11월 29일 (일)</span>
       <div class="avatar">두</div>
     </div>
   </header>
@@ -607,7 +641,7 @@ html.embed body{padding-bottom:0}
     <button class="active" data-view="deploy"><span class="emoji">📤</span> 배포하기</button>
     <button data-view="sched"><span class="emoji">🗓️</span> 예약 현황 <span class="nb" id="navSchedCount">3</span></button>
     <button data-view="insight"><span class="emoji">📊</span> 인사이트 <span class="newdot"></span></button>
-    <span class="nav-right"><span class="live">● 실계정 3곳</span></span>
+    <span class="nav-right"><span class="live" id="navLive">● 실계정 3곳</span></span>
   </nav>
 
   <!-- ══════════ 배포하기 ══════════ -->
@@ -617,28 +651,28 @@ html.embed body{padding-bottom:0}
       <div class="tile ok">
         <div class="k">채널 연결</div>
         <div class="vz">
-          <span class="v"><b>3</b><span>/6</span></span>
+          <span class="v"><b id="tileConn">3</b><span>/<i id="tileConnAll" style="font-style:normal">6</i></span></span>
           <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" style="margin-left:auto">
             <circle cx="20" cy="20" r="15" fill="none" stroke="#EDE9E0" stroke-width="6"></circle>
-            <circle cx="20" cy="20" r="15" fill="none" stroke="#0E9F6E" stroke-width="6" stroke-linecap="round"
+            <circle id="tileConnArc" cx="20" cy="20" r="15" fill="none" stroke="#0E9F6E" stroke-width="6" stroke-linecap="round"
               stroke-dasharray="47.1 94.2" transform="rotate(-90 20 20)"></circle>
           </svg>
         </div>
-        <div class="n">인스타 2 · 틱톡 1 대기</div>
+        <div class="n" id="tileConnNote">인스타 2 · 틱톡 1 대기</div>
       </div>
 
       <div class="tile">
-        <div class="k">오늘 예약</div>
-        <div class="v"><b id="statSched">3</b><span>건</span></div>
-        <div class="seg"><i class="s" style="width:50%"></i><i class="d" style="width:17%"></i><i class="p" style="width:33%"></i></div>
-        <div class="n" style="margin-top:3px">발행 1 · 클립 공개 2</div>
+        <div class="k">오늘 게시</div>
+        <div class="v"><b id="tilePosts">—</b><span>건</span></div>
+        <div class="bar"><i id="tilePostsBar" style="width:0"></i></div>
+        <div class="n" style="margin-top:3px" id="tilePostsNote">게시 결과 불러오는 중…</div>
       </div>
 
       <div class="tile warn">
-        <div class="k">클립 공개 대기</div>
-        <div class="v"><b id="statClipQ">2</b><span>건</span></div>
-        <div class="bar"><i style="width:67%"></i></div>
-        <div class="n" style="margin-top:3px">예약 3건 중 2건 · 다음 날 공개</div>
+        <div class="k">공개 대기</div>
+        <div class="v"><b id="statClipQ">—</b><span>건</span></div>
+        <div class="bar"><i id="tileClipBar" style="width:0"></i></div>
+        <div class="n" style="margin-top:3px" id="tileClipNote">비공개로 올린 곳</div>
       </div>
 
       <div class="tile">
@@ -651,14 +685,11 @@ html.embed body{padding-bottom:0}
       </div>
     </section>
 
-    <div class="todo">
+    <div class="todo" id="todoRow">
       <span class="tt">지금 할 일</span>
-      <span class="ti"><em>1</em> 21:00 예약 3곳 확인</span>
-      <span class="ti"><em>2</em> 클립 공개 2건</span>
-      <span class="ti"><em>3</em> 인스타 비번 2곳</span>
     </div>
 
-    <section class="badges">
+    <section class="badges" id="badgeRow">
       <span class="badge"><i class="flagx kr"></i><b>유튜브</b>실링홈<em class="mode auto">자동</em></span>
       <span class="badge"><i class="flagx jp"></i><b>유튜브</b>ママ<em class="mode auto">자동</em></span>
       <span class="badge"><i class="flagx kr"></i><b>클립</b>실링홈<em class="mode priv">비공개</em></span>
@@ -707,6 +738,7 @@ html.embed body{padding-bottom:0}
               <div class="drive-bar">
                 <span class="folder"><span class="emoji">📁</span> 클로드 완성 폴더</span>
                 <span class="meta" id="driveMeta">예시 3개</span>
+                <span class="meta" id="dataBadge" style="display:none"></span>
                 <span class="meta" id="serverBadge" style="display:none"></span>
                 <button class="refresh" id="refreshDrive">새로고침</button>
               </div>
@@ -759,8 +791,10 @@ html.embed body{padding-bottom:0}
                   <span class="ch-ico ico-ig">IG</span>
                   <span class="ch-name">인스타</span>
                   <span class="handle">@silring.h</span>
+                  <em class="mode auto" id="modeIgKr">자동</em>
                   <button class="linkbtn" type="button" data-connect="ig_kr">비번 확인</button>
                 </label>
+                <div class="ch-note" id="noteIgKr"><b>@silring.h</b> · Meta Graph API 자동 · 오늘 게시 완료</div>
                 <div class="accounts" id="accKr">
                   <span class="acc dim">실링홈 <em>@silring.h</em></span>
                   <button class="acc add" type="button" id="addAccKr">+ 계정</button>
@@ -781,6 +815,7 @@ html.embed body{padding-bottom:0}
                   <em class="mode semi">1클릭</em>
                   <button class="linkbtn" type="button" data-connect="tt_kr">연결</button>
                 </label>
+                <div class="ch-note" id="noteTtKr"><b>@a6060102</b> · 1클릭 반자동 · 오늘 비공개 업로드</div>
 
                 <label class="ch on" style="margin-bottom:2px">
                   <input type="checkbox" data-key="clip_kr" checked>
@@ -817,7 +852,7 @@ html.embed body{padding-bottom:0}
                   <span class="handle">siling</span>
                   <button class="linkbtn" type="button" data-connect="ig_jp">비번 확인</button>
                 </label>
-                <div class="ch-note"><b>@silling13241</b> · 日本語 캡션</div>
+                <div class="ch-note" id="noteIgJp"><b>@silling13241</b> · 日本語 캡션 · 오늘 게시 완료</div>
               </div>
 
             </div>
@@ -922,16 +957,17 @@ html.embed body{padding-bottom:0}
         <section class="card conn">
           <div class="conn-head">
             <h3>채널 연결</h3>
-            <span class="cnt">3 / 6</span>
+            <span class="cnt" id="connCount">3 / 6</span>
           </div>
+          <div id="connRows">
           <div class="crow">
             <span class="cico ico-yt">YT</span>
-            <span class="cinfo"><b>실링홈</b><span>@실링홈 · oouuu1@****</span></span>
+            <span class="cinfo"><b>실링홈</b><span>@실링홈 · 유튜브 한국</span></span>
             <span class="st ok">연결</span>
           </div>
           <div class="crow">
             <span class="cico ico-yt">YT</span>
-            <span class="cinfo"><b>ママのラク家事</b><span>@mama_rakukaji · oouuu2@****</span></span>
+            <span class="cinfo"><b>ママのラク家事</b><span>@mama_rakukaji · 유튜브 일본</span></span>
             <span class="st ok">연결</span>
           </div>
           <div class="crow">
@@ -953,6 +989,7 @@ html.embed body{padding-bottom:0}
             <span class="cico ico-tt">TT</span>
             <span class="cinfo"><b>틱톡</b><span>1클릭 반자동 · 연결 전</span></span>
             <span class="st pending">대기</span>
+          </div>
           </div>
           <details class="fold conn-d"><summary>연결하면 어떻게 되나요</summary>
             <div class="conn-foot">연결된 곳은 예약만 걸면 시간에 맞춰 <b>자동 업로드</b>돼요. 대기 중인 곳은 연결되면 여기서 바로 켜져요.</div>
@@ -992,10 +1029,10 @@ html.embed body{padding-bottom:0}
   <div class="view" id="viewSched">
 
     <section class="tiles">
-      <div class="tile"><div class="k">오늘 예약</div><div class="v"><b id="schedToday">3</b><span>건</span></div><div class="n">시안 예시</div></div>
-      <div class="tile ok"><div class="k">오늘 발행 완료</div><div class="v"><b id="schedDone">1</b><span>건</span></div><div class="n">자동 업로드</div></div>
+      <div class="tile"><div class="k">오늘 예약</div><div class="v"><b id="schedToday">3</b><span>건</span></div><div class="n" id="schedTodayNote">시안 예시</div></div>
+      <div class="tile ok"><div class="k">오늘 발행 완료</div><div class="v"><b id="schedDone">1</b><span>건</span></div><div class="n" id="schedDoneNote">자동 업로드</div></div>
       <div class="tile warn"><div class="k">클립 공개 대기</div><div class="v"><b id="schedClipQ">2</b><span>건</span></div><div class="n">공개 버튼만 남음</div></div>
-      <div class="tile warn"><div class="k">연결 대기 채널</div><div class="v"><b>3</b><span>곳</span></div><div class="n">인스타 2 · 틱톡 1</div></div>
+      <div class="tile warn"><div class="k">연결 대기 채널</div><div class="v"><b id="schedWaiting">3</b><span>곳</span></div><div class="n" id="schedWaitingNote">인스타 2 · 틱톡 1</div></div>
     </section>
 
     <div class="sched-grid">
@@ -1003,7 +1040,7 @@ html.embed body{padding-bottom:0}
       <section class="card board wide">
         <div class="board-head">
           <h2>배포 현황판</h2>
-          <span class="demo">시안</span>
+          <span class="demo" id="boardSrc">시안</span>
           <span class="legend">
             <span><i style="background:#2B6CF0"></i>예약</span>
             <span><i style="background:#0E9F6E"></i>발행</span>
@@ -1021,21 +1058,13 @@ html.embed body{padding-bottom:0}
       </section>
 
       <section class="card tl">
-        <div class="tl-head"><h3>이번 주 예약</h3><span class="demo">시안</span></div>
+        <div class="tl-head"><h3>이번 주 예약</h3><span class="demo" id="tlSrc">시안</span></div>
+        <div id="weekTl">
         <div class="tl-row">
           <span class="tl-when"><em>오늘</em>20:30</span>
           <span class="tl-title">창문 단열필름, 이렇게 붙이세요</span>
           <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
         </div>
-        <div class="tl-row">
-          <span class="tl-when"><em>오늘</em>21:00</span>
-          <span class="tl-title">창틀 건조대, 창틀에 걸면 끝</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
-        </div>
-        <div class="tl-row">
-          <span class="tl-when"><em>오늘</em>22:00</span>
-          <span class="tl-title">겨울 이불 빨래, 하루면 충분해요</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
         </div>
         <p class="tl-foot">미연결 채널(인스타·틱톡)은 예약에 안 들어가요. 연결되면 같은 시간에 함께 올라가요.</p>
       </section>
@@ -1090,6 +1119,15 @@ html.embed body{padding-bottom:0}
       </div>
     </div>
 
+    <section class="card real-today" id="realTodayCard">
+      <div class="perf-head">
+        <h3>오늘 배포 · 실데이터</h3>
+        <span class="sub" id="realTodayMeta">data/*.json 불러오는 중…</span>
+      </div>
+      <div class="rt-tiles" id="realTodayTiles"></div>
+      <div class="rt-list" id="realTodayList"></div>
+    </section>
+
     <section class="tiles">
       <div class="tile ok"><div class="k">28일 조회 (유튜브 2곳)</div><div class="v"><b>8.1</b><span>만</span></div><div class="n">실링홈 3.4 · ママ 4.7</div></div>
       <div class="tile"><div class="k">평균 조회율 (실링홈)</div><div class="v"><b>110.6</b><span>%</span></div><div class="bar" style="margin-top:2px"><i style="width:100%"></i></div><div class="n" style="margin-top:3px">한 번 보고 끝이 아니라 반복 재생</div></div>
@@ -1139,7 +1177,7 @@ html.embed body{padding-bottom:0}
         </div>
       </article>
 
-      <article class="chc muted">
+      <article class="chc muted" id="igTtCard">
         <div class="chc-top"><span class="cico ico-ig">IG</span><b>인스타 · 틱톡</b></div>
         <div class="chc-num" style="color:#B9B3A6">—</div>
         <div class="chc-lbl">아직 연결 전</div>
@@ -1222,7 +1260,15 @@ html.embed body{padding-bottom:0}
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const TODAY='2026-11-29';
+function korToday(){
+  try{
+    const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+    const s=f.format(new Date());
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  }catch(e){}
+  return '2026-11-30';
+}
+let TODAY=korToday();
 
 /* ── 채널 정의 ── */
 const CH={
@@ -1563,31 +1609,51 @@ $('#nav').addEventListener('click',e=>{
 
 /* ══════════ 1단계 ══════════ */
 function renderVideos(){
-  $('#videoList').innerHTML=VIDEOS.map(v=>`
-    <div class="video ${v.id===state.videoId&&state.source==='drive'?'on':''}" data-vid="${v.id}" role="button" tabindex="0">
-      <div class="thumb" style="background:${v.grad}">▶<span>${v.dur}</span></div>
+  const rows=VIDEOS.map(v=>{
+    const meta=[(v.badge?`<span class="tag">${esc(v.badge)}</span>`:''),
+      (v.size||''),(v.when?prettyWhen(v.when):'')].filter(Boolean).join(' · ');
+    return `
+    <div class="video ${v.id===state.videoId&&state.source==='drive'?'on':''}" data-vid="${esc(v.id)}" role="button" tabindex="0">
+      <div class="thumb" style="background:${v.grad}">▶${v.dur?`<span>${esc(v.dur)}</span>`:''}</div>
       <div style="min-width:0">
-        <div class="vtitle">${v.ko.title||v.file||'제목 없음'}</div>
-        <div class="vmeta"><span class="tag">${v.badge||'KR·JP 완성'}</span> · ${v.size}${v.when?' · '+v.when:''}</div>
+        <div class="vtitle">${esc(v.ko.title||v.file||'제목 없음')}</div>
+        <div class="vmeta">${meta}</div>
       </div>
       <span class="check"></span>
-    </div>`).join('');
+    </div>`;
+  });
+  QUEUE_V.forEach(q=>{
+    rows.push(`
+    <div class="video queued" data-qid="${esc(q.id)}" role="button" tabindex="0">
+      <div class="thumb">▶</div>
+      <div style="min-width:0">
+        <div class="vtitle">${esc(q.label||'대기 영상')}</div>
+        <div class="vmeta"><span class="tag" style="color:#A96400">${esc(q.where||'현주방')} 대기</span> · 완성본 전</div>
+      </div>
+      <span class="check"></span>
+    </div>`);
+  });
+  $('#videoList').innerHTML=rows.join('')||'<p class="empty">완성본이 아직 없어요</p>';
 }
 function fillFromVideo(v){
-  $('#koTitle').value=v.ko.title;
-  $('#koCaption').value=v.ko.cap;
-  $('#koTags').value=v.ko.tags;
-  $('#jaTitle').value=v.ja.title;
-  $('#jaCaption').value=v.ja.cap;
-  $('#jaTags').value=v.ja.tags;
+  if(!v)return;
+  $('#koTitle').value=v.ko.title||'';
+  $('#koCaption').value=v.ko.cap||'';
+  $('#koTags').value=v.ko.tags||'';
+  $('#jaTitle').value=v.ja.title||'';
+  $('#jaCaption').value=v.ja.cap||'';
+  $('#jaTags').value=v.ja.tags||'';
   updateKoCount();
 }
 $('#videoList').addEventListener('click',e=>{
+  const q=e.target.closest('.video.queued');
+  if(q){ toast('현주방에 아직 대기 중이에요 — 완성본이 오면 여기 나타나요'); return; }
   const el=e.target.closest('.video');
-  if(!el)return;
+  if(!el||!el.dataset.vid)return;
   state.videoId=el.dataset.vid;state.source='drive';
   renderVideos();
-  fillFromVideo(VIDEOS.find(v=>v.id===state.videoId));
+  const cur=VIDEOS.find(v=>v.id===state.videoId);
+  if(cur)fillFromVideo(cur);
   $$('#sourceSeg button').forEach(b=>b.classList.toggle('active',b.dataset.source==='drive'));
   $('#driveWrap').style.display='';$('#fileWrap').classList.remove('on');
   toast('완성본을 골랐어요');
@@ -1649,11 +1715,12 @@ function refresh(){
   $('#selCount').textContent=keys.length;
   $('#krCount').textContent=kr;
   $('#jpCount').textContent=jp;
+  const waitN=DATA.loaded?DATA.channels.filter(c=>!c.connected).length:3;
   $('#sumline').innerHTML=
     `<span class="spill"><i class="flagx sm kr"></i> 한국 <b>${kr}</b>곳</span>`+
     `<span class="spill"><i class="flagx sm jp"></i> 일본 <b>${jp}</b>곳</span>`+
     (clip?`<span class="spill priv">비공개 업로드 <b>${clip}</b>곳</span>`:'')+
-    `<span class="spill semi">연결 대기 <b>3</b>곳은 빼고 계산</span>`;
+    (waitN?`<span class="spill semi">연결 대기 <b>${waitN}</b>곳은 빼고 계산</span>`:'');
   const verb=state.mode==='now'?'바로 발행':'한방 예약';
   $('#deployBtn').innerHTML=`<span class="emoji">🚀</span> 선택한 ${keys.length}곳에 ${verb}`;
   $('#deployBtn').disabled=keys.length===0;
@@ -1736,23 +1803,30 @@ function postHTML(p){
   const priv=p.chips.filter(c=>c.status==='priv').length;
   const sending=p.chips.some(c=>c.status==='sending');
   const pill=sending?'<span class="pill sending">올리는 중</span>'
+    :p.queue?'<span class="pill sched">현주방 대기</span>'
     :p.status==='done'?'<span class="pill done">발행 완료</span>'
     :priv&&p.chips.every(c=>c.status==='priv'||c.status==='done')?'<span class="pill priv">클립만 비공개</span>'
     :'<span class="pill sched">예약</span>';
   const chips=p.chips.map(c=>{
-    const ch=CH[c.key];
-    return `<span class="chip ${c.status}" title="${ch.label} · ${CHIP_TXT[c.status]}">
-      <i class="dot"></i><i class="flagx sm ${ch.reg}"></i> ${ch.short}</span>`;
+    const ch=CH[c.key]||{short:c.key,reg:'kr',label:c.key};
+    const inner=`<i class="dot"></i><i class="flagx sm ${ch.reg}"></i> ${esc(ch.short)}`;
+    const tip=`${ch.label} · ${CHIP_TXT[c.status]||c.status}`;
+    return c.url
+      ?`<a class="chip ${c.status}" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(tip)} · 게시물 열기">${inner}</a>`
+      :`<span class="chip ${c.status}" title="${esc(tip)}">${inner}</span>`;
   }).join('');
-  return `<article class="post ${sending?'sending':''}" data-id="${p.id}">
+  const links=(p.links||[]).length
+    ?`<div class="plinks">${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')}</div>`:'';
+  return `<article class="post ${sending?'sending':''}" data-id="${esc(p.id)}">
     <div class="post-top">
       <div class="post-thumb" style="background:${p.grad}"></div>
-      <div class="post-info"><h3>${p.title}</h3><p>${p.when} · ${p.chips.length}곳</p></div>
+      <div class="post-info"><h3>${esc(p.title)}</h3><p>${esc(p.when)}${p.chips.length?' · '+p.chips.length+'곳':''}</p></div>
       ${pill}
     </div>
-    <div class="chips">${chips}</div>
-    ${priv?`<button class="mini p" data-pub="${p.id}">실링홈 클립 · 비공개 ${priv}건 공개하기</button>`:''}
-    ${wait?`<button class="mini" data-oneclick="${p.id}">1클릭으로 올리기 · ${wait}곳 남음</button>`:''}
+    ${p.chips.length?`<div class="chips">${chips}</div>`:''}
+    ${links}
+    ${priv?`<button class="mini p" data-pub="${esc(p.id)}">실링홈 클립 · 비공개 ${priv}건 공개하기</button>`:''}
+    ${wait?`<button class="mini" data-oneclick="${esc(p.id)}">1클릭으로 올리기 · ${wait}곳 남음</button>`:''}
   </article>`;
 }
 function renderBoard(){
@@ -1760,9 +1834,10 @@ function renderBoard(){
   if(state.tab==='sched')list=board.filter(p=>p.status==='sched'&&!p.chips.some(c=>c.status==='sending'));
   if(state.tab==='done')list=board.filter(p=>p.status==='done');
   if(state.tab==='clip')list=board.filter(p=>p.chips.some(c=>c.status==='priv'));
-  $('#boardList').innerHTML=list.length?list.map(postHTML).join('')
+  const bl=$('#boardList');
+  if(bl)bl.innerHTML=list.length?list.map(postHTML).join('')
     :'<p class="empty">여기에 아직 없어요</p>';
-  const clipPosts=board.filter(p=>p.chips.some(c=>c.status==='priv')).length;
+  const clipPosts=DATA.loaded?clipPrivCount():board.reduce((n,p)=>n+p.chips.filter(c=>c.status==='priv').length,0);
   const schedToday=board.filter(p=>p.status==='sched'&&p.today).length;
   const doneToday=board.filter(p=>p.status==='done'&&p.today).length;
   const tabs=$$('#tabs button');
@@ -1770,14 +1845,18 @@ function renderBoard(){
     tabs[0].querySelector('b').textContent=board.length;
     tabs[1].querySelector('b').textContent=board.filter(p=>p.status==='sched').length;
     tabs[2].querySelector('b').textContent=board.filter(p=>p.status==='done').length;
-    tabs[3].querySelector('b').textContent=clipPosts;
+    tabs[3].querySelector('b').textContent=board.filter(p=>p.chips.some(c=>c.status==='priv')).length;
   }
-  $('#statSched').textContent=schedToday;
-  $('#statClipQ').textContent=board.reduce((n,p)=>n+p.chips.filter(c=>c.status==='priv').length,0);
-  $('#schedToday').textContent=schedToday;
-  $('#schedDone').textContent=doneToday;
-  $('#schedClipQ').textContent=board.reduce((n,p)=>n+p.chips.filter(c=>c.status==='priv').length,0);
-  $('#navSchedCount').textContent=schedToday;
+  const setT=(id,txt)=>{ const e=document.getElementById(id); if(e)e.textContent=txt; };
+  setT('statClipQ',clipPosts);
+  setT('schedToday',schedToday);
+  setT('schedDone',doneToday);
+  setT('schedClipQ',clipPosts);
+  setT('navSchedCount',schedToday);
+  if(DATA.loaded){
+    setT('schedTodayNote',schedToday?'오늘 예약된 곳':'예약 없음 · 바로 게시');
+    setT('schedDoneNote',doneToday?(DATA.videos[0]?(DATA.videos[0].posts||[]).length+'채널 · '+(DATA.videos[0].series||'')+((DATA.videos[0].ep)?' #'+DATA.videos[0].ep:''):'완료'):'—');
+  }
   renderClipQueue();
 }
 function renderClipQueue(){
@@ -1966,6 +2045,272 @@ $('#perfList').addEventListener('click',e=>{
   row.classList.toggle('open');
 });
 
+/* ══════════ 실데이터 (data/channels.json · videos.json · jobs.json) ══════════ */
+const DATA={loaded:false,error:null,channels:[],videos:[],jobs:{done:[],queue:[]},updated:''};
+let QUEUE_V=[];
+const GRADS=['linear-gradient(135deg,#9FD3FF,#4E8CE8)','linear-gradient(135deg,#FFB88C,#FF6B4A)','linear-gradient(135deg,#C9C0FF,#7E6BE8)','linear-gradient(135deg,#CFE9DA,#3FAE7E)'];
+const CH_VIEW={
+  'yt-kr':{reg:'kr',short:'유튜브',ico:'ico-yt',icoTxt:'YT',link:'유튜브 한국'},
+  'yt-jp':{reg:'jp',short:'유튜브 JP',ico:'ico-yt',icoTxt:'YT',link:'유튜브 일본'},
+  'naver-clip':{reg:'kr',short:'클립',ico:'ico-nc',icoTxt:'NC',link:'네이버 클립'},
+  'ig-kr':{reg:'kr',short:'인스타',ico:'ico-ig',icoTxt:'IG',link:'인스타 한국'},
+  'ig-jp':{reg:'jp',short:'인스타 JP',ico:'ico-ig',icoTxt:'IG',link:'인스타 일본'},
+  'tiktok-kr':{reg:'kr',short:'틱톡',ico:'ico-tt',icoTxt:'TT',link:'틱톡'}
+};
+const CH_KEY={'yt-kr':'yt_kr','yt-jp':'yt_jp','naver-clip':'clip_kr','ig-kr':'ig_kr','ig-jp':'ig_jp','tiktok-kr':'tt_kr'};
+function chKeyOf(id){ return CH_KEY[id]||String(id||'').replace(/-/g,'_'); }
+function stOf(state){
+  const s=String(state||'');
+  if(/1클릭|대기|연결/.test(s)&&!/비공개/.test(s))return 'wait';
+  if(/게시 완료|배포 완료|완료/.test(s))return 'done';
+  if(/비공개/.test(s))return 'priv';
+  if(/올리는/.test(s))return 'sending';
+  return 'wait';
+}
+function dotDate(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));
+  return m?`${Number(m[2])}/${Number(m[3])}`:String(iso||'');
+}
+function prettyWhen(w){ return /^\d{4}-\d{2}-\d{2}/.test(w)?dotDate(w):w; }
+function isDemoText(t){
+  return !t||['냉장고 정리, 30초면 끝','창틀 건조대, 창틀에 걸면 끝','겨울 이불 빨래, 하루면 충분해요','창문 단열필름, 이렇게 붙이세요'].indexOf(String(t).trim())>=0;
+}
+function parsedDate(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));
+  return m?`${m[1]}.${m[2]}.${m[3]}`:'';
+}
+function clipPrivCount(){
+  let n=0;
+  (DATA.videos||[]).forEach(it=>(it.posts||[]).forEach(p=>{ if(p.channel==='naver-clip'&&stOf(p.state)==='priv')n++; }));
+  return n;
+}
+function titleOf(it){ return [it.series,it.ep?'#'+it.ep:'',it.title].filter(Boolean).join(' '); }
+function paintToday(){
+  const d=new Date(TODAY+'T12:00:00+09:00');
+  if(isNaN(d))return;
+  const days=['일','월','화','수','목','금','토'];
+  const chip=document.getElementById('topDate');
+  if(chip)chip.textContent=`${d.getMonth()+1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+  const dd=document.getElementById('dDate');
+  if(dd)dd.value=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${days[d.getDay()]})`;
+}
+async function loadData(){
+  const get=name=>fetch('./data/'+name+'.json',{cache:'no-store'}).then(r=>{
+    if(!r.ok)throw new Error(name+' HTTP '+r.status);
+    return r.json();
+  });
+  try{
+    const [ch,v,j]=await Promise.all([get('channels'),get('videos'),get('jobs')]);
+    DATA.channels=(ch&&ch.channels)||[];
+    DATA.videos=(v&&v.items)||[];
+    DATA.jobs={done:(j&&j.done)||[],queue:(j&&j.queue)||[]};
+    DATA.updated=(ch&&ch.updated_at)||(v&&v.updated_at)||(j&&j.updated_at)||'';
+    if(!DATA.channels.length||!DATA.videos.length)throw new Error('데이터가 비어 있음');
+    DATA.loaded=true;
+    applyData();
+  }catch(err){
+    DATA.loaded=false;DATA.error=err;
+    console.warn('[한방배포] data/*.json을 읽지 못해 예시 데이터로 보여줍니다',err);
+    const b=document.getElementById('dataBadge');
+    if(b){b.style.display='';b.textContent='예시 데이터 · JSON 못 읽음';}
+    const n=document.getElementById('tilePostsNote');
+    if(n)n.textContent='예시 데이터';
+  }
+}
+function applyData(){
+  const badge=document.getElementById('dataBadge');
+  if(badge){badge.style.display='';badge.textContent='실데이터 · '+(DATA.updated?DATA.updated.slice(0,10):TODAY);}
+  paintToday();
+  buildVideos();
+  buildBoard();
+  renderBadges();
+  renderTiles();
+  renderTodo();
+  renderChannels();
+  renderConnCard();
+  renderTimeline();
+  renderRealToday();
+  renderVideos();
+  renderBoard();
+  refresh();
+  const v=VIDEOS.find(x=>x.id===state.videoId);
+  if(v&&(!restored||isDemoText($('#koTitle')?$('#koTitle').value:'')))fillFromVideo(v);
+  const dm=document.getElementById('driveMeta');
+  if(dm)dm.textContent=(DATA.videos[0]?(DATA.videos[0].series||'완성본')+' '+((DATA.videos[0].posts||[]).length)+'채널':'실데이터')+(QUEUE_V.length?' · 현주방 대기 '+QUEUE_V.length+'편':'');
+}
+function buildVideos(){
+  VIDEOS.length=0;
+  (DATA.videos||[]).forEach((it,i)=>{
+    const posts=it.posts||[];
+    VIDEOS.push({
+      id:it.id||('v'+(i+1)),
+      file:titleOf(it),
+      dur:'',size:'',
+      when:it.published_at||'',
+      grad:GRADS[i%GRADS.length],
+      badge:it.state||'',
+      posts:posts,
+      ko:{title:it.title||'',cap:'',tags:''},
+      ja:{title:it.title_jp||'',cap:'',tags:''}
+    });
+  });
+  QUEUE_V=(DATA.jobs.queue||[]).map(q=>({id:q.id,label:q.label,state:q.state||'대기',where:q.where||'현주방'}));
+  if(!VIDEOS.find(v=>v.id===state.videoId))state.videoId=VIDEOS[0]?VIDEOS[0].id:'';
+}
+function buildBoard(){
+  const rows=[];
+  (DATA.videos||[]).forEach((it,i)=>{
+    const posts=it.posts||[];
+    if(!posts.length)return;
+    rows.push({
+      id:it.id,
+      title:titleOf(it),
+      when:(it.published_at?dotDate(it.published_at)+' · ':'')+(it.state||''),
+      status:/완료/.test(it.state||'')?'done':'sched',
+      today:it.published_at===TODAY,
+      grad:GRADS[i%GRADS.length],
+      chips:posts.map(p=>({key:chKeyOf(p.channel),status:stOf(p.state),url:p.url||''})),
+      links:posts.filter(p=>p.url).map(p=>({name:(CH_VIEW[p.channel]||{}).link||p.channel,url:p.url})),
+      real:true
+    });
+  });
+  (DATA.jobs.queue||[]).forEach(q=>{
+    rows.push({id:q.id,title:q.label,when:(q.where||'현주방')+' · '+(q.state||'대기'),
+      status:'sched',today:false,grad:'linear-gradient(135deg,#E8E2D6,#C4BCAC)',chips:[],queue:true});
+  });
+  board.length=0;
+  rows.forEach(r=>board.push(r));
+}
+function renderBadges(){
+  const el=document.getElementById('badgeRow');
+  if(!el)return;
+  el.innerHTML=(DATA.channels||[]).map(c=>{
+    const v=CH_VIEW[c.id]||{};
+    const st=stOf(c.state);
+    const label=v.short||c.platform||'';
+    const handle=c.handle||(c.id==='yt-kr'?'실링홈':c.id==='yt-jp'?'ママ':'');
+    return `<span class="badge ${c.connected?'':'off'}"><i class="flagx ${v.reg||'kr'}"></i><b>${esc(label)}</b>${esc(handle)}<em class="bstate ${st}">${esc(c.state||'대기')}</em></span>`;
+  }).join('');
+}
+function renderTiles(){
+  const chs=DATA.channels||[];
+  const setT=(id,txt)=>{ const e=document.getElementById(id); if(e)e.textContent=txt; };
+  const conn=chs.filter(c=>c.connected).length;
+  setT('tileConn',conn);
+  setT('tileConnAll',chs.length);
+  const arc=document.getElementById('tileConnArc');
+  if(arc&&chs.length)arc.setAttribute('stroke-dasharray',(94.2*conn/chs.length).toFixed(1)+' 94.2');
+  const rest=chs.filter(c=>!c.connected).map(c=>(CH_VIEW[c.id]||{}).short||c.platform);
+  setT('tileConnNote', rest.length?rest.join(' · ')+' 대기':'전부 연결');
+  let posts=0; (DATA.videos||[]).forEach(it=>posts+=(it.posts||[]).length);
+  setT('tilePosts',posts);
+  const pb=document.getElementById('tilePostsBar');
+  if(pb)pb.style.width=(chs.length?Math.min(100,Math.round(posts/chs.length*100)):0)+'%';
+  const first=DATA.videos[0];
+  setT('tilePostsNote',first?titleOf(first):'게시 기록 없음');
+  const cp=clipPrivCount();
+  setT('statClipQ',cp);
+  const cb=document.getElementById('tileClipBar');
+  if(cb)cb.style.width=(posts?Math.min(100,Math.round(cp/(posts||1)*100)):0)+'%';
+  setT('tileClipNote',cp?'네이버 클립 · 공개만 남음':'공개 대기 없음');
+}
+function renderTodo(){
+  const el=document.getElementById('todoRow');
+  if(!el)return;
+  const items=[];
+  const cp=clipPrivCount();
+  if(cp)items.push(`<span class="ti"><em>${items.length+1}</em> 네이버 클립 공개 ${cp}건</span>`);
+  const wait=(DATA.channels||[]).filter(c=>!c.connected).length;
+  if(wait)items.push(`<span class="ti"><em>${items.length+1}</em> 인스타 비번·틱톡 연결 ${wait}곳</span>`);
+  const q=(DATA.jobs.queue||[]).length;
+  if(q)items.push(`<span class="ti"><em>${items.length+1}</em> 현주방 대기 ${q}편</span>`);
+  el.innerHTML='<span class="tt">지금 할 일</span>'+items.join('');
+}
+function renderChannels(){
+  const by=id=>(DATA.channels||[]).find(c=>c.id===id)||{};
+  const ig=by('ig-kr'), igj=by('ig-jp'), tt=by('tiktok-kr');
+  const setHTML=(id,html)=>{ const e=document.getElementById(id); if(e&&html)e.innerHTML=html; };
+  setHTML('noteIgKr',`<b>${esc(ig.handle||'@silring.h')}</b> · Meta Graph API 자동 · ${esc(ig.state||'')}`);
+  setHTML('noteIgJp',`<b>${esc(igj.handle||'')}</b> · 日本語 캡션 · ${esc(igj.state||'')}`);
+  setHTML('noteTtKr',`<b>${esc(tt.handle||'')}</b> · ${esc(tt.connect_state||'1클릭 연결 대기')} · ${esc(tt.state||'')}`);
+  const m=document.getElementById('modeIgKr');
+  if(m){ m.textContent=ig.auto?'자동':(ig.connected?'연결':'대기'); }
+}
+function renderConnCard(){
+  const el=document.getElementById('connRows');
+  if(!el)return;
+  el.innerHTML=(DATA.channels||[]).map(c=>{
+    const v=CH_VIEW[c.id]||{};
+    const info=[c.handle||'', c.connected?(c.auto?'자동 게시':'연결됨'):(c.connect_state||'연결 전')].filter(Boolean).join(' · ');
+    return `<div class="crow">
+      <span class="cico ${v.ico||'ico-ig'}">${v.icoTxt||'IG'}</span>
+      <span class="cinfo"><b>${esc(c.label||c.platform)}</b><span>${esc(info)}</span></span>
+      <span class="st ${c.connected?'ok':'pending'}">${c.connected?'연결':'대기'}</span>
+    </div>`;
+  }).join('');
+  const chs=DATA.channels||[], conn=chs.filter(c=>c.connected).length;
+  const cnt=document.getElementById('connCount');
+  if(cnt)cnt.textContent=conn+' / '+chs.length;
+  const live=document.getElementById('navLive');
+  if(live)live.textContent='● 연결 '+conn+'/'+chs.length;
+}
+function renderTimeline(){
+  const el=document.getElementById('weekTl');
+  if(!el)return;
+  el.innerHTML=board.map(p=>{
+    const chips=p.chips.map(c=>{
+      const ch=CH[c.key]||{};
+      return `<span class="chip ${c.status}"><i class="dot"></i>${esc(ch.short||c.key)}</span>`;
+    }).join('');
+    const when=p.today?'<em>오늘</em>':esc(String(p.when||'').split(' ')[0]);
+    return `<div class="tl-row"><span class="tl-when">${when}</span><span class="tl-title">${esc(p.title)}</span><span class="tl-chips">${chips||'<span class="chip wait"><i class="dot"></i>현주방 대기</span>'}</span></div>`;
+  }).join('');
+  const src=document.getElementById('tlSrc'); if(src)src.textContent='실데이터';
+  const bsrc=document.getElementById('boardSrc'); if(bsrc)bsrc.textContent='실데이터';
+  const foot=document.querySelector('.tl-foot');
+  if(foot)foot.textContent='인스타·틱톡은 오늘 게시까지 확인됨 — 연결되면 같은 시간에 함께 올라가요.';
+}
+function renderRealToday(){
+  const items=DATA.videos||[];
+  const posts=[];
+  items.forEach(it=>(it.posts||[]).forEach(p=>posts.push({it,p})));
+  const linked=posts.filter(x=>x.p.url).length;
+  const tiles=[
+    {k:'완료 작업',v:(DATA.jobs.done||[]).length+'건',n:((DATA.jobs.done||[])[0]||{}).label||'—'},
+    {k:'게시 채널',v:posts.length+'곳',n:items.map(it=>titleOf(it)).join(', ')||'—'},
+    {k:'게시물 링크',v:linked+'개',n:'누르면 바로 열려요'},
+    {k:'현주방 대기',v:(DATA.jobs.queue||[]).length+'편',n:'완성본 오면 배포'}
+  ];
+  const tw=document.getElementById('realTodayTiles');
+  if(tw)tw.innerHTML=tiles.map(t=>`<div class="rt"><div class="k">${t.k}</div><div class="v">${t.v}</div><div class="n">${esc(t.n)}</div></div>`).join('');
+  const lw=document.getElementById('realTodayList');
+  if(lw)lw.innerHTML=posts.map(({it,p})=>{
+    const v=CH_VIEW[p.channel]||{};
+    const st=stOf(p.state);
+    return `<div class="rrow">
+      <span class="rch">${esc(v.link||p.channel)}</span>
+      <span class="rtitle">${esc(titleOf(it))}</span>
+      <span class="rst ${st}">${esc(p.state||'대기')}</span>
+      ${p.url?`<a class="rlink" href="${esc(p.url)}" target="_blank" rel="noopener">열기 ↗</a>`:'<span class="rnone">링크 없음</span>'}
+    </div>`;
+  }).join('')||'<p class="rt-empty">게시 기록이 아직 없어요</p>';
+  const meta=document.getElementById('realTodayMeta');
+  if(meta)meta.textContent='data/*.json · '+(DATA.updated?DATA.updated.slice(0,10):TODAY)+' · '+posts.length+'채널';
+  const card=document.getElementById('igTtCard');
+  if(card){
+    const ig=posts.filter(x=>String(x.p.channel).indexOf('ig-')===0);
+    const tt=posts.filter(x=>String(x.p.channel).indexOf('tiktok')===0);
+    card.classList.remove('muted');
+    card.innerHTML=`<div class="chc-top"><span class="cico ico-ig">IG</span><b>인스타 · 틱톡</b><i class="flagx sm kr"></i><span class="handle" style="margin-left:auto">오늘</span></div>
+      <div class="chc-num">${ig.length+tt.length}<small>곳 게시</small></div>
+      <div class="chc-lbl">@silring.h 자동 · @silling13241 · @a6060102</div>
+      <div class="chc-rows">
+        ${ig.map(x=>`<div class="chc-row"><span>${esc((CH_VIEW[x.p.channel]||{}).link||'인스타')}</span><b>${esc(x.p.state||'')}</b></div>`).join('')}
+        ${tt.map(x=>`<div class="chc-row"><span>틱톡</span><b>${esc(x.p.state||'')}</b></div>`).join('')}
+      </div>`;
+  }
+}
+
 /* ══════════ init ══════════ */
 const CHORD={silring:0,mama:1,clip:2};
 PERF.sort((a,b)=>CHORD[a.ch]-CHORD[b.ch]||b.views-a.views);
@@ -1982,10 +2327,12 @@ restoreState();
   }
 })();
 renderInbox();
+paintToday();
 navTo(['deploy','sched','insight'].includes(start)?start:'deploy',false);
 renderVideos();refresh();updateKoCount();updateMbWhen();renderPerf();
 hydrated=true;
 saveState();
+loadData();
 loadDriveVideos();
 </script>
 </body>
