@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="data:,">
-<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스방</title>
+<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 드레쓰분석 · 카톡압축</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -50,9 +50,15 @@ button{font-family:inherit}
 .pmemo .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);display:none}
 .pmemo.has .dot{display:block}
 
-.pnav{order:3;flex:1 1 100%;display:flex;gap:6px;min-width:0}
+.pnav{
+  order:3;flex:1 1 100%;display:flex;gap:6px;min-width:0;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+  margin:0 -10px;padding:0 10px;
+}
+.pnav::-webkit-scrollbar{display:none}
 .pnav button{
-  flex:1 1 0;min-width:0;height:44px;padding:0 6px;
+  flex:0 0 auto;min-width:0;height:44px;padding:0 11px;scroll-snap-align:nearest;
   flex-direction:column;gap:2px;
   display:flex;align-items:center;justify-content:center;
   border:1px solid var(--line);background:#fff;border-radius:12px;
@@ -61,7 +67,7 @@ button{font-family:inherit}
   white-space:nowrap;
 }
 .pnav button .ic{font-size:15px;line-height:1}
-.pnav button .lb{overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:normal;line-height:1.12;word-break:keep-all;text-align:center}
+.pnav button .lb{overflow:visible;text-overflow:clip;max-width:none;white-space:nowrap;line-height:1.12;word-break:keep-all;text-align:center}
 .pnav button .sn{display:none}
 .pnav button:hover{border-color:#DED8CD;color:var(--ink)}
 .pnav button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -14px rgba(255,90,54,1)}
@@ -71,19 +77,41 @@ button{font-family:inherit}
 }
 
 @media(min-width:820px){
-  .pbar{padding:9px 16px;gap:14px}
+  .pbar{padding:9px 16px;gap:12px}
   .plogo{width:26px;height:26px;border-radius:8px;font-size:14px}
   .pmemo{height:32px;padding:0 11px;font-size:11.5px}
   .pbrand b{font-size:13.5px}
   .pbrand span{font-size:11.5px}
-  .pnav{order:2;flex:0 1 auto;margin-left:6px}
-  .pnav button{flex:0 0 auto;height:40px;padding:0 16px;font-size:13px;gap:7px;flex-direction:row}
+  .pnav{order:2;flex:0 1 auto;margin:0 0 0 4px;padding:0}
+  .pnav button{height:40px;padding:0 13px;font-size:12.5px;gap:6px;flex-direction:row}
   .pnav button.on{box-shadow:0 12px 22px -16px rgba(255,90,54,1)}
   .pmemo{order:3;margin-left:0}
-  .pnav button .sn{display:inline;font-size:10.5px;font-weight:700;color:var(--ink3);margin-left:2px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+  .pnav button .sn{display:none;font-size:10.5px;font-weight:700;color:var(--ink3);margin-left:2px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
 }
-@media(min-width:1140px){
+@media(min-width:1180px){
   .pbrand span{display:inline}
+  .pnav button .sn{display:inline}
+}
+
+/* ── 임베드 방(드레쓰 분석방·카톡 압축방) 상단 보조 바 ── */
+.pane.eb.on{display:flex;flex-direction:column}
+.ebar{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:34px;
+  padding:4px 10px;background:#fff;border-bottom:1px solid var(--line);
+  font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:-.2px;
+}
+.ebar .t{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ebar .n{font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ebar .a{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--brand-d);font-size:10.5px;font-weight:800;text-decoration:none;
+}
+.ebar .a:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.ebox{position:relative;flex:1 1 auto;min-height:0}
+@media(max-width:619px){
+  .ebar .n{display:none}
+  .ebar{padding:4px 8px}
 }
 
 /* ── 방(iframe) 무대 ── */
@@ -166,7 +194,7 @@ button{font-family:inherit}
   <div class="pbrand">
     <span class="plogo emoji">🛠️</span>
     <b>두두리 작업실</b>
-    <span>한 화면에서 세 방을 오가요</span>
+    <span>한 화면에서 다섯 방을 오가요</span>
   </div>
 
   <nav class="pnav" id="pnav" aria-label="작업방">
@@ -179,6 +207,12 @@ button{font-family:inherit}
     <button type="button" data-room="reels">
       <span class="ic emoji">🎬</span><span class="lb">릴스·카드뉴스방</span><span class="sn">인스타</span>
     </button>
+    <button type="button" data-room="dreath">
+      <span class="ic emoji">🧵</span><span class="lb">드레쓰 &amp; 스레드 분석방</span><span class="sn">스레드 7계정</span>
+    </button>
+    <button type="button" data-room="kakao">
+      <span class="ic emoji">💬</span><span class="lb">카톡 압축방</span><span class="sn">요약·링크</span>
+    </button>
   </nav>
 
   <button type="button" class="pmemo" id="memoBtn" aria-haspopup="dialog">
@@ -190,6 +224,8 @@ button{font-family:inherit}
   <button type="button" data-room="deploy"><span class="emoji">🚀</span><b>한방배포</b><span>오늘 예약 1건 · 클립 공개 대기 1건</span></button>
   <button type="button" data-room="store"><span class="emoji">🛍️</span><b>스토어방</b><span>아기목도리 31위 · 오늘출발 0/10</span></button>
   <button type="button" data-room="reels"><span class="emoji">🎬</span><b>릴스·카드뉴스방</b><span>지비 카드 931~1,030회 · 하하 카드 21~124회</span></button>
+  <button type="button" data-room="dreath"><span class="emoji">🧵</span><b>드레쓰 분석방</b><span>7일 8.0만 조회 · 예약 18건 · 공백 4일</span></button>
+  <button type="button" data-room="kakao"><span class="emoji">💬</span><b>카톡 압축방</b><span>메시지 38,695 · 링크 88 · 요약 3</span></button>
 </div>
 
 <div class="stage" id="stage">
@@ -204,6 +240,31 @@ button{font-family:inherit}
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
     <iframe data-src="./reels-cardnews-room/index.html?embed=1" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
+  </section>
+  <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
+    <div class="ebar">
+      <span class="t"><span class="emoji">🧵</span> 드레쓰 &amp; 스레드 분석방</span>
+      <span class="n">스레드 7계정 · 실측 11/29</span>
+      <a class="a" href="../index.html" target="_blank" rel="noopener">↗ 새 창에서 크게 열기</a>
+    </div>
+    <div class="ebox">
+      <iframe data-src="../index.html" title="드레쓰 &amp; 스레드 분석방"></iframe>
+      <div class="pload"><div><div class="spin"></div>드레쓰 &amp; 스레드 분석방을 불러오는 중…</div></div>
+    </div>
+  </section>
+  <section class="pane eb" data-room="kakao" aria-label="카톡 압축방">
+    <div class="ebar">
+      <span class="t"><span class="emoji">💬</span> 카톡 압축방</span>
+      <span class="n">대화 요약 · 링크·사진 보관</span>
+      <a class="a" href="https://oouuu2.pythonanywhere.com/kakao" target="_blank" rel="noopener">↗ 새 창에서 크게 열기</a>
+    </div>
+    <div class="ebox">
+      <iframe data-src="https://oouuu2.pythonanywhere.com/kakao" title="카톡 압축방"></iframe>
+      <div class="pload">
+        <div><div class="spin"></div>카톡 압축방을 불러오는 중…<br>
+          <span style="font-size:11.5px;font-weight:700;color:var(--ink3)">화면이 비어 있으면 <a href="https://oouuu2.pythonanywhere.com/kakao" target="_blank" rel="noopener">새 창에서 열기 ↗</a></span></div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -237,9 +298,11 @@ button{font-family:inherit}
   var ROOMS = {
     deploy:{label:'한방배포', short:'한방배포', title:'한방배포'},
     store:{label:'애플파이 스토어방', short:'스토어방', title:'애플파이 스토어방'},
-    reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'}
+    reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'},
+    dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
+    kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'}
   };
-  var ORDER = ['deploy','store','reels'];
+  var ORDER = ['deploy','store','reels','dreath','kakao'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',
@@ -272,6 +335,12 @@ button{font-family:inherit}
 
   function paneOf(r){ return $('.pane[data-room="' + r + '"]'); }
 
+  function revealTab(r){
+    var b = $('#pnav button[data-room="' + r + '"]');
+    if(!b || !b.scrollIntoView) return;
+    try{ b.scrollIntoView({block:'nearest', inline:'nearest'}); }catch(e){}
+  }
+
   function ensureLoaded(r){
     var f = frames[r];
     if(!f) return;
@@ -292,6 +361,7 @@ button{font-family:inherit}
       if(on){ b.setAttribute('aria-current','page'); } else { b.removeAttribute('aria-current'); }
     });
     ensureLoaded(r);
+    revealTab(r);
     write(KEY.room, r);
     if(opt.hash !== false && ('#' + r) !== location.hash){
       try{ history.replaceState(null, '', '#' + r); }catch(e){ location.hash = r; }
