@@ -11,34 +11,44 @@ pre{background:#fff;padding:8px;border:1px solid #ccc;white-space:pre-wrap;margi
 </div>
 <pre id="out">측정 중…</pre>
 <script>
-function probe(id){
-  var f = document.getElementById(id);
+function measure(f){
   var d = f.contentDocument, w = f.contentWindow;
-  if(!d || !d.documentElement) return {id:id, err:'no-doc'};
-  var res = {id:id, vw:w.innerWidth, htmlSW:d.documentElement.scrollWidth, bodySW:d.body.scrollWidth, wide:[]};
+  var res = {vw:w.innerWidth, htmlSW:d.documentElement.scrollWidth, bodySW:d.body.scrollWidth, wide:[]};
   var all = d.querySelectorAll('*');
   for(var i=0;i<all.length;i++){
     var el = all[i], r = el.getBoundingClientRect();
-    if(r.width > res.vw + 1 || r.right > res.vw + 1){
-      // 스크롤 컨테이너 안쪽(overflow-x:auto)은 페이지 가로 오버플로가 아님
+    if(r.width === 0 && r.height === 0) continue;
+    if(r.right > res.vw + 1){
       var p = el.parentElement, clip = false;
       while(p){ var ox = w.getComputedStyle(p).overflowX; if(ox === 'auto' || ox === 'scroll' || ox === 'hidden'){ clip = true; break; } p = p.parentElement; }
       if(clip) continue;
-      res.wide.push({tag:el.tagName.toLowerCase(), cls:String(el.className).slice(0,50), w:Math.round(r.width), right:Math.round(r.right)});
+      res.wide.push({tag:el.tagName.toLowerCase(), cls:String(el.className).slice(0,40), w:Math.round(r.width), right:Math.round(r.right)});
     }
   }
   res.wide = res.wide.slice(0, 8);
+  return res;
+}
+function probe(id, tab){
+  var f = document.getElementById(id);
+  var d = f.contentDocument;
+  var btn = d.querySelector('[data-view="' + tab + '"]');
+  if(btn) btn.click();
+  var res = measure(f);
+  res.id = id; res.tab = tab;
   res.counts = {
-    qlink: d.querySelectorAll('a.qlink').length,
+    qlink: d.querySelectorAll('#viewRank a.qlink').length,
+    linkbar: d.querySelectorAll('#rankLinks a.lnk').length,
     kw: d.querySelectorAll('#hkwGrid .kw').length,
     lnk: d.querySelectorAll('#hkwGrid a.lnk').length,
-    hkc: d.querySelectorAll('#hkwGrid .hkc').length
+    hkc: d.querySelectorAll('#hkwGrid .hkc').length,
+    step4: d.querySelectorAll('#viewReels .step').length
   };
+  res.tbl = (function(){ var t = d.querySelector('#viewRank .dt'); if(!t) return null; return {sw:t.scrollWidth, cw:t.parentElement.clientWidth}; })();
   return res;
 }
 window.addEventListener('load', function(){
   setTimeout(function(){
-    var out = [probe('f1'), probe('f2')];
+    var out = [probe('f1','rank'), probe('f2','reels')];
     document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(out, null, 1);
   }, 2500);
 });
