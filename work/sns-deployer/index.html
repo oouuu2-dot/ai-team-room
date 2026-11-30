@@ -1802,6 +1802,7 @@ const CHIP_TXT={sched:'예약',done:'발행 완료',wait:'1클릭 대기',priv:'
 function postHTML(p){
   const wait=p.chips.filter(c=>c.status==='wait').length;
   const priv=p.chips.filter(c=>c.status==='priv').length;
+  const clipPriv=p.chips.filter(c=>c.key==='clip_kr'&&c.status==='priv').length;
   const sending=p.chips.some(c=>c.status==='sending');
   const pill=sending?'<span class="pill sending">올리는 중</span>'
     :p.queue?'<span class="pill sched">현주방 대기</span>'
@@ -1826,7 +1827,7 @@ function postHTML(p){
     </div>
     ${p.chips.length?`<div class="chips">${chips}</div>`:''}
     ${links}
-    ${priv?`<button class="mini p" data-pub="${esc(p.id)}">실링홈 클립 · 비공개 ${priv}건 공개하기</button>`:''}
+    ${clipPriv?`<button class="mini p" data-pub="${esc(p.id)}">실링홈 클립 · 비공개 ${clipPriv}건 공개하기</button>`:''}
     ${wait?`<button class="mini" data-oneclick="${esc(p.id)}">1클릭으로 올리기 · ${wait}곳 남음</button>`:''}
   </article>`;
 }
