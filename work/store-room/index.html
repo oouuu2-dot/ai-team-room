@@ -1173,6 +1173,7 @@ html.embed .wrap{padding-top:12px}
         })).then(function(list){
           var plans = [];
           list.forEach(function(item){
+            var patched = patchSheet(item.xml, shared);
             if(!patched) return;
             plans.push({name:item.entry.name, entry:item.entry, xml:patched.xml, header:patched.header, rows:patched.rows, scanned:patched.scanned});
           });
