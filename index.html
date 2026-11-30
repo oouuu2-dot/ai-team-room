@@ -1254,9 +1254,9 @@
 
   POSTS.forEach(function(p){
     RESV_ITEMS.push({
-      d:p.d, t:p.t, a:p.a, body:p.b, t2:p.t2 || '',
-      topic:p.b.split('\n')[0],
-      meta:(p.t2 ? '타래 2단' : '타래 1단') + ' · ' + p.b.split('\n').length + '줄 · ' + p.b.replace(/\n/g,'').length + '자',
+      d:p.d, t:p.t, a:p.a, body:p.body, t2:p.thread2 || '',
+      topic:p.body.split('\n')[0],
+      meta:(p.thread2 ? '타래 2단' : '타래 1단') + ' · ' + p.body.split('\n').length + '줄 · ' + p.body.replace(/\n/g,'').length + '자',
       src:'본문'
     });
   });
