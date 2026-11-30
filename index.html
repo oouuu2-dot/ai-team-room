@@ -414,7 +414,29 @@
   @media (max-width:559px){footer .fl{flex-direction:column;gap:2px}}
   footer p{margin-top:6px}
 
-  @media print{
+    /* ── 접기 영역 (details) ──────────────────────────── */
+  details.fold{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow-sm);padding:0 15px;margin-top:10px;
+  }
+  details.fold > summary{
+    list-style:none;cursor:pointer;padding:13px 0;
+    font-size:13.5px;font-weight:800;color:var(--text);
+    display:flex;align-items:center;gap:8px;
+  }
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary::marker{content:""}
+  details.fold > summary::before{content:"▸";color:var(--brown-deep);font-size:12px;line-height:1}
+  details.fold[open] > summary::before{content:"▾";}
+  details.fold > summary::after{content:"펼치기 ›";margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+  details.fold[open] > summary::after{content:"접기 ⌃";}
+  details.fold .fold-body{padding:0 0 14px}
+  /* 계정 카드 안 접기 영역은 카드 테두리 없이 가볍게 */
+  details.acct-fold{border:0;box-shadow:none;background:transparent;padding:0;margin-top:2px}
+  details.acct-fold > summary{padding:10px 0 3px;font-size:12.5px;color:var(--brown-deep)}
+  details.acct-fold .fold-body{padding:2px 0 2px}
+
+@media print{
     .top{position:static;background:#fff}
     .tabbar{display:none}
     section.panel{display:block!important;break-inside:avoid}
@@ -448,6 +470,17 @@
 
 <main>
 
+  <!-- ══════════ 한눈에 보기 ══════════ -->
+  <div class="sec" style="margin-top:2px"><h2>한눈에 보기</h2><span class="cnt">실측 11/29 · 예약 11/30~12/13</span></div>
+  <div class="kpis" aria-label="한눈에 보기 요약">
+    <div class="kpi accent"><div class="k">7일 총 조회 · 7계정 96건</div><div class="v">80,274<small>회</small></div><div class="n">좋아요 75 · 답글 10 · 링크 클릭 54</div></div>
+    <div class="kpi"><div class="k">예약 · 11/30~12/13</div><div class="v">18<small>건</small></div><div class="n">오늘 11/30 3건 · 반복 8건</div></div>
+    <div class="kpi warn"><div class="k">공백일</div><div class="v">4<small>일</small></div><div class="n">12/05 · 12/08 · 12/10 · 12/12</div></div>
+    <div class="kpi warn"><div class="k">조치 필요</div><div class="v">6<small>계정</small></div><div class="n">주의 3 · 교체 1건 (12/03 @nadoongdoo)</div></div>
+    <div class="kpi"><div class="k">최근 3일 발행 · 42건</div><div class="v">3,263<small>회</small></div><div class="n">좋아요 5 · 글당 평균 78회</div></div>
+    <div class="kpi good"><div class="k">쿠파스 수익 · 7일</div><div class="v">1.7<small>만원</small></div><div class="n">30일 8.8만원 (+99%)</div></div>
+  </div>
+
   <!-- ══════════ 요약 ══════════ -->
   <!-- ══════════ 페르소나 분석 ══════════ -->
   <section class="panel on" id="p-persona" role="tabpanel" aria-labelledby="tab-persona">
@@ -480,7 +513,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>69,000</b></div><div><em>3일 조회</em><b>724</b></div><div><em>좋아요</em><b>63 → 0</b></div><div><em>링크 클릭</em><b>35</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>‘마트 카트 100원’ 46,507회 = 7일 조회의 58%, 계정 조회·좋아요·클릭 대부분 견인</li>
           <li>전주 대비 +980%로 7계정 중 유일한 성장</li>
         </ul>
@@ -490,6 +526,8 @@
           <li>소개글·프로필 링크 없음</li>
         </ul>
         <div class="next"><b>다음 액션</b>소재를 ‘천원~만원 해결’로 고정, 3만원 이상은 선물 계정으로 이관, 반복 글 미디어는 원본 컷으로 교체</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo" data-key="@nan10102222 반박 불가 가성비 실험러 난 가성비 실험 기록 시그니처 소개글 링크 재택 사무실">
@@ -508,7 +546,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>5,821</b></div><div><em>3일 조회</em><b>407</b></div><div><em>좋아요</em><b>2 → 1</b></div><div><em>링크 클릭</em><b>1</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>주제 일관성 7계정 중 최상(사무실·재택 불편)</li>
           <li>미숫가루 220회 · 카세트 291회로 3일 조회 4위</li>
         </ul>
@@ -517,6 +558,8 @@
           <li>소개글 의미 불명 · 프로필 링크 없음</li>
         </ul>
         <div class="next"><b>다음 액션</b>시그니처 문장 복구, 소개글 교체, 이분법 질문 주 2회(화·목)</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo risk" data-key="@nadoongdoo 자취 집밥 생활 꿀템 반려 폐기 12/03 교체 방석">
@@ -535,7 +578,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>2,445</b></div><div><em>3일 조회</em><b>1,002</b></div><div><em>좋아요</em><b>6 → 3</b></div><div><em>답글</em><b>2</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>3일 조회 1위 · 계정 3일 조회의 18%가 방석 글 1건</li>
           <li>3일 42건 중 유일하게 좋아요 3 · 답글 2가 붙은 계정</li>
         </ul>
@@ -544,6 +590,8 @@
           <li>12/03 09:24 예약이 반려동물 산책·발 관리 소재로 남아 있음</li>
         </ul>
         <div class="next"><b>다음 액션</b>12/03 예약(발행 09:00, 30분 전까지 수정 가능)을 자취·집밥 소재로 교체 — 담당 피클2</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo" data-key="@unic.130 생활 속 과학 한 줄 유닉 이거싸 오픈채팅 링크 재지정 정전기 결로">
@@ -562,7 +610,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>1,318</b></div><div><em>3일 조회</em><b>765</b></div><div><em>좋아요</em><b>2 → 0</b></div><div><em>링크 클릭</em><b>11</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>3일 조회 2위(파우더 251 · 정전기 141)</li>
           <li>링크 클릭 11건으로 7계정 중 2위</li>
         </ul>
@@ -571,6 +622,8 @@
           <li>이름·소개글·링크가 전부 ‘할인 공유 계정’ 신호</li>
         </ul>
         <div class="next"><b>다음 액션</b>‘왜 그런지 아세요?’ 1줄 복구, 프로필 링크를 상품·블로그로 재지정</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo" data-key="@gracemama0 그레이스맘 등원 전쟁 엄마 육아 프로필 사진 소개글 링크 맞팔">
@@ -589,7 +642,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>443</b></div><div><em>3일 조회</em><b>41</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>2</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>육아 소재로 일관, 1인칭 불편 훅(“흡착 식판 몇 살까지 씀?”)은 살아 있음</li>
         </ul>
         <ul class="bad">
@@ -597,6 +653,8 @@
           <li>이름·소개글·사진·링크가 전부 비어 ‘누구 계정’인지 신호 0</li>
         </ul>
         <div class="next"><b>다음 액션</b>프로필 4종 정비 → 3줄 훅 전환 → 자기소개+맞팔 첫 글 1회(승인 완료)</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo" data-key="@silring.h 실링 살림 5분 줄이기 정수기 정리함 리메이크 수납 욕실">
@@ -615,7 +673,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>367</b></div><div><em>3일 조회</em><b>24</b></div><div><em>좋아요</em><b>1 → 0</b></div><div><em>답글</em><b>2</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>살림 소재 적합도 최상 — 정수기 정리함 97회·답글 2로 7계정 중 유일한 반응 사례</li>
           <li>실사용 컷은 AI·누끼 느낌 없이 자연스러움</li>
         </ul>
@@ -624,6 +685,8 @@
           <li>시그니처가 글마다 섞였다 빠졌다 · 계정 껍데기 비어 있음</li>
         </ul>
         <div class="next"><b>다음 액션</b>정수기 글을 3줄·질문형으로 리메이크해 재발행, 프로필 정비</div>
+          </div>
+        </details>
       </article>
 
       <article class="acct" data-status="todo" data-key="@oouuua1 오우 홈트 일상 요가 매트 실명 변경 완료 소개글">
@@ -642,7 +705,10 @@
         <div class="stats">
           <div><em>7일 조회</em><b>880</b></div><div><em>3일 조회</em><b>300</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>3</b></div>
         </div>
-        <ul class="good">
+        <details class="fold acct-fold">
+          <summary>상세 보기 · 잘된 점 / 아쉬운 점 / 다음 액션</summary>
+          <div class="fold-body">
+          <ul class="good">
           <li>전주 대비 +67% — 7계정 중 두 번째로 좋은 흐름</li>
           <li>사각어묵 119 · 미역국 96으로 3일 조회 5위</li>
         </ul>
@@ -651,6 +717,8 @@
           <li>프로필 링크 실제 URL 미확인</li>
         </ul>
         <div class="next"><b>다음 액션</b>홈트 소도구(매트·블록·밴드) 3종으로 소재 고정, @apple_2rang과 상품 중복 회피</div>
+          </div>
+        </details>
       </article>
 
     </div>
@@ -794,7 +862,9 @@
       </ul>
     </div>
 
-    <div class="card">
+    <details class="fold">
+      <summary>계정별 3일 상세 표</summary>
+      <div class="fold-body">
       <div class="prow">
         <div class="ph"><b>@nadoongdoo</b><span class="b b-ok">3일 1위</span></div>
         <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
@@ -844,7 +914,8 @@
         </div>
       </div>
       <p class="note">보관함 카드의 조회·좋아요는 마지막 배치 동기화 값이라 실제와 다릅니다(예: 방석 카드 14 vs 인사이트 581). 판단은 게시글 관리·계정 인사이트 수치로 해야 합니다.</p>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- ══════════ 7일 성과 ══════════ -->
@@ -895,7 +966,9 @@
       <p class="note">표시 폭은 전체 조회 대비 비중입니다. 나머지 6계정 합계는 81건 · 11,274회(글당 약 139회) · 좋아요 12개(글당 0.15개).</p>
     </div>
 
-    <div class="card">
+    <details class="fold">
+      <summary>계정별 7일 상세 표</summary>
+      <div class="fold-body">
       <div class="prow">
         <div class="ph"><b>@apple_2rang</b><span class="b b-ok">성장 견인</span><span class="b inc">+980%</span></div>
         <div class="track"><i style="width:100%"></i></div>
@@ -952,7 +1025,8 @@
         </div>
       </div>
       <p class="note"><span class="inc">초록</span> = 증가, <span class="dec">붉은색</span> = 감소. 팔로워 합계 614명 중 @apple_2rang이 479명(78%)입니다.</p>
-    </div>
+      </div>
+    </details>
   </section>
 
 
