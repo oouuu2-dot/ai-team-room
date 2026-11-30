@@ -709,15 +709,18 @@ function renderProgress(){
       </div>`);
   });
   queueGroups().forEach(g=>{
+    const whereParts=String(g.where||'현주방').split(/\s+/);
+    const whereShort=whereParts.shift()||'현주방';
+    const panel=whereParts.join(' ');
     rows.push(`
       <div class="prow">
-        <div class="pdate q">${esc(g.where)}</div>
+        <div class="pdate q">${esc(whereShort)}</div>
         <div class="pbody">
           <div class="ptop">
             <span class="ptitle">${esc(g.title||'대기 영상')}</span>
             <span class="rbadge wait">${esc(g.state)}</span>
           </div>
-          <div class="pchips"><span class="pchip wait">완성본 전 · ${g.count}편</span></div>
+          <div class="pchips"><span class="pchip wait">${esc(panel||'완성본 전')} · ${g.count}편</span></div>
         </div>
       </div>`);
   });
