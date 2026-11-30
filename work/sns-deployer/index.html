@@ -558,6 +558,7 @@ function clean(s){
     .replace(/\s{2,}/g,' ').replace(/^[\s·]+|[\s·]+$/g,'');
 }
 function stOf(s){s=String(s||'');if(/완료/.test(s))return 'done';if(/비공개/.test(s))return 'priv';return 'wait';}
+function at(h){h=clean(h);if(!h)return '';return h.charAt(0)==='@'?h:'@'+h;}
 function dot(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));return m?`${+m[2]}.${+m[3]}`:'';}
 function wd(iso){
   const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));
@@ -619,7 +620,7 @@ function renderTodo(){
   if(cp.length){
     items.push({
       title:'네이버 클립 공개 전환',
-      who:clip&&clip.handle?'@'+clip.handle:'',
+      who:clip&&clip.handle?at(clip.handle):'',
       desc:(cp[0].it?titleOf(cp[0].it)+' · ':'')+'비공개 업로드 완료 — 공개로 바꾸면 노출이 시작돼요.',
       how:'클립 스튜디오에서 공개'
     });
@@ -630,7 +631,7 @@ function renderTodo(){
     const isTt=String(c.id).indexOf('tiktok')===0;
     items.push({
       title:(v.name||c.platform||'채널')+' 연결 확인',
-      who:c.handle?'@'+c.handle:'',
+      who:c.handle?at(c.handle):'',
       desc:(why&&why!=='연결 전'?why+' · ':'연결 전 · ')+'지금은 '+(isTt?'앱에서 직접 올리고 비공개로 두는 상태예요.':'사람이 직접 올리는 상태예요.'),
       how:isTt?'틱톡 로그인 1회':'비밀번호 확인 후 연결'
     });
@@ -731,7 +732,7 @@ function renderChannels(){
   el.innerHTML=(DATA.channels||[]).map(c=>{
     const v=CHV[c.id]||{reg:'kr',short:c.platform,ico:'ico-ig',t:'',name:c.platform};
     const m=modeOf(c);
-    const second=[c.handle?'@'+clean(c.handle):'',c.last_post?dot(c.last_post):'',clean(c.state||'')].filter(Boolean).join(' · ');
+    const second=[c.handle?at(c.handle):'',c.last_post?dot(c.last_post):'',clean(c.state||'')].filter(Boolean).join(' · ');
     return `<div class="chrow">
       <span class="cico ${v.ico}">${esc(v.t)}</span>
       <span class="ci"><b>${esc(v.name||c.platform)}</b><span>${esc(second)}</span></span>
