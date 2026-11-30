@@ -3,40 +3,52 @@
 다섯 방(한방배포 · 애플파이 스토어방 · 릴스·카드뉴스방 · 드레쓰 & 스레드 분석방 · 카톡 압축방)을 위 메뉴 하나로 오가는 통합 화면입니다.
 2026-11-30 두두리(@duduli1) 님 비서에게 인수인계받은 `duduli_portal_handoff_20261129.zip`을 GitHub Pages에 올린 것이고,
 같은 날 똑똑이님 지시로 분석방·카톡 압축방 두 탭을 더 붙였습니다.
+이 판은 2026-11-30 피클3(@pikeul358) 요청으로 **다섯 화면을 같은 기준으로 다시 다듬은 개편본**입니다.
 
 - 주소: https://oouuu2-dot.github.io/ai-team-room/work/
 - 해시로 바로 열기: `#deploy` / `#store` / `#reels` / `#dreath` / `#kakao`
+- 분석방(루트 `index.html`) 탭: `#persona` / `#calendar` / `#posts` / `#week`
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
-| `work/index.html` | 통합 화면(공용 헤더 + iframe 3개). 인수인계본의 `work/portal/index.html` |
+| `work/index.html` | 통합 화면 — 공용 헤더 + 방별 핵심 숫자 카드 + iframe 5개 |
 | `work/sns-deployer/index.html` | 🚀 한방배포 |
 | `work/store-room/index.html` | 🛍️ 애플파이 스토어방 |
 | `work/reels-cardnews-room/index.html` | 🎬 릴스·카드뉴스방 |
-| `index.html`(저장소 루트) | 🧵 드레쓰 & 스레드 분석방 — 작업실에서는 `../index.html`을 iframe으로 그대로 띄웁니다(원본 유지) |
-| `https://oouuu2.pythonanywhere.com/kakao` | 💬 카톡 압축방 — 다른 서버라 iframe 임베드(상단에 `새 창에서 크게 열기` 버튼) |
+| `index.html`(저장소 루트) | 🧵 드레쓰 & 스레드 분석방 — 작업실에서는 `../index.html?embed=1`로 띄웁니다 |
+| `https://oouuu2.pythonanywhere.com/kakao` | 💬 카톡 압축방 — 다른 서버라 iframe 임베드(상단에 `새 창에서 크게` 버튼) |
 
 각 방은 외부 라이브러리 없는 단일 HTML입니다(이미지·CDN·추적 없음). 저장은 브라우저 localStorage(같은 기기에서만).
 
-## 인수인계본과 다른 점 (정적 배포용 수정)
+## 이번 개편에서 바꾼 것 (2026-11-30)
 
-1. `portal/index.html` → `work/index.html` 로 올려 주소를 `/work/` 하나로 맞췄고, iframe 경로를 `../sns-deployer/` → `./sns-deployer/` 로 바꿨습니다.
-2. `sns-deployer/index.html`의 `ON_SERVER` 판정에 github.io 제외를 넣었습니다. 서버 API가 없는 정적 호스팅에서 `/api/*` 요청이 404로 뜨지 않게, `file://`로 열 때와 같은 동작(예시 데이터)이 되도록 한 줄 수정입니다.
-3. 채널 연결 표시에 있던 Gmail 주소를 `oouuu1@****` / `oouuu2@****` 로 가렸습니다(공개 페이지이므로).
+1. **글 분량 축소** — 긴 설명 문단을 한 줄 요약·키워드로 바꾸고, 상세 근거는 접기 안으로 옮겼습니다. `v2` 같은 버전 표기도 화면에서 뺐습니다.
+2. **숫자 먼저** — 화면 맨 위에 큰 숫자 + `%`/증감이 있는 지표 타일을 두고, 막대·도넛·스파크라인은 전부 인라인 SVG/CSS로 그립니다(외부 라이브러리 없음).
+3. **핵심만 펼침** — 지금 판단할 것(지표·오늘 할 일·예약 버튼·고칠 한 가지)만 기본으로 보이고, 긴 목록(영상별 성과, 계정별 상세 표, 목도리 10종, 반복 예약, 진단 근거, 출처)은 접힌 채로 시작합니다.
+4. **기능은 그대로** — 5탭 전환, `?embed=1` 임베드, `localStorage` 저장(방·메모·대기 목록·체크 상태), 릴스·카드뉴스방 → 한방배포 넘기기, 방별 메모, 분석방 4탭·검색·예약 상세 팝업, 스토어방 키워드·조합기·점검표, 한방배포 예약 현황판까지 그대로 동작합니다.
+5. **분석방도 같은 기준** — 루트 `index.html`을 같은 방식으로 다듬었고, 작업실 안에서 열릴 때는 방 자체 머리글을 숨깁니다(`?embed=1`).
+
+## 배포 방법
+
+압축을 풀어 나온 6개 파일을 `gh-pages` 저장소 **루트에 그대로** 덮어쓰면 됩니다. 경로가 이미 루트 기준 상대 경로로 맞춰져 있어요.
+방 파일만 바뀌면 `work/<방>/index.html`만 교체하면 됩니다.
+
+## 표기 규칙
+
+- `● 실측` — 실제로 확인한 숫자(날짜를 함께 적었습니다).
+- `◇ 시안` — 화면을 보여주려고 만든 예시·제안값.
+- 한방배포 예약 현황판·발행 그래프는 예시 데이터이고, 표시가 없는 지표는 실측입니다.
 
 ## 올리지 않은 것
 
-`server.py`·`deployer/`·`data/`·`docs/`·각 방의 README는 올리지 않았습니다. 정적 화면에는 필요 없고, 계정·비밀번호 관련 내부 메모가 들어 있기 때문입니다.
+`server.py`·`deployer/`·`data/`·`docs/`·각 방의 README는 올리지 않았습니다(정적 화면에는 필요 없고 계정·비밀번호 관련 내부 메모가 들어 있음).
 드라이브 목록 불러오기·실제 예약 제출 같은 서버 기능은 이 주소에서 동작하지 않습니다(정적으로 되는 부분만 동작).
-
-## 갱신 방법
-
-방 파일이 새로 오면 `work/<방>/index.html`만 교체해 push하면 됩니다. 통합 화면 자체가 바뀌면 `work/index.html`을 교체하고 iframe `data-src` 줄을 `./<방>/index.html?embed=1`로 맞춰 주세요.
+채널 연결 표시의 Gmail 주소는 `oouuu1@****` / `oouuu2@****` 로 가렸습니다(공개 페이지).
 
 ## 외부 임베드 실측 (2026-11-30)
 
 - `https://oouuu2.pythonanywhere.com/kakao` 응답 헤더에 `X-Frame-Options`·`Content-Security-Policy`가 없어 iframe 임베드가 됩니다.
-- 같은 서버의 `/kakao/api/*`(rooms·digests·links·messages)는 `Access-Control-Allow-Origin`을 주지 않아 다른 출처(github.io)에서 `fetch`로 읽을 수 없습니다. 그래서 카톡 탭은 API 카드가 아니라 iframe입니다.
-- 드레쓰 분석방은 같은 출처(`/ai-team-room/index.html`)라 iframe으로 바로 뜨고, 원본은 손대지 않았습니다.
+- 같은 서버의 `/kakao/api/*`는 `Access-Control-Allow-Origin`을 주지 않아 다른 출처(github.io)에서 `fetch`로 읽을 수 없습니다. 그래서 카톡 탭은 API 카드가 아니라 iframe입니다.
+- 분석방은 같은 출처(`/ai-team-room/index.html`)라 iframe으로 바로 뜹니다.

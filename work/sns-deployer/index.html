@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한방배포 v2 · 한·일 SNS 통합 배포 + 인사이트</title>
+<title>한방배포 · 한·일 SNS 통합 배포 + 인사이트</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#F5F3EE; --card:#fff; --ink:#1E2126; --ink2:#5B6472; --ink3:#8B93A1;
-  --line:#E9E5DD; --line2:#F1EEE8;
+  --bg:#F5F3EE; --card:#fff; --ink:#1B1E24; --ink2:#545C6A; --ink3:#8B93A1;
+  --line:#E7E2D9; --line2:#F1EEE8;
   --brand:#FF5A36; --brand-d:#E8471F; --brand-soft:#FFF1EC;
   --auto:#0E9F6E; --auto-bg:#E7F7F0;
   --semi:#D98400; --semi-bg:#FFF4E0;
@@ -21,7 +21,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;
+  background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 body::before{
@@ -29,450 +29,486 @@ body::before{
   background:radial-gradient(900px 420px at 10% -10%,#FFF1E8 0%,rgba(255,241,232,0) 62%),
              radial-gradient(760px 340px at 94% -12%,#E9F1FF 0%,rgba(233,241,255,0) 58%);
 }
-.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:18px 24px 40px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 22px 36px}
 button{font-family:inherit}
 .emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
-.flagx{display:inline-block;width:15px;height:10.5px;border-radius:2.5px;background:#fff;position:relative;flex:0 0 auto;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(20,20,25,.13)}
+.flagx{display:inline-block;width:14px;height:10px;border-radius:2.5px;background:#fff;position:relative;flex:0 0 auto;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(20,20,25,.13)}
 .flagx::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%}
 .flagx.kr::after{background:linear-gradient(180deg,#CD2E3A 0 50%,#0047A0 50% 100%)}
 .flagx.jp::after{width:5.5px;height:5.5px;background:#BC002D}
-.flagx.sm{width:13px;height:9px;border-radius:2px}
-.flagx.sm::after{width:5px;height:5px}
-.flagx.sm.jp::after{width:4.6px;height:4.6px}
+.flagx.sm{width:12px;height:8.5px;border-radius:2px}
+.flagx.sm::after{width:4.6px;height:4.6px}
+.flagx.sm.jp::after{width:4.2px;height:4.2px}
 
-/* ── header ── */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:11px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:0 0 auto;
-  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 8px 16px -8px rgba(255,90,54,.9)}
-.brand h1{font-size:17px;letter-spacing:-.4px;font-weight:800;display:flex;align-items:center;gap:6px}
-.brand h1 .vtag{font-size:9px;font-weight:800;color:#fff;background:#1E2126;border-radius:5px;padding:2px 5px;letter-spacing:0}
-.brand p{font-size:11.5px;color:var(--ink3);margin-top:1px}
-.top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.date-chip{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.avatar{width:32px;height:32px;border-radius:50%;background:#EAE6DE;color:var(--ink2);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+/* ── 머리 ── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 8px 16px -9px rgba(255,90,54,.95)}
+.brand h1{font-size:16px;letter-spacing:-.4px;font-weight:800;line-height:1.2}
+.brand p{font-size:11px;color:var(--ink3);margin-top:1px}
+.top-right{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.date-chip{font-size:11.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.avatar{width:30px;height:30px;border-radius:50%;background:#EAE6DE;color:var(--ink2);display:grid;place-items:center;font-size:12px;font-weight:800}
 
-/* ── main nav ── */
-.nav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;
-  margin-bottom:12px;overflow-x:auto;scrollbar-width:none;
+/* ── 탭 ── */
+.nav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:4px;
+  margin-bottom:10px;overflow-x:auto;scrollbar-width:none;
   box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.5)}
 .nav::-webkit-scrollbar{display:none}
-.nav button{flex:0 0 auto;border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--ink3);
-  padding:8px 15px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:-.2px}
-.nav button .nb{font-size:9.5px;font-weight:800;background:#F1EEE8;color:#8B93A1;border-radius:5px;padding:1px 5px}
+.nav button{flex:0 0 auto;border:0;background:transparent;font-size:12px;font-weight:800;color:var(--ink3);
+  padding:7px 13px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;letter-spacing:-.2px}
+.nav button .nb{font-size:9px;font-weight:800;background:#F1EEE8;color:#8B93A1;border-radius:5px;padding:1px 5px}
 .nav button.active{background:var(--ink);color:#fff}
 .nav button.active .nb{background:rgba(255,255,255,.18);color:#fff}
 .nav .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:6px;flex:0 0 auto}
-.nav .live{font-size:10px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.nav .live{font-size:9.5px;font-weight:800;color:#0A7A54;background:var(--auto-bg);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .nav .newdot{width:5px;height:5px;border-radius:50%;background:var(--brand);display:inline-block}
 
-/* ── stats ── */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:9px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 14px;
-  display:flex;align-items:center;gap:10px;min-width:0;
+/* ── 지표 타일 ── */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;
+  display:flex;flex-direction:column;gap:2px;
   box-shadow:0 1px 2px rgba(20,20,25,.03),0 10px 22px -20px rgba(20,20,25,.35)}
-.stat-label{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:5px;line-height:1.3;min-width:0}
-.stat-val{display:flex;align-items:baseline;gap:3px;margin-left:auto;white-space:nowrap}
-.stat-val b{font-size:23px;font-weight:800;letter-spacing:-1px}
-.stat-val span{font-size:11px;color:var(--ink3);font-weight:600}
-.stat.warn{border-color:#F6DDAD;background:linear-gradient(180deg,#FFFCF4,#fff)}
-.stat.warn .stat-val b{color:#B06C05}
-.stat.warn .stat-label{color:#A97C2C}
-.stat.ok{border-color:#CDEBDD;background:linear-gradient(180deg,#F8FEFB,#fff)}
-.stat.ok .stat-val b{color:#0A7A54}
-.stat.ok .stat-label{color:#3D8A6C}
+.tile .k{font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:-.2px;display:flex;align-items:center;gap:4px}
+.tile .v{display:flex;align-items:baseline;gap:2px;margin:2px 0 1px;font-variant-numeric:tabular-nums}
+.tile .v b{font-size:22px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.tile .v span{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.tile .n{font-size:10px;color:var(--ink3);line-height:1.35}
+.tile.ok{background:linear-gradient(180deg,#F8FEFB,#fff);border-color:#CDEBDD}
+.tile.ok .v b{color:#0A7A54}
+.tile.warn{background:linear-gradient(180deg,#FFFCF4,#fff);border-color:#F6DDAD}
+.tile.warn .v b{color:#B06C05}
+.tile .vz{display:flex;align-items:center;gap:7px}
+.bar{height:5px;border-radius:3px;background:#F1EEE8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#FFB49E,#FF5A36)}
+.bar.ok i{background:linear-gradient(90deg,#8FE0BE,#0E9F6E)}
+.seg{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#F1EEE8;gap:1px}
+.seg i{display:block;height:100%}
+.seg i.s{background:#7FA8F5}
+.seg i.d{background:#5FC99B}
+.seg i.p{background:#A692F5}
+.mrow{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;color:var(--ink3);line-height:1.2}
+.mrow b{flex:0 0 auto;width:52px;color:var(--ink2);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .bar{flex:1 1 auto;height:4px}
+.mrow .n{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--ink2)}
 
-/* ── channel badges ── */
-.badges{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;margin-bottom:14px;scrollbar-width:none}
+/* ── 오늘 할 일 ── */
+.todo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:7px 10px;margin-bottom:10px}
+.todo .tt{font-size:10.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
+.todo .ti{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2);
+  background:#FCFBF8;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.todo .ti em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:0 5px;line-height:1.5}
+
+/* ── 채널 칩 ── */
+.badges{display:flex;gap:5px;overflow-x:auto;padding:0 0 2px;margin-bottom:11px;scrollbar-width:none}
 .badges::-webkit-scrollbar{display:none}
-.badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
-  border-radius:999px;padding:5px 10px 5px 9px;font-size:12px;color:var(--ink2);white-space:nowrap}
-.badge b{font-weight:700;color:var(--ink)}
-.badge .mode{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:-.2px}
+.badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:4px 9px 4px 8px;font-size:11px;color:var(--ink2);white-space:nowrap}
+.badge b{font-weight:800;color:var(--ink);letter-spacing:-.2px}
 .badge.off{background:#FBFAF7;border-style:dashed;color:var(--ink3)}
-.badge.off b{color:var(--ink2)}
+.mode{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;letter-spacing:-.2px}
 .mode.auto{background:var(--auto-bg);color:#0A7A54}
 .mode.semi{background:var(--semi-bg);color:#A96400}
 .mode.priv{background:var(--priv-bg);color:#5638C9}
 .mode.wait{background:#F1F1F4;color:#7C828E}
 
-/* ── layout ── */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:13px;align-items:start}
-
-/* ── step cards ── */
+/* ── 레이아웃 ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:11px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   box-shadow:0 1px 2px rgba(20,20,25,.03),0 14px 30px -28px rgba(20,20,25,.45)}
-.step{margin-bottom:11px}
-.step-head{display:flex;align-items:flex-start;gap:9px;padding:13px 15px 0}
-.step-no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);
-  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
-.step-head h2{font-size:14.5px;letter-spacing:-.3px;font-weight:800}
-.step-sub{font-size:11.5px;color:var(--ink3);margin-top:2px}
-.step-head .spacer{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-.step-body{padding:11px 15px 15px}
+.step{margin-bottom:9px}
+.step-head{display:flex;align-items:flex-start;gap:8px;padding:11px 13px 0}
+.step-no{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);
+  font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.step-head>div:nth-child(2){min-width:0;flex:1 1 0}
+.step-head h2{font-size:13.5px;letter-spacing:-.3px;font-weight:800}
+.step-sub{font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.step-head .spacer{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+.step-body{padding:9px 13px 13px}
 
-.seg{display:inline-flex;background:#F3F0EA;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
-.seg button{border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--ink3);
-  padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
-.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09)}
-
-.ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11px;font-weight:700;
+.segbtn{display:inline-flex;background:#F3F0EA;border-radius:9px;padding:3px;gap:2px;flex:0 0 auto}
+.segbtn button{border:0;background:transparent;font-size:11px;font-weight:700;color:var(--ink3);
+  padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.segbtn button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:10.5px;font-weight:700;
   padding:4px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .ghost:hover{border-color:#D8D2C8;color:var(--ink)}
-.ghost.solid{background:#FCFBF8}
 
-/* ── step 1 ── */
-.drive-bar{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink2);margin-bottom:8px;flex-wrap:wrap;word-break:keep-all}
-.drive-bar .folder{font-weight:700;color:var(--ink)}
+/* ── 1단계 ── */
+.drive-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);margin-bottom:7px;flex-wrap:wrap}
+.drive-bar .folder{font-weight:800;color:var(--ink)}
 .drive-bar .meta{color:var(--ink3)}
-.drive-bar .refresh{margin-left:auto;border:0;background:none;color:var(--sched);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.video{position:relative;display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:12px;
-  padding:8px 22px 8px 8px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-height:60px}
+.drive-bar .refresh{margin-left:auto;border:0;background:none;color:var(--sched);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.video{position:relative;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:11px;
+  padding:7px 20px 7px 7px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-height:56px}
 .video:hover{border-color:#DAD4C9}
 .video.on{border-color:var(--brand);background:#FFFAF8;box-shadow:0 0 0 3px rgba(255,90,54,.09)}
-.thumb{width:44px;height:44px;border-radius:9px;flex:0 0 auto;position:relative;display:grid;place-items:center;
-  color:rgba(255,255,255,.95);font-size:11px}
+.thumb{width:40px;height:40px;border-radius:9px;flex:0 0 auto;position:relative;display:grid;place-items:center;
+  color:rgba(255,255,255,.95);font-size:10px}
 .thumb span{position:absolute;right:2px;bottom:2px;font-size:8px;font-weight:800;background:rgba(15,15,20,.55);
-  color:#fff;padding:1px 3px;border-radius:4px;letter-spacing:0}
-.vtitle{font-size:11.5px;font-weight:700;line-height:1.32;letter-spacing:-.2px;
+  color:#fff;padding:1px 3px;border-radius:4px}
+.vtitle{font-size:11px;font-weight:700;line-height:1.3;letter-spacing:-.2px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vmeta{font-size:9.5px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vmeta .tag{color:#0A7A54;font-weight:700}
-.check{position:absolute;top:7px;right:7px;width:13px;height:13px;border-radius:50%;border:1.5px solid #DCD7CC;background:#fff}
+.vmeta{font-size:9px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vmeta .tag{color:#0A7A54;font-weight:800}
+.check{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;border:1.5px solid #DCD7CC;background:#fff}
 .video.on .check{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 2.5px #fff}
 .pick-file{display:none}
 .pick-file.on{display:block}
-.drop{border:1.5px dashed #D9D3C7;border-radius:12px;padding:18px 14px;text-align:center;background:#FCFBF8;cursor:pointer;display:block}
-.drop b{display:block;font-size:12px;color:var(--ink2)}
-.drop small{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px}
+.drop{border:1.5px dashed #D9D3C7;border-radius:11px;padding:16px 12px;text-align:center;background:#FCFBF8;cursor:pointer;display:block}
+.drop b{display:block;font-size:11.5px;color:var(--ink2)}
+.drop small{display:block;font-size:10px;color:var(--ink3);margin-top:2px}
 .drop input{display:none}
-.drop.has{border-color:var(--brand);border-style:solid;background:#FFFAF8;text-align:left;display:flex;align-items:center;gap:9px}
+.drop.has{border-color:var(--brand);border-style:solid;background:#FFFAF8;text-align:left;display:flex;align-items:center;gap:8px}
 
-/* ── step 2 ── */
-.regions{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
-.region{border:1px solid var(--line);border-radius:12px;padding:9px;background:#FCFBF8;display:flex;flex-direction:column}
-.region-fill{margin-top:8px;font-size:10px;color:#9AA0A8;background:#F3F1EA;border-radius:8px;padding:7px 8px;line-height:1.45}
-.region-head{display:flex;align-items:center;gap:6px;margin-bottom:7px}
-.region-head b{font-size:12.5px;font-weight:800}
-.region-head .cnt{font-size:10px;color:var(--ink3);background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:999px;font-weight:600}
-.region-head .quick{margin-left:auto;display:flex;gap:4px}
-.region-head .quick button{font-size:10px;padding:3px 7px;border-radius:6px}
-.ch{position:relative;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
-  border-radius:10px;padding:6px 8px;margin-bottom:5px;cursor:pointer;transition:.12s}
+/* ── 2단계 ── */
+.regions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.region{border:1px solid var(--line);border-radius:12px;padding:8px;background:#FCFBF8;display:flex;flex-direction:column}
+.region-head{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.region-head b{font-size:12px;font-weight:800}
+.region-head .cnt{font-size:9.5px;color:var(--ink3);background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:999px;font-weight:700}
+.region-head .quick{margin-left:auto;display:flex;gap:3px}
+.region-head .quick button{font-size:9.5px;padding:2px 7px;border-radius:6px}
+.ch{position:relative;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:5px 7px;margin-bottom:4px;cursor:pointer;transition:.12s}
 .ch:hover{border-color:#D8D2C8}
 .ch.on{border-color:#FFC9B9;background:#FFFBF9}
 .ch.dim{background:#FBFAF7;border-style:dashed;cursor:default}
-.ch.dim .ch-name{color:var(--ink2)}
 .ch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.box{width:15px;height:15px;border-radius:5px;border:1.5px solid #D8D2C6;flex:0 0 auto;transition:.12s}
+.box{width:14px;height:14px;border-radius:4px;border:1.5px solid #D8D2C6;flex:0 0 auto;transition:.12s}
 .ch.on .box{background:var(--brand);border-color:var(--brand);display:flex;align-items:center;justify-content:center}
 .ch.on .box::after{content:"";display:block;width:6px;height:3.2px;margin-top:-2px;
   border-left:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(-45deg)}
-.ch.part .box{border-color:var(--brand);background:#FFF2EE}
-.ch.part .box::after{content:"";display:block;width:7px;height:1.8px;background:var(--brand);margin:5.6px auto 0}
 .ch.dim .box{background:#F1EEE8;border-color:#E3DED4}
-.ch.dim .box::after{content:"";display:block;width:7px;height:1.6px;background:#C9C3B7;margin:5.4px auto 0}
-.ch-ico{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:8.5px;font-weight:900;flex:0 0 auto;letter-spacing:-.3px}
+.ch.dim .box::after{content:"";display:block;width:7px;height:1.6px;background:#C9C3B7;margin:5px auto 0}
+.ch-ico{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:900;flex:0 0 auto;letter-spacing:-.3px}
 .ico-yt{background:#FF0033}
 .ico-ig{background:linear-gradient(135deg,#F9CE34,#EE2A7B 52%,#6228D7)}
 .ico-tt{background:#141414}
 .ico-nc{background:#03C75A}
-.ch-name{font-size:12px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch .handle{font-size:10px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ch .mode{margin-left:auto;font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;white-space:nowrap;flex:0 0 auto}
-.ch .linkbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:9.5px;font-weight:800;
+.ch-name{font-size:11.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .handle{font-size:9.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch .mode{margin-left:auto;font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;white-space:nowrap;flex:0 0 auto}
+.ch .linkbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:9px;font-weight:800;
   padding:2px 6px;border-radius:6px;cursor:pointer}
-.ch .linkbtn:hover{border-color:#D8D2C8;color:var(--ink)}
-.accounts{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 5px 25px}
-.acc{position:relative;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
-  border:1px solid var(--line);background:#fff;border-radius:999px;padding:2.5px 8px;cursor:pointer;color:var(--ink3)}
-.acc em{font-style:normal;font-weight:500;font-size:9.5px;color:#A6ADB9}
+.ch-note{font-size:9.5px;color:var(--ink3);padding:0 0 4px 23px;margin-top:-2px;line-height:1.35}
+.ch-note b{color:var(--ink2);font-weight:700}
+.accounts{display:flex;flex-wrap:wrap;gap:3px;padding:0 0 4px 23px}
+.acc{position:relative;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 7px;cursor:pointer;color:var(--ink3)}
+.acc em{font-style:normal;font-weight:500;font-size:9px;color:#A6ADB9}
 .acc input{position:absolute;opacity:0;width:1px;height:1px}
 .acc.on{border-color:#FFC9B9;background:var(--brand-soft);color:var(--brand-d)}
-.acc.on em{color:#D0795F}
 .acc.add{border-style:dashed;color:var(--ink2)}
-.acc.dim{cursor:default;background:#FBFAF7;border-style:dashed}
-.ch-note{font-size:10px;color:var(--ink3);padding:0 0 5px 25px;margin-top:-3px;line-height:1.35}
-.ch-note b{color:var(--ink2);font-weight:700}
+.region-fill{display:none}
 
-/* ── step 3 ── */
-.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.lang-panel{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;transition:.2s}
+/* ── 3단계 ── */
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lang-panel{border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:#fff;transition:.2s}
 .lang-panel.ja{background:#FBFBFE;border-color:#E5E6F1}
 .lang-panel.ja.off{opacity:.45}
-.lp-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.lp-head b{font-size:11.5px;font-weight:800}
-.mini-pill{margin-left:auto;font-size:9.5px;font-weight:800;color:#2C3EA8;background:#EEF0FF;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.lp-head{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.lp-head b{font-size:11px;font-weight:800}
+.mini-pill{margin-left:auto;font-size:9px;font-weight:800;color:#2C3EA8;background:#EEF0FF;padding:1px 6px;border-radius:5px;white-space:nowrap}
 .mini-pill.sync{color:#0A7A54;background:#E7F7F0}
-.field{display:block;margin-bottom:6px}
+.field{display:block;margin-bottom:5px}
 .field:last-child{margin-bottom:0}
-.fl{display:flex;align-items:center;font-size:10px;color:var(--ink3);margin-bottom:3px}
-.fl b{font-size:10px;color:var(--ink2);font-weight:700}
-.fl .cnt{margin-left:auto;font-size:9.5px;color:#A6ADB9}
-.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;
-  font-family:inherit;font-size:11.5px;line-height:1.45;color:var(--ink);background:#fff;outline:none;resize:none;transition:.12s}
-.field textarea{height:58px}
+.fl{display:flex;align-items:center;font-size:9.5px;color:var(--ink3);margin-bottom:2px}
+.fl b{font-size:9.5px;color:var(--ink2);font-weight:700}
+.fl .cnt{margin-left:auto;font-size:9px;color:#A6ADB9}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 7px;
+  font-family:inherit;font-size:11px;line-height:1.45;color:var(--ink);background:#fff;outline:none;resize:none;transition:.12s}
+.field textarea{height:52px}
 .field input:focus,.field textarea:focus{border-color:#FFB9A6;box-shadow:0 0 0 3px rgba(255,90,54,.09)}
-.ja .field input,.ja .field textarea{background:#fff}
-.hint{display:flex;gap:5px;align-items:flex-start;font-size:10.5px;color:var(--ink3);margin-top:7px;line-height:1.45}
+.hint{display:flex;gap:4px;align-items:flex-start;font-size:10px;color:var(--ink3);margin-top:6px;line-height:1.4}
 .hint i{font-style:normal;color:#C0A15E}
 
-/* ── step 4 ── */
-.when{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.radio-card{position:relative;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;background:#fff;cursor:pointer;display:block;transition:.12s}
-.radio-card b{font-size:12.5px;font-weight:800;display:block;letter-spacing:-.2px}
-.radio-card small{font-size:10.5px;color:var(--ink3)}
+/* ── 4단계 ── */
+.when{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.radio-card{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;cursor:pointer;display:block;transition:.12s}
+.radio-card b{font-size:12px;font-weight:800;display:block;letter-spacing:-.2px}
+.radio-card small{font-size:10px;color:var(--ink3)}
 .radio-card.on{border-color:var(--brand);background:#FFFAF8}
 .radio-card input{position:absolute;opacity:0;width:1px;height:1px}
-.radio-card .rd{position:absolute;top:9px;right:9px;width:13px;height:13px;border-radius:50%;border:1.5px solid #DCD7CC;background:#fff}
+.radio-card .rd{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;border:1.5px solid #DCD7CC;background:#fff}
 .radio-card.on .rd{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 2.5px #fff}
-.sched-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.sched-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
 .sched-row.hide{display:none}
-.sched-row label{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink3);
-  background:#FCFBF8;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-weight:600}
-.sched-row input,.sched-row select{border:0;background:transparent;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink);outline:none}
+.sched-row label{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink3);
+  background:#FCFBF8;border:1px solid var(--line);border-radius:7px;padding:3px 7px;font-weight:600}
+.sched-row input,.sched-row select{border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:700;color:var(--ink);outline:none}
 .sched-row select{cursor:pointer;max-width:150px}
-.sumline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--ink2);margin-bottom:9px}
-.spill{display:inline-flex;align-items:center;gap:5px;background:#FCFBF8;border:1px solid var(--line);
-  border-radius:8px;padding:5px 9px;font-weight:600}
-.spill b{color:var(--ink);font-weight:800;font-size:11.5px}
+.sumline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:10.5px;color:var(--ink2);margin-bottom:8px}
+.spill{display:inline-flex;align-items:center;gap:4px;background:#FCFBF8;border:1px solid var(--line);
+  border-radius:7px;padding:4px 8px;font-weight:600}
+.spill b{color:var(--ink);font-weight:800;font-size:11px}
 .spill.semi{background:#FFFCF4;border-color:#F3E2C2;color:#8E6008}
 .spill.semi b{color:#8E6008}
 .spill.priv{background:var(--priv-bg);border-color:#DCD4FF;color:#5638C9}
 .spill.priv b{color:#5638C9}
-.deploy{width:100%;border:0;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:800;letter-spacing:-.3px;color:#fff;
+.deploy{width:100%;border:0;border-radius:11px;padding:11px 15px;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:#fff;
   background:linear-gradient(135deg,#FF6F4D,#FF4A25);box-shadow:0 12px 24px -14px rgba(255,74,37,.95);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
 .deploy:hover{transform:translateY(-1px)}
 .deploy:disabled{background:#E7E3DB;color:#A8A397;box-shadow:none;cursor:not-allowed;transform:none}
-.deploy-note{font-size:10.5px;color:var(--ink3);text-align:center;margin-top:6px;line-height:1.45}
+.deploy-note{font-size:10px;color:var(--ink3);text-align:center;margin-top:5px;line-height:1.4}
 
-/* ── side ── */
-.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:11px}
-.board{padding:13px}
-.board-head{display:flex;align-items:center;gap:6px;margin-bottom:9px}
-.board-head h2{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
-.demo{font-size:9px;font-weight:800;color:#9C9484;background:#F4F1EA;border-radius:5px;padding:2px 5px;white-space:nowrap}
-.legend{margin-left:auto;display:flex;gap:6px;font-size:9px;color:var(--ink3);white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}
+/* ── 사이드 ── */
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:9px}
+.board{padding:12px}
+.board-head{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.board-head h2{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.demo{font-size:8.5px;font-weight:800;color:#9C9484;background:#F4F1EA;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.legend{margin-left:auto;display:flex;gap:5px;font-size:8.5px;color:var(--ink3);white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}
 .legend i{width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:2px;vertical-align:1px}
-.tabs{display:flex;gap:3px;background:#F6F3EE;padding:3px;border-radius:9px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;gap:2px;background:#F6F3EE;padding:3px;border-radius:8px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1;border:0;background:transparent;font-size:10px;font-weight:700;color:var(--ink3);
-  padding:5px 0;border-radius:7px;cursor:pointer;white-space:nowrap;min-width:0}
+.tabs button{flex:1;border:0;background:transparent;font-size:9.5px;font-weight:700;color:var(--ink3);
+  padding:4px 0;border-radius:6px;cursor:pointer;white-space:nowrap;min-width:0}
 .tabs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.tabs b{font-size:9px;margin-left:2px;color:#A6ADB9}
+.tabs b{font-size:8.5px;margin-left:2px;color:#A6ADB9}
 .tabs button.active b{color:var(--brand)}
-.board-list{display:flex;flex-direction:column;gap:7px;max-height:660px;overflow-y:auto;padding-right:2px}
+.board-list{display:flex;flex-direction:column;gap:6px;max-height:640px;overflow-y:auto;padding-right:2px}
 .board-list::-webkit-scrollbar{width:5px}
 .board-list::-webkit-scrollbar-thumb{background:#DED8CC;border-radius:3px}
-.post{border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:#fff}
+.post{border:1px solid var(--line);border-radius:10px;padding:7px 8px;background:#fff}
 .post.sending{border-color:#D7E1F7;background:#FBFCFE}
-.post-top{display:flex;align-items:center;gap:7px;margin-bottom:6px}
-.post-thumb{width:28px;height:28px;border-radius:8px;flex:0 0 auto}
+.post-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.post-thumb{width:26px;height:26px;border-radius:7px;flex:0 0 auto}
 .post-info{min-width:0;flex:1}
-.post-info h3{font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.post-info p{font-size:9.5px;color:var(--ink3);margin-top:1px}
-.pill{font-size:9px;font-weight:800;padding:2.5px 6px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+.post-info h3{font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-info p{font-size:9px;color:var(--ink3);margin-top:1px}
+.pill{font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
 .pill.sched{background:var(--sched-bg);color:#1E51C4}
 .pill.done{background:var(--done-bg);color:#0A7A54}
 .pill.priv{background:var(--priv-bg);color:#5638C9}
 .pill.sending{background:#EEF0F6;color:#6B7280;animation:pulse 1.4s infinite}
 .chips{display:flex;flex-wrap:wrap;gap:3px}
-.chip{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;color:var(--ink2);
-  background:#F7F4EF;border-radius:6px;padding:2.5px 5px;letter-spacing:-.2px;white-space:nowrap}
-.chip .dot{width:4.5px;height:4.5px;border-radius:50%;background:#C6C0B4;display:inline-block;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:700;color:var(--ink2);
+  background:#F7F4EF;border-radius:5px;padding:2px 5px;letter-spacing:-.2px;white-space:nowrap}
+.chip .dot{width:4px;height:4px;border-radius:50%;background:#C6C0B4;display:inline-block;flex:0 0 auto}
 .chip.sched{background:#F1F5FF;color:#2C4E9E}.chip.sched .dot{background:#2B6CF0}
 .chip.done{background:#EFFAF5;color:#0A7A54}.chip.done .dot{background:#0E9F6E}
 .chip.wait{background:#FFF7E6;color:#96650D}.chip.wait .dot{background:#E09A12}
 .chip.priv{background:#F4F1FF;color:#5638C9}.chip.priv .dot{background:#7A5AF0}
 .chip.sending{background:#F2F2F6;color:#8A8F9B}.chip.sending .dot{background:#B9BEC9;animation:pulse 1s infinite}
-.mini{width:100%;margin-top:6px;border:1px solid #F2DAAAA0;background:#FFFAF0;color:#8E6008;font-size:10px;
-  font-weight:800;border-radius:8px;padding:5px;cursor:pointer;transition:.12s}
+.mini{width:100%;margin-top:5px;border:1px solid #F2DAAAA0;background:#FFFAF0;color:#8E6008;font-size:9.5px;
+  font-weight:800;border-radius:7px;padding:4px;cursor:pointer;transition:.12s}
 .mini:hover{background:#FFF5DF;border-color:#EACB92}
 .mini.p{background:#F7F5FF;border-color:#DFD8FF;color:#5638C9}
-.mini.p:hover{background:#F0EDFF;border-color:#CFC4FF}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-.tip{padding:11px 13px;background:linear-gradient(180deg,#FFFDF8,#fff)}
-.week{padding:12px 13px}
-.week-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.week-head h3{font-size:12px;font-weight:800}
-.week-head .num{margin-left:auto;font-size:11px;color:var(--ink3)}
-.week-head .num b{font-size:14px;color:var(--ink);font-weight:800;margin-right:2px}
-.bars{display:flex;align-items:flex-end;gap:7px;height:58px}
-.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
-.bar i{width:100%;max-width:22px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#FFB9A5,#FF8A6B);min-height:4px}
-.bar.today i{background:linear-gradient(180deg,#FF7A59,#FF4A25)}
-.bar span{font-size:8.5px;color:#A6ADB9;font-weight:700}
-.bar.today span{color:var(--brand-d)}
-.tip h3{font-size:11.5px;font-weight:800;margin-bottom:4px}
-.tip p{font-size:10.5px;color:var(--ink3);line-height:1.5}
-.tip p+p{margin-top:4px}
-.tip p b{color:var(--ink2);font-weight:800}
+.tip{padding:10px 12px;background:linear-gradient(180deg,#FFFDF8,#fff)}
+.week{padding:11px 12px}
+.week-head{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.week-head h3{font-size:11.5px;font-weight:800}
+.week-head .num{margin-left:auto;font-size:10px;color:var(--ink3)}
+.week-head .num b{font-size:13px;color:var(--ink);font-weight:800;margin-right:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px}
+.bar2{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}
+.bar2 i{width:100%;max-width:20px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#FFB9A5,#FF8A6B);min-height:4px}
+.bar2.today i{background:linear-gradient(180deg,#FF7A59,#FF4A25)}
+.bar2 span{font-size:8px;color:#A6ADB9;font-weight:700}
+.bar2.today span{color:var(--brand-d)}
 
 /* ── 채널 연결 카드 ── */
-.conn{padding:13px}
-.conn-head{display:flex;align-items:center;gap:6px;margin-bottom:9px}
-.conn-head h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
-.conn-head .cnt{margin-left:auto;font-size:10px;color:#0A7A54;font-weight:800;background:var(--auto-bg);border-radius:999px;padding:2px 7px}
-.crow{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.conn{padding:12px}
+.conn-head{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.conn-head h3{font-size:12px;font-weight:800;letter-spacing:-.3px}
+.conn-head .cnt{margin-left:auto;font-size:9.5px;color:#0A7A54;font-weight:800;background:var(--auto-bg);border-radius:999px;padding:2px 7px}
+.crow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line2)}
 .crow:last-of-type{border-bottom:0}
-.crow .cico{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:900;flex:0 0 auto}
+.crow .cico{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:7.5px;font-weight:900;flex:0 0 auto}
 .crow .cinfo{min-width:0;flex:1}
-.crow .cinfo b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow .cinfo span{display:block;font-size:9.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:6px;padding:2.5px 6px;white-space:nowrap}
+.crow .cinfo b{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cinfo span{display:block;font-size:9px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{flex:0 0 auto;font-size:8.5px;font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}
 .st.ok{background:var(--auto-bg);color:#0A7A54}
 .st.pending{background:#F1F1F4;color:#7C828E}
-.st.semi{background:var(--semi-bg);color:#A96400}
-.conn-foot{font-size:10px;color:var(--ink3);line-height:1.45;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
-.conn-foot b{color:var(--ink2)}
+.conn-foot{font-size:9.5px;color:var(--ink3);line-height:1.45;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
 
-/* ── 예약 현황 뷰 ── */
-.sched-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:13px;align-items:start}
-.board.wide .board-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:none;overflow:visible}
-.board.wide .post{padding:10px 11px}
-.board.wide .post-info h3{font-size:12px}
-.clipq{padding:13px}
-.clipq h3{font-size:12.5px;font-weight:800;margin-bottom:2px}
-.clipq .sub{font-size:10.5px;color:var(--ink3);margin-bottom:8px;line-height:1.45}
-.qrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 8px;margin-bottom:6px;background:#FCFBFF}
-.qrow .qthumb{width:30px;height:30px;border-radius:8px;flex:0 0 auto}
+/* ── 예약 현황 ── */
+.sched-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:11px;align-items:start}
+.board.wide .board-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:none;overflow:visible}
+.board.wide .post{padding:9px 10px}
+.clipq{padding:12px}
+.clipq h3{font-size:12px;font-weight:800;margin-bottom:2px}
+.clipq .sub{font-size:10px;color:var(--ink3);margin-bottom:7px;line-height:1.4}
+.qrow{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 7px;margin-bottom:5px;background:#FCFBFF}
+.qrow .qthumb{width:28px;height:28px;border-radius:7px;flex:0 0 auto}
 .qrow .qinfo{min-width:0;flex:1}
-.qrow .qinfo b{display:block;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qrow .qinfo span{display:block;font-size:9.5px;color:var(--ink3)}
-.qrow button{flex:0 0 auto;border:1px solid #DCD4FF;background:#fff;color:#5638C9;font-size:10px;font-weight:800;
-  border-radius:7px;padding:4px 8px;cursor:pointer;white-space:nowrap}
+.qrow .qinfo b{display:block;font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .qinfo span{display:block;font-size:9px;color:var(--ink3)}
+.qrow button{flex:0 0 auto;border:1px solid #DCD4FF;background:#fff;color:#5638C9;font-size:9.5px;font-weight:800;
+  border-radius:6px;padding:3px 7px;cursor:pointer;white-space:nowrap}
 .qrow button:hover{background:var(--priv-bg)}
-.qempty{font-size:10.5px;color:#9AA0A8;text-align:center;padding:14px 0}
+.qempty{font-size:10px;color:#9AA0A8;text-align:center;padding:12px 0}
 
-/* ── 인사이트 뷰 ── */
-.ih{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.ih h2{font-size:17px;font-weight:800;letter-spacing:-.5px}
-.ih p{font-size:11.5px;color:var(--ink3);margin-top:2px}
-.ih .right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.legend-live{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--ink3);background:#fff;
-  border:1px solid var(--line);border-radius:999px;padding:4px 9px}
-.legend-live i{width:6px;height:6px;border-radius:50%;background:#0E9F6E;display:inline-block}
+/* ── 인사이트 ── */
+.ih{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.ih h2{font-size:16px;font-weight:800;letter-spacing:-.5px}
+.ih p{font-size:11px;color:var(--ink3);margin-top:1px}
+.ih .right{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.legend-live{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:var(--ink3);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.legend-live i{width:5px;height:5px;border-radius:50%;background:#0E9F6E;display:inline-block}
 .legend-live em{font-style:normal;color:#9AA0A8}
 
-.chc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:11px}
-.chc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;min-width:0;
-  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -28px rgba(20,20,25,.45)}
+.chc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.chc{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 11px;min-width:0;
+  box-shadow:0 1px 2px rgba(20,20,25,.03)}
 .chc.muted{background:#FBFAF7;border-style:dashed}
-.chc-top{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
-.chc-top .cico{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:900;flex:0 0 auto}
-.chc-top b{font-size:12px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chc-top .handle{font-size:9.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chc-num{font-size:22px;font-weight:800;letter-spacing:-1px;line-height:1.1}
-.chc-num small{font-size:10.5px;font-weight:700;color:var(--ink3);margin-left:2px;letter-spacing:0}
-.chc-lbl{font-size:10px;color:var(--ink3);margin-bottom:7px}
-.chc-rows{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line2);padding-top:6px}
-.chc-row{display:flex;align-items:baseline;gap:6px;font-size:10px;color:var(--ink3)}
+.chc-top{display:flex;align-items:center;gap:5px;margin-bottom:5px;min-width:0}
+.chc-top .cico{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:7.5px;font-weight:900;flex:0 0 auto}
+.chc-top b{font-size:11.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chc-top .handle{font-size:9px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chc-num{font-size:20px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.chc-num small{font-size:10px;font-weight:700;color:var(--ink3);margin-left:2px;letter-spacing:0}
+.chc-lbl{font-size:9.5px;color:var(--ink3);margin:2px 0 6px}
+.chc-rows{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line2);padding-top:5px}
+.chc-row{display:flex;align-items:baseline;gap:6px;font-size:9.5px;color:var(--ink3)}
 .chc-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chc-row b{margin-left:auto;font-size:10.5px;color:var(--ink2);font-weight:800;white-space:nowrap}
+.chc-row b{margin-left:auto;font-size:10px;color:var(--ink2);font-weight:800;white-space:nowrap}
 .chc-row b.up{color:#0A7A54}
 .chc-row b.down{color:#B4472A}
-.chc-note{font-size:10.5px;color:var(--ink3);line-height:1.5}
+.chc-note{font-size:10px;color:var(--ink3);line-height:1.45}
 
-.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:11px}
-.why{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 13px;min-width:0;
-  box-shadow:0 1px 2px rgba(20,20,25,.03)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.why{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 11px;min-width:0}
 .why.hit{border-color:#CDEBDD;background:linear-gradient(180deg,#F8FEFB,#fff)}
 .why.miss{border-color:#F6DDAD;background:linear-gradient(180deg,#FFFCF4,#fff)}
 .why.next{border-color:#FFD8CB;background:linear-gradient(180deg,#FFF9F6,#fff)}
-.why h3{font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:7px;letter-spacing:-.3px}
-.why h3 .ic{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10px;flex:0 0 auto}
+.why h3{font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:5px;margin-bottom:5px;letter-spacing:-.3px}
+.why h3 .ic{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:9.5px;flex:0 0 auto}
 .why.hit h3 .ic{background:var(--auto-bg);color:#0A7A54}
 .why.miss h3 .ic{background:var(--semi-bg);color:#A96400}
 .why.next h3 .ic{background:var(--brand-soft);color:var(--brand-d)}
-.why ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-.why li{font-size:11px;color:var(--ink2);line-height:1.5;padding-left:11px;position:relative}
-.why li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:#CFC9BC}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.why li{font-size:10.5px;color:var(--ink2);line-height:1.45;padding-left:9px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:#CFC9BC}
 .why.hit li::before{background:#7DD3B0}
 .why.miss li::before{background:#EFC57B}
 .why.next li::before{background:#FFB59F}
 .why li b{color:var(--ink);font-weight:800}
 
-.perf-wrap{padding:13px}
-.perf-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
-.perf-head h3{font-size:13px;font-weight:800;letter-spacing:-.3px}
-.perf-head .sub{font-size:10.5px;color:var(--ink3)}
-.perf-filters{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.fchip{border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:10px;font-weight:800;
-  border-radius:999px;padding:3.5px 9px;cursor:pointer;white-space:nowrap}
+.perf-wrap{padding:12px}
+.perf-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.perf-head h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.perf-head .sub{font-size:10px;color:var(--ink3)}
+.perf-filters{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap}
+.fchip{border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:9.5px;font-weight:800;
+  border-radius:999px;padding:3px 8px;cursor:pointer;white-space:nowrap}
 .fchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.perf-cols{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#A6ADB9;padding:0 10px 5px;font-weight:700}
+.perf-cols{display:flex;align-items:center;gap:6px;font-size:9px;color:#A6ADB9;padding:0 9px 4px;font-weight:700}
 .perf-cols .sp{margin-left:auto}
-.perf{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;
-  margin-bottom:6px;overflow:hidden;transition:.12s}
+.perf{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:11px;background:#fff;
+  margin-bottom:5px;overflow:hidden;transition:.12s}
 .perf:hover{border-color:#DAD4C9}
 .perf.open{border-color:#FFC9B9;box-shadow:0 0 0 3px rgba(255,90,54,.06)}
-.perf-btn{display:grid;grid-template-columns:34px minmax(0,1fr) 196px 14px;align-items:center;gap:9px;
-  width:100%;border:0;background:transparent;padding:8px 10px;cursor:pointer;text-align:left;font-family:inherit}
-.pthumb{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:rgba(255,255,255,.95);font-size:9px;flex:0 0 auto;position:relative}
-.pthumb span{position:absolute;right:2px;bottom:2px;font-size:7px;font-weight:800;background:rgba(15,15,20,.55);color:#fff;padding:0 2px;border-radius:3px}
-.pinfo{min-width:0}
-.ptitle{font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pmeta{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--ink3);margin-top:2px;flex-wrap:wrap}
+.perf-btn{display:grid;grid-template-columns:32px minmax(0,1fr) 190px 12px;align-items:center;gap:8px;
+  width:100%;border:0;background:transparent;padding:7px 9px;cursor:pointer;text-align:left;font-family:inherit}
+.pthumb{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:rgba(255,255,255,.95);font-size:8.5px;flex:0 0 auto;position:relative}
+.ptitle{font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--ink3);margin-top:1px;flex-wrap:wrap}
 .chpw{font-weight:800;color:var(--ink2);display:inline-flex;align-items:center;gap:3px}
-.vtag{font-size:8.5px;font-weight:800;border-radius:5px;padding:1.5px 5px;white-space:nowrap}
+.vtag{font-size:8px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap}
 .vtag.hit{background:var(--auto-bg);color:#0A7A54}
 .vtag.flat{background:#F1F1F4;color:#6B7280}
 .vtag.low{background:var(--semi-bg);color:#A96400}
-.pstats{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-.pv{text-align:right;min-width:38px}
-.pv b{display:block;font-size:12px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
-.pv span{display:block;font-size:8.5px;color:#A6ADB9;font-weight:700;margin-top:1px}
-.pv.main b{font-size:13.5px;color:var(--ink)}
-.pv .est{font-size:7px;color:#C0B7A2;font-weight:800;vertical-align:1px;margin-left:1px}
-.caret{font-size:10px;color:#B9BEC9;transition:.2s;text-align:center;grid-column:4;grid-row:1}
+.pstats{display:flex;align-items:center;gap:9px;justify-content:flex-end}
+.pv{text-align:right;min-width:34px}
+.pv b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.pv span{display:block;font-size:8px;color:#A6ADB9;font-weight:700;margin-top:1px}
+.pv.main b{font-size:12.5px;color:var(--ink)}
+.caret{font-size:9px;color:#B9BEC9;transition:.2s;text-align:center;grid-column:4;grid-row:1}
 .perf.open .caret{transform:rotate(180deg);color:var(--brand)}
-.pbar{height:3px;background:#F4F1EA;margin:0 10px 7px;border-radius:2px;overflow:hidden}
+.pbar{height:3px;background:#F4F1EA;margin:0 9px 6px;border-radius:2px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#FFB59F,#FF5A36)}
 .pbar.low i{background:linear-gradient(90deg,#F3D9A4,#D98400)}
-.perf-body{display:none;padding:0 10px 10px}
+.perf-body{display:none;padding:0 9px 9px}
 .perf.open .perf-body{display:block}
-.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px dashed var(--line);padding-top:9px}
-.pb{border-radius:10px;padding:8px 9px;background:#FCFBF8;min-width:0}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px dashed var(--line);padding-top:8px}
+.pb{border-radius:9px;padding:7px 8px;background:#FCFBF8;min-width:0}
 .pb.hit{background:#F8FEFB;border:1px solid #E4F5EC}
 .pb.miss{background:#FFFCF4;border:1px solid #F7E8CB}
 .pb.next{background:#FFF9F6;border:1px solid #FFE3D9}
-.pb b.h{display:block;font-size:9.5px;font-weight:800;margin-bottom:4px;letter-spacing:-.2px}
+.pb b.h{display:block;font-size:9px;font-weight:800;margin-bottom:3px;letter-spacing:-.2px}
 .pb.hit b.h{color:#0A7A54}
 .pb.miss b.h{color:#A96400}
 .pb.next b.h{color:var(--brand-d)}
-.pb p{font-size:10.5px;color:var(--ink2);line-height:1.5}
-.pb p+p{margin-top:3px}
-.perf-note{font-size:9.5px;color:#A6ADB9;line-height:1.45;margin-top:8px;text-align:right}
+.pb p{font-size:10px;color:var(--ink2);line-height:1.45}
+.pb p+p{margin-top:2px}
+.perf-note{font-size:9px;color:#A6ADB9;line-height:1.4;margin-top:7px;text-align:right}
 
-/* ── 예약 타임라인 ── */
-.leftcol{display:flex;flex-direction:column;gap:11px;min-width:0}
-.tl{padding:13px}
-.tl-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.tl-head h3{font-size:13px;font-weight:800;letter-spacing:-.3px}
-.tl-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.leftcol{display:flex;flex-direction:column;gap:9px;min-width:0}
+.tl{padding:12px}
+.tl-head{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.tl-head h3{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.tl-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--line2)}
 .tl-row:last-child{border-bottom:0}
-.tl-when{width:104px;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.tl-when{width:98px;flex:0 0 auto;font-size:10px;font-weight:800;color:var(--ink2);white-space:nowrap}
 .tl-when em{font-style:normal;color:var(--brand-d);margin-right:4px}
-.tl-title{font-size:11.5px;font-weight:700;letter-spacing:-.2px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-chips{display:flex;gap:3px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;max-width:190px}
-.tl-foot{font-size:10px;color:var(--ink3);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px;line-height:1.45}
-.empty{font-size:11px;color:#9AA0A8;text-align:center;padding:22px 0}
+.tl-title{font-size:11px;font-weight:700;letter-spacing:-.2px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-chips{display:flex;gap:3px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;max-width:180px}
+.tl-foot{font-size:9.5px;color:var(--ink3);margin-top:6px;border-top:1px dashed var(--line);padding-top:5px;line-height:1.4}
+.empty{font-size:10.5px;color:#9AA0A8;text-align:center;padding:20px 0}
 
-/* ── toast / mobile bar ── */
+/* ── 토스트 / 모바일 바 ── */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:#22262C;color:#fff;
-  font-size:12px;font-weight:700;padding:10px 15px;border-radius:11px;opacity:0;pointer-events:none;
+  font-size:11.5px;font-weight:700;padding:9px 14px;border-radius:11px;opacity:0;pointer-events:none;
   transition:.25s;z-index:60;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);max-width:calc(100vw - 36px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mbar{display:none}
 
-/* ── views ── */
+/* ── 뷰 전환 ── */
 .view{display:none}
 .view.on{display:block}
 
-/* ── responsive ── */
+/* ── 넘어온 대기 목록 ── */
+.inbox{border-color:#EFE7FB;background:linear-gradient(180deg,#FCFAFF,#fff)}
+.inbox .inbox-note{font-size:9.5px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.inbox .inbox-sub{margin-left:auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.inbox .count{font-size:10px;font-weight:800;color:#5F49B8;background:#F0EDFF;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.inbox .mini{width:auto;margin-top:0;height:22px;border-radius:7px;border:1px solid #E4DCF7;background:#fff;color:#5F49B8;padding:0 8px;font-size:9.5px;font-weight:800;cursor:pointer}
+.inbox .pill-new{font-size:9px;font-weight:800;color:#fff;background:var(--priv);border-radius:999px;padding:1px 6px}
+.inbox .pill-new.used{background:var(--auto)}
+.inbox-list{display:flex;flex-direction:column;gap:5px}
+.inbox-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.inbox-row.fresh{border-color:#D9CEF7;box-shadow:0 0 0 3px rgba(122,90,240,.07)}
+.inbox-row .ir{min-width:0}
+.inbox-row .irt{font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-row .irw{font-size:9px;color:#7A5AF0;font-weight:800;margin-bottom:1px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-row .ird{font-size:9.5px;color:var(--ink3);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inbox-row .ira{display:flex;gap:3px;align-items:center}
+.inbox-row .ira button{border:1px solid var(--line);background:#fff;border-radius:7px;height:24px;padding:0 7px;
+  font-size:9.5px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.inbox-row .ira button.use{background:var(--priv);border-color:var(--priv);color:#fff}
+.inbox-row .ira button.del{width:24px;padding:0;color:var(--ink3);font-size:12px;line-height:1}
+.inbox-empty{font-size:10px;color:var(--ink3);padding:6px 2px;line-height:1.5}
+.inbox:has(.inbox-empty) .inbox-note{display:none}
+.inbox:has(.inbox-empty) .step-body{padding-top:4px;padding-bottom:11px}
+.inbox-empty b{color:var(--ink2)}
+
+/* ── 접기 ── */
+details.fold{margin-top:8px}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:800;color:var(--ink2);font-size:10.5px;line-height:1.5;display:flex;align-items:flex-start;gap:5px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'▸';color:var(--brand-d);font-size:10.5px;line-height:1.5;flex:0 0 auto}
+details.fold[open]>summary::before{content:'▾'}
+details.fold .notes{margin-top:6px;font-size:9.5px;color:var(--ink3);line-height:1.5}
+details.card.fold{display:block;padding:0;border-radius:12px}
+details.card.fold>summary{padding:10px 12px;font-size:11.5px;color:var(--ink);margin-top:0}
+details.card.fold .fold-body{padding:0 12px 11px;font-size:10.5px;color:var(--ink3);line-height:1.5}
+details.card.fold .fold-body p+p{margin-top:4px}
+details.card.fold .fold-body b{color:var(--ink2)}
+details.conn-d{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:4px}
+
+/* ── 반응형 ── */
 @media(max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
@@ -481,12 +517,12 @@ button{font-family:inherit}
   .chc-grid{grid-template-columns:1fr 1fr}
   body{padding-bottom:74px}
   body.on-deploy .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;align-items:center;
-    background:#fff;border-top:1px solid var(--line);padding:9px 14px;
+    background:#fff;border-top:1px solid var(--line);padding:8px 14px;
     box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
   .mbar .info{flex:1;min-width:0}
   .mbar b{display:block;font-size:12px;letter-spacing:-.2px}
-  .mbar small{font-size:10.5px;color:var(--ink3)}
-  .mbar .deploy{width:auto;padding:10px 15px;font-size:12.5px;border-radius:10px;white-space:nowrap}
+  .mbar small{font-size:10px;color:var(--ink3)}
+  .mbar .deploy{width:auto;padding:9px 14px;font-size:12px;border-radius:10px;white-space:nowrap}
   .toast{bottom:84px}
 }
 @media(max-width:860px){
@@ -494,95 +530,59 @@ button{font-family:inherit}
   .videos{grid-template-columns:1fr 1fr}
   .why-grid{grid-template-columns:1fr}
   .board.wide .board-list{grid-template-columns:1fr}
-  .perf-btn{grid-template-columns:34px minmax(0,1fr) 14px}
-  .pstats{grid-column:1 / -1;grid-row:2;justify-content:flex-start;padding-left:43px;margin-top:-4px;gap:14px}
+  .perf-btn{grid-template-columns:32px minmax(0,1fr) 12px}
+  .pstats{grid-column:1 / -1;grid-row:2;justify-content:flex-start;padding-left:40px;margin-top:-4px;gap:13px}
   .caret{grid-column:3;grid-row:1;align-self:start;margin-top:6px}
-  .pbar{margin-left:53px}
+  .pbar{margin-left:49px}
   .pb-grid{grid-template-columns:1fr}
 }
 @media(max-width:720px){
   .regions{grid-template-columns:1fr}
   .step-head{flex-wrap:wrap}
-  .step-head .seg{width:100%;flex:1 0 100%;order:3;margin-top:2px}
-  .seg button{flex:1;text-align:center}
+  .step-head .segbtn{width:100%;flex:1 0 100%;order:3;margin-top:2px}
+  .segbtn button{flex:1;text-align:center}
   .nav .nav-right{display:none}
   .chc-grid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-  .wrap{padding:13px 13px 24px}
-  .badges{-webkit-mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,0) 100%)}
-  .stats{grid-template-columns:1fr 1fr;gap:7px}
-  .stat{padding:9px 11px}
-  .stat-val b{font-size:19px}
+  .wrap{padding:12px 12px 22px}
   .videos{grid-template-columns:1fr}
-  .board-list{max-height:none}
-  .brand h1{font-size:16px}
-  .brand p{font-size:10.5px}
-  .when{grid-template-columns:1fr 1fr}
-  .step-head h2{font-size:13.5px}
-  .nav button{padding:7px 11px;font-size:11.5px}
-  .ih h2{font-size:15.5px}
-  .perf-btn{padding:8px}
-  .pstats{padding-left:42px;gap:12px}
-  .pbar{margin-left:52px}
-  .perf-cols{display:none}
+  .tile{padding:9px 10px}
+  .tile .v b{font-size:19px}
+  .brand h1{font-size:15px}
   .date-chip{display:none}
-  .chc-num{font-size:19px}
-  .tl-row{flex-wrap:wrap;gap:4px 10px}
+  .step-head h2{font-size:13px}
+  .nav button{padding:6px 10px;font-size:11px}
+  .ih h2{font-size:15px}
+  .perf-cols{display:none}
+  .tl-row{flex-wrap:wrap;gap:3px 9px}
   .tl-when{width:auto}
   .tl-title{flex:1 1 60%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .tl-chips{flex:1 0 100%;justify-content:flex-start;max-width:none}
+  .todo .ti{font-size:10.5px}
 }
 
-/* ── 통합 작업실(portal) 안에서 열릴 때: 방 자체 머리글은 숨기고 위 메뉴에 자리를 내줘요 ── */
+/* ── 통합 작업실 안에서 열릴 때 ── */
 html.embed header.top{display:none}
 html.embed .wrap{padding-top:12px}
 html.embed body{padding-bottom:0}
-@media(max-width:720px){
-  html.embed .wrap{padding:10px 12px 96px}
-}
+@media(max-width:720px){html.embed .wrap{padding:10px 12px 96px}}
 
-/* ── 넘어온 대기 목록 (릴스·카드뉴스방 → 한방배포) ── */
-.inbox{border-color:#EFE7FB;background:linear-gradient(180deg,#FCFAFF,#fff)}
-.inbox .inbox-note{font-size:10.5px;color:var(--ink3);margin-top:2px;line-height:1.5}
-.inbox .inbox-sub{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.inbox .count{font-size:10.5px;font-weight:800;color:#5F49B8;background:#F0EDFF;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.inbox .mini{width:auto;margin-top:0;height:24px;border-radius:8px;border:1px solid #E4DCF7;background:#fff;color:#5F49B8;padding:0 9px;font-size:10px;font-weight:800;cursor:pointer}
-.inbox .pill-new{font-size:9.5px;font-weight:800;color:#fff;background:var(--priv);border-radius:999px;padding:2px 7px}
-.inbox .pill-new.used{background:var(--auto)}
-.inbox-list{display:flex;flex-direction:column;gap:6px}
-.inbox-row{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;
-  background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 9px;
-}
-.inbox-row.fresh{border-color:#D9CEF7;box-shadow:0 0 0 3px rgba(122,90,240,.07)}
-.inbox-row .ir{min-width:0}
-.inbox-row .irt{font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inbox-row .irw{font-size:9.5px;color:#7A5AF0;font-weight:800;margin-bottom:1px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inbox-row .ird{font-size:10px;color:var(--ink3);line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.inbox-row .ira{display:flex;gap:4px;align-items:center}
-.inbox-row .ira button{
-  border:1px solid var(--line);background:#fff;border-radius:8px;height:26px;padding:0 8px;
-  font-size:10px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap;
-}
-.inbox-row .ira button.use{background:var(--priv);border-color:var(--priv);color:#fff}
-.inbox-row .ira button.del{width:26px;padding:0;color:var(--ink3);font-size:13px;line-height:1}
-.inbox-empty{font-size:11px;color:var(--ink3);padding:8px 2px;line-height:1.6}
-.inbox-empty b{color:var(--ink2)}
-html.embed .inbox-empty{padding:6px 2px}
-
-/* ── 접기(읽기 쉽게 · 기본 닫힘) ── */
-details.fold{margin-top:9px}
-details.fold>summary{list-style:none;cursor:pointer;font-weight:800;color:var(--ink2);font-size:11px;line-height:1.5;display:flex;align-items:flex-start;gap:5px}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::before{content:'▸';color:var(--brand-d);font-size:11px;line-height:1.5;flex:0 0 auto}
-details.fold[open]>summary::before{content:'▾'}
-details.fold .notes{margin-top:7px}
-
-details.tip.fold>summary{font-size:11.5px;color:var(--ink);margin-bottom:2px}
-details.tip.fold[open]>summary{margin-bottom:4px}
-details.conn-d{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
-details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
+/* ── 가독성 미세 조정 ── */
+.ch-name{font-size:12px}
+.vtitle{font-size:11.5px}
+.ptitle{font-size:11.5px}
+.why li{font-size:11px}
+.chc-row{font-size:10px}
+.pb p{font-size:10.5px}
+.crow .cinfo b{font-size:11px}
+.post-info h3{font-size:11.5px}
+.ch-note{font-size:10px}
+.inbox-row .irt{font-size:11.5px}
+.step-sub{font-size:11.5px}
+.tile .k{font-size:11px}
+.tile .n{font-size:10.5px}
 </style>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
 </head>
@@ -593,8 +593,8 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
     <div class="brand">
       <div class="logo"><span class="emoji">🚀</span></div>
       <div>
-        <h1>한방배포 <span class="vtag">v2</span></h1>
-        <p>한국·일본 SNS에 한 번에 올리고, 왜 떴는지까지</p>
+        <h1>한방배포</h1>
+        <p>한국·일본 SNS에 한 번에 — 왜 떴는지까지</p>
       </div>
     </div>
     <div class="top-right">
@@ -606,51 +606,76 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
   <nav class="nav" id="nav">
     <button class="active" data-view="deploy"><span class="emoji">📤</span> 배포하기</button>
     <button data-view="sched"><span class="emoji">🗓️</span> 예약 현황 <span class="nb" id="navSchedCount">3</span></button>
-    <button data-view="insight"><span class="emoji">📊</span> 인사이트 · 분석 <span class="newdot"></span></button>
-    <span class="nav-right"><span class="live">● 실계정 3곳 연결</span></span>
+    <button data-view="insight"><span class="emoji">📊</span> 인사이트 <span class="newdot"></span></button>
+    <span class="nav-right"><span class="live">● 실계정 3곳</span></span>
   </nav>
 
   <!-- ══════════ 배포하기 ══════════ -->
   <div class="view on" id="viewDeploy">
 
-    <section class="stats">
-      <div class="stat ok">
-        <span class="stat-label">연결 완료</span>
-        <span class="stat-val"><b>3</b><span>곳</span></span>
+    <section class="tiles">
+      <div class="tile ok">
+        <div class="k">채널 연결</div>
+        <div class="vz">
+          <span class="v"><b>3</b><span>/6</span></span>
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" style="margin-left:auto">
+            <circle cx="20" cy="20" r="15" fill="none" stroke="#EDE9E0" stroke-width="6"></circle>
+            <circle cx="20" cy="20" r="15" fill="none" stroke="#0E9F6E" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="47.1 94.2" transform="rotate(-90 20 20)"></circle>
+          </svg>
+        </div>
+        <div class="n">인스타 2 · 틱톡 1 대기</div>
       </div>
-      <div class="stat warn">
-        <span class="stat-label">연결 대기</span>
-        <span class="stat-val"><b>3</b><span>곳</span></span>
+
+      <div class="tile">
+        <div class="k">오늘 예약</div>
+        <div class="v"><b id="statSched">3</b><span>건</span></div>
+        <div class="seg"><i class="s" style="width:50%"></i><i class="d" style="width:17%"></i><i class="p" style="width:33%"></i></div>
+        <div class="n" style="margin-top:3px">발행 1 · 클립 공개 2</div>
       </div>
-      <div class="stat">
-        <span class="stat-label">오늘 예약</span>
-        <span class="stat-val"><b id="statSched">3</b><span>건</span></span>
+
+      <div class="tile warn">
+        <div class="k">클립 공개 대기</div>
+        <div class="v"><b id="statClipQ">2</b><span>건</span></div>
+        <div class="bar"><i style="width:67%"></i></div>
+        <div class="n" style="margin-top:3px">예약 3건 중 2건 · 다음 날 공개</div>
       </div>
-      <div class="stat">
-        <span class="stat-label">클립 공개 대기</span>
-        <span class="stat-val"><b id="statClipQ">2</b><span>건</span></span>
+
+      <div class="tile">
+        <div class="k">28일 조회</div>
+        <div class="v"><b>8.1</b><span>만</span></div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <div class="mrow"><b>실링홈</b><span class="bar"><i style="width:42%"></i></span><span class="n">3.4만</span></div>
+          <div class="mrow"><b>ママ</b><span class="bar"><i style="width:58%"></i></span><span class="n">4.7만</span></div>
+        </div>
       </div>
     </section>
 
+    <div class="todo">
+      <span class="tt">지금 할 일</span>
+      <span class="ti"><em>1</em> 21:00 예약 3곳 확인</span>
+      <span class="ti"><em>2</em> 클립 공개 2건</span>
+      <span class="ti"><em>3</em> 인스타 비번 2곳</span>
+    </div>
+
     <section class="badges">
-      <span class="badge"><i class="flagx kr"></i><b>유튜브</b><em>실링홈</em><em class="mode auto">연결 완료</em></span>
-      <span class="badge"><i class="flagx jp"></i><b>유튜브</b><em>ママのラク家事</em><em class="mode auto">연결 완료</em></span>
-      <span class="badge"><i class="flagx kr"></i><b>네이버 클립</b><em>실링홈</em><em class="mode priv">비공개→공개</em></span>
-      <span class="badge off"><i class="flagx kr"></i><b>인스타</b><em>@silring.h</em><em class="mode wait">비번 확인</em></span>
-      <span class="badge off"><i class="flagx jp"></i><b>인스타</b><em>@silling13241</em><em class="mode wait">비번 확인</em></span>
-      <span class="badge off"><i class="flagx kr"></i><b>틱톡</b><em class="mode semi">1클릭</em><em class="mode wait">연결 대기</em></span>
+      <span class="badge"><i class="flagx kr"></i><b>유튜브</b>실링홈<em class="mode auto">자동</em></span>
+      <span class="badge"><i class="flagx jp"></i><b>유튜브</b>ママ<em class="mode auto">자동</em></span>
+      <span class="badge"><i class="flagx kr"></i><b>클립</b>실링홈<em class="mode priv">비공개</em></span>
+      <span class="badge off"><i class="flagx kr"></i><b>인스타</b>@silring.h<em class="mode wait">대기</em></span>
+      <span class="badge off"><i class="flagx jp"></i><b>인스타</b>@silling13241<em class="mode wait">대기</em></span>
+      <span class="badge off"><i class="flagx kr"></i><b>틱톡</b><em class="mode semi">1클릭</em><em class="mode wait">대기</em></span>
     </section>
 
     <div class="layout">
       <main>
 
-        <!-- 릴스·카드뉴스방에서 넘어온 대기 목록 -->
         <section class="card step inbox" id="inboxCard">
           <div class="step-head">
             <span class="step-no" style="background:#F0EDFF;color:#7A5AF0">📥</span>
             <div>
               <h2>넘어온 대기 목록</h2>
-              <p class="step-sub">릴스·카드뉴스방에서 <b>한방배포로 넘기기</b>를 누르면 여기 쌓여요</p>
+              <p class="step-sub">릴스·카드뉴스방에서 넘기면 여기 쌓여요</p>
             </div>
             <div class="spacer inbox-sub">
               <span class="count" id="inboxCount">0편</span>
@@ -659,22 +684,21 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
           </div>
           <div class="step-body">
             <div class="inbox-list" id="inboxList"></div>
-            <p class="inbox-note">넘어올 때 제목·캡션 칸이 바로 채워져요(고쳐도 돼요) · 실제 업로드는 아직 안 해요.</p>
+            <p class="inbox-note">넘어올 때 제목·캡션 칸이 바로 채워져요 · 실제 업로드는 아직 안 해요.</p>
           </div>
         </section>
 
-        <!-- 1단계 -->
         <section class="card step">
           <div class="step-head">
             <span class="step-no">1</span>
             <div>
               <h2>완성본 선택</h2>
-              <p class="step-sub">클로드에서 끝낸 영상을 고르세요</p>
+              <p class="step-sub">클로드에서 끝낸 영상 고르기</p>
             </div>
             <div class="spacer">
-              <div class="seg" id="sourceSeg">
-                <button class="active" data-source="drive">Google Drive</button>
-                <button data-source="file">파일 선택</button>
+              <div class="segbtn" id="sourceSeg">
+                <button class="active" data-source="drive">Drive</button>
+                <button data-source="file">파일</button>
               </div>
             </div>
           </div>
@@ -698,7 +722,6 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
           </div>
         </section>
 
-        <!-- 2단계 -->
         <section class="card step">
           <div class="step-head">
             <span class="step-no">2</span>
@@ -717,39 +740,38 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
               <div class="region">
                 <div class="region-head">
                   <i class="flagx kr"></i><b>한국</b><span class="cnt">4종</span>
-                  <span class="quick"><button class="ghost" data-set="kr">한국 전체</button></span>
+                  <span class="quick"><button class="ghost" data-set="kr">전체</button></span>
                 </div>
 
                 <label class="ch on">
                   <input type="checkbox" data-key="yt_kr" checked>
                   <span class="box"></span>
                   <span class="ch-ico ico-yt">YT</span>
-                  <span class="ch-name">유튜브 쇼츠</span>
+                  <span class="ch-name">유튜브</span>
                   <span class="handle">실링홈</span>
                   <em class="mode auto">자동</em>
                 </label>
-                <div class="ch-note"><b>@실링홈</b> · oouuu1@**** · 구독 60 · 연결 완료</div>
+                <div class="ch-note"><b>@실링홈</b> · 구독 60</div>
 
                 <label class="ch dim">
                   <input type="checkbox" data-key="ig_kr" disabled>
                   <span class="box"></span>
                   <span class="ch-ico ico-ig">IG</span>
-                  <span class="ch-name">인스타그램</span>
+                  <span class="ch-name">인스타</span>
                   <span class="handle">@silring.h</span>
                   <button class="linkbtn" type="button" data-connect="ig_kr">비번 확인</button>
                 </label>
                 <div class="accounts" id="accKr">
                   <span class="acc dim">실링홈 <em>@silring.h</em></span>
-                  <button class="acc add" type="button" id="addAccKr">+ 계정 추가</button>
+                  <button class="acc add" type="button" id="addAccKr">+ 계정</button>
                 </div>
                 <div class="acc-panel" id="panelKr" style="display:none">
-                  <div class="accounts" style="padding-left:25px">
+                  <div class="accounts" style="padding-left:23px">
                     <label class="acc"><input type="checkbox" data-extra="ig_hahah">하하 <em>@hahah.zip</em></label>
                     <label class="acc"><input type="checkbox" data-extra="ig_jivi">지비 <em>@zivizizi</em></label>
                     <label class="acc"><input type="checkbox" data-extra="ig_unic">유닉 <em>@unic.130</em></label>
                   </div>
                 </div>
-                <div class="ch-note">계정은 <b>실링홈</b> 중심으로 정리했어요. 필요하면 위에서 다른 계정을 더할 수 있어요 (연결 후 선택 가능)</div>
 
                 <label class="ch dim">
                   <input type="checkbox" data-key="tt_kr" disabled>
@@ -759,7 +781,6 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
                   <em class="mode semi">1클릭</em>
                   <button class="linkbtn" type="button" data-connect="tt_kr">연결</button>
                 </label>
-                <div class="ch-note">업로드 창까지 열어드리고, 올리기만 누르면 돼요 — 아직 연결 전</div>
 
                 <label class="ch on" style="margin-bottom:2px">
                   <input type="checkbox" data-key="clip_kr" checked>
@@ -769,49 +790,50 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
                   <span class="handle">실링홈</span>
                   <em class="mode priv">비공개</em>
                 </label>
-                <div class="ch-note"><b>@zzzz7800</b> · 팔로워 1,559 · 클립 105개<br><b>비공개로 먼저 올리고 대표님이 공개</b></div>
+                <div class="ch-note"><b>@zzzz7800</b> · 팔로워 1,559 · 클립 105 · 비공개로 올리고 대표님이 공개</div>
               </div>
 
               <div class="region">
                 <div class="region-head">
                   <i class="flagx jp"></i><b>일본</b><span class="cnt">2종</span>
-                  <span class="quick"><button class="ghost" data-set="jp">일본 전체</button></span>
+                  <span class="quick"><button class="ghost" data-set="jp">전체</button></span>
                 </div>
 
                 <label class="ch on">
                   <input type="checkbox" data-key="yt_jp" checked>
                   <span class="box"></span>
                   <span class="ch-ico ico-yt">YT</span>
-                  <span class="ch-name">유튜브 쇼츠</span>
+                  <span class="ch-name">유튜브</span>
                   <span class="handle">ママのラク家事</span>
                   <em class="mode auto">자동</em>
                 </label>
-                <div class="ch-note"><b>@mama_rakukaji</b> · oouuu2@**** · 구독 24 · 28일 4.7만</div>
+                <div class="ch-note"><b>@mama_rakukaji</b> · 구독 24 · 28일 4.7만</div>
 
                 <label class="ch dim" style="margin-bottom:2px">
                   <input type="checkbox" data-key="ig_jp" disabled>
                   <span class="box"></span>
                   <span class="ch-ico ico-ig">IG</span>
-                  <span class="ch-name">인스타그램</span>
+                  <span class="ch-name">인스타</span>
                   <span class="handle">siling</span>
                   <button class="linkbtn" type="button" data-connect="ig_jp">비번 확인</button>
                 </label>
-                <div class="ch-note"><b>@silling13241</b> · 日本語 캡션으로 함께 올라가요 — 아직 연결 전</div>
-
-                <div class="region-fill">일본은 유튜브가 자동이에요.<br>캡션은 3단계 번역본으로 그대로 올라가요.</div>
+                <div class="ch-note"><b>@silling13241</b> · 日本語 캡션</div>
               </div>
 
             </div>
+            <details class="fold">
+              <summary>계정은 실링홈 중심 · 일본은 유튜브가 자동</summary>
+              <div class="notes">필요하면 인스타 계정을 더할 수 있어요(연결 후 선택 가능). 일본 캡션은 3단계 번역본이 그대로 올라가요.</div>
+            </details>
           </div>
         </section>
 
-        <!-- 3단계 -->
         <section class="card step">
           <div class="step-head">
             <span class="step-no">3</span>
             <div>
-              <h2>제목·캡션·해시태그</h2>
-              <p class="step-sub">한국어로 쓰면 일본어로 옮겨 드려요</p>
+              <h2>제목·캡션</h2>
+              <p class="step-sub">한국어로 쓰면 일본어로 옮겨요</p>
             </div>
           </div>
           <div class="step-body">
@@ -833,7 +855,7 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
               </div>
 
               <div class="lang-panel ja" id="jaPanel">
-                <div class="lp-head"><i class="flagx jp"></i><b>日本語</b><em class="mini-pill" id="jaPill">자동 번역 · 수정 가능</em></div>
+                <div class="lp-head"><i class="flagx jp"></i><b>日本語</b><em class="mini-pill" id="jaPill">자동 번역</em></div>
                 <label class="field">
                   <span class="fl"><b>タイトル</b></span>
                   <input type="text" id="jaTitle" value="冷蔵庫の整理は30秒で完了">
@@ -848,24 +870,23 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
                 </label>
               </div>
             </div>
-            <p class="hint"><i>✦</i><span>일본어 칸은 그대로 고쳐도 돼요. 시안에는 예시 번역이 들어 있고, 실제로 연결하면 입력하는 대로 번역돼요.</span></p>
+            <p class="hint"><i>✦</i><span>일본어 칸은 그대로 고쳐도 돼요. 시안에는 예시 번역이 들어 있어요.</span></p>
           </div>
         </section>
 
-        <!-- 4단계 -->
         <section class="card step">
           <div class="step-head">
             <span class="step-no">4</span>
             <div>
               <h2>예약 시간</h2>
-              <p class="step-sub">바로 올리거나, 시간을 정해 두세요</p>
+              <p class="step-sub">바로 올리거나 시간을 정해 두세요</p>
             </div>
           </div>
           <div class="step-body">
             <div class="when">
               <label class="radio-card" data-when="now">
                 <input type="radio" name="when" value="now">
-                <b>즉시 발행</b><small>지금 바로 올리기</small>
+                <b>즉시 발행</b><small>지금 바로</small>
                 <span class="rd"></span>
               </label>
               <label class="radio-card on" data-when="schedule">
@@ -878,7 +899,7 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
             <div class="sched-row" id="schedRow">
               <label>날짜 <input type="text" id="dDate" value="2026.11.29 (일)" inputmode="numeric" size="14"></label>
               <label>시간 <input type="text" id="dTime" value="21:00" inputmode="numeric" size="6"></label>
-              <label>채널 시차
+              <label>시차
                 <select id="gap">
                   <option>동시에</option>
                   <option>한국 먼저 30분</option>
@@ -890,76 +911,77 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
             <div class="sumline" id="sumline"></div>
 
             <button class="deploy" id="deployBtn"><span class="emoji">🚀</span> 선택한 3곳에 한방 예약</button>
-            <p class="deploy-note">네이버 클립은 <b>비공개로 올려두고</b>, 알림이 오면 그때 공개만 눌러 주세요</p>
+            <p class="deploy-note">클립은 <b>비공개로 올려두고</b>, 알림이 오면 공개만 눌러 주세요</p>
           </div>
         </section>
 
       </main>
 
-      <!-- 사이드 -->
       <aside class="side">
 
         <section class="card conn">
           <div class="conn-head">
-            <h3>채널 연결 상태</h3>
-            <span class="cnt">3 / 6 연결</span>
+            <h3>채널 연결</h3>
+            <span class="cnt">3 / 6</span>
           </div>
           <div class="crow">
             <span class="cico ico-yt">YT</span>
-            <span class="cinfo"><b>실링홈 <i class="flagx sm kr"></i></b><span>@실링홈 · oouuu1@****</span></span>
-            <span class="st ok">연결 완료</span>
+            <span class="cinfo"><b>실링홈</b><span>@실링홈 · oouuu1@****</span></span>
+            <span class="st ok">연결</span>
           </div>
           <div class="crow">
             <span class="cico ico-yt">YT</span>
-            <span class="cinfo"><b>ママのラク家事 <i class="flagx sm jp"></i></b><span>@mama_rakukaji · oouuu2@****</span></span>
-            <span class="st ok">연결 완료</span>
+            <span class="cinfo"><b>ママのラク家事</b><span>@mama_rakukaji · oouuu2@****</span></span>
+            <span class="st ok">연결</span>
           </div>
           <div class="crow">
             <span class="cico ico-nc">NC</span>
-            <span class="cinfo"><b>실링홈 클립 <i class="flagx sm kr"></i></b><span>@zzzz7800 · 팔로워 1,559 · 클립 105개</span></span>
-            <span class="st ok">연결 완료</span>
+            <span class="cinfo"><b>실링홈 클립</b><span>@zzzz7800 · 팔로워 1,559</span></span>
+            <span class="st ok">연결</span>
           </div>
           <div class="crow">
             <span class="cico ico-ig">IG</span>
-            <span class="cinfo"><b>실링홈 인스타 <i class="flagx sm kr"></i></b><span>@silring.h · 비번 확인 필요</span></span>
+            <span class="cinfo"><b>실링홈 인스타</b><span>@silring.h · 비번 확인 필요</span></span>
             <span class="st pending">대기</span>
           </div>
           <div class="crow">
             <span class="cico ico-ig">IG</span>
-            <span class="cinfo"><b>siling <i class="flagx sm jp"></i></b><span>@silling13241 · 비번 확인 필요</span></span>
+            <span class="cinfo"><b>siling</b><span>@silling13241 · 비번 확인 필요</span></span>
             <span class="st pending">대기</span>
           </div>
           <div class="crow">
             <span class="cico ico-tt">TT</span>
-            <span class="cinfo"><b>틱톡 <i class="flagx sm kr"></i></b><span>1클릭 반자동 · 연결 전</span></span>
+            <span class="cinfo"><b>틱톡</b><span>1클릭 반자동 · 연결 전</span></span>
             <span class="st pending">대기</span>
           </div>
-          <details class="fold conn-d"><summary>연결은 어떻게 돼요?</summary>
-          <div class="conn-foot">연결된 채널은 예약만 걸면 시간에 맞춰 <b>자동 업로드</b>돼요.<br>대기 중인 채널은 연결되면 여기서 바로 켜져요.</div>
+          <details class="fold conn-d"><summary>연결하면 어떻게 되나요</summary>
+            <div class="conn-foot">연결된 곳은 예약만 걸면 시간에 맞춰 <b>자동 업로드</b>돼요. 대기 중인 곳은 연결되면 여기서 바로 켜져요.</div>
           </details>
         </section>
 
         <section class="card week">
           <div class="week-head">
-            <h3>이번 주 발행</h3><span class="demo">시안 예시</span>
+            <h3>이번 주 발행</h3><span class="demo">시안</span>
             <span class="num"><b>34</b>편</span>
           </div>
           <div class="bars">
-            <div class="bar"><i style="height:52%"></i><span>월</span></div>
-            <div class="bar"><i style="height:74%"></i><span>화</span></div>
-            <div class="bar"><i style="height:46%"></i><span>수</span></div>
-            <div class="bar"><i style="height:88%"></i><span>목</span></div>
-            <div class="bar"><i style="height:64%"></i><span>금</span></div>
-            <div class="bar"><i style="height:100%"></i><span>토</span></div>
-            <div class="bar today"><i style="height:70%"></i><span>일</span></div>
+            <div class="bar2"><i style="height:52%"></i><span>월</span></div>
+            <div class="bar2"><i style="height:74%"></i><span>화</span></div>
+            <div class="bar2"><i style="height:46%"></i><span>수</span></div>
+            <div class="bar2"><i style="height:88%"></i><span>목</span></div>
+            <div class="bar2"><i style="height:64%"></i><span>금</span></div>
+            <div class="bar2"><i style="height:100%"></i><span>토</span></div>
+            <div class="bar2 today"><i style="height:70%"></i><span>일</span></div>
           </div>
         </section>
 
-        <details class="card tip fold">
+        <details class="card fold">
           <summary>이렇게 굴러가요</summary>
-          <p>· 유튜브(한·일)는 예약 시간에 <b>완전 자동</b>으로 올라가요.</p>
-          <p>· 네이버 클립(<b>실링홈</b>)은 <b>비공개로 먼저</b> 올려두고, 대표님이 시간 날 때 공개만 누르면 돼요.</p>
-          <p>· 인스타·틱톡은 연결되면 같은 순서로 함께 올라가요.</p>
+          <div class="fold-body">
+            <p>· 유튜브(한·일)는 예약 시간에 <b>완전 자동</b></p>
+            <p>· 클립은 <b>비공개 먼저</b> → 대표님이 공개만</p>
+            <p>· 인스타·틱톡은 연결되면 같은 순서로</p>
+          </div>
         </details>
 
       </aside>
@@ -969,11 +991,11 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
   <!-- ══════════ 예약 현황 ══════════ -->
   <div class="view" id="viewSched">
 
-    <section class="stats">
-      <div class="stat"><span class="stat-label">오늘 예약</span><span class="stat-val"><b id="schedToday">3</b><span>건</span></span></div>
-      <div class="stat ok"><span class="stat-label">오늘 발행 완료</span><span class="stat-val"><b id="schedDone">1</b><span>건</span></span></div>
-      <div class="stat warn"><span class="stat-label">클립 공개 대기</span><span class="stat-val"><b id="schedClipQ">2</b><span>건</span></span></div>
-      <div class="stat warn"><span class="stat-label">연결 대기 채널</span><span class="stat-val"><b>3</b><span>곳</span></span></div>
+    <section class="tiles">
+      <div class="tile"><div class="k">오늘 예약</div><div class="v"><b id="schedToday">3</b><span>건</span></div><div class="n">시안 예시</div></div>
+      <div class="tile ok"><div class="k">오늘 발행 완료</div><div class="v"><b id="schedDone">1</b><span>건</span></div><div class="n">자동 업로드</div></div>
+      <div class="tile warn"><div class="k">클립 공개 대기</div><div class="v"><b id="schedClipQ">2</b><span>건</span></div><div class="n">공개 버튼만 남음</div></div>
+      <div class="tile warn"><div class="k">연결 대기 채널</div><div class="v"><b>3</b><span>곳</span></div><div class="n">인스타 2 · 틱톡 1</div></div>
     </section>
 
     <div class="sched-grid">
@@ -981,7 +1003,7 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
       <section class="card board wide">
         <div class="board-head">
           <h2>배포 현황판</h2>
-          <span class="demo">시안 예시</span>
+          <span class="demo">시안</span>
           <span class="legend">
             <span><i style="background:#2B6CF0"></i>예약</span>
             <span><i style="background:#0E9F6E"></i>발행</span>
@@ -993,81 +1015,94 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
           <button class="active" data-tab="all">전체 <b>4</b></button>
           <button data-tab="sched">예약 <b>3</b></button>
           <button data-tab="done">발행 <b>1</b></button>
-          <button data-tab="clip">클립 공개 대기 <b>2</b></button>
+          <button data-tab="clip">클립 <b>2</b></button>
         </div>
         <div class="board-list" id="boardList"></div>
       </section>
 
       <section class="card tl">
-        <div class="tl-head"><h3>이번 주 예약 타임라인</h3><span class="demo">시안 예시</span></div>
+        <div class="tl-head"><h3>이번 주 예약</h3><span class="demo">시안</span></div>
         <div class="tl-row">
           <span class="tl-when"><em>오늘</em>20:30</span>
           <span class="tl-title">창문 단열필름, 이렇게 붙이세요</span>
           <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
         </div>
-        <p class="tl-foot">미연결 채널(인스타·틱톡)은 예약에 포함되지 않아요. 연결되면 같은 시간에 함께 들어가요.</p>
+        <div class="tl-row">
+          <span class="tl-when"><em>오늘</em>21:00</span>
+          <span class="tl-title">창틀 건조대, 창틀에 걸면 끝</span>
+          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-when"><em>오늘</em>22:00</span>
+          <span class="tl-title">겨울 이불 빨래, 하루면 충분해요</span>
+          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
+        </div>
+        <p class="tl-foot">미연결 채널(인스타·틱톡)은 예약에 안 들어가요. 연결되면 같은 시간에 함께 올라가요.</p>
       </section>
       </div>
 
       <aside class="side" style="position:static">
         <section class="card clipq">
-          <h3>네이버 클립 · 공개 대기</h3>
-          <p class="sub">비공개로 자동 업로드된 영상이에요. 시간 날 때 <b>공개</b>만 눌러 주세요.</p>
+          <h3>클립 공개 대기</h3>
+          <p class="sub">비공개로 올라간 영상 — <b>공개</b>만 누르면 돼요</p>
           <div id="clipQueue"></div>
         </section>
 
         <section class="card week">
           <div class="week-head">
-            <h3>채널별 이번 주</h3><span class="demo">시안 예시</span>
+            <h3>채널별 이번 주</h3><span class="demo">시안</span>
           </div>
-          <div class="chc-rows" style="border-top:0;padding-top:0">
-            <div class="chc-row"><span><i class="flagx sm kr"></i> 실링홈 유튜브</span><b>12편</b></div>
-            <div class="chc-row"><span><i class="flagx sm jp"></i> ママのラク家事</span><b>9편</b></div>
-            <div class="chc-row"><span><i class="flagx sm kr"></i> 실링홈 클립</span><b>7편</b></div>
-            <div class="chc-row"><span><i class="flagx sm kr"></i> 인스타·틱톡</span><b>—</b></div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="mrow"><b>실링홈 YT</b><span class="bar"><i style="width:100%"></i></span><span class="n">12편</span></div>
+            <div class="mrow"><b>ママ YT</b><span class="bar"><i style="width:75%"></i></span><span class="n">9편</span></div>
+            <div class="mrow"><b>클립</b><span class="bar"><i style="width:58%"></i></span><span class="n">7편</span></div>
+            <div class="mrow"><b>인스타·틱톡</b><span class="bar"><i style="width:0"></i></span><span class="n">—</span></div>
           </div>
         </section>
 
-        <details class="card tip fold">
+        <details class="card fold">
           <summary>클립은 이렇게 해요</summary>
-          <p>· 올라갈 때 <b>비공개</b>로 먼저 올려 둬요 (남들은 안 보여요).</p>
-          <p>· 대표님이 공개를 누르면 그때부터 노출이 시작돼요.</p>
-          <p>· 첫 3일 반응이 거의 전부라서, <b>다음 날 공개</b>가 제일 좋아요.</p>
+          <div class="fold-body">
+            <p>· 올라갈 때 <b>비공개</b>로 먼저 (남들은 안 보여요)</p>
+            <p>· 공개를 누르면 그때부터 노출 시작</p>
+            <p>· 첫 3일 반응이 거의 전부 — <b>다음 날 공개</b>가 좋아요</p>
+          </div>
         </details>
       </aside>
     </div>
   </div>
 
-  <!-- ══════════ 인사이트 · 분석 ══════════ -->
+  <!-- ══════════ 인사이트 ══════════ -->
   <div class="view" id="viewInsight">
 
     <div class="ih">
       <div>
-        <h2>인사이트 · 분석</h2>
-        <p>무엇이 떴고, 무엇이 안 떴는지 — 영상별로 이유까지</p>
+        <h2>인사이트</h2>
+        <p>무엇이 떴고, 무엇이 안 떴는지</p>
       </div>
       <div class="right">
-        <span class="legend-live"><i></i> 11/29 실측 <em>· 나머지는 시안 예시</em></span>
-        <div class="seg" id="rangeSeg">
-          <button class="active" data-range="28">최근 28일</button>
-          <button data-range="7">최근 7일</button>
+        <span class="legend-live"><i></i> 11/29 실측 <em>· 나머지 시안</em></span>
+        <div class="segbtn" id="rangeSeg">
+          <button class="active" data-range="28">28일</button>
+          <button data-range="7">7일</button>
           <button data-range="all">전체</button>
         </div>
       </div>
     </div>
 
-    <section class="stats">
-      <div class="stat ok"><span class="stat-label">28일 조회 (유튜브 2곳)</span><span class="stat-val"><b>8.1</b><span>만</span></span></div>
-      <div class="stat"><span class="stat-label">평균 조회율 (실링홈)</span><span class="stat-val"><b>110.6</b><span>%</span></span></div>
-      <div class="stat"><span class="stat-label">최고 영상</span><span class="stat-val"><b>7,600</b><span>회</span></span></div>
-      <div class="stat ok"><span class="stat-label">28일 구독 증가</span><span class="stat-val"><b>+35</b><span>명</span></span></div>
+    <section class="tiles">
+      <div class="tile ok"><div class="k">28일 조회 (유튜브 2곳)</div><div class="v"><b>8.1</b><span>만</span></div><div class="n">실링홈 3.4 · ママ 4.7</div></div>
+      <div class="tile"><div class="k">평균 조회율 (실링홈)</div><div class="v"><b>110.6</b><span>%</span></div><div class="bar" style="margin-top:2px"><i style="width:100%"></i></div><div class="n" style="margin-top:3px">한 번 보고 끝이 아니라 반복 재생</div></div>
+      <div class="tile"><div class="k">최고 영상</div><div class="v"><b>7,600</b><span>회</span></div><div class="bar" style="margin-top:2px"><i style="width:100%"></i></div><div class="n" style="margin-top:3px">일본 감탄형 후킹</div></div>
+      <div class="tile ok"><div class="k">28일 구독 증가</div><div class="v"><b>+35</b><span>명</span></div><div class="n">실링홈 +12 · ママ +23</div></div>
     </section>
 
     <div class="chc-grid">
       <article class="chc">
-        <div class="chc-top"><span class="cico ico-yt">YT</span><b>실링홈</b><i class="flagx sm kr"></i></div>
+        <div class="chc-top"><span class="cico ico-yt">YT</span><b>실링홈</b><i class="flagx sm kr"></i><span class="handle" style="margin-left:auto">42%</span></div>
         <div class="chc-num">3.4<small>만 회</small></div>
         <div class="chc-lbl">지난 28일 조회</div>
+        <div class="bar" style="margin-bottom:6px"><i style="width:42%"></i></div>
         <div class="chc-rows">
           <div class="chc-row"><span>구독자</span><b class="up">60 (+12)</b></div>
           <div class="chc-row"><span>시청시간</span><b>73.0시간</b></div>
@@ -1078,9 +1113,10 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
       </article>
 
       <article class="chc">
-        <div class="chc-top"><span class="cico ico-yt">YT</span><b>ママのラク家事</b><i class="flagx sm jp"></i></div>
+        <div class="chc-top"><span class="cico ico-yt">YT</span><b>ママのラク家事</b><i class="flagx sm jp"></i><span class="handle" style="margin-left:auto">58%</span></div>
         <div class="chc-num">4.7<small>만 회</small></div>
         <div class="chc-lbl">지난 28일 조회</div>
+        <div class="bar" style="margin-bottom:6px"><i style="width:58%"></i></div>
         <div class="chc-rows">
           <div class="chc-row"><span>구독자</span><b class="up">24 (+23)</b></div>
           <div class="chc-row"><span>시청시간</span><b>117.1시간</b></div>
@@ -1107,8 +1143,8 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
         <div class="chc-top"><span class="cico ico-ig">IG</span><b>인스타 · 틱톡</b></div>
         <div class="chc-num" style="color:#B9B3A6">—</div>
         <div class="chc-lbl">아직 연결 전</div>
-        <div class="chc-note" style="margin-top:8px;border-top:1px solid var(--line2);padding-top:7px">
-          @silring.h · @silling13241 · 틱톡<br>비밀번호 확인하면 여기에 성과가 채워져요.
+        <div class="chc-note" style="margin-top:6px;border-top:1px solid var(--line2);padding-top:6px">
+          @silring.h · @silling13241 · 틱톡<br>비밀번호를 확인하면 성과가 채워져요.
         </div>
       </article>
     </div>
@@ -1117,49 +1153,57 @@ details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
       <article class="why hit">
         <h3><span class="ic">✓</span> 왜 떴는지</h3>
         <ul>
-          <li><b>문제 → 해결이 3초 안에</b> 끝나요. 창틀 건조대(2,672)·자동 빨래줄(1,909) 모두 '걸기 전 → 후'가 한 화면에 보여요.</li>
-          <li><b>계절 키워드가 제목 앞</b>에 있어요. 11월 실내건조 수요와 맞물린 영상이 상위에 몰렸어요.</li>
-          <li><b>짧아서 다시 봐요.</b> 평균 조회율 110.6% — 한 번 보고 끝이 아니라 반복 재생이 나와요.</li>
-          <li><b>일본은 감탄형 후킹.</b> 'なんで今まで知らなかったの！？'가 7.6천 회로 채널 4.7만을 끌었어요.</li>
-          <li><b>클립도 '거는·접는' 수납이 강해요.</b> 200회를 넘긴 4편 가운데 #231 벽걸이 건조대 274회, #235 접이식 테이블 266회 — 유튜브 최고작(창틀 건조대 2,672회)과 같은 공식이에요.</li>
+          <li><b>문제 → 해결이 3초</b> — 창틀 건조대 2,672 · 자동 빨래줄 1,909</li>
+          <li><b>계절 키워드가 제목 앞</b> — 11월 실내건조 수요와 맞물림</li>
+          <li><b>짧아서 다시 봐요</b> — 평균 조회율 110.6%</li>
         </ul>
+        <details class="fold">
+          <summary>더 보기</summary>
+          <div class="notes">일본은 감탄형 후킹 ‘なんで今まで知らなかったの！？’가 7.6천 회로 채널 4.7만을 끌었어요. 클립도 ‘거는·접는’ 수납이 강해요 — #231 벽걸이 건조대 274회, #235 접이식 테이블 266회.</div>
+        </details>
       </article>
 
       <article class="why miss">
         <h3><span class="ic">!</span> 왜 안 떴는지</h3>
         <ul>
-          <li><b>낯선 제품명만 앞세웠어요.</b> 회전정리대 653회 — 최고작의 1/4. 첫 3초에 '무엇이 달라지는지'가 안 보여요.</li>
-          <li><b>같은 주제가 겹쳐요.</b> 쌀통·수납함·문틈막이가 1,200대에서 바닥선이 되고, 채널 안에서 서로 경쟁해요.</li>
-          <li><b>클립 조회가 최근 며칠 처졌어요.</b> 7일 1,304회(▼15.7%) — 11/22 250회대에서 11/25~26 130회대로 내려앉았고(11/27~28은 185회대로 회복), 11/28 #245 세면대 선반은 최근 10편 중 7위(평균 대비 ▼68.3%)예요.</li>
-          <li><b>실패 업로드 1건이 남아 있어요.</b> '처리 중단됨' 상태라 정리하는 게 좋아요.</li>
+          <li><b>낯선 제품명만 앞세움</b> — 회전정리대 653회, 최고작의 1/4</li>
+          <li><b>같은 주제가 겹침</b> — 쌀통·수납함·문틈막이 1,200대</li>
+          <li><b>클립 조회가 처짐</b> — 7일 1,304회, ▼15.7%</li>
         </ul>
+        <details class="fold">
+          <summary>더 보기</summary>
+          <div class="notes">11/22 250회대에서 11/25~26 130회대로 내려앉았고 11/27~28은 185회대로 회복했어요. 11/28 #245 세면대 선반은 최근 10편 중 7위(평균 대비 ▼68.3%). 실패 업로드 1건(‘처리 중단됨’)도 정리하면 좋아요.</div>
+        </details>
       </article>
 
       <article class="why next">
-        <h3><span class="ic">→</span> 다음 영상 적용 팁</h3>
+        <h3><span class="ic">→</span> 다음 영상에 적용</h3>
         <ul>
-          <li><b>첫 프레임을 전→후 2분할</b>로. 설명 없이 결과부터 보여주세요.</li>
-          <li><b>제목 맨 앞에 상황어</b> — [겨울 빨래] [창틀] [원룸]. 제품명은 뒤로.</li>
-          <li><b>낯선 제품은 문제 상황 3초 먼저</b>, 제품은 4초 뒤에 등장.</li>
-          <li><b>클립은 하루 1편, 다음 날 공개.</b> 11/28처럼 하루에 둘(#244 6회·#245 9회) 올리면 서로 노출을 나눠 가져요.</li>
+          <li><b>첫 프레임을 전→후 2분할</b> — 설명 없이 결과부터</li>
+          <li><b>제목 맨 앞에 상황어</b> — [겨울 빨래] [창틀] [원룸]</li>
+          <li><b>클립은 하루 1편, 다음 날 공개</b></li>
         </ul>
+        <details class="fold">
+          <summary>더 보기</summary>
+          <div class="notes">낯선 제품은 문제 상황 3초 먼저, 제품은 4초 뒤에 등장. 11/28처럼 하루에 둘(#244 6회·#245 9회) 올리면 서로 노출을 나눠 가져요.</div>
+        </details>
       </article>
     </div>
 
     <section class="card perf-wrap">
       <div class="perf-head">
         <h3>영상별 성과</h3>
-        <span class="sub">줄을 누르면 왜 떴는지 / 왜 안 떴는지가 열려요</span>
+        <span class="sub">줄을 누르면 이유가 열려요</span>
         <div class="perf-filters" id="perfFilters">
           <button class="fchip on" data-ch="all">전체</button>
           <button class="fchip" data-ch="silring">실링홈</button>
-          <button class="fchip" data-ch="mama">ママのラク家事</button>
-          <button class="fchip" data-ch="clip">실링홈 클립</button>
+          <button class="fchip" data-ch="mama">ママ</button>
+          <button class="fchip" data-ch="clip">클립</button>
         </div>
       </div>
       <div class="perf-cols"><span>영상</span><span class="sp">조회 · 조회율 · 좋아요</span></div>
       <div id="perfList"></div>
-      <p class="perf-note">조회수는 11/29 유튜브 스튜디오·클립 크리에이터에서 확인한 값이고, 클립 좋아요도 실측이에요.<br>* 표시(유튜브 영상별 조회율·좋아요)는 시안 예시값이에요.</p>
+      <p class="perf-note">조회수는 11/29 유튜브 스튜디오·클립 크리에이터 확인값 · * 표시는 시안 예시</p>
     </section>
 
   </div>
@@ -1380,7 +1424,16 @@ function chips(map){return Object.entries(map).map(([key,status])=>({key,status}
 let board=[
  {id:'p2',title:'창문 단열필름, 이렇게 붙이세요',when:'오늘 20:30',status:'sched',today:true,
   grad:'linear-gradient(135deg,#9FD3FF,#4E8CE8)',
-  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})}
+  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})},
+ {id:'p3',title:'창틀 건조대, 창틀에 걸면 끝',when:'오늘 21:00',status:'sched',today:true,
+  grad:'linear-gradient(135deg,#9FD3FF,#4E8CE8)',
+  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})},
+ {id:'p4',title:'겨울 이불 빨래, 하루면 충분해요',when:'오늘 22:00',status:'sched',today:true,
+  grad:'linear-gradient(135deg,#C9C0FF,#7E6BE8)',
+  chips:chips({yt_kr:'sched',yt_jp:'sched'})},
+ {id:'p1',title:'냉장고 정리, 30초면 끝',when:'오늘 09:12',status:'done',today:true,
+  grad:'linear-gradient(135deg,#FFB88C,#FF6B4A)',
+  chips:chips({yt_kr:'done',clip_kr:'done',yt_jp:'done'})}
 ];
 
 /* ── 인사이트 데이터 (조회수는 11/29 실측) ── */
