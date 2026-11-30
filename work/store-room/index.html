@@ -205,7 +205,7 @@ a{color:var(--brand-d)}
 .dt td{padding:6px 4px;border-bottom:1px solid var(--line2);vertical-align:middle;line-height:1.4;word-break:keep-all}
 .dt td b{font-weight:800}
 @media(max-width:480px){
-  .dt{font-size:10px;min-width:430px}
+  .dt{font-size:10px;min-width:0}
   .dt th{font-size:8.5px;padding:4px 3px;white-space:nowrap}
   .dt td{padding:5px 3px;word-break:break-all}
   .dt .c-cnt{display:none}
@@ -256,7 +256,7 @@ a{color:var(--brand-d)}
 .dt .pno b{color:var(--brand-d)}
 .dt th.c-page{white-space:nowrap}
 .dt td.c-page{white-space:nowrap}
-@media(max-width:480px){.dt .c-no{display:none}}
+@media(max-width:480px){.dt .c-no,.dt .c-wk,.dt .c-d29{display:none}}
 @media(max-width:479px){.qlink .full{display:none}.qlink .mini{display:inline}.qlink{padding:2px 5px}}
 .pr2 .clk input{width:90px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:10.5px;color:var(--ink);background:#FCFBF8;text-align:right}
 .pr2 .clk input:focus{outline:0;border-color:#FFC1AE;background:#fff}
@@ -420,7 +420,7 @@ html.embed .wrap{padding-top:12px}
       </div>
       <div class="tscroll">
         <table class="dt">
-          <thead><tr><th class="c-no">#</th><th>노출 상품명 · 주 키워드 · 상품번호</th><th>주간 순위</th><th>주간 클릭</th><th>11/29</th><th class="c-page">노출 페이지</th></tr></thead>
+          <thead><tr><th class="c-no">#</th><th>노출 상품명 · 주 키워드 · 상품번호</th><th>주간 순위</th><th class="c-wk">주간 클릭</th><th class="c-d29">11/29</th><th class="c-page">노출 페이지</th></tr></thead>
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
@@ -1456,8 +1456,8 @@ html.embed .wrap{padding-top:12px}
           '</div>' +
           '<div class="kwline"><span class="pno">상품번호 <b>' + esc(r.no) + '</b></span>' + prodLink(r.no) + '</div></td>' +
         '<td>' + esc(r.rank) + '</td>' +
-        '<td>' + esc(r.wk) + '</td>' +
-        '<td>' + esc(r.d29) + '</td>' +
+        '<td class="c-wk">' + esc(r.wk) + '</td>' +
+        '<td class="c-d29">' + esc(r.d29) + '</td>' +
         '<td class="c-page">' + pageChip(r.rank) + '</td>' +
       '</tr>';
     }).join('');
