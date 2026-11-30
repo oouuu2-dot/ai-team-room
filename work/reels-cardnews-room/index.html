@@ -450,6 +450,17 @@ button{font-family:inherit}
 html.embed header.top{display:none}
 html.embed .wrap{padding-top:12px}
 @media(max-width:720px){html.embed .wrap{padding:10px 12px 30px}}
+
+/* ── 접기(읽기 쉽게 · 기본 닫힘) ── */
+details.fold{margin-top:9px}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:800;color:var(--ink2);font-size:11px;line-height:1.5;display:flex;align-items:flex-start;gap:5px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'▸';color:var(--brand-d);font-size:11px;line-height:1.5;flex:0 0 auto}
+details.fold[open]>summary::before{content:'▾'}
+details.fold .notes{margin-top:7px}
+
+details.guard-d{margin-bottom:11px}
+details.guard-d .guard{margin-bottom:0}
 </style>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
 </head>
@@ -532,11 +543,14 @@ html.embed .wrap{padding-top:12px}
               <button class="qchip" data-k="cap" type="button">큰 자막</button>
             </div>
             <div class="hooks" id="hookGrid"></div>
-            <div class="notes">
+                        <details class="fold">
+              <summary>자막 규격 자세히 보기</summary>
+<div class="notes">
               <b>자막 규격은 확정이에요.</b> 1080×1920에서 후킹 자막은 위쪽 4:5 안전영역(y 296~586)에 두 줄까지,
               흰 글씨에 얇은 검은 외곽선과 그림자 — 실링홈 숏츠에서 쓰는 방식 그대로예요.
               지비 릴스도 가로 영상은 후킹을 이 안으로 내렸어요.
             </div>
+            </details>
           </div>
         </section>
 
@@ -562,10 +576,13 @@ html.embed .wrap{padding-top:12px}
               <div><b>좋아요는 안 갈라요</b>바닥 10건의 좋아요 비율이 오히려 더 높았어요. “보긴 했는데 남에게 안 보낸” 상태가 바닥이에요.</div>
             </div>
             <div id="diagList"></div>
-            <div class="notes">
+                        <details class="fold">
+              <summary>아직 못 잰 것 — 왜 안착률로 보는지</summary>
+<div class="notes">
               <b>아직 못 잰 것:</b> 첫 3초만의 이탈, 자막이 읽히는 정도, 해시태그별 성과는 원자료에 숫자가 없어요.
               그래서 지금은 <b>안착률</b>로 대신 봐요 — 3초에 끊겼다면 나올 수 없는 값이거든요. 다음에 인사이트에 들어가면 이 셋을 먼저 받아 와요.
             </div>
+            </details>
           </div>
         </section>
 
@@ -594,10 +611,13 @@ html.embed .wrap{padding-top:12px}
               <button class="ghost" id="pickAll" type="button">전체 고르기</button>
               <button class="primary" id="sendBtn" type="button">한방배포로 넘기기</button>
             </div>
-            <div class="notes">
+                        <details class="fold">
+              <summary>넘기기 전에 알아둘 것</summary>
+<div class="notes">
               <b>한방배포는 아직 안 붙였어요.</b> 인스타 계정이 연결되기 전이라 넘겨도 예약이 걸리지 않아요.
               대신 넘길 목록에 담아 두고, 연결되면 그대로 예약으로 넘어가게 만들 거예요.
             </div>
+            </details>
           </div>
         </section>
 
@@ -640,7 +660,9 @@ html.embed .wrap{padding-top:12px}
   <!-- ══════════════════════ 2. 카드뉴스방 ══════════════════════ -->
   <div class="view" id="viewCardnews">
 
-    <div class="guard">
+        <details class="fold guard-d">
+      <summary>🔒 카드뉴스 규칙 — 링크·댓글·프로필로 보내지 않아요</summary>
+<div class="guard">
       <div class="gi"><span class="emoji">🔒</span></div>
       <div class="gt">
         <b>링크·댓글·프로필로 보내지 않아요</b>
@@ -651,6 +673,7 @@ html.embed .wrap{padding-top:12px}
         </div>
       </div>
     </div>
+    </details>
 
     <div class="legendbar">
       <span class="lg"><span class="bdg live">● 실측</span><b>인스타 원자료(8/25~11/24)에서 직접 확인한 숫자</b></span>
@@ -716,10 +739,13 @@ html.embed .wrap{padding-top:12px}
               <div class="pvleft">
                 <div class="prog"><span>채운 칸</span><b id="ckNum">0 / 7</b><span class="bb"><i id="ckBar" style="width:0%"></i></span></div>
                 <div class="clist" id="ckList"></div>
-                <div class="notes" style="margin-top:8px">
+                                <details class="fold">
+                  <summary>글씨·여백만 봐도 절반</summary>
+<div class="notes" style="margin-top:8px">
                   <b>글씨·여백·색만 봐도 절반은 돼요.</b> 첫 장에서 멈추지 않으면 뒤 장은 아무도 안 봐요.
                   마지막 장은 저장과 공유만 말해요.
                 </div>
+                </details>
               </div>
             </div>
           </div>
@@ -743,11 +769,14 @@ html.embed .wrap{padding-top:12px}
           <div class="step-body">
             <div id="cmpBox"></div>
             <div class="rz" id="rzList"></div>
-            <div class="notes">
+                        <details class="fold">
+              <summary>정직하게 말하면 — 저장·공유 비교는 2주 뒤</summary>
+<div class="notes">
               <b>정직하게 말하면 —</b> 90일 원자료에 ‘저장·공유가 눈에 띄게 높은 카드’는 한 장도 없어요.
               상위 5장도 저장·공유가 0~2건이에요. 그래서 지금 갈린 건 <b>도달</b>이에요.
               마지막 장에 저장·공유 문구를 넣고 2주 재면 그때부터 저장·공유로 비교할 수 있어요(시안).
             </div>
+            </details>
           </div>
         </section>
 
@@ -764,10 +793,13 @@ html.embed .wrap{padding-top:12px}
           <div class="step-body">
             <div class="pats" id="patGrid"></div>
             <div id="genHost"></div>
-            <div class="notes">
+                        <details class="fold">
+              <summary>패턴이 같아도 소재가 이기지는 않아요</summary>
+<div class="notes">
               <b>패턴이 같아도 소재가 이기지는 않아요.</b> 하하 상위 5건에도 도로 장면이, 하위 5건에도 도로 장면이 있어요.
               갈린 건 그 장면에 <b>결말</b>이 있느냐였어요. 그래서 새 주제를 뽑을 때도 결말이 있는 것만 남겨요.
             </div>
+            </details>
           </div>
         </section>
 
