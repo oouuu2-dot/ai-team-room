@@ -242,6 +242,8 @@ button{font-family:inherit;color:inherit}
   font-size:12.5px;font-weight:800;cursor:pointer}
 .cgbox .cerr{font-size:10.5px;font-weight:700;color:#C3302E;min-height:14px}
 .cgbox a{font-size:10.5px;font-weight:800;color:var(--brand-d);text-decoration:none;text-align:center}
+.cgbox .clr{height:30px;border:1px solid var(--line);background:#fff;color:var(--ink3);font-size:10.5px;font-weight:800;border-radius:9px}
+.cgbox .clr:hover{border-color:#DCD5C9;color:var(--ink2)}
 
 /* ── 토스트 ── */
 .ptoast{
@@ -473,6 +475,7 @@ button{font-family:inherit;color:inherit}
         <input type="password" id="cKey" autocomplete="current-password" placeholder="방 비밀번호">
         <button type="button" id="cKeySave">연결</button>
         <div class="cerr" id="cKeyErr"></div>
+        <button type="button" class="clr" id="cKeyClear">이 브라우저에 저장된 키 지우기</button>
         <a href="https://ai-team-room.oouuu2.workers.dev/" target="_blank" rel="noopener">↗ 키 없이 새 창에서 열기</a>
       </div>
     </div>
@@ -947,6 +950,15 @@ button{font-family:inherit;color:inherit}
 
   $('#cKeyBtn').addEventListener('click', function(){ chShowGate(''); });
   $('#cKeySave').addEventListener('click', chSaveKey);
+  $('#cKeyClear').addEventListener('click', function(){
+    chKey = '';
+    write(CK.key, '');
+    chList = [];
+    chRender();
+    chStatus('', '🔑 방 키를 넣어 주세요');
+    chNote();
+    elCKeyErr.textContent = '저장된 키를 지웠어요.';
+  });
   elCKey.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); chSaveKey(); } });
   $('#cReload').addEventListener('click', function(){ chLoad(); });
   elCSend.addEventListener('click', chSendMsg);
