@@ -218,7 +218,30 @@ a{color:var(--brand-d)}
 .pr2 .m .rk{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;background:#F4F1EA;color:var(--ink2);white-space:nowrap}
 .pr2 .m .rk.top{background:var(--auto-bg);color:#0A7A54}
 .pr2 .m .rk.out{background:#FFF1EC;color:#B4472A}
-.pr2 .clk{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:9.5px;color:var(--ink3);font-weight:700}
+.pr2 .clk{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;font-size:9.5px;color:var(--ink3);font-weight:700}
+
+/* 실시간 확인 링크 */
+.linkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;
+  padding:7px 10px;margin-bottom:9px;font-size:10.5px;color:var(--ink3);line-height:1.45}
+.linkbar>b{color:var(--ink2);font-weight:800;white-space:nowrap}
+.linkbar .hint{margin-left:auto;font-size:9.5px;color:#98A0AC}
+.linkbar .hint b{color:var(--ink2);font-weight:800}
+@media(max-width:620px){.linkbar .hint{margin-left:0;flex:1 0 100%}}
+.lnk{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--ink2);background:#FCFBF8;
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;text-decoration:none;white-space:nowrap}
+.lnk:hover{border-color:#D8D2C8;color:var(--ink)}
+.lnk.live{color:var(--brand-d);background:var(--brand-soft);border-color:#FFD9CD}
+.lnk.live:hover{background:#FFE6DD;color:var(--brand-d);border-color:#FFC1AE}
+.qlink{display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;color:var(--brand-d);
+  background:var(--brand-soft);border:1px solid #FFD9CD;border-radius:7px;padding:2px 6px;text-decoration:none;white-space:nowrap}
+.qlink:hover{background:#FFE3DA;border-color:#FFC1AE}
+.qlink.dead{color:#B3B9C3;background:#F7F6F3;border-style:dashed}
+.dt th.c-live{white-space:nowrap}
+.dt td.c-live{white-space:nowrap}
+.dt .kwline{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;font-size:9px;color:var(--ink3);line-height:1.35}
+.dt .kwline .kw b{font-weight:800;color:var(--ink2)}
+.dt .kwline .kw.dash{color:#B9BEC9}
+@media(max-width:479px){.qlink .full{display:none}.qlink{padding:2px 5px}}
 .pr2 .clk input{width:90px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:10.5px;color:var(--ink);background:#FCFBF8;text-align:right}
 .pr2 .clk input:focus{outline:0;border-color:#FFC1AE;background:#fff}
 footer{margin-top:14px;font-size:10px;color:var(--ink3);line-height:1.6;text-align:center}
@@ -353,6 +376,13 @@ html.embed .wrap{padding-top:12px}
 
   <!-- ══════════ 3. 순위·노출 현황 ══════════ -->
   <div class="view" id="viewRank">
+    <div class="linkbar" id="rankLinks">
+      <b>🔗 바로가기</b>
+      <a class="lnk live" href="https://search.shopping.naver.com/" target="_blank" rel="noopener">네이버 쇼핑</a>
+      <a class="lnk" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어 판매자센터</a>
+      <span class="hint">판매자센터 통계는 <b>통계 › 판매분석 › 상품노출성과</b>에서 봐요 · 순위는 <b>PC·비로그인</b> 기준</span>
+    </div>
+
     <section class="tiles">
       <div class="tile ok"><div class="k">17개 중 80위 안 <em>실측</em></div><div class="v"><b>10</b><span>개</span></div><div class="n">80위 밖 7개</div></div>
       <div class="tile"><div class="k">20위 안</div><div class="v"><b>5</b><span>개</span></div><div class="n">19 · 20 · 19 · 13 · 17위</div></div>
@@ -367,11 +397,11 @@ html.embed .wrap{padding-top:12px}
       </div>
       <div class="tscroll">
         <table class="dt">
-          <thead><tr><th>#</th><th>주 키워드</th><th class="c-cnt">경쟁 상품수</th><th>노출(유기 순위)</th><th>클릭수</th></tr></thead>
+          <thead><tr><th>#</th><th>주 키워드</th><th class="c-cnt">경쟁 상품수</th><th>노출(유기 순위)</th><th>클릭수</th><th class="c-live">실시간 순위</th></tr></thead>
           <tbody id="kw17Body"></tbody>
         </table>
       </div>
-      <p class="notes">이 표의 클릭수는 키워드 단위라 비워 두었어요 — 상품 단위 클릭수는 아래 <b>수정 대상 10건</b>에 있어요. 직접 적은 값은 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).</p>
+      <p class="notes">이 표의 클릭수는 키워드 단위라 비워 두었어요 — 상품 단위 클릭수는 아래 <b>수정 대상 10건</b>에 있어요. 직접 적은 값은 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).<br><b>🔍 실시간 확인</b>을 누르면 그 키워드로 네이버 쇼핑 검색이 새 탭에 열려요 — 위 표의 실측 순위는 11/29 <b>PC·비로그인</b> 값이라 지금 화면(모바일·로그인·광고 포함)과 다를 수 있어요.</p>
     </section>
 
     <section class="card">
@@ -381,11 +411,11 @@ html.embed .wrap{padding-top:12px}
       </div>
       <div class="tscroll">
         <table class="dt">
-          <thead><tr><th>#</th><th>노출 상품명</th><th>주간 순위</th><th>주간 클릭</th><th>11/29</th></tr></thead>
+          <thead><tr><th>#</th><th>노출 상품명 · 주 키워드</th><th>주간 순위</th><th>주간 클릭</th><th>11/29</th></tr></thead>
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
-      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 판매자센터 원본에 상품명 대신 ‘(이번 주 방문 0)’으로 적혀 있던 줄은 이름을 지어내지 않고 상품번호만 적었어요.</p>
+      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 판매자센터 원본에 상품명 대신 ‘(이번 주 방문 0)’으로 적혀 있던 줄은 이름을 지어내지 않고 상품번호만 적었어요.<br>주 키워드는 상품명에서 뽑은 대표 검색어예요 — <b>🔍 실시간 확인</b>이 그 키워드로 네이버 쇼핑을 열어요. 상품명이 없는 4건은 키워드도 없어 링크를 걸지 않았어요.</p>
     </section>
 
     <section class="card">
@@ -394,7 +424,7 @@ html.embed .wrap{padding-top:12px}
         <div class="right"><span class="bdg live">● 실측</span></div>
       </div>
       <div class="plist2" id="prodList"></div>
-      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.</p>
+      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.<br><b>🔍 실시간 확인</b>은 그 상품의 주 키워드로 네이버 쇼핑 검색을 여는 링크예요.</p>
     </section>
   </div>
 
@@ -1350,6 +1380,17 @@ html.embed .wrap{padding-top:12px}
     }
   });
 
+  /* ══════════ 실시간 순위 확인 링크 ══════════ */
+  function shopUrl(kw){
+    return 'https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(kw);
+  }
+  /* 주 키워드로 네이버 쇼핑 실시간 순위를 새 탭에 열어요 */
+  function liveLink(kw){
+    if(!kw || !String(kw).trim()) return '<span class="qlink dead" title="주 키워드를 찾지 못했어요">—</span>';
+    return '<a class="qlink" href="' + shopUrl(String(kw).trim()) + '" target="_blank" rel="noopener"' +
+      ' title="' + esc(String(kw).trim()) + ' · 네이버 쇼핑 실시간 순위">🔍 <span class="full">실시간 확인</span></a>';
+  }
+
   /* ══════════ 3뷰: 순위·노출 현황 ══════════ */
   var KW17 = [
     {k:'아기 귀도리모자', n:1914, inn:true, rk:'19위', cnt:1},
@@ -1373,30 +1414,35 @@ html.embed .wrap{padding-top:12px}
   KW17.forEach(function(r){ if(typeof r.click !== 'string') r.click = ''; });
 
   var PRODUCTS = [
-    {name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', price:'6,400원', review:'1,710', buy:'177', rank:'31위', tone:'', note:'간판 · 유기 25~30위', clicks:'277'},
-    {name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', price:'12,800원', review:'595', buy:'157', rank:'4위', tone:'top', note:'유기 · 신생아신발 4번째', clicks:'275'},
-    {name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', price:'8,600~19,000원', review:'0~6', buy:'', rank:'80위 밖', tone:'out', note:'리뷰 0 · 같은 도매 최고가', clicks:''}
+    {name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', price:'6,400원', review:'1,710', buy:'177', rank:'31위', tone:'', note:'간판 · 유기 25~30위', clicks:'277'},
+    {name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', price:'12,800원', review:'595', buy:'157', rank:'4위', tone:'top', note:'유기 · 신생아신발 4번째', clicks:'275'},
+    {name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', kw:'아기 목도리', price:'8,600~19,000원', review:'0~6', buy:'', rank:'80위 밖', tone:'out', note:'리뷰 0 · 같은 도매 최고가', clicks:''}
   ];
   PRODUCTS.forEach(function(p){ if(typeof p.clicks !== 'string') p.clicks = ''; });
 
-  /* 2026-11-23~29 판매자센터 주간 방문수 · 주간 노출 순위 (11/30 10:33 공유본) */
+  /* 2026-11-23~29 판매자센터 주간 방문수 · 주간 노출 순위 (11/30 10:33 공유본)
+     kw = 상품명에서 뽑은 주 키워드(실시간 확인 링크용). 상품명 미확인 4건은 키워드도 없어요. */
   var TGT10 = [
-    {name:'유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자', rank:'10위', wk:'42', d29:'5'},
-    {name:'유아모자 유아보넷 바닐라버니 골지 니트 턱끈 유아 겨울 외출 돌아기모자', rank:'12위', wk:'37', d29:'1'},
-    {name:'키즈모자 군밤모자 바닐라버니 배색 귀달이 유아 겨울 외출 돌아기모자', rank:'244위', wk:'6', d29:'0'},
-    {name:'유아모자 귀달이모자 바닐라버니 덤블 챙 유아 겨울 외출 돌아기모자', rank:'606위', wk:'3', d29:'0'},
-    {name:'아동 크리스마스 모자 알파벳 리본 파티 코디', rank:'626위', wk:'3', d29:'1'},
-    {name:'아동모자 방한모자 키들리 셔르파 귀달이 배색 아동 겨울 외출용 돌아기모자', rank:'1014위', wk:'2', d29:'0'},
-    {name:'이름 미확인 · 이번 주 방문 0 (13862100175)', rank:'—', wk:'0', d29:'0'},
-    {name:'이름 미확인 · 이번 주 방문 0 (13893293997)', rank:'—', wk:'0', d29:'0'},
-    {name:'이름 미확인 · 이번 주 방문 0 (13896638643)', rank:'—', wk:'0', d29:'0'},
-    {name:'이름 미확인 · 이번 주 방문 0 (11117342418)', rank:'—', wk:'0', d29:'0'}
+    {name:'유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자', kw:'아기 겨울모자', rank:'10위', wk:'42', d29:'5'},
+    {name:'유아모자 유아보넷 바닐라버니 골지 니트 턱끈 유아 겨울 외출 돌아기모자', kw:'유아 보넷', rank:'12위', wk:'37', d29:'1'},
+    {name:'키즈모자 군밤모자 바닐라버니 배색 귀달이 유아 겨울 외출 돌아기모자', kw:'아동 귀달이모자', rank:'244위', wk:'6', d29:'0'},
+    {name:'유아모자 귀달이모자 바닐라버니 덤블 챙 유아 겨울 외출 돌아기모자', kw:'아기 귀달이모자', rank:'606위', wk:'3', d29:'0'},
+    {name:'아동 크리스마스 모자 알파벳 리본 파티 코디', kw:'아동 크리스마스 모자', rank:'626위', wk:'3', d29:'1'},
+    {name:'아동모자 방한모자 키들리 셔르파 귀달이 배색 아동 겨울 외출용 돌아기모자', kw:'아동 방한모자', rank:'1014위', wk:'2', d29:'0'},
+    {name:'이름 미확인 · 이번 주 방문 0 (13862100175)', kw:'', rank:'—', wk:'0', d29:'0'},
+    {name:'이름 미확인 · 이번 주 방문 0 (13893293997)', kw:'', rank:'—', wk:'0', d29:'0'},
+    {name:'이름 미확인 · 이번 주 방문 0 (13896638643)', kw:'', rank:'—', wk:'0', d29:'0'},
+    {name:'이름 미확인 · 이번 주 방문 0 (11117342418)', kw:'', rank:'—', wk:'0', d29:'0'}
   ];
   function renderTgt10(){
     $('#tgt10Body').innerHTML = TGT10.map(function(r, i){
       return '<tr>' +
         '<td>' + (i + 1) + '</td>' +
-        '<td><b style="font-weight:700">' + esc(r.name) + '</b></td>' +
+        '<td><b style="font-weight:700">' + esc(r.name) + '</b>' +
+          '<div class="kwline">' +
+            (r.kw ? '<span class="kw">주 키워드 · <b>' + esc(r.kw) + '</b></span>' : '<span class="kw dash">주 키워드 없음</span>') +
+            liveLink(r.kw) +
+          '</div></td>' +
         '<td>' + esc(r.rank) + '</td>' +
         '<td>' + esc(r.wk) + '</td>' +
         '<td>' + esc(r.d29) + '</td>' +
@@ -1451,6 +1497,7 @@ html.embed .wrap{padding-top:12px}
         '<td class="c-cnt">' + r.n.toLocaleString('ko-KR') + '</td>' +
         '<td>' + (r.inn ? '<span class="rk">' + esc(r.rk) + '</span>' + (r.cnt > 1 ? ' <span class="rk">' + r.cnt + '건</span>' : '') : '<span class="rk x">80위 밖</span>') + '</td>' +
         '<td><input class="clkin" type="text" inputmode="numeric" data-ki="' + i + '" value="' + esc(r.click) + '" placeholder="미측정" aria-label="' + esc(r.k) + ' 클릭수"></td>' +
+        '<td class="c-live">' + liveLink(r.k) + '</td>' +
       '</tr>';
     }).join('');
     $('#prodList').innerHTML = PRODUCTS.map(function(p, i){
@@ -1461,7 +1508,8 @@ html.embed .wrap{padding-top:12px}
           (p.review ? '<span>리뷰 <b>' + esc(p.review) + '</b></span>' : '') +
           (p.buy ? '<span>구매 <b>' + esc(p.buy) + '</b></span>' : '') +
           '<span>' + esc(p.note) + '</span></div>' +
-        '<div class="clk"><label>판매자센터 클릭수</label>' +
+        '<div class="clk">' + liveLink(p.kw) +
+          '<label>판매자센터 클릭수</label>' +
           '<input type="text" inputmode="numeric" data-pi="' + i + '" value="' + esc(p.clicks) + '" placeholder="미측정" aria-label="클릭수"></div>' +
       '</div>';
     }).join('');

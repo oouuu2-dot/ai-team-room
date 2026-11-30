@@ -400,6 +400,36 @@ button{font-family:inherit}
 .genbox .gbtn .ghost{border-color:#E9C894;background:#fff;color:#A96400}
 .gempty{border:1px dashed var(--line);border-radius:11px;padding:12px 10px;text-align:center;font-size:10px;color:#9AA0A8;line-height:1.5;margin-top:8px}
 
+/* ── 반응 좋은 릴스 키워드 · 참고 링크 ── */
+.hksum{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:#F8FEFB;border:1px solid #CDEBDD;border-radius:10px;
+  padding:6px 9px;margin-bottom:7px;font-size:9.5px;color:var(--ink3);line-height:1.45}
+.hksum b{color:#0A7A54;font-weight:800}
+.hksum .it{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1px solid #DCEFE4;border-radius:999px;
+  padding:1px 7px;font-size:9px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.hksum .it i{font-style:normal;font-weight:800;color:#0A7A54}
+.hkw{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:720px){.hkw{grid-template-columns:1fr}}
+.hkc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px;min-width:0}
+.hkc:first-child{border-color:#CDEBDD;background:linear-gradient(180deg,#FAFEFC,#fff)}
+.hkc-h{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.hkc-h b{font-size:12px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.hkc-h .v{font-size:11px;font-weight:800;color:#0A7A54;white-space:nowrap}
+.hkc-h .m{margin-left:auto;font-size:9px;color:var(--ink3);white-space:nowrap}
+.hkpts{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.hkpts .r{display:flex;gap:4px;font-size:10px;color:var(--ink2);line-height:1.45;word-break:keep-all}
+.hkpts .r i{font-style:normal;color:#C9A45E;flex:0 0 auto;font-weight:800}
+.kwlab{display:block;font-size:8.5px;font-weight:800;color:var(--ink3);letter-spacing:-.2px;margin-bottom:3px}
+.kws{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:6px}
+.kw{border:1px solid var(--line);background:#FCFBF8;color:var(--ink2);font-size:9.5px;font-weight:800;
+  padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+.kw:hover{border-color:#DAD4C9;color:var(--ink)}
+.kw.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lnks{display:flex;gap:3px;flex-wrap:wrap}
+.lnk{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;color:var(--ink2);background:#fff;
+  border:1px solid var(--line);border-radius:6px;padding:2px 6px;text-decoration:none;white-space:nowrap}
+.lnk:hover{border-color:#FFC9B9;color:var(--brand-d);background:var(--brand-soft)}
+.hknote{font-size:9px;color:var(--ink3);line-height:1.5;margin-top:6px}
+
 /* ── 뷰/토스트 ── */
 .view{display:none}
 .view.on{display:block}
@@ -731,6 +761,29 @@ html.embed .wrap{padding-top:12px}
               <summary>넘기기 전에 알아둘 것</summary>
               <div class="notes">한방배포는 아직 안 붙였어요. 인스타가 연결되기 전이라 넘겨도 예약은 안 걸려요 — 목록에 담아 두고 연결되면 넘어가요.</div>
             </details>
+          </div>
+        </section>
+
+        <section class="card step">
+          <div class="step-head">
+            <div class="step-no">4</div>
+            <div>
+              <h2>반응 좋은 릴스 키워드 · 참고 링크</h2>
+              <p class="step-sub">터진 소재의 핵심 포인트를 보고, 키워드를 눌러 복사해 같은 주제를 바로 찾아봐요</p>
+            </div>
+            <div class="spacer"><span class="bdg live sm">● 실측 조회수 순</span></div>
+          </div>
+          <div class="step-body">
+            <div class="hksum" id="hkSum">
+              <b>조회수 많은 순</b>
+              <span class="it"><i>26.2만</i> 지비 8/28</span>
+              <span class="it"><i>24.7만</i> 보복운전</span>
+              <span class="it"><i>7.9만</i> 지비 10/02</span>
+              <span class="it"><i>6.3만</i> 멕시코 벌떼</span>
+              <span class="it"><i>9,321</i> 해운대 열차</span>
+            </div>
+            <div class="hkw" id="hkwGrid"></div>
+            <p class="notes">키워드는 잘 된 릴스의 제목·화면에서 뽑은 <b>검색어 후보</b>예요 — 실제 검색량·경쟁 정도는 재지 않았어요. 키워드를 누르면 <b>복사</b>되고 그 키워드로 아래 참고 링크가 바뀌어요. 링크는 전부 새 탭에서 열려요.<br>지비 26.2만·7.9만 2건은 원자료에 제목 칸이 비어 있어 키워드를 붙이지 않았어요 — 영상 제목을 확인하면 같은 방식으로 뽑을 수 있어요.</p>
           </div>
         </section>
 
@@ -1366,6 +1419,96 @@ html.embed .wrap{padding-top:12px}
     var b = e.target.closest('.dhead');
     if(!b) return;
     b.parentElement.classList.toggle('open');
+  });
+
+  /* ── 4. 반응 좋은 릴스 키워드 · 참고 링크 ── */
+  /* ① 핵심 포인트·키워드는 위 DIAG 실측(조회수·안착률·공유)에서 나온 값이에요 */
+  var HITKW = [
+    {
+      t:'보복운전', a:'하하', d:'10/26', views:247798, ret:65.9, share:357,
+      pts:[ '0:41 중 평균 27초 — 이 자료에서 제일 긴 편인데도 안착 65.9%',
+            '공유 357건 · 1,000회당 1.44건 — 1만 회를 넘은 3건은 전부 공유 100건을 넘었어요',
+            '사건 하나로 끝까지 끌고 가는 구성 — 첫 3초에 ‘결과’가 보이는 유형' ],
+      kw:['보복운전','블랙박스 보복운전','보복운전 처벌','보복운전 신고']
+    },
+    {
+      t:'멕시코 벌떼', a:'하하', d:'08/28', views:63334, ret:93.8, share:4,
+      pts:[ '0:16 중 평균 15초 — 거의 다 봤어요(안착 93.8%)',
+            '공유 4건뿐인데 6.3만 회 — 완주·다시 보기가 밀어 올린 예외',
+            '짧은 길이 + 한 장면에 몰아치는 구성' ],
+      kw:['멕시코 벌떼','차에 벌떼','벌떼 습격','벌떼 대처']
+    },
+    {
+      t:'해운대 열차', a:'하하', d:'10/05', views:9321, ret:100, share:8,
+      pts:[ '0:10을 한 번도 안 끊고 다 봤어요(안착 100%)',
+            '짧아도 9,321회 — 하위 10건(206~329회)의 20배가 넘어요',
+            '현장 하나만 보여 주는 짧은 구성' ],
+      kw:['해운대 열차','해운대 열차 사고','열차 사고','기차 사고']
+    }
+  ];
+  /* ② 같은 주제를 바로 찾아보는 링크 — 키워드가 그대로 검색어로 들어가요 */
+  var HKLNK = [
+    {n:'인스타 태그', u:function(k){ return 'https://www.instagram.com/explore/tags/' + encodeURIComponent(k.replace(/\s+/g, '')) + '/'; }},
+    {n:'인스타 검색', u:function(k){ return 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(k); }},
+    {n:'유튜브 숏츠', u:function(k){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(k) + '&sp=EgIYAQ%3D%3D'; }},
+    {n:'틱톡', u:function(k){ return 'https://www.tiktok.com/search?q=' + encodeURIComponent(k); }},
+    {n:'구글 트렌드', u:function(k){ return 'https://trends.google.com/trends/explore?geo=KR&q=' + encodeURIComponent(k); }},
+    {n:'핀터레스트', u:function(k){ return 'https://kr.pinterest.com/search/pins/?q=' + encodeURIComponent(k); }},
+    {n:'네이버 뉴스', u:function(k){ return 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(k); }}
+  ];
+  var hkSel = {};
+  function copyText(t){
+    var done = function(ok){ toast(ok ? '‘' + t + '’ 복사했어요' : '복사가 안 됐어요 — 길게 눌러 복사해 주세요'); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fallbackCopy(t)); });
+        return;
+      }
+    }catch(e){}
+    done(fallbackCopy(t));
+  }
+  function fallbackCopy(t){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+  function renderHitkw(){
+    var host = $('#hkwGrid');
+    if(!host) return;
+    host.innerHTML = HITKW.map(function(it, i){
+      var si = hkSel[i] || 0;
+      var kw = it.kw[si];
+      return '<article class="hkc">' +
+        '<div class="hkc-h"><b>' + esc(it.t) + '</b><span class="v">' + num(it.views) + '회</span>' +
+          '<span class="m">' + esc(it.a) + ' · ' + esc(it.d) + ' · 안착 ' + it.ret.toFixed(1) + '% · 공유 ' + it.share + '</span></div>' +
+        '<div class="hkpts">' + it.pts.map(function(p){ return '<div class="r"><i>·</i><span>' + esc(p) + '</span></div>'; }).join('') + '</div>' +
+        '<span class="kwlab">① 키워드 — 누르면 복사</span>' +
+        '<div class="kws">' + it.kw.map(function(k, j){
+          return '<button class="kw' + (j === si ? ' on' : '') + '" type="button" data-hi="' + i + '" data-kj="' + j + '"' +
+            ' aria-pressed="' + (j === si ? 'true' : 'false') + '">' + esc(k) + '</button>';
+        }).join('') + '</div>' +
+        '<span class="kwlab">② 참고 링크 — ‘' + esc(kw) + '’로 찾기</span>' +
+        '<div class="lnks">' + HKLNK.map(function(l){
+          return '<a class="lnk" href="' + l.u(kw) + '" target="_blank" rel="noopener">' + esc(l.n) + ' ↗</a>';
+        }).join('') + '</div>' +
+      '</article>';
+    }).join('');
+  }
+  $('#hkwGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.kw') : null;
+    if(!b) return;
+    var i = parseInt(b.getAttribute('data-hi'), 10), j = parseInt(b.getAttribute('data-kj'), 10);
+    if(!HITKW[i] || !HITKW[i].kw[j]) return;
+    var kw = HITKW[i].kw[j];
+    hkSel[i] = j;
+    renderHitkw();
+    copyText(kw);
   });
 
   /* ── 3. 계정 · 넘기기 ── */
@@ -2214,6 +2357,7 @@ html.embed .wrap{padding-top:12px}
   syncChips();
   renderHooks();
   renderDiag();
+  renderHitkw();
   renderAccts();
   renderPicks();
   renderQueue();
