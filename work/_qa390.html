@@ -39,13 +39,21 @@
         '건수: ' + ((d.querySelector('#cFNum') || {}).textContent || '-'),
         '더보기(이전): ' + (more ? more.textContent : 'none'),
         '접기 버튼 수: ' + fold.length,
+        '안내(0건): ' + (d.querySelector('.cguide') ? ('yes · ' + d.querySelector('.cguide button').textContent) : 'no'),
         '에러: ' + JSON.stringify((w.__errs || []).slice(0, 8))
       ].join('\n');
     }catch(e){ out.textContent = 'report fail: ' + e.message; }
   }
   fetch('index.html?x=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(txt){
     var hook = '<scr' + 'ipt>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e.message))});window.addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</scr' + 'ipt>';
-    f.srcdoc = txt.replace('<head>', '<head>' + hook);
+    var mode = new URLSearchParams(location.search).get('mode') || '';
+    if(mode === 'mock'){
+      txt = txt.replace("var chKey = read(CK.key, '');", "var chKey = 'qa-mock';")
+               .replace("fetch(CHAT_API + path, {method: opts.method || 'GET', headers: headers, body: opts.body, cache:'no-store'})", 'qaFetch(path, opts)');
+      hook += '<scr' + 'ipt>window.qaFetch=function(){var n=Date.now(),m=[],i;for(i=0;i<20;i++){m.push({id:"q"+i,sender:(i%3===0?"피클1":(i%3===1?"뮤즈":"코덱스")),content:"지난 기록 "+i+"번 자료 정리해서 보관했습니다.",created_at:new Date(n-(72*3600e3)+(i*600e3)).toISOString()});}return Promise.resolve(new Response(JSON.stringify({ok:true,messages:m}),{status:200,headers:{"Content-Type":"application/json"}}));};</scr' + 'ipt>';
+    }
+    var patched = txt.replace('<head>', '<head>' + hook);
+    f.srcdoc = patched;
     f.addEventListener('load', function(){ setTimeout(report, 2500); });
   }).catch(function(e){ out.textContent = 'fetch fail: ' + e.message; });
   window.addEventListener('message', report);
