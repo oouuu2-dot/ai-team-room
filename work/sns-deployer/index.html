@@ -111,7 +111,7 @@ body::before{
 .prow:first-child{border-top:0;padding-top:4px}
 .pdate{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.2px;white-space:nowrap;line-height:1.6}
 .pdate em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink3);margin-left:2px}
-.pdate.q{color:var(--ink2);font-size:11px}
+.pdate.q{color:var(--ink2);font-size:10.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 .pbody{min-width:0}
 .ptop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .ptitle{font-size:12.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
@@ -287,6 +287,7 @@ html.embed .wrap{padding-top:12px}
   .prow{grid-template-columns:58px minmax(0,1fr);gap:8px}
   .pdate{font-size:11px}
   .pdate em{display:block;margin-left:0}
+  .pdate.q{font-size:10px}
   .ptitle{font-size:12px}
   .ih h2{font-size:15px}
   .perf-cols{display:none}
@@ -549,7 +550,7 @@ const CHV={
 };
 
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-/* 데이터에 예전 표현(1클릭 등)이 남아 있어도 화면에는 쓰지 않는다 */
+/* 데이터에 예전 배지 표현이 남아 있어도 화면에는 쓰지 않는다 */
 function clean(s){
   return String(s==null?'':s)
     .replace(/1\s*클릭/g,'')
