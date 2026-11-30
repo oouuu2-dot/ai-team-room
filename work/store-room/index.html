@@ -218,6 +218,13 @@ a{color:var(--brand-d)}
 .clkin:focus{outline:0;border-color:#FFC1AE;box-shadow:0 0 0 2px rgba(255,90,54,.07)}
 .clkin::placeholder{color:#B9BEC9}
 .plist2{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.thb{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#F1EDE4;flex:0 0 auto;display:block}
+span.thb.none{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#B9BEC9;border:1px dashed var(--line);background:#FCFBF8}
+.pcell{display:flex;gap:7px;align-items:flex-start;min-width:0}
+.pcell .pinfo{min-width:0;flex:1 1 auto}
+.pt{display:flex;gap:7px;align-items:flex-start;min-width:0}
+.pt .t{flex:1 1 auto;min-width:0}
+@media(max-width:480px){.pcell .thb{width:38px;height:38px;border-radius:8px}.pt .thb{width:34px;height:34px;border-radius:8px}}
 .pr2{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px 10px;min-width:0}
 .pr2 .t{font-size:11.5px;font-weight:800;line-height:1.45;word-break:keep-all}
 .pr2 .m{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:9.5px;color:var(--ink3);line-height:1.45}
@@ -424,7 +431,7 @@ html.embed .wrap{padding-top:12px}
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
-      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 상품명은 11/30 상품명 수정 대상 10건 보고서(제품별 클릭통계)와 상품번호로 맞춰 채웠어요.<br><b>상품번호</b>를 누르면 스마트스토어 그 상품이 바로 열리고, <b>노출 페이지</b>는 그 주간 순위를 네이버 쇼핑 1페이지 40개 기준으로 환산한 값이에요. 주 키워드는 상품명에서 뽑은 대표 검색어예요 — <b>🔍 실시간 확인</b>은 <b>80위 안에 든 상품에만</b> 붙어요.<br>썸네일은 저장된 이미지 주소가 없어 아직 비어 있어요(상품 10건 전부).</p>
+      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 상품명은 11/30 상품명 수정 대상 10건 보고서(제품별 클릭통계)와 상품번호로 맞춰 채웠어요.<br><b>상품번호</b>를 누르면 스마트스토어 그 상품이 바로 열리고, <b>노출 페이지</b>는 그 주간 순위를 네이버 쇼핑 1페이지 40개 기준으로 환산한 값이에요. 주 키워드는 상품명에서 뽑은 대표 검색어예요 — <b>🔍 실시간 확인</b>은 <b>80위 안에 든 상품에만</b> 붙어요.<br>썸네일은 스마트스토어 상품 페이지 대표이미지(og:image)를 2026-12-01에 받아 붙였어요 — 받지 못한 상품은 그 자리에 <b>?</b> 가 남습니다.</p>
     </section>
 
     <section class="card">
@@ -433,7 +440,7 @@ html.embed .wrap{padding-top:12px}
         <div class="right"><span class="bdg live">● 실측</span></div>
       </div>
       <div class="plist2" id="prodList"></div>
-      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.<br><b>🔍 실시간 확인</b>은 <b>80위 안 상품에만</b> 붙어요. 썸네일은 저장된 이미지 주소가 없어 아직 비어 있어요.</p>
+      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.<br><b>🔍 실시간 확인</b>은 <b>80위 안 상품에만</b> 붙어요. 썸네일은 상품 페이지 대표이미지예요. <b>?</b> 자리는 썸네일을 아직 받지 못한 상품입니다.</p>
     </section>
   </div>
 
@@ -832,6 +839,24 @@ html.embed .wrap{padding-top:12px}
   }
 
   /* ══════════ 링크 입력 해석 ══════════ */
+  /* ══════════ 상품 썸네일 (2026-12-01 스마트스토어 og:image 수집) ══════════
+     주소가 없는 상품은 썸네일 자리에 '?' 자리표시가 남아요 */
+  var THUMB = {
+    '13833012203': 'https://shop-phinf.pstatic.net/20261026_160/17930074399107jFPA_JPEG/m0009.jpg',
+    '13840052825': 'https://shop-phinf.pstatic.net/20261030_75/1793336494737leigr_JPEG/m0007.jpg',
+    '5276274879': 'https://shop-phinf.pstatic.net/20261022_153/1792668818360vf4Q4_PNG/39413823717509633_1429516594.png'
+  };
+  function thumbUrl(no){
+    var u = THUMB[no];
+    if(!u) return '';
+    if(u.indexOf('shop-phinf.pstatic.net') >= 0) return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'type=f160';
+    return u;
+  }
+  function thumbHtml(no, size){
+    var u = thumbUrl(no), sz = size || 44;
+    if(!u) return '<span class="thb none" style="width:' + sz + 'px;height:' + sz + 'px" title="썸네일 미확보">?</span>';
+    return '<img class="thb" src="' + u + '" alt="" loading="lazy" width="' + sz + '" height="' + sz + '" data-sz="' + sz + '">';
+  }
   var PID_NAME = {
     '9124389291': '신생아모자 백일아기 니트보넷 곰돌이 비니',
     '13833012203': '유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자',
@@ -1454,13 +1479,13 @@ html.embed .wrap{padding-top:12px}
     $('#tgt10Body').innerHTML = TGT10.map(function(r, i){
       return '<tr>' +
         '<td class="c-no">' + (i + 1) + '</td>' +
-        '<td><b style="font-weight:700">' + esc(r.name) + '</b>' +
+        '<td><div class="pcell">' + thumbHtml(r.no) + '<div class="pinfo"><b style="font-weight:700">' + esc(r.name) + '</b>' +
           (r.note ? ' <span class="rk x" title="중복 등록">중복</span>' : '') +
           '<div class="kwline">' +
             (r.kw ? '<span class="kw">주 키워드 · <b>' + esc(r.kw) + '</b></span>' : '<span class="kw dash">주 키워드 없음</span>') +
             (rankIn80(r.rank) && r.kw ? liveLink(r.kw) : '') +
           '</div>' +
-          '<div class="kwline"><span class="pno">상품번호 <b>' + esc(r.no) + '</b></span>' + prodLink(r.no) + '</div></td>' +
+          '<div class="kwline"><span class="pno">상품번호 <b>' + esc(r.no) + '</b></span>' + prodLink(r.no) + '</div></div></div></td>' +
         '<td>' + esc(r.rank) + '</td>' +
         '<td class="c-wk">' + esc(r.wk) + '</td>' +
         '<td class="c-d29">' + esc(r.d29) + '</td>' +
@@ -1521,7 +1546,7 @@ html.embed .wrap{padding-top:12px}
     }).join('');
     $('#prodList').innerHTML = PRODUCTS.map(function(p, i){
       return '<div class="pr2">' +
-        '<div class="t">' + esc(p.name) + '</div>' +
+        '<div class="pt">' + (p.no ? thumbHtml(p.no, 40) : '') + '<div class="t">' + esc(p.name) + '</div></div>' +
         '<div class="m"><span class="rk ' + esc(p.tone) + '">' + esc(p.rank) + '</span>' +
           (p.price ? '<span>가격 <b>' + esc(p.price) + '</b></span>' : '') +
           (p.review ? '<span>리뷰 <b>' + esc(p.review) + '</b></span>' : '') +
@@ -1551,6 +1576,19 @@ html.embed .wrap{padding-top:12px}
     }
   });
   $('#kwInput').addEventListener('input', saveState);
+
+  /* 썸네일 로드 실패 → '?' 자리표시로 교체 */
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(!t || t.tagName !== 'IMG' || !t.classList.contains('thb')) return;
+    var sz = t.getAttribute('data-sz') || '44';
+    var sp = document.createElement('span');
+    sp.className = 'thb none';
+    sp.style.width = sz + 'px'; sp.style.height = sz + 'px';
+    sp.title = '썸네일을 불러오지 못했어요';
+    sp.textContent = '?';
+    if(t.parentNode) t.parentNode.replaceChild(sp, t);
+  }, true);
 
   /* ══════════ 시작 ══════════ */
   loadState();
