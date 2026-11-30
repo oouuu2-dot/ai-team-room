@@ -2205,12 +2205,13 @@ function renderTiles(){
   if(arc&&chs.length)arc.setAttribute('stroke-dasharray',(94.2*conn/chs.length).toFixed(1)+' 94.2');
   const rest=chs.filter(c=>!c.connected).map(c=>(CH_VIEW[c.id]||{}).short||c.platform);
   setT('tileConnNote', rest.length?rest.join(' · ')+' 대기':'전부 연결');
-  let posts=0; (DATA.videos||[]).forEach(it=>posts+=(it.posts||[]).length);
+  let posts=0;
+  (DATA.videos||[]).forEach(it=>{ if(it.published_at===TODAY) posts+=(it.posts||[]).length; });
   setT('tilePosts',posts);
   const pb=document.getElementById('tilePostsBar');
   if(pb)pb.style.width=(chs.length?Math.min(100,Math.round(posts/chs.length*100)):0)+'%';
-  const first=DATA.videos[0];
-  setT('tilePostsNote',first?titleOf(first):'게시 기록 없음');
+  const first=(DATA.videos||[]).find(it=>it.published_at===TODAY);
+  setT('tilePostsNote',first?titleOf(first):'오늘 게시 없음');
   const cp=clipPrivCount();
   setT('statClipQ',cp);
   const cb=document.getElementById('tileClipBar');
