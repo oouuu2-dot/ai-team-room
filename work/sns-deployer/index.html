@@ -570,6 +570,19 @@ html.embed body{padding-bottom:0}
 .inbox-empty{font-size:11px;color:var(--ink3);padding:8px 2px;line-height:1.6}
 .inbox-empty b{color:var(--ink2)}
 html.embed .inbox-empty{padding:6px 2px}
+
+/* ── 접기(읽기 쉽게 · 기본 닫힘) ── */
+details.fold{margin-top:9px}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:800;color:var(--ink2);font-size:11px;line-height:1.5;display:flex;align-items:flex-start;gap:5px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'▸';color:var(--brand-d);font-size:11px;line-height:1.5;flex:0 0 auto}
+details.fold[open]>summary::before{content:'▾'}
+details.fold .notes{margin-top:7px}
+
+details.tip.fold>summary{font-size:11.5px;color:var(--ink);margin-bottom:2px}
+details.tip.fold[open]>summary{margin-bottom:4px}
+details.conn-d{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+details.conn-d .conn-foot{border-top:0;padding-top:0;margin-top:6px}
 </style>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
 </head>
@@ -921,7 +934,9 @@ html.embed .inbox-empty{padding:6px 2px}
             <span class="cinfo"><b>틱톡 <i class="flagx sm kr"></i></b><span>1클릭 반자동 · 연결 전</span></span>
             <span class="st pending">대기</span>
           </div>
+          <details class="fold conn-d"><summary>연결은 어떻게 돼요?</summary>
           <div class="conn-foot">연결된 채널은 예약만 걸면 시간에 맞춰 <b>자동 업로드</b>돼요.<br>대기 중인 채널은 연결되면 여기서 바로 켜져요.</div>
+          </details>
         </section>
 
         <section class="card week">
@@ -940,12 +955,12 @@ html.embed .inbox-empty{padding:6px 2px}
           </div>
         </section>
 
-        <section class="card tip">
-          <h3>이렇게 굴러가요</h3>
+        <details class="card tip fold">
+          <summary>이렇게 굴러가요</summary>
           <p>· 유튜브(한·일)는 예약 시간에 <b>완전 자동</b>으로 올라가요.</p>
           <p>· 네이버 클립(<b>실링홈</b>)은 <b>비공개로 먼저</b> 올려두고, 대표님이 시간 날 때 공개만 누르면 돼요.</p>
           <p>· 인스타·틱톡은 연결되면 같은 순서로 함께 올라가요.</p>
-        </section>
+        </details>
 
       </aside>
     </div>
@@ -1013,12 +1028,12 @@ html.embed .inbox-empty{padding:6px 2px}
           </div>
         </section>
 
-        <section class="card tip">
-          <h3>클립은 이렇게 해요</h3>
+        <details class="card tip fold">
+          <summary>클립은 이렇게 해요</summary>
           <p>· 올라갈 때 <b>비공개</b>로 먼저 올려 둬요 (남들은 안 보여요).</p>
           <p>· 대표님이 공개를 누르면 그때부터 노출이 시작돼요.</p>
           <p>· 첫 3일 반응이 거의 전부라서, <b>다음 날 공개</b>가 제일 좋아요.</p>
-        </section>
+        </details>
       </aside>
     </div>
   </div>
