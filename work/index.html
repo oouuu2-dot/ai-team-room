@@ -250,6 +250,30 @@ button{font-family:inherit;color:inherit}
 .crow button{flex:0 0 auto;height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--brand);
   background:var(--brand);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer}
 .crow button:disabled{opacity:.55}
+.crow .att{flex:0 0 auto;height:32px;width:34px;padding:0;border-radius:10px;border:1px solid var(--line);
+  background:#fff;font-size:15px;line-height:1;cursor:pointer}
+.crow .att:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.ctray{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:0 0 1px}
+.ctray[hidden]{display:none}
+.ctray .it{position:relative;flex:0 0 auto;width:54px;height:54px;border-radius:9px;
+  border:1px solid var(--line);background:#F7F4EE;overflow:hidden;display:grid;place-items:center}
+.ctray .it img{width:100%;height:100%;object-fit:cover}
+.ctray .it .fn{font-size:8px;font-weight:800;color:var(--ink2);line-height:1.15;text-align:center;
+  padding:2px;max-height:100%;overflow:hidden;word-break:break-all}
+.ctray .it .x{position:absolute;top:1px;right:1px;width:16px;height:16px;padding:0;border:0;border-radius:50%;
+  background:rgba(0,0,0,.6);color:#fff;font-size:11px;line-height:16px;text-align:center;cursor:pointer}
+.ctray .tip{flex:0 0 auto;align-self:center;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.cm .catt{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+.cm .catt a{display:block;text-decoration:none;max-width:100%}
+.cm .catt img{max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}
+.cm .catt .f{display:inline-flex;align-items:center;gap:5px;max-width:100%;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800;color:var(--brand-d);background:#FAF8F4}
+.cm .catt .f b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm .catt .f em{color:var(--ink3);font-style:normal;font-weight:700;flex:0 0 auto}
+.cdrop{position:absolute;inset:0;z-index:4;display:none;place-items:center;
+  background:rgba(255,246,242,.94);border:2px dashed var(--brand);border-radius:12px;
+  font-size:12.5px;font-weight:800;color:var(--brand-d);text-align:center;padding:16px}
+.cdrop.on{display:grid}
 
 .cgate{position:absolute;inset:0;z-index:3;display:none;place-items:center;padding:18px;
   background:rgba(245,243,238,.97)}
@@ -491,12 +515,16 @@ button{font-family:inherit;color:inherit}
       <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
     </div>
     <div class="cform">
+      <div class="ctray" id="cTray" hidden></div>
       <textarea id="cInput" rows="1" placeholder="완료 보고 · OK 확인 · 지시" title="Enter 전송 · Shift+Enter 줄바꿈"></textarea>
       <div class="crow">
         <select id="cSender" aria-label="보내는 사람"></select>
+        <input type="file" id="cFile" multiple hidden accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xlsx,.xls,.csv,.zip,.hwp,.hwpx,.docx,.pptx">
+        <button type="button" class="att" id="cAttach" title="이미지·파일 첨부 (여러 개 가능)" aria-label="이미지·파일 첨부">📎</button>
         <button type="button" id="cSend">보내기</button>
       </div>
     </div>
+    <div class="cdrop" id="cDrop">여기에 놓으면 첨부돼요<br><span style="font-weight:700">이미지·파일 · 개당 700KB까지</span></div>
     <div class="cgate" id="cGate">
       <div class="cgbox">
         <b>🔑 방 키가 필요해요</b>
@@ -793,7 +821,8 @@ button{font-family:inherit;color:inherit}
   var elCMsgs = $('#cMsgs'), elCGate = $('#cGate'), elCKey = $('#cKey'), elCKeyErr = $('#cKeyErr'),
       elCStat = $('#cStat'), elCDot = $('#cDot'), elCSender = $('#cSender'),
       elCInput = $('#cInput'), elCSend = $('#cSend'),
-      elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFNum = $('#cFNum');
+      elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFNum = $('#cFNum'),
+      elCTray = $('#cTray'), elCAttach = $('#cAttach'), elCFile = $('#cFile'), elCDrop = $('#cDrop');
 
   /* 15개씩 끊어 보기 · '오늘·핵심만' 필터 · 4줄 넘으면 접기 */
   var CH_LOAD_LIMIT = 200;    // 한 번에 받아 두는 메시지 수
@@ -803,6 +832,10 @@ button{font-family:inherit;color:inherit}
   var CH_FOLD_LINES = 4;      // 이 줄 수를 넘으면 접기
   var CH_CORE_WORDS = ['@똑똑이', '대표님', '결정', '승인', '완료'];
   var chFilter = 'core', chShown = CH_PAGE_FIRST, chExpanded = {};
+  /* 첨부: 서버는 메시지당 1개 · base64 약 700KB까지 (워커 소스 확인) */
+  var CH_ATT_MAX = 6;
+  var CH_ATT_BYTES = 700 * 1024;
+  var chFiles = [];
 
   var chKey = read(CK.key, '');
   if(typeof chKey !== 'string') chKey = '';
@@ -904,6 +937,93 @@ button{font-family:inherit;color:inherit}
     if(t.length > CH_FOLD_CHARS) return true;
     return t.split('\n').length > CH_FOLD_LINES;
   }
+  /* ── 첨부 ── */
+  function chKB(n){ return Math.max(1, Math.round((n || 0) / 1024)) + 'KB'; }
+  function chReadB64(blob, cb){
+    var r = new FileReader();
+    r.onload = function(){ cb(String(r.result || '').replace(/^data:[^,]*,/, '')); };
+    r.onerror = function(){ cb(''); };
+    r.readAsDataURL(blob);
+  }
+  function chShrinkImage(file, cb){
+    if(!/^image\/(png|jpe?g|webp)$/i.test(file.type || '')){ cb(null); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+      var s = Math.min(1, 1400 / Math.max(w, h));
+      var cv = document.createElement('canvas'), q = 0.82, out = '', tries = 0;
+      while(tries < 5){
+        cv.width = Math.max(1, Math.round(w * s));
+        cv.height = Math.max(1, Math.round(h * s));
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        out = cv.toDataURL('image/jpeg', q);
+        if(out.length * 0.75 <= CH_ATT_BYTES - 4096) break;
+        if(q > 0.5){ q -= 0.16; } else { s *= 0.72; q = 0.72; }
+        tries++;
+      }
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      cb(out && out.length * 0.75 <= CH_ATT_BYTES ? out : null);
+    };
+    img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} cb(null); };
+    img.src = url;
+  }
+  function chAddFiles(list){
+    if(!list || !list.length) return;
+    if(!chKey){ chShowGate('먼저 방 키를 넣어 주세요.'); return; }
+    var files = Array.prototype.slice.call(list);
+    files.forEach(function(f){
+      if(chFiles.length >= CH_ATT_MAX){ toast('첨부는 한 번에 ' + CH_ATT_MAX + '개까지예요'); return; }
+      var isImg = String(f.type || '').indexOf('image/') === 0;
+      var fname = f.name || (isImg ? 'image' : 'file');
+      if(f.size <= CH_ATT_BYTES){
+        chReadB64(f, function(b64){
+          if(!b64){ toast('첨부를 읽지 못했어요 — ' + fname); return; }
+          chFiles.push({name:fname, mime:f.type || 'application/octet-stream', b64:b64, size:f.size, img:isImg, note:''});
+          chTray();
+        });
+        return;
+      }
+      if(!isImg){ toast('파일은 개당 700KB까지예요 — ' + fname + ' · ' + chKB(f.size)); return; }
+      chShrinkImage(f, function(data){
+        if(!data){ toast('700KB 아래로 줄이지 못했어요 — ' + fname); return; }
+        var sz = Math.round(data.length * 0.75);
+        chFiles.push({name:fname.replace(/\.[^.]+$/, '') + '.jpg', mime:'image/jpeg',
+          b64:data.replace(/^data:[^,]*,/, ''), size:sz, img:true, note:chKB(f.size) + '→' + chKB(sz)});
+        chTray();
+      });
+    });
+  }
+  function chTray(){
+    if(!elCTray) return;
+    if(!chFiles.length){ elCTray.hidden = true; elCTray.innerHTML = ''; return; }
+    var html = '';
+    chFiles.forEach(function(f, i){
+      html += '<div class="it" title="' + escHtml(f.name + ' · ' + chKB(f.size) + (f.note ? ' (' + f.note + ')' : '')) + '">' +
+        (f.img ? '<img src="data:' + escHtml(f.mime) + ';base64,' + f.b64 + '" alt="">'
+               : '<span class="fn">📄<br>' + escHtml(f.name.slice(0, 16)) + '</span>') +
+        '<button type="button" class="x" data-att="' + i + '" aria-label="첨부 빼기">×</button></div>';
+    });
+    html += '<span class="tip">' + chFiles.length + '개 · 메시지 ' + chFiles.length + '개로 나눠 올라가요</span>';
+    elCTray.innerHTML = html;
+    elCTray.hidden = false;
+  }
+  function chAttHtml(m){
+    var a = m && m.attachment;
+    if(!a) return '';
+    var au = String(a.url || '');
+    if(au.indexOf('http') !== 0) au = CHAT_API + au;
+    au += (au.indexOf('?') > -1 ? '&' : '?') + 'key=' + encodeURIComponent(chKey);
+    var an = String(a.filename || 'file');
+    if(String(a.mime_type || '').indexOf('image/') === 0){
+      return '<div class="catt"><a href="' + escHtml(au) + '" target="_blank" rel="noopener">' +
+        '<img src="' + escHtml(au) + '" alt="' + escHtml(an) + '" loading="lazy"></a></div>';
+    }
+    return '<div class="catt"><a class="f" href="' + escHtml(au) + '" target="_blank" rel="noopener" download="' +
+      escHtml(an) + '"><span>📄</span><b>' + escHtml(an) + '</b><em>(' + chKB(a.size) + ')</em></a></div>';
+  }
   function chFilterBar(){
     if(!elFCore || !elFAll) return;
     elFCore.classList.toggle('on', chFilter === 'core');
@@ -986,7 +1106,8 @@ button{font-family:inherit;color:inherit}
           '<time>' + escHtml(chTime(m.created_at)) + '</time></div>' +
         (m.reply_to ? '<div class="creply"><b>' + escHtml(m.reply_to.sender) + '</b>' +
           escHtml(String(m.reply_to.content || '').slice(0, 80)) + '</div>' : '') +
-        '<div class="ctx' + (folded ? ' fold' : '') + '">' + escHtml(body) + '</div>' +
+        (body ? '<div class="ctx' + (folded ? ' fold' : '') + '">' + escHtml(body) + '</div>' : '') +
+        chAttHtml(m) +
         (foldable ? '<button type="button" class="cfold" data-act="fold" data-mid="' + escHtml(id) + '">' +
           (folded ? '더보기' : '접기') + '</button>' : '') +
         '</div></div>';
@@ -1053,10 +1174,48 @@ button{font-family:inherit;color:inherit}
       elCKeyErr.textContent = err.status === 401 ? '키가 맞지 않아요.' : '연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
     });
   }
+  function chSendWithFiles(text){
+    var queue = chFiles.slice();
+    var withText = !!text;
+    var sent = 0, failed = null;
+    elCSend.disabled = true;
+    var chain = Promise.resolve();
+    queue.forEach(function(f){
+      chain = chain.then(function(){
+        var body = { sender: elCSender.value, content: withText ? text : '',
+          attachment: { filename: f.name, mime_type: f.mime, data_base64: f.b64 } };
+        return chApi('/api/rooms/' + CHAT_ROOM + '/messages', {method:'POST', body: JSON.stringify(body)})
+          .then(function(d){
+            withText = false; sent++;
+            if(d.message){ chList = chList.concat([d.message]); chRender(true); }
+          })
+          .catch(function(err){ if(!failed) failed = err; });
+      });
+    });
+    return chain.then(function(){
+      elCSend.disabled = false;
+      if(sent){
+        elCInput.value = '';
+        elCInput.style.height = 'auto';
+        chFiles = [];
+        chTray();
+        toast('💬 첨부 ' + sent + '개 올렸어요' + (failed ? ' · ' + (failed.message || '일부 실패') : ''));
+        elCMsgs.scrollTop = elCMsgs.scrollHeight;
+        return chLoad(true);
+      }
+      if(failed && failed.status === 401){
+        chKey = ''; write(CK.key, '');
+        chShowGate('키가 만료됐어요. 다시 넣어 주세요.');
+        return;
+      }
+      toast('첨부 전송 실패 · ' + ((failed && failed.message) || '다시 시도'));
+    });
+  }
   function chSendMsg(){
     var text = (elCInput.value || '').trim();
     if(!chKey){ chShowGate('먼저 방 키를 넣어 주세요.'); return; }
-    if(!text){ elCInput.focus(); return; }
+    if(!text && !chFiles.length){ elCInput.focus(); return; }
+    if(chFiles.length){ return chSendWithFiles(text); }
     elCSend.disabled = true;
     chApi('/api/rooms/' + CHAT_ROOM + '/messages', {
       method:'POST',
@@ -1108,6 +1267,8 @@ button{font-family:inherit;color:inherit}
     chList = [];
     chShown = CH_PAGE_FIRST;
     chExpanded = {};
+    chFiles = [];
+    chTray();
     chRender(false);
     chStatus('', '🔑 방 키를 넣어 주세요');
     chNote();
@@ -1116,6 +1277,50 @@ button{font-family:inherit;color:inherit}
   elCKey.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); chSaveKey(); } });
   $('#cReload').addEventListener('click', function(){ chLoad(); });
   elCSend.addEventListener('click', chSendMsg);
+  /* ── 첨부: 📎 선택 · 붙여넣기 · 끌어놓기 ── */
+  elCAttach.addEventListener('click', function(){ elCFile.click(); });
+  elCFile.addEventListener('change', function(){ chAddFiles(elCFile.files); elCFile.value = ''; });
+  elCTray.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-att]') : null;
+    if(!b) return;
+    var i = parseInt(b.getAttribute('data-att'), 10);
+    if(i >= 0 && i < chFiles.length){ chFiles.splice(i, 1); chTray(); }
+  });
+  elCInput.addEventListener('paste', function(e){
+    var dt = e.clipboardData;
+    if(!dt) return;
+    var fs = [], i, f;
+    if(dt.items && dt.items.length){
+      for(i = 0; i < dt.items.length; i++){
+        if(dt.items[i].kind === 'file'){ f = dt.items[i].getAsFile(); if(f) fs.push(f); }
+      }
+    }
+    if(!fs.length && dt.files && dt.files.length) fs = Array.prototype.slice.call(dt.files);
+    if(fs.length){ e.preventDefault(); chAddFiles(fs); }
+  });
+  (function(){
+    var pane = paneOf('chat');
+    if(!pane || !elCDrop) return;
+    var over = 0;
+    pane.addEventListener('dragenter', function(e){
+      if(!e.dataTransfer) return;
+      e.preventDefault(); over++; elCDrop.classList.add('on');
+    });
+    pane.addEventListener('dragover', function(e){
+      if(!e.dataTransfer) return;
+      e.preventDefault();
+      try{ e.dataTransfer.dropEffect = 'copy'; }catch(err){}
+    });
+    pane.addEventListener('dragleave', function(e){
+      over = Math.max(0, over - 1);
+      if(!over || !pane.contains(e.relatedTarget)) elCDrop.classList.remove('on');
+    });
+    pane.addEventListener('drop', function(e){
+      e.preventDefault();
+      over = 0; elCDrop.classList.remove('on');
+      if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) chAddFiles(e.dataTransfer.files);
+    });
+  })();
   elCSender.addEventListener('change', function(){ write(CK.sender, elCSender.value); });
   elCInput.addEventListener('input', function(){
     elCInput.style.height = 'auto';
