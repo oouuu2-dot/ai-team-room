@@ -1439,10 +1439,16 @@ html.embed .wrap{padding-top:12px}
     if(!(n >= 1)) return '';
     return String(Math.ceil(n / 40));
   }
-  function pageChip(rk){
+  function shopPageUrl(kw, page){
+    return 'https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(String(kw).trim()) + '&pagingIndex=' + page;
+  }
+  /* 노출 페이지 — 주 키워드가 있으면 그 페이지로 바로 열어 줘요 */
+  function pageChip(rk, kw){
     var p = pageOf(rk);
     if(!p) return '<span class="dash">—</span>';
-    return '<span class="rk">' + p + '페이지</span>';
+    if(!kw || !String(kw).trim()) return '<span class="rk">' + p + '페이지</span>';
+    return '<a class="qlink" href="' + shopPageUrl(kw, p) + '" target="_blank" rel="noopener"' +
+      ' title="' + esc(String(kw).trim()) + ' 네이버 쇼핑 ' + p + '페이지">📄 <span class="full">' + p + '페이지</span><span class="mini">' + p + 'p</span></a>';
   }
   function renderTgt10(){
     $('#tgt10Body').innerHTML = TGT10.map(function(r, i){
@@ -1458,7 +1464,7 @@ html.embed .wrap{padding-top:12px}
         '<td>' + esc(r.rank) + '</td>' +
         '<td class="c-wk">' + esc(r.wk) + '</td>' +
         '<td class="c-d29">' + esc(r.d29) + '</td>' +
-        '<td class="c-page">' + pageChip(r.rank) + '</td>' +
+        '<td class="c-page">' + pageChip(r.rank, r.kw) + '</td>' +
       '</tr>';
     }).join('');
   }
@@ -1524,7 +1530,7 @@ html.embed .wrap{padding-top:12px}
         '<div class="clk">' +
           (p.no ? '<span class="pno">상품번호 <b>' + esc(p.no) + '</b></span>' : '<span class="pno dash">상품번호 없음 · 묶음' + '</span>') +
           (p.no ? prodLink(p.no) : '') +
-          (pageOf(p.rank) ? '<span class="qlink dead" title="네이버 쇼핑 PC·광고 제외 기준 노출 페이지">' + pageOf(p.rank) + '페이지</span>' : '') +
+          pageChip(p.rank, p.kw) +
           (rankIn80(p.rank) ? liveLink(p.kw) : '') +
           '<label>판매자센터 클릭수</label>' +
           '<input type="text" inputmode="numeric" data-pi="' + i + '" value="' + esc(p.clicks) + '" placeholder="미측정" aria-label="클릭수"></div>' +
