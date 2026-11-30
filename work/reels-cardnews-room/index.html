@@ -418,6 +418,98 @@ details.guard-d>summary{background:#FFF8F5;border:1px solid #FFD8CB;border-radiu
 details.guard-d[open]>summary{border-radius:11px 11px 0 0;border-bottom:0}
 details.guard-d .guard{border-radius:0 0 11px 11px;border-top:0;margin-bottom:0}
 
+/* ── 예약 현황판 · 날짜별 조회수 (v5 타일·접기 규칙) ── */
+.vsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.vsum>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px;
+  font-size:10px;color:var(--ink3);line-height:1.4;min-width:0;word-break:keep-all;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 10px 22px -20px rgba(20,20,25,.35)}
+.vsum>div b{display:block;font-size:16px;color:var(--ink);font-weight:800;letter-spacing:-.6px;line-height:1.25;margin-bottom:2px}
+.vsum>div.hl{background:linear-gradient(180deg,#F8FEFB,#fff);border-color:#CDEBDD}
+.vsum>div.hl b{color:#0A7A54}
+.vsum>div.warn{background:linear-gradient(180deg,#FFFCF4,#fff);border-color:#F6DDAD}
+.vsum>div.warn b{color:#A96400}
+
+.rvtable,.vwtable{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.4)}
+.rvthead,.vwthead{background:#FCFBF8;border-bottom:1px solid var(--line);font-size:9.5px;font-weight:800;
+  color:var(--ink3);letter-spacing:-.2px}
+.rvthead,.rvrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) 54px minmax(0,1fr) minmax(0,1.45fr) 84px;
+  gap:9px;align-items:start;padding:9px 11px}
+.vwthead,.vwrow{display:grid;grid-template-columns:66px minmax(0,.85fr) 62px minmax(0,1.7fr) minmax(0,.8fr) 84px;
+  gap:9px;align-items:start;padding:8px 11px}
+.rvrow,.vwrow{border-bottom:1px solid var(--line2);font-size:11px;color:var(--ink2)}
+.rvrow:last-child,.vwrow:last-child{border-bottom:0}
+.rvc{min-width:0;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.rvc b{font-weight:800;color:var(--ink);font-size:11px;letter-spacing:-.2px}
+.rvname{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;font-weight:800;
+  color:var(--ink);letter-spacing:-.2px;line-height:1.3}
+.rvh{font-size:9.5px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.rs{display:inline-flex;font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap;margin-top:3px}
+.rs.ok{background:var(--auto-bg);color:#0A7A54}
+.rs.warn{background:var(--semi-bg);color:#A96400}
+.rs.wait{background:#F1F1F4;color:#7C828E}
+.dd{display:inline-flex;font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;
+  background:var(--sched-bg);color:#2B6CF0;white-space:nowrap;margin-left:2px;vertical-align:1px}
+.dd.past{background:#FDEDE8;color:#B4472A}
+.dash{color:#B3B9C3;font-size:10px}
+.vt{display:inline-flex;font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.vt.reel{background:var(--sched-bg);color:#2B6CF0}
+.vt.card{background:var(--priv-bg);color:#5638C9}
+.vt.thread{background:#F1F1F4;color:#7C828E}
+.vnum{font-size:13px;font-weight:800;letter-spacing:-.4px;color:var(--ink);white-space:nowrap}
+.vmemo{font-size:9.5px;color:var(--ink3);margin-top:1px;line-height:1.45}
+.vbar{display:block;height:5px;border-radius:3px;background:#EFECE5;overflow:hidden;margin-top:3px}
+.vbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#FFC0AC,#FF6A45)}
+.rvact{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.ghost.sm{font-size:10px;padding:3px 7px;border-radius:7px}
+.ghost.sm.del{color:#B3B9C3;padding:3px 6px}
+.ghost.sm.del:hover{color:#B4472A;border-color:#F2C9BD}
+.ghost.sm.del[data-armed="1"]{background:#FDEDE8;border-color:#F2C9BD;color:#B4472A}
+
+.rvedit,.vwedit{background:#FFFCF8;border-bottom:1px solid var(--line2);padding:11px}
+.rvedit:last-child,.vwedit:last-child{border-bottom:0}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld>span{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:-.2px}
+.fld.wide{grid-column:1/-1}
+.in{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:11.5px;
+  font-family:inherit;color:var(--ink);min-width:0;width:100%;line-height:1.35}
+.in:focus{outline:0;border-color:#FFB49E;box-shadow:0 0 0 3px rgba(255,90,54,.09)}
+select.in{padding-right:4px}
+.fact{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+
+.vchips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.vchips .lab{font-size:9.5px;font-weight:800;color:var(--ink3);margin-right:2px;flex:0 0 auto}
+.vchips .qchip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vsel{max-width:168px;flex:0 0 auto;padding:4px 6px;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.vchart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px 2px;margin-bottom:10px;overflow-x:auto;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 10px 22px -20px rgba(20,20,25,.35)}
+.vchart svg{display:block;width:100%;max-width:620px;height:auto;min-width:300px;margin:0 auto}
+.vcwarn{font-size:9.5px;color:var(--ink3);text-align:center;padding:2px 8px 8px;line-height:1.5;word-break:keep-all}
+.vwempty{border:1px dashed var(--line);border-radius:12px;padding:16px 12px;text-align:center;
+  font-size:11px;color:#9AA0A8;line-height:1.65;word-break:keep-all}
+
+@media(max-width:980px){
+  .fgrid{grid-template-columns:1fr 1fr}
+  .rvthead,.vwthead{display:none}
+  .rvrow,.vwrow{grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px 11px}
+  .rvc[data-l]::before{content:attr(data-l);display:block;font-size:9px;font-weight:800;color:#B3B9C3;letter-spacing:-.2px}
+  .rvc.memo{grid-column:1/-1}
+  .rvact{grid-column:1/-1;justify-content:flex-start}
+  .vwrow>.rvc:nth-child(3){order:3;align-self:start}
+  .vwrow>.rvc:nth-child(5){order:4}
+  .vwrow>.rvc:nth-child(4){order:5;grid-column:1/-1}
+  .vwrow>.rvact{order:6}
+}
+@media(max-width:900px){
+  .vsum{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .vsum{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr}
+  .vsel{max-width:100%}
+}
+
 /* ── 반응형 ── */
 @media(max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -506,6 +598,7 @@ html.embed .wrap{padding-top:12px}
   <nav class="nav" id="nav">
     <button class="active" data-view="reels"><span class="emoji">🎬</span> 릴스 <span class="nb">안착률</span></button>
     <button data-view="cardnews"><span class="emoji">🖼️</span> 카드뉴스 <span class="nb">도달</span></button>
+    <button data-view="board"><span class="emoji">📌</span> 예약·조회수 <span class="nb" id="boardNb">예약 4 · 기록 4</span></button>
     <span class="nav-right"><span class="live">● 실측 90일</span></span>
   </nav>
 
@@ -822,6 +915,89 @@ html.embed .wrap{padding-top:12px}
     </div>
   </div>
 
+  <!-- ══════════ 예약 · 조회수 ══════════ -->
+  <div class="view" id="viewBoard">
+
+    <div class="legendbar">
+      <span class="lg"><span class="bdg live">● 실측</span><b>기록에서 확인된 값</b></span>
+      <span class="lg"><span class="bdg demo">✎ 직접</span><b>이 화면에서 넣거나 고친 값</b></span>
+      <span class="sp">바꾸면 이 브라우저(portal.reels.v1)에 바로 저장돼요</span>
+    </div>
+
+    <div class="flow">
+      <span class="fi on"><span class="emoji">1</span> 어디까지 예약됐나</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">2</span> 날짜별 조회수</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">3</span> 다음 올릴 날 채우기</span>
+    </div>
+
+    <!-- 1. 예약 현황판 -->
+    <section class="card step">
+      <div class="step-head">
+        <div class="step-no">1</div>
+        <div>
+          <h2>어디까지 예약됐나 — 예약 현황판</h2>
+          <div class="step-sub">계정별 <b>마지막 예약·건수·다음 올릴 날</b>을 적어 두면 새로고침해도 그대로 남아요</div>
+        </div>
+        <div class="spacer">
+          <span class="bdg live sm">● 실측 11/29 확인</span>
+          <button class="primary" id="rvAdd" type="button">＋ 계정 추가</button>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="vsum" id="rvSum"></div>
+        <div class="rvtable" id="rvTable"></div>
+        <details class="fold">
+          <summary>건수를 모르면 비워 두세요 — 수정·지우기 규칙</summary>
+          <div class="notes">
+            확인된 숫자가 없으면 ‘미기록’으로 남기고, Meta 플래너에서 세어 본 날 바로 적으면 돼요.
+            줄의 <b>수정</b>을 누르면 그 자리에서 고쳐지고, <b>×</b>는 한 번 더 눌러야 지워져요.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 2. 날짜별 조회수 -->
+    <section class="card step">
+      <div class="step-head">
+        <div class="step-no">2</div>
+        <div>
+          <h2>날짜별 조회수</h2>
+          <div class="step-sub">날짜·계정·유형별로 적고, 막대로 추이를 봐요. 인사이트나 공개 화면에서 확인한 값만 적어 주세요.</div>
+        </div>
+        <div class="spacer">
+          <span class="bdg live sm">● 실측 11/27~28</span>
+          <button class="primary" id="vwAdd" type="button">＋ 기록 추가</button>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="vsum" id="vwSum"></div>
+        <div class="vchips" id="vwAcctChips"></div>
+        <div class="vchips" id="vwTypeChips"></div>
+        <div class="vchips">
+          <span class="lab">정렬</span>
+          <select class="in vsel" id="vwSort">
+            <option value="date-desc">날짜 최신순</option>
+            <option value="date-asc">날짜 오래된 순</option>
+            <option value="views-desc">조회 많은 순</option>
+            <option value="views-asc">조회 적은 순</option>
+          </select>
+        </div>
+        <div class="vchart" id="vwChart"></div>
+        <div class="vwtable" id="vwTable"></div>
+        <details class="fold">
+          <summary>11/28 값은 릴스 12편의 중앙값이에요 — 막대 읽는 법</summary>
+          <div class="notes">
+            개별 영상 조회수가 아니어서 ‘공개 화면에서 잰 값’이라고 메모에 적어 뒀어요.
+            같은 날 기록이 여럿이면 막대는 그날 기록의 <b>평균</b>으로 그려지니, 영상 하나씩 넣을수록 정확해져요.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <datalist id="acctList"></datalist>
+
+  </div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -857,7 +1033,9 @@ html.embed .wrap{padding-top:12px}
         diagKey: diagKey,
         acctFilter: acctFilter, selected: selected,
         slideIdx: slideIdx, cmpKey: cmpKey,
-        patPick: patPick, seedIdx: seedIdx, genDone: genDone
+        patPick: patPick, seedIdx: seedIdx, genDone: genDone,
+        resv: resv, views: views,
+        vwAcct: vwAcct, vwType: vwType, vwSort: vwSort
       }));
     }catch(e){}
   }
@@ -880,6 +1058,11 @@ html.embed .wrap{padding-top:12px}
     if(typeof s.patPick === 'string') patPick = s.patPick;
     if(typeof s.seedIdx === 'number') seedIdx = s.seedIdx;
     if(typeof s.genDone === 'boolean') genDone = s.genDone;
+    if(Object.prototype.toString.call(s.resv) === '[object Array]') resv = s.resv.map(normResv);
+    if(Object.prototype.toString.call(s.views) === '[object Array]') views = s.views.map(normView);
+    if(typeof s.vwAcct === 'string') vwAcct = s.vwAcct;
+    if(typeof s.vwType === 'string') vwType = s.vwType;
+    if(typeof s.vwSort === 'string') vwSort = s.vwSort;
     return true;
   }
   function syncChips(){
@@ -1515,6 +1698,509 @@ html.embed .wrap{padding-top:12px}
     renderGen();
   });
 
+  /* ══════════════════════ 3. 예약 현황판 · 날짜별 조회수 ══════════════════════ */
+
+  function ea(t){ return esc(t == null ? '' : t).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseDT(s){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?$/.exec(String(s == null ? '' : s).trim());
+    if(!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dayDiff(s){
+    var d = parseDT(s);
+    if(!d) return null;
+    var t = new Date();
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var b = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    return Math.round((a - b) / 86400000);
+  }
+  function dayLabel(s){
+    var n = dayDiff(s);
+    if(n === null) return null;
+    if(n === 0) return { t:'오늘', past:false };
+    return n > 0 ? { t:'D-' + n, past:false } : { t:(-n) + '일 지남', past:true };
+  }
+  function shortDate(s){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s == null ? '' : s));
+    return m ? (+m[2]) + '/' + (+m[3]) : String(s == null ? '' : s);
+  }
+  function fInput(label, key, val, ph){
+    return '<label class="fld"><span>' + label + '</span><input class="in" data-f="' + key + '" type="text"' +
+      ' value="' + ea(val || '') + '" placeholder="' + ea(ph || '') + '"></label>';
+  }
+  function readForm(box){
+    var o = {};
+    $$('[data-f]', box).forEach(function(el){
+      o[el.getAttribute('data-f')] = String(el.value == null ? '' : el.value).trim();
+    });
+    return o;
+  }
+
+  /* ── 3-1. 예약 현황판 ── */
+  var RV_ST = [
+    ['done', '예약 완료', 'ok'],
+    ['part', '일부 예약', 'warn'],
+    ['none', '예약 없음', 'wait'],
+    ['wait', '연결 대기', 'wait']
+  ];
+  function rvSt(k){
+    var hit = RV_ST.filter(function(x){ return x[0] === k; })[0];
+    return hit || RV_ST[2];
+  }
+  function seedResv(){
+    return [
+      { id:'r_haha', name:'하하', handle:'@hahah.zip', kind:'Meta 카드뉴스',
+        last:'2026-12-08 19:20', count:'', next:'2026-12-09 08:20', state:'done', src:'live', edited:false,
+        memo:'두 채널 모두 12/08 19:20까지 예약 완료 · 12/09 08:20이 비어 있어요 (11/29 확인)' },
+      { id:'r_zibi', name:'지비', handle:'@zivizizi', kind:'Meta 카드뉴스',
+        last:'2026-12-08 19:20', count:'', next:'2026-12-09 08:20', state:'done', src:'live', edited:false,
+        memo:'두 채널 모두 12/08 19:20까지 예약 완료 · 12/09 08:20이 비어 있어요 (11/29 확인)' },
+      { id:'r_unic', name:'유닉', handle:'@unic.130', kind:'릴스 · 캐러셀',
+        last:'2026-11-27', count:'', next:'', state:'none', src:'live', edited:false,
+        memo:'11/27 예약 종료 · 11/28~12/04 릴스 7편 + 주제2 1편은 Drive 보관 대기에요 (예약은 안 걸려 있어요)' },
+      { id:'r_silring', name:'실링홈', handle:'@silring.h', kind:'—',
+        last:'', count:'', next:'', state:'wait', src:'live', edited:false,
+        memo:'한방배포 계정 연결 대기 · 인스타 로그인 확인 전' }
+    ];
+  }
+  var resv = seedResv();
+  var rvEdit = null;
+  var RID = 0;
+  function normResv(r){
+    r = r || {};
+    return {
+      id: r.id || ('r_' + Date.now().toString(36) + (RID++)),
+      name: r.name || '', handle: r.handle || '', kind: r.kind || '',
+      last: r.last || '', count: r.count == null ? '' : String(r.count), next: r.next || '',
+      state: rvSt(r.state)[0], memo: r.memo || '',
+      src: r.src === 'mine' ? 'mine' : 'live', edited: !!r.edited
+    };
+  }
+  function rvBadge(r){
+    if(r.src !== 'live') return '<span class="bdg demo sm">✎ 직접</span>';
+    return '<span class="bdg live sm">● 실측' + (r.edited ? ' + 수정' : '') + '</span>';
+  }
+  function cntTxt(c){
+    c = String(c == null ? '' : c).trim();
+    if(!c) return '<span class="dash">미기록</span>';
+    return '<b>' + esc(c) + '</b>' + (/^\d+$/.test(c) ? '건' : '');
+  }
+  function ddChip(s){
+    var d = dayLabel(s);
+    if(!d) return '';
+    return ' <span class="dd' + (d.past ? ' past' : '') + '">' + d.t + '</span>';
+  }
+  function rvRowHtml(r){
+    var st = rvSt(r.state);
+    return '<div class="rvrow" data-id="' + ea(r.id) + '">' +
+      '<div class="rvc" data-l="계정">' +
+        '<div class="rvname">' + esc(r.name || '이름 없음') + rvBadge(r) + '</div>' +
+        '<div class="rvh">' + esc(r.handle || '—') + (r.kind && r.kind !== '—' ? ' · ' + esc(r.kind) : '') + '</div>' +
+        '<span class="rs ' + st[2] + '">' + st[1] + '</span>' +
+      '</div>' +
+      '<div class="rvc" data-l="마지막 예약">' + (r.last ? '<b>' + esc(r.last) + '</b>' : '<span class="dash">없음</span>') + '</div>' +
+      '<div class="rvc" data-l="예약 건수">' + cntTxt(r.count) + '</div>' +
+      '<div class="rvc" data-l="다음 올릴 날">' + (r.next ? '<b>' + esc(r.next) + '</b>' + ddChip(r.next) : '<span class="dash">없음</span>') + '</div>' +
+      '<div class="rvc memo" data-l="메모">' + (r.memo ? esc(r.memo) : '<span class="dash">—</span>') + '</div>' +
+      '<div class="rvact">' +
+        '<button class="ghost sm" type="button" data-rvedit="' + ea(r.id) + '">수정</button>' +
+        '<button class="ghost sm del" type="button" data-rvdel="' + ea(r.id) + '" data-armed="0" aria-label="이 줄 지우기">×</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function rvFormHtml(r){
+    var isNew = !r;
+    r = r || { id:'', name:'', handle:'', kind:'', last:'', count:'', next:'', state:'none', memo:'' };
+    var opts = RV_ST.map(function(x){
+      return '<option value="' + x[0] + '"' + (r.state === x[0] ? ' selected' : '') + '>' + x[1] + '</option>';
+    }).join('');
+    return '<div class="rvedit" data-id="' + ea(r.id || 'new') + '"><div class="fgrid">' +
+      fInput('계정 이름', 'name', r.name, '예: 하하') +
+      fInput('아이디', 'handle', r.handle, '@hahah.zip') +
+      fInput('예약 대상', 'kind', r.kind, '예: Meta 카드뉴스') +
+      '<label class="fld"><span>상태</span><select class="in" data-f="state">' + opts + '</select></label>' +
+      fInput('마지막 예약', 'last', r.last, '2026-12-08 19:20') +
+      fInput('예약 건수', 'count', r.count, '예: 12') +
+      fInput('다음 올릴 날', 'next', r.next, '2026-12-09 08:20') +
+      '<label class="fld wide"><span>메모</span><input class="in" data-f="memo" type="text"' +
+        ' value="' + ea(r.memo) + '" placeholder="어디까지 됐는지 한 줄"></label>' +
+      '<div class="fact">' +
+        '<button class="ghost" type="button" data-rvcancel="1">취소</button>' +
+        '<button class="primary" type="button" data-rvsave="' + (isNew ? 'new' : ea(r.id)) + '">저장</button>' +
+      '</div>' +
+    '</div></div>';
+  }
+  function renderResvSum(){
+    var on = resv.filter(function(r){ return r.state === 'done' || r.state === 'part'; }).length;
+    var wait = resv.filter(function(r){ return r.state === 'wait'; }).length;
+    var none = resv.filter(function(r){ return r.state === 'none'; }).length;
+    var cands = resv.map(function(r){ return { s:r.next, d:parseDT(r.next) }; }).filter(function(x){ return !!x.d; });
+    cands.sort(function(a, b){ return a.d - b.d; });
+    var t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var up = null;
+    cands.forEach(function(x){ if(!up && x.d >= today) up = x; });
+    if(!up && cands.length) up = cands[0];
+    $('#rvSum').innerHTML =
+      '<div class="hl"><b>' + on + '곳</b>예약이 잡힌 계정</div>' +
+      '<div class="' + (none ? 'warn' : '') + '"><b>' + none + '곳</b>예약이 끊긴 계정</div>' +
+      '<div><b>' + wait + '곳</b>연결·예약 대기</div>' +
+      '<div><b>' + (up ? esc(up.s) : '—') + '</b>' +
+        (up ? '가장 가까운 다음 올릴 날' + ddChip(up.s) : '다음 올릴 날을 적어 두면 여기 나와요') + '</div>';
+  }
+  function renderResv(){
+    var rows = resv.map(function(r){
+      return rvEdit === r.id ? rvFormHtml(r) : rvRowHtml(r);
+    }).join('');
+    if(rvEdit === 'new') rows += rvFormHtml(null);
+    if(!resv.length && rvEdit !== 'new'){
+      rows = '<div class="vwempty">적어 둔 계정이 없어요.<br>＋ 계정 추가로 첫 줄을 넣으면 여기에 쌓여요.</div>';
+    }
+    $('#rvTable').innerHTML =
+      '<div class="rvthead"><span>계정</span><span>마지막 예약</span><span>건수</span><span>다음 올릴 날</span><span>메모</span><span></span></div>' + rows;
+    renderResvSum();
+    renderBoardMeta();
+  }
+  function rvSave(id){
+    var box = $('#rvTable .rvedit');
+    if(!box) return;
+    var o = readForm(box);
+    if(!o.name && !o.handle){ toast('계정 이름이나 아이디 중 하나는 적어 주세요'); return; }
+    if(!o.name) o.name = o.handle;
+    if(id === 'new'){
+      var it = normResv({ id:'r_' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
+        name:o.name, handle:o.handle, kind:o.kind, last:o.last, count:o.count, next:o.next,
+        state:o.state, memo:o.memo, src:'mine', edited:false });
+      resv.push(it);
+      toast('계정을 추가했어요 — ' + it.name);
+    } else {
+      resv.forEach(function(r){
+        if(r.id !== id) return;
+        r.name = o.name; r.handle = o.handle; r.kind = o.kind; r.last = o.last; r.count = o.count;
+        r.next = o.next; r.state = rvSt(o.state)[0]; r.memo = o.memo; r.edited = true;
+      });
+      toast('예약 현황을 고쳤어요 — ' + o.name);
+    }
+    rvEdit = null;
+    renderResv(); sSave();
+  }
+  function rvDelete(btn){
+    var id = btn.getAttribute('data-rvdel');
+    var r = resv.filter(function(x){ return x.id === id; })[0];
+    if(!r) return;
+    if(btn.getAttribute('data-armed') !== '1'){
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = '정말?';
+      toast('한 번 더 누르면 지워요 — ' + (r.name || r.handle || '이 줄'));
+      return;
+    }
+    resv = resv.filter(function(x){ return x.id !== id; });
+    if(rvEdit === id) rvEdit = null;
+    renderResv(); sSave();
+    toast('지웠어요 — ' + (r.name || r.handle || '이 줄'));
+  }
+  $('#rvTable').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rvedit]');
+    if(b){ rvEdit = b.getAttribute('data-rvedit'); renderResv(); return; }
+    b = e.target.closest('[data-rvcancel]');
+    if(b){ rvEdit = null; renderResv(); return; }
+    b = e.target.closest('[data-rvsave]');
+    if(b){ rvSave(b.getAttribute('data-rvsave')); return; }
+    b = e.target.closest('[data-rvdel]');
+    if(b){ rvDelete(b); return; }
+  });
+  $('#rvAdd').addEventListener('click', function(){
+    rvEdit = 'new';
+    renderResv();
+    var box = $('#rvTable .rvedit');
+    if(box && box.scrollIntoView) box.scrollIntoView({ block:'nearest' });
+    toast('새 계정 줄을 열었어요 — 이름·아이디를 적고 저장하세요');
+  });
+
+  /* ── 3-2. 날짜별 조회수 ── */
+  var VW_TY = [['릴스', 'reel'], ['카드뉴스', 'card'], ['스레드', 'thread']];
+  function vwTyCls(t){
+    var hit = VW_TY.filter(function(x){ return x[0] === t; })[0];
+    return hit ? hit[1] : 'thread';
+  }
+  function seedViews(){
+    return [
+      { id:'v_1128_unic', date:'2026-11-28', acct:'@unic.130', type:'릴스', views:489, src:'live',
+        title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' },
+      { id:'v_1128_haha', date:'2026-11-28', acct:'@hahah.zip', type:'릴스', views:410, src:'live',
+        title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' },
+      { id:'v_1128_zibi', date:'2026-11-28', acct:'@zivizizi', type:'릴스', views:481, src:'live',
+        title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' },
+      { id:'v_1127_silring', date:'2026-11-27', acct:'@silring.h', type:'스레드', views:97, src:'live',
+        title:'정수기 정리함', memo:'스레드 개별 글 상단 조회 · 좋아요 1 · 댓글 2' }
+    ];
+  }
+  var views = seedViews();
+  var vwAcct = 'all', vwType = 'all', vwSort = 'date-desc', vwEdit = null;
+  function normView(v){
+    v = v || {};
+    return {
+      id: v.id || ('v_' + Date.now().toString(36) + (RID++)),
+      date: v.date || '', acct: v.acct || '', type: v.type || '릴스',
+      title: v.title || '', memo: v.memo || '',
+      views: v.views == null || v.views === '' ? 0 : (isNaN(Number(v.views)) ? 0 : Number(v.views)),
+      src: v.src === 'mine' ? 'mine' : 'live'
+    };
+  }
+  function vwFiltered(){
+    var list = views.slice();
+    if(vwAcct !== 'all') list = list.filter(function(v){ return v.acct === vwAcct; });
+    if(vwType !== 'all') list = list.filter(function(v){ return v.type === vwType; });
+    list.sort(function(a, b){
+      var av = Number(a.views) || 0, bv = Number(b.views) || 0;
+      if(vwSort === 'views-desc' || vwSort === 'views-asc'){
+        if(av !== bv) return vwSort === 'views-desc' ? bv - av : av - bv;
+        return a.date === b.date ? 0 : (a.date < b.date ? 1 : -1);
+      }
+      var c = a.date === b.date ? 0 : (a.date < b.date ? -1 : 1);
+      if(!c) c = bv - av;
+      return vwSort === 'date-asc' ? c : -c;
+    });
+    return list;
+  }
+  function vwAccounts(){
+    var seen = {}, out = [];
+    views.forEach(function(v){
+      if(v.acct && !seen[v.acct]){ seen[v.acct] = 1; out.push(v.acct); }
+    });
+    out.sort();
+    return out;
+  }
+  function renderVwChips(){
+    var accts = vwAccounts();
+    if(vwAcct !== 'all' && accts.indexOf(vwAcct) < 0) vwAcct = 'all';
+    $('#vwAcctChips').innerHTML = '<span class="lab">계정</span>' +
+      ['all'].concat(accts).map(function(a){
+        return '<button class="qchip' + (vwAcct === a ? ' on' : '') + '" type="button" data-vwa="' + ea(a) + '">' +
+          (a === 'all' ? '전체' : esc(a)) + '</button>';
+      }).join('');
+    $('#vwTypeChips').innerHTML = '<span class="lab">유형</span>' +
+      ['all'].concat(VW_TY.map(function(t){ return t[0]; })).map(function(t){
+        return '<button class="qchip' + (vwType === t ? ' on' : '') + '" type="button" data-vwt="' + ea(t) + '">' +
+          (t === 'all' ? '전체' : t) + '</button>';
+      }).join('');
+  }
+  function renderVwSum(list){
+    var accts = {}, dates = {}, top = null;
+    list.forEach(function(v){
+      if(v.acct) accts[v.acct] = 1;
+      if(v.date) dates[v.date] = 1;
+      if(!top || (Number(v.views) || 0) > (Number(top.views) || 0)) top = v;
+    });
+    var ds = Object.keys(dates).sort();
+    var lastDate = ds.length ? ds[ds.length - 1] : '';
+    $('#vwSum').innerHTML =
+      '<div class="hl"><b>' + list.length + '건</b>적어 둔 기록</div>' +
+      '<div><b>' + Object.keys(accts).length + '곳</b>기록한 계정</div>' +
+      '<div><b>' + ds.length + '일</b>기록한 날짜' + (lastDate ? ' · 최근 ' + esc(shortDate(lastDate)) : '') + '</div>' +
+      '<div><b>' + (top ? num(top.views) + '회' : '—') + '</b>' +
+        (top ? esc(shortDate(top.date)) + ' · ' + esc(top.acct) + ' 최고' : '제일 높은 기록') + '</div>';
+  }
+  function renderVwChart(list){
+    var host = $('#vwChart');
+    var by = {}, dates = [];
+    list.forEach(function(v){
+      var d = String(v.date || '');
+      if(!by[d]){ by[d] = { sum:0, n:0 }; dates.push(d); }
+      by[d].sum += Number(v.views) || 0;
+      by[d].n += 1;
+    });
+    dates.sort();
+    var bars = dates.map(function(d){ return { d:d, avg:Math.round(by[d].sum / by[d].n), n:by[d].n }; });
+    if(!bars.length){
+      host.innerHTML = '<div class="vwempty">기록을 넣으면 날짜별 막대가 그려져요.</div>';
+      return;
+    }
+    var W = 660, H = 200, padL = 10, padR = 10, padT = 26, padB = 26;
+    var innerW = W - padL - padR, innerH = H - padT - padB;
+    var max = 1;
+    bars.forEach(function(b){ if(b.avg > max) max = b.avg; });
+    var step = innerW / bars.length;
+    var bw = Math.max(8, Math.min(56, Math.round(step * 0.5)));
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="날짜별 조회수 막대 그래프">' +
+      '<defs><linearGradient id="vwg" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#FF7A59"/><stop offset="1" stop-color="#FFB49E"/></linearGradient></defs>';
+    [0, 0.5, 1].forEach(function(f){
+      var y = Math.round(padT + innerH * (1 - f)) + 0.5;
+      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '" stroke="#F1EEE8" stroke-width="1"/>';
+    });
+    bars.forEach(function(b, i){
+      var h = Math.max(2, Math.round(innerH * (b.avg / max)));
+      var x = Math.round(padL + step * i + (step - bw) / 2);
+      var y = padT + innerH - h;
+      var cx = Math.round(x + bw / 2);
+      svg += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="3" fill="url(#vwg)"/>' +
+        '<text x="' + cx + '" y="' + (y - 7) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6472">' + num(b.avg) + '</text>' +
+        '<text x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle" font-size="10" fill="#8B93A1">' + esc(shortDate(b.d)) + '</text>';
+    });
+    svg += '</svg>';
+    host.innerHTML = svg + '<div class="vcwarn">' +
+      (bars.length < 2
+        ? '기록이 하루뿐이라 막대가 하나예요 — 날짜를 더 넣으면 추이가 보여요'
+        : '같은 날 기록이 여럿이면 그날 기록의 평균으로 그려요') + '</div>';
+  }
+  function vwRowHtml(v, max){
+    var w = Math.max(2, Math.round((Number(v.views) || 0) / (max || 1) * 100));
+    return '<div class="vwrow" data-id="' + ea(v.id) + '">' +
+      '<div class="rvc" data-l="날짜"><b>' + esc(shortDate(v.date)) + '</b>' +
+        (v.src === 'live' ? '<br><span class="bdg live sm" style="margin-top:3px">● 실측</span>' : '') + '</div>' +
+      '<div class="rvc" data-l="계정">' + esc(v.acct || '—') + '</div>' +
+      '<div class="rvc" data-l="유형"><span class="vt ' + vwTyCls(v.type) + '">' + esc(v.type || '—') + '</span></div>' +
+      '<div class="rvc tmemo" data-l="제목·메모"><b>' + esc(v.title || '제목 없음') + '</b>' +
+        (v.memo ? '<div class="vmemo">' + esc(v.memo) + '</div>' : '') + '</div>' +
+      '<div class="rvc" data-l="조회수"><span class="vnum">' + num(v.views || 0) + '</span>' +
+        '<span class="vbar"><i style="width:' + w + '%"></i></span></div>' +
+      '<div class="rvact">' +
+        '<button class="ghost sm" type="button" data-vwedit="' + ea(v.id) + '">수정</button>' +
+        '<button class="ghost sm del" type="button" data-vwdel="' + ea(v.id) + '" data-armed="0" aria-label="이 기록 지우기">×</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function vwFormHtml(v){
+    var isNew = !v;
+    v = v || { id:'', date:todayStr(), acct:'', type:'릴스', title:'', views:'', memo:'' };
+    var topts = VW_TY.map(function(t){
+      return '<option value="' + t[0] + '"' + (v.type === t[0] ? ' selected' : '') + '>' + t[0] + '</option>';
+    }).join('');
+    return '<div class="vwedit" data-id="' + ea(v.id || 'new') + '"><div class="fgrid">' +
+      '<label class="fld"><span>날짜</span><input class="in" data-f="date" type="date" value="' + ea(v.date) + '"></label>' +
+      '<label class="fld"><span>계정</span><input class="in" data-f="acct" type="text" list="acctList"' +
+        ' value="' + ea(v.acct) + '" placeholder="@unic.130"></label>' +
+      '<label class="fld"><span>유형</span><select class="in" data-f="type">' + topts + '</select></label>' +
+      '<label class="fld"><span>조회수</span><input class="in" data-f="views" type="number" min="0" step="1"' +
+        ' value="' + ea(v.views === 0 ? '' : v.views) + '" placeholder="489"></label>' +
+      '<label class="fld wide"><span>제목</span><input class="in" data-f="title" type="text"' +
+        ' value="' + ea(v.title) + '" placeholder="예: 최근 릴스 12편 중앙값"></label>' +
+      '<label class="fld wide"><span>메모 (어디서 본 값인지)</span><input class="in" data-f="memo" type="text"' +
+        ' value="' + ea(v.memo) + '" placeholder="예: 인사이트 화면 11/30 집계"></label>' +
+      '<div class="fact">' +
+        '<button class="ghost" type="button" data-vwcancel="1">취소</button>' +
+        '<button class="primary" type="button" data-vwsave="' + (isNew ? 'new' : ea(v.id)) + '">저장</button>' +
+      '</div>' +
+    '</div></div>';
+  }
+  function renderViews(){
+    var list = vwFiltered();
+    var max = 1;
+    list.forEach(function(v){ if((Number(v.views) || 0) > max) max = Number(v.views) || 0; });
+    renderVwChips();
+    renderVwSum(list);
+    renderVwChart(list);
+    var rows = '';
+    if(vwEdit === 'new') rows += vwFormHtml(null);
+    if(!views.length){
+      rows += '<div class="vwempty">아직 적어 둔 조회수가 없어요.<br>＋ 기록 추가로 날짜·계정·조회수를 적으면 여기에 쌓여요.</div>';
+    } else if(!list.length){
+      rows += '<div class="vwempty">이 조건에 맞는 기록이 없어요 — 위 계정·유형 필터를 넓혀 보세요.</div>';
+    } else {
+      rows += list.map(function(v){ return vwEdit === v.id ? vwFormHtml(v) : vwRowHtml(v, max); }).join('');
+    }
+    $('#vwTable').innerHTML =
+      (list.length ? '<div class="vwthead"><span>날짜</span><span>계정</span><span>유형</span><span>제목·메모</span><span>조회수</span><span></span></div>' : '') + rows;
+    var sel = $('#vwSort');
+    if(sel) sel.value = vwSort;
+    renderBoardMeta();
+  }
+  function vwSave(id){
+    var box = $('#vwTable .vwedit');
+    if(!box) return;
+    var o = readForm(box);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date)){ toast('날짜를 골라 주세요'); return; }
+    if(!o.acct){ toast('계정을 적어 주세요 (@unic.130 처럼)'); return; }
+    if(o.views === '' || isNaN(Number(o.views)) || Number(o.views) < 0){ toast('조회수를 숫자로 적어 주세요'); return; }
+    if(id === 'new'){
+      var it = normView({ id:'v_' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100),
+        date:o.date, acct:o.acct, type:o.type, title:o.title, memo:o.memo, views:o.views, src:'mine' });
+      views.push(it);
+      toast('조회수를 적었어요 — ' + shortDate(it.date) + ' ' + it.acct + ' ' + num(it.views) + '회');
+    } else {
+      views.forEach(function(v){
+        if(v.id !== id) return;
+        v.date = o.date; v.acct = o.acct; v.type = o.type; v.title = o.title; v.memo = o.memo;
+        v.views = Number(o.views) || 0;
+      });
+      toast('조회수 기록을 고쳤어요 — ' + shortDate(o.date) + ' ' + o.acct);
+    }
+    vwEdit = null;
+    renderViews(); sSave();
+  }
+  function vwDelete(btn){
+    var id = btn.getAttribute('data-vwdel');
+    var v = views.filter(function(x){ return x.id === id; })[0];
+    if(!v) return;
+    if(btn.getAttribute('data-armed') !== '1'){
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = '정말?';
+      toast('한 번 더 누르면 지워요 — ' + shortDate(v.date) + ' ' + (v.title || v.acct));
+      return;
+    }
+    views = views.filter(function(x){ return x.id !== id; });
+    if(vwEdit === id) vwEdit = null;
+    renderViews(); sSave();
+    toast('지웠어요 — ' + shortDate(v.date) + ' ' + (v.title || v.acct));
+  }
+  $('#vwTable').addEventListener('click', function(e){
+    var b = e.target.closest('[data-vwedit]');
+    if(b){ vwEdit = b.getAttribute('data-vwedit'); renderViews(); return; }
+    b = e.target.closest('[data-vwcancel]');
+    if(b){ vwEdit = null; renderViews(); return; }
+    b = e.target.closest('[data-vwsave]');
+    if(b){ vwSave(b.getAttribute('data-vwsave')); return; }
+    b = e.target.closest('[data-vwdel]');
+    if(b){ vwDelete(b); return; }
+  });
+  $('#vwAcctChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-vwa]');
+    if(!b) return;
+    vwAcct = b.getAttribute('data-vwa');
+    renderViews(); sSave();
+  });
+  $('#vwTypeChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-vwt]');
+    if(!b) return;
+    vwType = b.getAttribute('data-vwt');
+    renderViews(); sSave();
+  });
+  $('#vwSort').addEventListener('change', function(){
+    vwSort = this.value;
+    renderViews(); sSave();
+  });
+  $('#vwAdd').addEventListener('click', function(){
+    vwEdit = 'new';
+    renderViews();
+    var box = $('#vwTable .vwedit');
+    if(box && box.scrollIntoView) box.scrollIntoView({ block:'nearest' });
+    toast('새 기록 줄을 열었어요 — 날짜·계정·조회수를 적고 저장하세요');
+  });
+
+  function renderBoardMeta(){
+    var nb = $('#boardNb');
+    if(nb) nb.textContent = '예약 ' + resv.length + ' · 기록 ' + views.length;
+    var dl = $('#acctList');
+    if(!dl) return;
+    var seen = {}, out = [];
+    ACCTS.forEach(function(a){ if(a.h && !seen[a.h]){ seen[a.h] = 1; out.push(a.h); } });
+    resv.concat(views).forEach(function(x){
+      var h = x.handle || x.acct;
+      if(h && !seen[h]){ seen[h] = 1; out.push(h); }
+    });
+    dl.innerHTML = out.map(function(h){ return '<option value="' + ea(h) + '"></option>'; }).join('');
+  }
+  function renderBoard(){
+    renderResv();
+    renderViews();
+  }
+
   /* ══════════ 시작 ══════════ */
   sLoad();
   syncChips();
@@ -1528,9 +2214,10 @@ html.embed .wrap{padding-top:12px}
   renderCmp();
   renderPats();
   renderGen();
+  renderBoard();
 
   var hash = (location.hash || '').replace('#','');
-  if(hash === 'cardnews' || hash === 'reels') navTo(hash);
+  if(hash === 'cardnews' || hash === 'reels' || hash === 'board') navTo(hash);
   else if(curView !== 'reels') navTo(curView);
   sReady = true;
   sSave();
