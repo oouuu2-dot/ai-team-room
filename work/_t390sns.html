@@ -72,7 +72,9 @@ function run(){
 }
 window.addEventListener('load',function(){
   var f=document.getElementById('f1');
-  f.addEventListener('load',function(){ setTimeout(run,2000); });
+  function go(){ setTimeout(run,1800); }
+  try{ if(f.contentDocument&&f.contentDocument.readyState==='complete') go(); else f.addEventListener('load',go); }
+  catch(e){ f.addEventListener('load',go); }
 });
 </script>
 </body></html>

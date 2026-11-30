@@ -1382,6 +1382,7 @@ function saveState(){
   syncQueue();
 }
 let restored=false;
+let restoredVideoId='';
 function restoreState(){
   const s=pRead(PKEY,null);
   if(!s||s.v!==1)return false;
@@ -1401,7 +1402,7 @@ function restoreState(){
     $('#schedRow').classList.toggle('hide',s.mode==='now');
   }
   if(s.tab){ state.tab=s.tab; $$('#tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===s.tab)); }
-  if(s.videoId){ state.videoId=s.videoId; }
+  if(s.videoId){ state.videoId=s.videoId; restoredVideoId=s.videoId; }
   restored=!!(s.fields&&s.fields.koTitle);
   return true;
 }
@@ -2134,7 +2135,8 @@ function applyData(){
   renderBoard();
   refresh();
   const v=VIDEOS.find(x=>x.id===state.videoId);
-  if(v&&(!restored||isDemoText($('#koTitle')?$('#koTitle').value:'')))fillFromVideo(v);
+  const staleVid=!!restoredVideoId&&!VIDEOS.some(x=>x.id===restoredVideoId);
+  if(v&&(!restored||staleVid||isDemoText($('#koTitle')?$('#koTitle').value:'')))fillFromVideo(v);
   const dm=document.getElementById('driveMeta');
   if(dm)dm.textContent=(DATA.videos[0]?(DATA.videos[0].series||'완성본')+' '+((DATA.videos[0].posts||[]).length)+'채널':'실데이터')+(QUEUE_V.length?' · 현주방 대기 '+QUEUE_V.length+'편':'');
 }
