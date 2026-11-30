@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-11-30T17:05:00+09:00",
+  "source": "실링홈 #5(창문 단열필름) 6채널 배포 실측 — 2026-11-30",
+  "channels": [
+    {
+      "id": "yt-kr",
+      "platform": "YouTube",
+      "label": "유튜브 한국",
+      "handle": "",
+      "connected": true,
+      "auto": false,
+      "last_post": "2026-11-30",
+      "state": "비공개 업로드",
+      "url": "https://youtu.be/kg0qMmjiBjA"
+    },
+    {
+      "id": "yt-jp",
+      "platform": "YouTube",
+      "label": "유튜브 일본",
+      "handle": "",
+      "connected": true,
+      "auto": false,
+      "last_post": "2026-11-30",
+      "state": "비공개 업로드",
+      "url": "https://youtu.be/vGJRGDHCBeE"
+    },
+    {
+      "id": "naver-clip",
+      "platform": "네이버 클립",
+      "label": "네이버 클립",
+      "handle": "@zzzz7800",
+      "connected": true,
+      "auto": false,
+      "last_post": "2026-11-30",
+      "state": "비공개 업로드",
+      "url": ""
+    },
+    {
+      "id": "ig-kr",
+      "platform": "Instagram",
+      "label": "인스타그램 한국",
+      "handle": "@silring.h",
+      "connected": true,
+      "auto": true,
+      "last_post": "2026-11-30",
+      "state": "게시 완료",
+      "url": "https://www.instagram.com/reel/DgWp572Tip2/"
+    },
+    {
+      "id": "ig-jp",
+      "platform": "Instagram",
+      "label": "인스타그램 일본",
+      "handle": "@silling13241",
+      "connected": true,
+      "auto": false,
+      "last_post": "2026-11-30",
+      "state": "게시 완료",
+      "url": "https://www.instagram.com/p/DgWbKwOpyof/"
+    },
+    {
+      "id": "tiktok-kr",
+      "platform": "TikTok",
+      "label": "틱톡 한국",
+      "handle": "@a6060102",
+      "connected": true,
+      "auto": false,
+      "last_post": "2026-11-30",
+      "state": "비공개 업로드",
+      "url": "https://www.tiktok.com/@a6060102/video/7713801486152633601"
+    }
+  ]
+}

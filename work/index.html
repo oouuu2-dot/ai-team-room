@@ -405,11 +405,11 @@ button{font-family:inherit;color:inherit}
 
 <div class="ovw" id="strip" aria-label="한눈에 보기">
 
-  <button type="button" class="ov on" data-room="deploy">
-    <span class="ovh"><i class="ic emoji">🚀</i><b>한방배포</b><span class="tg ok">연결 3</span></span>
-    <span class="ovv"><b>3</b><span>건 예약</span></span>
-    <span class="ovb"><i style="width:50%"></i></span>
-    <span class="ovn">채널 연결 3/6 · 클립 공개 대기 2</span>
+  <button type="button" class="ov on" data-room="deploy" id="ovDeploy">
+    <span class="ovh"><i class="ic emoji">🚀</i><b>한방배포</b><span class="tg" id="ovDepTag">연결 —</span></span>
+    <span class="ovv"><b id="ovDepNum">—</b><span id="ovDepLbl">건 완료</span></span>
+    <span class="ovb"><i id="ovDepBar" style="width:0%"></i></span>
+    <span class="ovn" id="ovDepNote">채널별 결과 불러오는 중…</span>
   </button>
 
   <button type="button" class="ov" data-room="store">
@@ -625,6 +625,76 @@ button{font-family:inherit;color:inherit}
     $$('#strip .ov').forEach(function(el){
       el.classList.toggle('on', el.getAttribute('data-room') === r);
     });
+  }
+
+  /* ── 한방배포 카드: sns-deployer/data/*.json 실데이터로 계산 ── */
+  function ovToday(){
+    try{
+      var p = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+      var o = {};
+      for(var i=0;i<p.length;i++){ o[p[i].type] = p[i].value; }
+      if(o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    }catch(e){}
+    return '';
+  }
+  function ovJson(name){
+    return fetch('sns-deployer/data/' + name + '.json', {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ return null; });
+  }
+  function paintDeployCard(){
+    var num = $('#ovDepNum'), tag = $('#ovDepTag'), lbl = $('#ovDepLbl'),
+        bar = $('#ovDepBar'), note = $('#ovDepNote'), card = $('#ovDeploy');
+    if(!num || !tag) return;
+    Promise.all([ovJson('channels'), ovJson('videos'), ovJson('jobs')]).then(function(res){
+      var chs = (res[0] && res[0].channels) || [];
+      var items = (res[1] && res[1].items) || [];
+      var done = (res[2] && res[2].done) || [];
+      var queue = (res[2] && res[2].queue) || [];
+      if(!chs.length){
+        tag.className = 'tg';
+        tag.textContent = '연결 —';
+        note.textContent = '채널 결과 파일을 읽지 못했어요';
+        return;
+      }
+      var today = ovToday(), conn = 0;
+      chs.forEach(function(x){ if(x.connected) conn++; });
+
+      var todays = [], posts = 0;
+      items.forEach(function(it){
+        if(!today || it.published_at === today){
+          todays.push(it);
+          posts += (it.posts || []).length;
+        }
+      });
+      var doneToday = 0;
+      done.forEach(function(x){ if(!today || x.at === today) doneToday++; });
+
+      tag.className = 'tg' + (conn >= chs.length ? ' ok' : ' warn');
+      tag.textContent = '연결 ' + conn + '/' + chs.length;
+
+      if(todays.length){
+        num.textContent = String(posts);
+        lbl.textContent = '개 채널 게시';
+      } else {
+        num.textContent = String(doneToday);
+        lbl.textContent = '건 완료';
+      }
+      if(bar){
+        var pct = chs.length ? Math.round((posts / chs.length) * 100) : 0;
+        bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+
+      var parts = [];
+      if(todays.length){
+        var t0 = todays[0];
+        parts.push(String(t0.series || '') + (t0.ep ? ' #' + t0.ep : '') + (t0.title ? ' · ' + t0.title : ''));
+      }
+      parts.push('연결 ' + conn + '/' + chs.length);
+      if(queue.length) parts.push('대기 ' + queue.length + '건');
+      note.textContent = parts.join(' · ');
+      if(card) card.setAttribute('title', note.textContent);
+    }).catch(function(){});
   }
 
   function setRoom(r, opt){
@@ -1355,6 +1425,7 @@ button{font-family:inherit;color:inherit}
   if(ORDER.indexOf(start) < 0) start = 'deploy';
   setRoom(start);
   paintMemoState();
+  paintDeployCard();
   if(chKey){ chLoad(true); } else { chNote(); }
 })();
 </script>

@@ -1,0 +1,50 @@
+{
+  "updated_at": "2026-11-30T17:05:00+09:00",
+  "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다.",
+  "items": [
+    {
+      "id": "sealing5",
+      "series": "실링홈",
+      "ep": 5,
+      "title": "창문 단열필름",
+      "title_jp": "窓の断熱フィルム",
+      "published_at": "2026-11-30",
+      "state": "6채널 배포 완료",
+      "posts": [
+        {
+          "channel": "yt-kr",
+          "state": "비공개 업로드",
+          "video_id": "kg0qMmjiBjA",
+          "url": "https://youtu.be/kg0qMmjiBjA"
+        },
+        {
+          "channel": "yt-jp",
+          "state": "비공개 업로드",
+          "video_id": "vGJRGDHCBeE",
+          "url": "https://youtu.be/vGJRGDHCBeE"
+        },
+        {
+          "channel": "naver-clip",
+          "state": "비공개 업로드",
+          "url": ""
+        },
+        {
+          "channel": "ig-kr",
+          "state": "게시 완료",
+          "auto": "Meta Graph API 자동 게시",
+          "url": "https://www.instagram.com/reel/DgWp572Tip2/"
+        },
+        {
+          "channel": "ig-jp",
+          "state": "게시 완료",
+          "url": "https://www.instagram.com/p/DgWbKwOpyof/"
+        },
+        {
+          "channel": "tiktok-kr",
+          "state": "비공개 업로드",
+          "url": "https://www.tiktok.com/@a6060102/video/7713801486152633601"
+        }
+      ]
+    }
+  ]
+}
