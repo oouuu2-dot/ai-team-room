@@ -1,1 +1,1048 @@
-<!doctype html><title>deploy probe</title><p>probe ok</p>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>드레쓰 &amp; 스레드 분석방 · 7계정 대시보드</title>
+<meta name="description" content="스레드 7계정 성과·예약·개선 액션 통합 대시보드 (2026-11-29 실측 기준)">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{
+    --bg:#f4f6fa;
+    --bg-soft:#eaeef6;
+    --card:#ffffff;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --ink:#101a26;
+    --ink-2:#43536b;
+    --ink-3:#74849b;
+    --brand:#2f5df6;
+    --brand-soft:#e8eeff;
+    --teal:#0d9488;
+    --teal-soft:#d8f3ef;
+    --amber:#b45309;
+    --amber-soft:#fdf0da;
+    --red:#c02626;
+    --red-soft:#fbe6e6;
+    --green:#15803d;
+    --green-soft:#ddf3e3;
+    --shadow:0 1px 2px rgba(16,26,38,.06),0 8px 24px -16px rgba(16,26,38,.22);
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220;
+      --bg-soft:#111a2b;
+      --card:#131d2f;
+      --line:#22304a;
+      --line-strong:#31415e;
+      --ink:#eaf0fa;
+      --ink-2:#aebdd4;
+      --ink-3:#8496b1;
+      --brand:#7a9bff;
+      --brand-soft:#1b2a4d;
+      --teal:#4fd1c5;
+      --teal-soft:#12332f;
+      --amber:#f2b45e;
+      --amber-soft:#3a2a12;
+      --red:#f58a8a;
+      --red-soft:#3a1b1b;
+      --green:#6fda92;
+      --green-soft:#14301f;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    font-size:15px;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(135deg,#1b2f6e 0%,#2f5df6 55%,#0d9488 100%);
+    color:#fff;padding:34px 0 26px;margin-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .hero .wrap{padding-bottom:0}
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.78;font-weight:600}
+  h1{font-size:clamp(22px,3.6vw,32px);margin:8px 0 6px;letter-spacing:-.02em;line-height:1.25}
+  .sub{margin:0;color:rgba(255,255,255,.86);font-size:14px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero-meta span{
+    font-size:12px;padding:5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  }
+  .hero-meta a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+
+  /* nav */
+  nav.tabs{
+    position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:24px;
+  }
+  nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;scrollbar-width:none}
+  nav.tabs .wrap::-webkit-scrollbar{display:none}
+  nav.tabs a{
+    flex:0 0 auto;font-size:13px;font-weight:600;color:var(--ink-2);
+    padding:7px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+  }
+  nav.tabs a:hover{background:var(--bg-soft);text-decoration:none}
+  nav.tabs a.on{background:var(--brand);color:#fff}
+
+  /* generic */
+  section{margin:0 0 40px;scroll-margin-top:64px}
+  h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .num{color:var(--ink-3);font-weight:700;font-size:13px;margin-right:8px;font-family:var(--mono)}
+  .lead{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:18px}
+  .muted{color:var(--ink-3)}
+  .small{font-size:12.5px}
+  .mono{font:12.5px/1.5 var(--mono)}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px}
+  .kpi{padding:16px 18px;position:relative;overflow:hidden}
+  .kpi .label{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
+  .kpi .value{font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:6px 0 2px}
+  .kpi .value small{font-size:15px;font-weight:700;color:var(--ink-2);margin-left:3px}
+  .kpi .note{font-size:12.5px;color:var(--ink-2)}
+  .kpi.accent{background:linear-gradient(160deg,var(--brand-soft),var(--card) 70%)}
+  .kpi.warnv .value{color:var(--amber)}
+  .kpi.goodv .value{color:var(--green)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.split{grid-template-columns:1fr}}
+
+  /* callout */
+  .callout{
+    border-left:4px solid var(--brand);background:var(--brand-soft);
+    padding:14px 16px;border-radius:0 12px 12px 0;font-size:14px;color:var(--ink);
+  }
+  .callout b{color:var(--brand)}
+  .callout.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+  .callout.warn b{color:var(--amber)}
+
+  /* donut */
+  .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .donut{
+    width:132px;height:132px;border-radius:50%;flex:0 0 auto;position:relative;
+    background:conic-gradient(var(--brand) 0 85.9%,#5b8def 85.9% 93.2%,#7bb1a9 93.2% 96.2%,#c9d6ea 96.2% 100%);
+  }
+  .donut::after{
+    content:"";position:absolute;inset:26px;border-radius:50%;background:var(--card);
+  }
+  .donut .mid{
+    position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;
+  }
+  .donut .mid b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .donut .mid span{font-size:11px;color:var(--ink-3)}
+  .legend{list-style:none;margin:0;padding:0;font-size:13px}
+  .legend li{display:flex;align-items:center;gap:8px;margin-bottom:5px;color:var(--ink-2)}
+  .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+
+  /* bars */
+  .bars{list-style:none;margin:0;padding:0}
+  .bars li{margin-bottom:11px}
+  .bars .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:4px}
+  .bars .top b{font-weight:700}
+  .bars .track{height:9px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
+  .bars .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#5b8def)}
+  .bars li.hot .fill{background:linear-gradient(90deg,#2f5df6,#0d9488)}
+  .bars .val{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:13.3px;min-width:640px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--bg-soft);font-size:12px;letter-spacing:.02em;color:var(--ink-2);font-weight:700;white-space:nowrap;position:relative}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:color-mix(in srgb,var(--bg-soft) 55%,transparent)}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-size:12.6px;white-space:nowrap}
+  tr.total td{font-weight:700;background:color-mix(in srgb,var(--bg-soft) 70%,transparent)}
+  tr.hl td{background:var(--amber-soft)}
+  .acct{font-weight:700;white-space:nowrap}
+  .up{color:var(--red);font-weight:700}
+  .down{color:var(--brand);font-weight:700}
+
+  /* badges */
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.6;
+  }
+  .b-ok{background:var(--green-soft);color:var(--green)}
+  .b-wait{background:var(--amber-soft);color:var(--amber)}
+  .b-info{background:var(--brand-soft);color:var(--brand)}
+  .b-danger{background:var(--red-soft);color:var(--red)}
+  .b-mute{background:var(--bg-soft);color:var(--ink-3)}
+
+  /* account cards */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .search{position:relative;flex:1 1 240px;max-width:340px}
+  .search input{
+    width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--ink);font-size:13.5px;font-family:inherit;
+  }
+  .search input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .search::before{
+    content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-52%);
+    font-size:16px;color:var(--ink-3);
+  }
+  .chip{
+    border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);
+    font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .count{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+
+  .grid-acct{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .acct-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .acct-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:15px 16px 12px;border-bottom:1px dashed var(--line)}
+  .acct-head .h{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .acct-head .p{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+  .acct-body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .kv{display:grid;grid-template-columns:66px 1fr;gap:6px;font-size:13px}
+  .kv dt{color:var(--ink-3);font-size:12.5px;font-weight:600}
+  .kv dd{margin:0;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .statline{display:flex;gap:14px;flex-wrap:wrap;padding:9px 0 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .statline div{font-size:12px;color:var(--ink-3)}
+  .statline b{display:block;font-size:15px;color:var(--ink);font-family:var(--mono);letter-spacing:-.02em}
+  .mini-bars{display:flex;flex-direction:column;gap:5px;font-size:12.5px;margin-top:2px}
+  .mini-bars .row{display:grid;grid-template-columns:34px 1fr 62px;gap:8px;align-items:center;color:var(--ink-3)}
+  .mini-bars .t{height:7px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
+  .mini-bars .f{height:100%;background:var(--brand);border-radius:999px}
+  .mini-bars .row.bad .f{background:var(--line-strong)}
+  .pros,.cons{font-size:12.8px;margin:0;padding-left:0;list-style:none}
+  .pros li,.cons li{position:relative;padding-left:15px;margin-bottom:3px;color:var(--ink-2)}
+  .pros li::before{content:"+";position:absolute;left:2px;color:var(--green);font-weight:800}
+  .cons li::before{content:"–";position:absolute;left:3px;color:var(--red);font-weight:800}
+  .next{background:var(--bg-soft);border-radius:10px;padding:9px 11px;font-size:12.8px;color:var(--ink)}
+  .next b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+
+  /* timeline strip */
+  .strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:0 0 16px}
+  .strip .d{
+    border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 4px;text-align:center;
+  }
+  .strip .d .n{font-size:10.5px;color:var(--ink-3);font-weight:600}
+  .strip .d .c{font-size:15px;font-weight:800;font-family:var(--mono)}
+  .strip .d.zero{opacity:.5}
+  .strip .d.zero .c{color:var(--ink-3)}
+  .strip .d.warn{border-color:var(--amber);background:var(--amber-soft)}
+  @media (max-width:700px){.strip{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+  /* lists & checklists */
+  ol.formula{counter-reset:f;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  ol.formula li{
+    counter-increment:f;position:relative;padding:12px 14px 12px 44px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;font-size:13.3px;color:var(--ink-2);
+  }
+  ol.formula li::before{
+    content:counter(f);position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:7px;
+    background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-content:center;
+  }
+  ol.formula li b{color:var(--ink)}
+
+  .check{list-style:none;margin:0;padding:0}
+  .check li{border-bottom:1px dashed var(--line);padding:2px 0}
+  .check li:last-child{border-bottom:none}
+  .check label{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;cursor:pointer;font-size:13.4px;color:var(--ink)}
+  .check input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--brand);flex:0 0 auto}
+  .check input:checked + span{text-decoration:line-through;color:var(--ink-3)}
+
+  .note{font-size:12.5px;color:var(--ink-3);margin-top:10px}
+  footer{border-top:1px solid var(--line);margin-top:10px;padding-top:20px;font-size:12.5px;color:var(--ink-3)}
+  footer ul{margin:8px 0 0;padding-left:18px}
+  footer li{margin-bottom:4px}
+  .toplink{position:fixed;right:16px;bottom:16px;z-index:30}
+  .toplink a{
+    display:grid;place-content:center;width:42px;height:42px;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:16px;box-shadow:var(--shadow);
+  }
+  @media print{
+    nav.tabs,.toplink{display:none}
+    body{background:#fff}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">Threads · 7 Accounts</div>
+        <h1>드레쓰 &amp; 스레드 분석방</h1>
+        <p class="sub">스레드 7계정 성과 · 예약 · 개선 액션 통합 대시보드</p>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>실측 기준 2026-11-29 21:00 KST</span>
+      <span>인사이트 기간 11/23~11/29</span>
+      <span>예약 현황 11/30~12/13</span>
+      <span><a href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 분석방 열기 ↗</a></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="nav">
+  <div class="wrap">
+    <a href="#summary" class="on">요약</a>
+    <a href="#insight">7일 성과</a>
+    <a href="#recent">최근 3일</a>
+    <a href="#accounts">계정 7개</a>
+    <a href="#benchmark">상위노출 분석</a>
+    <a href="#actions">개선 액션</a>
+    <a href="#schedule">예약 현황</a>
+    <a href="#rules">운영 규칙</a>
+    <a href="#sources">출처·미확인</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. 요약 -->
+  <section id="summary">
+    <h2><span class="num">01</span>핵심 요약</h2>
+    <p class="lead">7계정 7일 조회 80,274회 중 86%가 계정 1개의 인기글 1건에서 나왔습니다. 나머지 6계정은 글당 조회 139회 · 좋아요 0.15개입니다.</p>
+
+    <div class="kpis">
+      <div class="card kpi accent">
+        <div class="label">7일 총 조회 (7계정 · 96건)</div>
+        <div class="value">80,274<small>회</small></div>
+        <div class="note">11/23~11/29 · 좋아요 75 · 답글 10 · 링크 클릭 54</div>
+      </div>
+      <div class="card kpi warnv">
+        <div class="label">조회 집중도 · @apple_2rang</div>
+        <div class="value">86<small>%</small></div>
+        <div class="note">좋아요 84% · 링크 클릭 65% / 2위 @nan10102222 7.3%</div>
+      </div>
+      <div class="card kpi">
+        <div class="label">최근 3일 발행 (42건)</div>
+        <div class="value">3,263<small>회</small></div>
+        <div class="note">좋아요 5 · 글당 평균 78회 · 3,000회 넘은 글 0건</div>
+      </div>
+      <div class="card kpi goodv">
+        <div class="label">쿠팡 파트너스 수익</div>
+        <div class="value">1.7<small>만원 / 7일</small></div>
+        <div class="note">30일 8.8만원 (+99%) · 전환율 11.8% / 13.4%</div>
+      </div>
+      <div class="card kpi warnv">
+        <div class="label">기예약 18건 (11/30~12/13)</div>
+        <div class="value">18<small>건</small></div>
+        <div class="note">12/04부터 @apple_2rang 반복 글 8건 외 6계정 공백</div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:16px">
+      <div class="card pad">
+        <div class="callout">
+          <b>한 줄 결론</b> — 7계정이 일괄 저조한 건 글솜씨가 아니라 <b>구조</b>입니다.
+          모든 글에 3~5분 뒤 쿠팡 링크 답글이 1:1로 붙어 있고(본문·타래 링크 100%),
+          6/7이 소개글 없음 · 4/7이 프로필 링크 없음입니다.
+          반대로 상위노출 글은 전부 <b>1~3줄 · 링크 없음 · 이분법 질문/감탄</b>이었습니다.
+        </div>
+        <div class="donut-wrap" style="margin-top:16px">
+          <div class="donut"><div class="mid"><b>86%</b><span>조회 편중</span></div></div>
+          <ul class="legend">
+            <li><span class="dot" style="background:#2f5df6"></span> @apple_2rang 69,000회 (85.9%)</li>
+            <li><span class="dot" style="background:#5b8def"></span> @nan10102222 5,821회 (7.3%)</li>
+            <li><span class="dot" style="background:#7bb1a9"></span> @nadoongdoo 2,445회 (3.0%)</li>
+            <li><span class="dot" style="background:#c9d6ea"></span> 나머지 4계정 3,008회 (3.7%)</li>
+          </ul>
+        </div>
+        <p class="note">‘마트 카트 100원’ 글 1건이 46,507회로 <b>7일 전체 조회의 58%</b>입니다. 성장은 계정이 아니라 글 하나 단위로 일어납니다.</p>
+      </div>
+      <div class="card pad">
+        <div class="label small muted" style="font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">우리 계정 vs 상위노출 — 5개 격차</div>
+        <div class="tablewrap" style="border:none">
+          <table style="min-width:0">
+            <thead><tr><th>항목</th><th>상위노출</th><th>우리 7계정</th></tr></thead>
+            <tbody>
+              <tr><td>길이</td><td>1~3줄</td><td class="up">4~6줄 제품 후기</td></tr>
+              <tr><td>첫 줄</td><td>관찰·질문·감탄</td><td class="up">“~했음 / ~샀는데”</td></tr>
+              <tr><td>링크</td><td>없음 (프로필 유도)</td><td class="up">전 글에 쿠팡 답글</td></tr>
+              <tr><td>댓글 유도</td><td>이분법 질문</td><td class="up">약한 “다들 ~ 씀?”</td></tr>
+              <tr><td>계정 정체성</td><td>이름·소개글에 니치</td><td class="up">6/7 소개글 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 7일 성과 -->
+  <section id="insight">
+    <h2><span class="num">02</span>7일 성과 (11/23~11/29 · 96건)</h2>
+    <p class="lead">드레쓰 인사이트 실측 · 마지막 수집 11/29 12:06. 조회수와 좋아요는 계정별로 나뉘지만, 쿠팡 수익은 7계정 화면에 같은 값이 표시됩니다(계정 단위 집계).</p>
+
+    <div class="split">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:10px">계정별 7일 조회</div>
+        <ul class="bars">
+          <li class="hot">
+            <div class="top"><b>@apple_2rang</b><span class="val">69,000 · 85.9%</span></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@nan10102222</b><span class="val">5,821 · 7.3%</span></div>
+            <div class="track"><div class="fill" style="width:8.5%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@nadoongdoo</b><span class="val">2,445 · 3.0%</span></div>
+            <div class="track"><div class="fill" style="width:3.5%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@unic.130</b><span class="val">1,318 · 1.6%</span></div>
+            <div class="track"><div class="fill" style="width:1.9%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@oouuua1</b><span class="val">880 · 1.1%</span></div>
+            <div class="track"><div class="fill" style="width:1.3%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@gracemama0</b><span class="val">443 · 0.6%</span></div>
+            <div class="track"><div class="fill" style="width:0.7%"></div></div>
+          </li>
+          <li>
+            <div class="top"><b>@silring.h</b><span class="val">367 · 0.5%</span></div>
+            <div class="track"><div class="fill" style="width:0.5%"></div></div>
+          </li>
+        </ul>
+        <p class="note">표시 폭은 전체 조회 대비 비중입니다. 나머지 6계정 합계는 81건 · 11,274회(글당 약 139회) · 좋아요 12개(글당 0.15개).</p>
+      </div>
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">계정별 인기글 1위 (조회)</div>
+        <div class="tablewrap" style="border:none">
+          <table style="min-width:0">
+            <thead><tr><th>계정</th><th>인기글</th><th class="num">조회</th></tr></thead>
+            <tbody>
+              <tr><td class="acct">@apple_2rang</td><td>마트 카트 100원</td><td class="num">46,507</td></tr>
+              <tr><td class="acct">@nan10102222</td><td>—</td><td class="num">847</td></tr>
+              <tr><td class="acct">@nadoongdoo</td><td>고양이 방석</td><td class="num">581</td></tr>
+              <tr><td class="acct">@unic.130</td><td>회사 화장실</td><td class="num">251</td></tr>
+              <tr><td class="acct">@gracemama0</td><td>이케아 인형</td><td class="num">237</td></tr>
+              <tr><td class="acct">@oouuua1</td><td>수세미 17년</td><td class="num">222</td></tr>
+              <tr><td class="acct">@silring.h</td><td>정수기 정리함</td><td class="num">101</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">7일 조회는 대부분 <b>11/23~26에 올린 인기글 1~2개</b>가 만든 수치입니다. 이번 주 새로 올린 글은 아직 낮습니다(다음 섹션).</p>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead>
+          <tr>
+            <th>계정</th><th class="num">글</th><th class="num">조회</th><th class="num">전주 대비</th>
+            <th class="num">좋아요</th><th class="num">답글</th><th class="num">리포스트</th><th class="num">링크 클릭</th><th class="num">팔로워</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="acct">@apple_2rang</td><td class="num">15</td><td class="num">69,000</td><td class="num down">+980%</td><td class="num">63</td><td class="num">5</td><td class="num">2</td><td class="num">35</td><td class="num">−2</td></tr>
+          <tr><td class="acct">@nan10102222</td><td class="num">14</td><td class="num">5,821</td><td class="num up">−38%</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">+1</td></tr>
+          <tr><td class="acct">@nadoongdoo</td><td class="num">12</td><td class="num">2,445</td><td class="num up">−26%</td><td class="num">6</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td class="acct">@unic.130</td><td class="num">14</td><td class="num">1,318</td><td class="num down">+6%</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">11</td><td class="num">+1</td></tr>
+          <tr><td class="acct">@oouuua1</td><td class="num">13</td><td class="num">880</td><td class="num down">+67%</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">0</td></tr>
+          <tr><td class="acct">@gracemama0</td><td class="num">15</td><td class="num">443</td><td class="num up">−4%</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">+1</td></tr>
+          <tr><td class="acct">@silring.h</td><td class="num">13</td><td class="num">367</td><td class="num up">−28%</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">+1</td></tr>
+          <tr class="total"><td>합계</td><td class="num">96</td><td class="num">80,274</td><td class="num">—</td><td class="num">75</td><td class="num">10</td><td class="num">4</td><td class="num">54</td><td class="num">+2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">빨강 = 감소, 파랑 = 증가. 팔로워 합계 614명 중 @apple_2rang이 479명(78%)입니다.</p>
+  </section>
+
+  <!-- 3. 최근 3일 -->
+  <section id="recent">
+    <h2><span class="num">03</span>최근 3일 발행분 (11/27~11/29 · 42건)</h2>
+    <p class="lead">7계정 × 하루 2건 = 42건. 전부 “상황 훅 → 실사용 후기 → 구체 수치 → 질문” 제품 후기형이고, 공공기관 근거를 붙인 정보형 글은 0건입니다.</p>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="label">3일 조회</div><div class="value">3,263<small>회</small></div><div class="note">글당 평균 약 78회</div></div>
+      <div class="card kpi"><div class="label">좋아요</div><div class="value">5<small>개</small></div><div class="note">42건 합계 · 답글 대부분 자기 링크 답글</div></div>
+      <div class="card kpi"><div class="label">3,000회 넘은 글</div><div class="value">0<small>건</small></div><div class="note">최고 @nadoongdoo 고양이 방석 581회</div></div>
+      <div class="card kpi"><div class="label">정보형 글 비중</div><div class="value">0<small>%</small></div><div class="note">11/30부터 들어가는 10건이 첫 실험군</div></div>
+    </div>
+
+    <div class="split" style="margin-top:14px">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:10px">3일 조회 분포</div>
+        <ul class="bars">
+          <li><div class="top"><b>@nadoongdoo</b><span class="val">1,002 · 30.7%</span></div><div class="track"><div class="fill" style="width:100%"></div></div></li>
+          <li><div class="top"><b>@unic.130</b><span class="val">765 · 23.4%</span></div><div class="track"><div class="fill" style="width:76.3%"></div></div></li>
+          <li><div class="top"><b>@apple_2rang</b><span class="val">724 · 22.2%</span></div><div class="track"><div class="fill" style="width:72.3%"></div></div></li>
+          <li><div class="top"><b>@nan10102222</b><span class="val">407 · 12.5%</span></div><div class="track"><div class="fill" style="width:40.6%"></div></div></li>
+          <li><div class="top"><b>@oouuua1</b><span class="val">300 · 9.2%</span></div><div class="track"><div class="fill" style="width:29.9%"></div></div></li>
+          <li><div class="top"><b>@gracemama0</b><span class="val">41 · 1.3%</span></div><div class="track"><div class="fill" style="width:4.1%"></div></div></li>
+          <li><div class="top"><b>@silring.h</b><span class="val">24 · 0.7%</span></div><div class="track"><div class="fill" style="width:2.4%"></div></div></li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">3일 계정별 성과</div>
+        <div class="tablewrap" style="border:none">
+          <table style="min-width:0">
+            <thead><tr><th>계정</th><th class="num">조회</th><th class="num">좋아요</th><th>최고 글</th></tr></thead>
+            <tbody>
+              <tr><td class="acct">@nadoongdoo</td><td class="num">1,002</td><td class="num">3</td><td>방석 581 · 답글 2</td></tr>
+              <tr><td class="acct">@unic.130</td><td class="num">765</td><td class="num">0</td><td>파우더 251 · 정전기 141</td></tr>
+              <tr><td class="acct">@apple_2rang</td><td class="num">724</td><td class="num">0</td><td>카세트 291 · 텀블러 202</td></tr>
+              <tr><td class="acct">@nan10102222</td><td class="num">407</td><td class="num">1</td><td>미숫가루 220</td></tr>
+              <tr><td class="acct">@oouuua1</td><td class="num">300</td><td class="num">1</td><td>사각어묵 119 · 미역국 96</td></tr>
+              <tr><td class="acct">@gracemama0</td><td class="num">41</td><td class="num">0</td><td>최고 11회</td></tr>
+              <tr><td class="acct">@silring.h</td><td class="num">24</td><td class="num">0</td><td>최고 10회</td></tr>
+              <tr class="total"><td>합계</td><td class="num">3,263</td><td class="num">5</td><td>글당 평균 78회</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">보관함 카드의 조회·좋아요는 마지막 배치 동기화 값이라 실제와 다릅니다(예: 방석 카드 14 vs 인사이트 581). 판단은 게시글 관리·계정 인사이트 수치로 해야 합니다.</p>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:14px">
+      <b>읽는 법</b> — @apple_2rang 2위 글(텀블러 202 · 캔들워머 118)이 <b>중가 생활가전</b>이라,
+      4.6만 조회를 만든 ‘카트 100원(1천원대)’ 공식에서 벗어난 상태가 수치로도 확인됩니다.
+    </div>
+  </section>
+
+  <!-- 4. 계정 -->
+  <section id="accounts">
+    <h2><span class="num">04</span>계정 7개 — 페르소나 · 상태 · 다음 액션</h2>
+    <p class="lead">표시이름·소개글은 11/29 공개 화면 실측, 페르소나는 11/29 확정본입니다. 카드 오른쪽 위 배지가 지금 손댈 곳입니다.</p>
+
+    <div class="toolbar">
+      <div class="search"><input id="q" type="search" placeholder="계정·페르소나·액션 검색 (예: 자취, 링크)" aria-label="계정 검색"></div>
+      <button class="chip on" data-filter="all">전체 7</button>
+      <button class="chip" data-filter="todo">조치 필요 6</button>
+      <button class="chip" data-filter="risk">주의 3</button>
+      <button class="chip" data-filter="ok">정상 유지 1</button>
+      <span class="count" id="count">7개 표시</span>
+    </div>
+
+    <div class="grid-acct" id="acctGrid">
+
+      <article class="card acct-card" data-status="risk ok" data-key="@apple_2rang 천원대 해결 언니 천원으로 해결 링크 클릭 소재 고정 반복 미디어 교체 마트 카트 100원">
+        <div class="acct-head">
+          <div>
+            <div class="h">@apple_2rang</div>
+            <div class="p">천원대 해결 언니 · 팔로워 479 (78%)</div>
+          </div>
+          <div class="chips"><span class="badge b-ok">성장 견인</span><span class="badge b-wait">주의</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd><span class="muted">현재</span> 𝒌𝒊 → <b>애플이 | 천원으로 해결</b></dd>
+            <dt>소개글</dt><dd>없음 · <b>정비 대기</b></dd>
+            <dt>프로필 링크</dt><dd>없음</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>69,000</b></div><div>3일 조회<b>724</b></div><div>좋아요<b>63 → 0</b></div><div>링크 클릭<b>35</b></div>
+          </div>
+          <ul class="pros">
+            <li>‘마트 카트 100원’ 46,507회 = 7일 조회의 58%, 계정 조회·좋아요·클릭 대부분 견인</li>
+            <li>전주 대비 +980%로 7계정 중 유일한 성장</li>
+          </ul>
+          <ul class="cons">
+            <li>3일 42건 중 이 계정 신규 글 좋아요 0 — 성공 공식에서 이탈(중가 가전)</li>
+            <li>반복 예약 8건 미디어가 타 계정 게시물 스크랩 → 계정 리스크</li>
+            <li>소개글·프로필 링크 없음</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>소재를 ‘천원~만원 해결’로 고정, 3만원 이상은 선물 계정으로 이관, 반복 글 미디어는 원본 컷으로 교체</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo" data-key="@nan10102222 반박 불가 가성비 실험러 난 가성비 실험 기록 시그니처 소개글 링크 재택 사무실">
+        <div class="acct-head">
+          <div>
+            <div class="h">@nan10102222</div>
+            <div class="p">반박 불가 가성비 실험러 · 팔로워 59</div>
+          </div>
+          <div class="chips"><span class="badge b-wait">조치 필요</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd><span class="muted">현재</span> nan10102222 → <b>난 | 가성비 실험 기록</b></dd>
+            <dt>소개글</dt><dd>“쿠친자…💫” — 의미 불명, 교체 대상</dd>
+            <dt>프로필 링크</dt><dd>없음</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>5,821</b></div><div>3일 조회<b>407</b></div><div>좋아요<b>2 → 1</b></div><div>링크 클릭<b>1</b></div>
+          </div>
+          <ul class="pros">
+            <li>주제 일관성 7계정 중 최상(사무실·재택 불편)</li>
+            <li>미숫가루 220회 · 카세트 291회로 3일 조회 4위</li>
+          </ul>
+          <ul class="cons">
+            <li>‘반박 불가 아님?’ · ‘손 ✋’ 시그니처가 사라져 평범한 후기체</li>
+            <li>소개글 의미 불명 · 프로필 링크 없음</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>시그니처 문장 복구, 소개글 교체, 이분법 질문 주 2회(화·목)</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo risk" data-key="@nadoongdoo 자취 집밥 생활 꿀템 반려 폐기 12/03 1136892 교체 방석">
+        <div class="acct-head">
+          <div>
+            <div class="h">@nadoongdoo</div>
+            <div class="p">자취·집밥·생활 꿀템 · 팔로워 61</div>
+          </div>
+          <div class="chips"><span class="badge b-wait">교체 필요</span><span class="badge b-danger">12/03</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd>먹고 쓰고 자는거 좋아함 <span class="badge b-mute">유지</span></dd>
+            <dt>소개글</dt><dd>“👇꿀템 정리 링크👇” → 자취 문구로 교체</dd>
+            <dt>프로필 링크</dt><dd>있음(리틀리)</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>2,445</b></div><div>3일 조회<b>1,002</b></div><div>좋아요<b>6 → 3</b></div><div>답글<b>2</b></div>
+          </div>
+          <ul class="pros">
+            <li>3일 조회 1위 · 계정 3일 조회의 18%가 방석 글 1건</li>
+            <li>3일 42건 중 유일하게 좋아요 3 · 답글 2가 붙은 계정</li>
+          </ul>
+          <ul class="cons">
+            <li>반려동물 콘텐츠 0건인데 집사 페르소나 표기 → 11/29 폐기 확정</li>
+            <li>12/03 09:24 예약이 반려동물 산책·발 관리 소재로 남아 있음</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>12/03 예약(발행 09:00, 30분 전까지 수정 가능)을 자취·집밥 소재로 교체 — 담당 피클2</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo" data-key="@unic.130 생활 속 과학 한 줄 유닉 이거싸 오픈채팅 링크 재지정 정전기 결로">
+        <div class="acct-head">
+          <div>
+            <div class="h">@unic.130</div>
+            <div class="p">생활 속 과학 한 줄 · 팔로워 8</div>
+          </div>
+          <div class="chips"><span class="badge b-wait">조치 필요</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd><span class="muted">현재</span> 이거싸 → <b>유닉 | 생활 속 과학 한 줄</b></dd>
+            <dt>소개글</dt><dd>“매일쇼핑…^^” → 과학 문구로 교체</dd>
+            <dt>프로필 링크</dt><dd>카카오 오픈채팅 → <b>재지정 필요</b></dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>1,318</b></div><div>3일 조회<b>765</b></div><div>좋아요<b>2 → 0</b></div><div>링크 클릭<b>11</b></div>
+          </div>
+          <ul class="pros">
+            <li>3일 조회 2위(파우더 251 · 정전기 141)</li>
+            <li>링크 클릭 11건으로 7계정 중 2위</li>
+          </ul>
+          <ul class="cons">
+            <li>계획한 ‘과학·감성’ 문장이 0줄 — 사실상 핫딜 계정</li>
+            <li>이름·소개글·링크가 전부 ‘할인 공유 계정’ 신호</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>‘왜 그런지 아세요?’ 1줄 복구, 프로필 링크를 상품·블로그로 재지정</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo" data-key="@gracemama0 그레이스맘 등원 전쟁 엄마 육아 프로필 사진 소개글 링크 맞팔">
+        <div class="acct-head">
+          <div>
+            <div class="h">@gracemama0</div>
+            <div class="p">등원 전쟁 엄마 · 팔로워 1</div>
+          </div>
+          <div class="chips"><span class="badge b-wait">조치 필요</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd><span class="muted">현재</span> 일상 → <b>그레이스맘 | 등원 전쟁 기록</b></dd>
+            <dt>소개글</dt><dd>없음 · 기본 프로필 사진</dd>
+            <dt>프로필 링크</dt><dd>없음</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>443</b></div><div>3일 조회<b>41</b></div><div>좋아요<b>0</b></div><div>링크 클릭<b>2</b></div>
+          </div>
+          <ul class="pros">
+            <li>육아 소재로 일관, 1인칭 불편 훅(“흡착 식판 몇 살까지 씀?”)은 살아 있음</li>
+          </ul>
+          <ul class="cons">
+            <li>3일 42건 중 최저권(최고 11회)</li>
+            <li>이름·소개글·사진·링크가 전부 비어 ‘누구 계정’인지 신호 0</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>프로필 4종 정비 → 3줄 훅 전환 → 자기소개+맞팔 첫 글 1회(승인 완료)</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo" data-key="@silring.h 실링 살림 5분 줄이기 정수기 정리함 리메이크 수납 욕실">
+        <div class="acct-head">
+          <div>
+            <div class="h">@silring.h</div>
+            <div class="p">살림 5분 줄이는 누나 · 팔로워 4</div>
+          </div>
+          <div class="chips"><span class="badge b-wait">조치 필요</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd>실링 → <b>실링 | 살림 5분 줄이기</b></dd>
+            <dt>소개글</dt><dd>없음</dd>
+            <dt>프로필 링크</dt><dd>없음</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>367</b></div><div>3일 조회<b>24</b></div><div>좋아요<b>1 → 0</b></div><div>답글<b>2</b></div>
+          </div>
+          <ul class="pros">
+            <li>살림 소재 적합도 최상 — 정수기 정리함 97회·답글 2로 7계정 중 유일한 반응 사례</li>
+            <li>실사용 컷은 AI·누끼 느낌 없이 자연스러움</li>
+          </ul>
+          <ul class="cons">
+            <li>3일 조회 7계정 최저(24회)</li>
+            <li>시그니처가 글마다 섞였다 빠졌다 · 계정 껍데기 비어 있음</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>정수기 글을 3줄·질문형으로 리메이크해 재발행, 프로필 정비</div>
+        </div>
+      </article>
+
+      <article class="card acct-card" data-status="todo" data-key="@oouuua1 오우 홈트 일상 요가 매트 실명 변경 완료 소개글">
+        <div class="acct-head">
+          <div>
+            <div class="h">@oouuua1</div>
+            <div class="p">홈트·일상 · 팔로워 2</div>
+          </div>
+          <div class="chips"><span class="badge b-info">이름 변경 완료</span></div>
+        </div>
+        <div class="acct-body">
+          <dl class="kv">
+            <dt>표시이름</dt><dd><b>오우 | 홈트·일상</b> <span class="badge b-ok">실명 노출 해소</span></dd>
+            <dt>소개글</dt><dd>비움 유지(확정)</dd>
+            <dt>프로필 링크</dt><dd>링크칸 있음 · URL 미확인</dd>
+          </dl>
+          <div class="statline">
+            <div>7일 조회<b>880</b></div><div>3일 조회<b>300</b></div><div>좋아요<b>1</b></div><div>링크 클릭<b>3</b></div>
+          </div>
+          <ul class="pros">
+            <li>전주 대비 +67% — 7계정 중 두 번째로 좋은 흐름</li>
+            <li>사각어묵 119 · 미역국 96으로 3일 조회 5위</li>
+          </ul>
+          <ul class="cons">
+            <li>홈트·요리 잡탕 — 소재 3종 고정 전</li>
+            <li>프로필 링크 실제 URL 미확인</li>
+          </ul>
+          <div class="next"><b>다음 액션</b>홈트 소도구(매트·블록·밴드) 3종으로 소재 고정, @apple_2rang과 상품 중복 회피</div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">프로필 고정 URL은 <b>현행 유지</b>로 확정(11/29). 표시이름·소개글·사진 변경은 계정 설정 작업이라 대표님 직접 진행 항목입니다.</p>
+  </section>
+
+  <!-- 5. 벤치마크 -->
+  <section id="benchmark">
+    <h2><span class="num">05</span>상위노출 레퍼런스 분석</h2>
+    <p class="lead">2026-11-29 threads.com 비로그인 검색 실측(육아템 · 살림템 · 핫딜 · 고양이 집사). 숫자는 [좋아요 / 댓글 / 리포스트 / 공유].</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>키워드</th><th>계정</th><th>글 요약</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th><th>형식</th></tr></thead>
+        <tbody>
+          <tr><td>고양이 집사</td><td class="acct">kkomi5508</td><td>“빠진 수염이랑 발톱까지 모으는 집사님들 있다? 없다?”</td><td class="num">757</td><td class="num">196</td><td class="num">20</td><td class="num">687</td><td>2줄 이분법 질문</td></tr>
+          <tr><td>고양이 집사</td><td class="acct">jj3onghee</td><td>“라면 끓이는데 저멀리서 우웩.. 헤어볼 뱉는중.. 🤦”</td><td class="num">298</td><td class="num">128</td><td class="num">–</td><td class="num">8</td><td>1줄 관찰 유머</td></tr>
+          <tr><td>육아템</td><td class="acct">sweet_life0713</td><td>“내가 가장 잘 산 육아템 / 체력 빼는 덴 최고” (제품명 없음)</td><td class="num">228</td><td class="num">16</td><td class="num">5</td><td class="num">106</td><td>3줄 감탄</td></tr>
+          <tr><td>살림템</td><td class="acct">salimlab15</td><td>자취 12년차 자기소개 + “스하리 = 반하리 무조건 갑니다”</td><td class="num">118</td><td class="num">108</td><td class="num">74</td><td class="num">–</td><td>자기소개 + 대화</td></tr>
+          <tr><td>살림템</td><td class="acct">ddeogu_zip</td><td>“스레드 처음인데 스하리 천명 이거부터 하면 좋은건가?”</td><td class="num">53</td><td class="num">88</td><td class="num">38</td><td class="num">–</td><td>질문형 소개</td></tr>
+          <tr><td>핫딜</td><td class="acct">esoccer161</td><td>“와 토스 핫딜 가격 진짜? 이렇게 다 주는데 남는게 있나!!”</td><td class="num">83</td><td class="num">6</td><td class="num">1</td><td class="num">3</td><td>2줄 감탄</td></tr>
+          <tr><td>핫딜</td><td class="acct">chcusi</td><td>Walmart $35 이상 $10 할인, 코드 TRIPLE10 — 링크 없이 조건만</td><td class="num">41</td><td class="num">3</td><td class="num">5</td><td class="num">21</td><td>조건·가격 정리</td></tr>
+          <tr class="hl"><td>살림템</td><td class="acct">wani198303</td><td>진공포장기 홍보 + <b>본문에 구매 링크</b> + 해시태그 10개</td><td class="num">6</td><td class="num">2</td><td class="num">3</td><td class="num">–</td><td>본문 링크 홍보</td></tr>
+          <tr class="hl"><td>육아템</td><td class="acct">meongunnya</td><td>수건걸이 + “제품 정보는 댓글에” (<b>AI 콘텐츠 라벨</b>)</td><td class="num">2</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>AI 표시 + 댓글 링크</td></tr>
+          <tr class="hl"><td>살림템</td><td class="acct">zzang__house</td><td>수전 물때 매트 설명 + 해시태그 (<b>AI 콘텐츠 라벨</b>)</td><td class="num">1</td><td class="num">3</td><td class="num">–</td><td class="num">–</td><td>AI 표시 제품글</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">노란 줄 = 최하위 그룹. 본문 링크 홍보(6) · AI 콘텐츠 라벨 제품글(1~2)이 바닥이고, 링크 없이 짧게 던진 글(757 · 298 · 228)이 정점입니다.</p>
+
+    <div style="margin-top:18px">
+      <div class="small muted" style="font-weight:700;margin-bottom:10px">상위노출 공식 7가지</div>
+      <ol class="formula">
+        <li><b>길이 1~3줄.</b> 상위 글은 예외 없이 3줄 이내, 문장마다 줄바꿈</li>
+        <li><b>첫 줄에 제품명·가격·링크 없음.</b> 관찰 / 이분법 질문 / 감탄 중 하나</li>
+        <li><b>댓글이 좋아요보다 많거나 비슷한 글이 가장 멀리 감</b> (196·128·94·88댓글)</li>
+        <li><b>링크는 본문에 두지 않음.</b> 잘 된 핫딜도 조건·가격·코드만 쓰고 “저장·태그”로 끝</li>
+        <li><b>최하위 = 본문 링크 홍보(6) · AI 콘텐츠 라벨 제품글(1~2)</b></li>
+        <li><b>이미지는 상황이 보이는 실사.</b> 텍스트만인 상위 글은 드묾</li>
+        <li><b>자조·실패담도 먹힘</b> — “조회수 100도 안 나옴ㅋㅋㅋ” 13좋아요</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. 액션 -->
+  <section id="actions">
+    <h2><span class="num">06</span>개선 액션 · 검수 체크리스트</h2>
+    <p class="lead">담당과 기한이 붙은 실행 목록입니다. 계정 설정 변경(이름·소개글·사진·링크)은 대표님 직접, 예약·발행은 피클2, 기준·검수는 피클3입니다.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>액션</th><th>담당</th><th>상태</th><th>기한</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>7계정 표시이름·소개글·프로필 사진 정비</td><td>대표님</td><td><span class="badge b-wait">대기</span></td><td>12/03</td></tr>
+          <tr><td class="num">2</td><td>프로필 고정 URL 방향 결정</td><td>대표님</td><td><span class="badge b-ok">확정 · 현행 유지</span></td><td>완료</td></tr>
+          <tr><td class="num">3</td><td>@oouuua1 실명 표시이름 → 오우 | 홈트·일상</td><td>대표님</td><td><span class="badge b-ok">변경 완료</span></td><td>완료</td></tr>
+          <tr><td class="num">4</td><td>@nadoongdoo 반려동물 축 폐기 → 자취·집밥 전환</td><td>피클2</td><td><span class="badge b-ok">확정</span> <span class="badge b-danger">12/03 예약 교체</span></td><td>12/03 09:00</td></tr>
+          <tr><td class="num">5</td><td>12/04 예약분부터 본문·타래 링크 제외 · 프로필 유도</td><td>피클2</td><td><span class="badge b-info">전달 완료</span></td><td>12/04</td></tr>
+          <tr><td class="num">6</td><td>초기 4계정 자기소개 + 맞팔 첫 글 1회</td><td>피클2</td><td><span class="badge b-ok">승인 완료 · 1회만</span></td><td>—</td></tr>
+          <tr><td class="num">7</td><td>12/04~12/10 예약 채우기 (6계정 공백)</td><td>피클2</td><td><span class="badge b-wait">필요</span></td><td>12/03</td></tr>
+          <tr><td class="num">8</td><td>실링 정수기 글 3줄 리메이크 재발행</td><td>피클2</td><td><span class="badge b-info">제안</span></td><td>12/05</td></tr>
+          <tr><td class="num">9</td><td>예약 전/후 검수 체크리스트 운영</td><td>피클3</td><td><span class="badge b-info">진행</span></td><td>상시</td></tr>
+          <tr><td class="num">10</td><td>계정 상태(추천 제한 여부) 캡처 확보</td><td>대표님·피클2</td><td><span class="badge b-mute">미착수</span></td><td>12/02</td></tr>
+          <tr><td class="num">11</td><td>7일 후 계정별 좋아요·댓글 비교</td><td>피클3</td><td><span class="badge b-mute">예정</span></td><td>12/11</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:14px">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:4px">예약 전 검수 체크리스트</div>
+        <ul class="check" id="checklist">
+          <li><label><input type="checkbox" data-k="c1"><span>본문·타래에 http·https·단축 도메인 0건</span></label></li>
+          <li><label><input type="checkbox" data-k="c2"><span>첫 줄에 제품명·가격 없음</span></label></li>
+          <li><label><input type="checkbox" data-k="c3"><span>3~6줄, 500자 이내, 문장마다 줄바꿈</span></label></li>
+          <li><label><input type="checkbox" data-k="c4"><span>이분법 질문 또는 감탄으로 끝남</span></label></li>
+          <li><label><input type="checkbox" data-k="c5"><span>계정 시그니처 1회 포함</span></label></li>
+          <li><label><input type="checkbox" data-k="c6"><span>프로필 유도 문구는 전환형에만</span></label></li>
+          <li><label><input type="checkbox" data-k="c7"><span>AI·누끼 이미지 아님, 출처 기록됨</span></label></li>
+          <li><label><input type="checkbox" data-k="c8"><span>@oouuua1 ↔ @apple_2rang 동일 상품 중복 없음</span></label></li>
+          <li><label><input type="checkbox" data-k="c9"><span>실명·연락처 노출 없음</span></label></li>
+        </ul>
+        <p class="note">체크 상태는 이 브라우저에만 저장됩니다(서버 전송 없음).</p>
+      </div>
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">잘된 것 / 못된 것</div>
+        <div class="tablewrap" style="border:none">
+          <table style="min-width:0">
+            <thead><tr><th>구분</th><th>항목</th><th>조치</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-ok">유지</span></td><td>카트 코인 글 4.6만 조회</td><td>‘천원~만원 해결’로 축 고정</td></tr>
+              <tr><td><span class="badge b-ok">유지</span></td><td>정수기 정리함 97회·답글 2</td><td>3줄 질문형 리메이크</td></tr>
+              <tr><td><span class="badge b-ok">유지</span></td><td>사무실·재택 주제 일관성</td><td>‘반박 불가?’ 시그니처 복구</td></tr>
+              <tr><td><span class="badge b-danger">중단</span></td><td>전 글 쿠팡 링크 답글 100%</td><td>12/04부터 링크 0건</td></tr>
+              <tr><td><span class="badge b-danger">중단</span></td><td>프로필 미정비 6/7</td><td>이름·소개글·사진 정비</td></tr>
+              <tr><td><span class="badge b-danger">중단</span></td><td>성공 소재 이탈(중가 가전)</td><td>3만원 이상은 선물 계정 이관</td></tr>
+              <tr><td><span class="badge b-danger">중단</span></td><td>약한 댓글 유도(“다들 ~ 씀?”)</td><td>이분법 질문 주 2회</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 예약 -->
+  <section id="schedule">
+    <h2><span class="num">07</span>예약 현황 (11/30~12/13 · 18건)</h2>
+    <p class="lead">전수 확인 결과입니다. 발행 30분 전까지 타래·예약 시각 수정 가능, 30분이 지나면 수정 불가입니다.</p>
+
+    <div class="strip" aria-label="날짜별 예약 건수">
+      <div class="d"><div class="n">11/30</div><div class="c">3</div></div>
+      <div class="d"><div class="n">12/01</div><div class="c">4</div></div>
+      <div class="d"><div class="n">12/02</div><div class="c">3</div></div>
+      <div class="d warn"><div class="n">12/03</div><div class="c">2</div></div>
+      <div class="d"><div class="n">12/04</div><div class="c">1</div></div>
+      <div class="d zero"><div class="n">12/05</div><div class="c">0</div></div>
+      <div class="d"><div class="n">12/06</div><div class="c">1</div></div>
+      <div class="d"><div class="n">12/07</div><div class="c">1</div></div>
+      <div class="d zero"><div class="n">12/08</div><div class="c">0</div></div>
+      <div class="d"><div class="n">12/09</div><div class="c">1</div></div>
+      <div class="d zero"><div class="n">12/10</div><div class="c">0</div></div>
+      <div class="d"><div class="n">12/11</div><div class="c">1</div></div>
+      <div class="d zero"><div class="n">12/12</div><div class="c">0</div></div>
+      <div class="d"><div class="n">12/13</div><div class="c">1</div></div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>예약(KST)</th><th>계정</th><th>글감</th><th class="num">타래2 링크</th><th>사진</th><th class="num">본문</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="mono">11/30(월) 08:42</td><td class="acct">@nan10102222</td><td>연말정산 미리보기(12/18 마감)</td><td class="num">2</td><td>2장</td><td class="num">339자</td><td>정보형</td></tr>
+          <tr><td class="num">2</td><td class="mono">11/30(월) 09:35</td><td class="acct">@apple_2rang</td><td>크리스마스 코인 키링 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>영상1+사진1</td><td class="num">159자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">3</td><td class="mono">11/30(월) 19:08</td><td class="acct">@silring.h</td><td>겨울 결로·곰팡이</td><td class="num">2</td><td>2장</td><td class="num">369자</td><td>정보형</td></tr>
+          <tr><td class="num">4</td><td class="mono">12/01(화) 08:37</td><td class="acct">@gracemama0</td><td>부모님 댁 보일러 온도</td><td class="num">2</td><td>2장</td><td class="num">357자</td><td>정보형</td></tr>
+          <tr><td class="num">5</td><td class="mono">12/01(화) 09:05</td><td class="acct">@unic.130</td><td>가습기 물·세척(살균제 금지)</td><td class="num">2</td><td>2장</td><td class="num">330자</td><td>정보형</td></tr>
+          <tr><td class="num">6</td><td class="mono">12/01(화) 19:12</td><td class="acct">@apple_2rang</td><td>카드포인트·마일리지 소멸</td><td class="num">2</td><td>2장</td><td class="num">417자</td><td>정보형</td></tr>
+          <tr><td class="num">7</td><td class="mono">12/01(화) 19:47</td><td class="acct">@oouuua1</td><td>난방비 1℃ = 7%</td><td class="num">2</td><td>2장</td><td class="num">364자</td><td>정보형</td></tr>
+          <tr><td class="num">8</td><td class="mono">12/02(수) 08:53</td><td class="acct">@nan10102222</td><td>양은냄비·생닭 안전</td><td class="num">2</td><td>2장</td><td class="num">343자</td><td>정보형</td></tr>
+          <tr><td class="num">9</td><td class="mono">12/02(수) 19:31</td><td class="acct">@gracemama0</td><td>수건 쉰내(모락셀라)</td><td class="num">2</td><td>2장</td><td class="num">353자</td><td>정보형</td></tr>
+          <tr><td class="num">10</td><td class="mono">12/02(수) 20:10</td><td class="acct">@apple_2rang</td><td>립에센스 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>3장</td><td class="num">147자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">11</td><td class="mono">12/03(목) 08:56</td><td class="acct">@apple_2rang</td><td>크리스마스 배송 마감 역산</td><td class="num">2</td><td>2장</td><td class="num">374자</td><td>정보형</td></tr>
+          <tr class="hl"><td class="num">12</td><td class="mono">12/03(목) 09:24</td><td class="acct">@nadoongdoo</td><td>겨울 반려동물 산책·발 관리</td><td class="num">2</td><td>2장</td><td class="num">395자</td><td><span class="badge b-danger">교체 필요</span> 반려 축 폐기</td></tr>
+          <tr><td class="num">13</td><td class="mono">12/04(금) 09:35</td><td class="acct">@apple_2rang</td><td>코인 키링 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>영상1+사진1</td><td class="num">159자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">14</td><td class="mono">12/06(일) 20:10</td><td class="acct">@apple_2rang</td><td>립에센스 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>3장</td><td class="num">147자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">15</td><td class="mono">12/07(월) 09:35</td><td class="acct">@apple_2rang</td><td>코인 키링 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>영상1+사진1</td><td class="num">159자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">16</td><td class="mono">12/09(수) 20:10</td><td class="acct">@apple_2rang</td><td>립에센스 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>3장</td><td class="num">147자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">17</td><td class="mono">12/11(금) 09:35</td><td class="acct">@apple_2rang</td><td>코인 키링 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>영상1+사진1</td><td class="num">159자</td><td>스크랩 미디어</td></tr>
+          <tr><td class="num">18</td><td class="mono">12/13(일) 20:10</td><td class="acct">@apple_2rang</td><td>립에센스 <span class="badge b-wait">반복</span></td><td class="num">1</td><td>3장</td><td class="num">147자</td><td>스크랩 미디어</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:14px">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">구성 요약</div>
+        <ul class="pros" style="font-size:13.3px">
+          <li>11/30~12/03 일반(정보형) 10건 — 7계정에 1~2건씩 고르게 배분</li>
+          <li>@apple_2rang 반복 8건 — 코인 키링 4 · 립에센스 4 (147~159자)</li>
+          <li>타래1 외부 링크 0건 · 타래2는 공정위 문구 + 단축링크 · 링크 미리보기 꺼짐(18/18)</li>
+          <li>보관함 전체 2,906 · 발행 완료 1,017 · 임시저장 1,867 · 실패 5(모두 과거 건)</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <div class="callout warn" style="margin-bottom:12px">
+          <b>주의 3가지</b><br>
+          ① 12/03 09:24 @nadoongdoo 반려동물 소재 → 자취·집밥으로 교체(09:00까지 수정 가능)<br>
+          ② 반복 8건 미디어가 남의 게시물 스크랩 영상·사진 → 계정 리스크<br>
+          ③ 12/04 이후 6계정 예약 공백 — 하루 2건 원칙 대비
+        </div>
+        <p class="note" style="margin-top:0">반복 8건은 같은 문구를 3~4일 간격으로 4회씩 반복하므로 같은 타임라인에 동일 문장이 다시 노출됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 운영 규칙 -->
+  <section id="rules">
+    <h2><span class="num">08</span>운영 규칙 (12/04 예약분부터)</h2>
+    <p class="lead">계정당 하루 2건 기준. 비링크형 훅 80% : 프로필 유도 20%, 본문·타래 링크 0건.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>요일</th><th>포맷</th><th>예시</th></tr></thead>
+        <tbody>
+          <tr><td>월 · 수 · 금</td><td>전환형 — 1인칭 불편 훅 + 프로필 유도 댓글</td><td>“마트 카트 앞에서 지갑 탈탈…” → 프로필 링크 안내</td></tr>
+          <tr><td>화 · 목</td><td>이분법 질문형 — 링크·유도 없음</td><td>“있다? 없다?” · “~파야 ~파야?”</td></tr>
+          <tr><td>토</td><td>2~3줄 감탄형 — 뭘 샀는지 본문에 안 씀</td><td>“내가 가장 잘 산 것 / 아침이 달라짐 ㅋㅋ”</td></tr>
+          <tr><td>일</td><td>리메이크 — 반응 있었던 소재 재발행</td><td>카트 코인 · 정수기 정리함</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:14px">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">글쓰기 공통 규칙</div>
+        <ul class="pros" style="font-size:13.3px">
+          <li>본문·타래 외부 링크 0건 (단축 URL·제휴 링크 포함)</li>
+          <li>첫 줄 제품명·가격 금지 / 3~6줄 · 500자 이내</li>
+          <li>계정 시그니처 1문장 고정 / 이모지 계정별 1개 이하</li>
+          <li>지어낸 후기·확인 안 된 수치 금지 / AI·누끼 이미지 금지</li>
+          <li>실명·연락처·주소 노출 금지</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">하루 루틴</div>
+        <ul class="pros" style="font-size:13.3px">
+          <li>발행 후 1시간 내 내 글 댓글 전부 답글</li>
+          <li>하루 5건 이상 같은 니치 계정에 답글</li>
+          <li>예약 30분 전까지 타래·시각 수정 가능 → 임박 건은 미리 손댐</li>
+          <li>판단은 보관함 카드가 아니라 게시글 관리·인사이트 수치로</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 출처 -->
+  <section id="sources">
+    <h2><span class="num">09</span>출처 · 미확인 항목</h2>
+    <div class="split">
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">수치 출처</div>
+        <ul class="pros" style="font-size:13.3px">
+          <li>드레쓰 인사이트 · 보관함 · 게시글 관리 (7계정 연결, 읽기 전용 점검 2026-11-29 21:00)</li>
+          <li>인사이트 기간 11/23~11/29, 마지막 수집 11/29 12:06 / 쿠팡 파트너스는 11/27 실적까지</li>
+          <li>threads.com 비로그인 검색 실측 (육아템·살림템·핫딜·고양이 집사, 11/29 20:56~21:05)</li>
+          <li>점검 중 변경·발행·예약·취소 없음 — 점검 종료 시 예약 18건 그대로</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <div class="small muted" style="font-weight:700;margin-bottom:8px">아직 확인 안 된 것</div>
+        <ul class="cons" style="font-size:13.3px">
+          <li>추천 제한(섀도우밴) 여부 — 계정 상태 화면 캡처 필요</li>
+          <li>이미지 원본성(직접 촬영 vs 벤치마킹) — 역이미지 검색 미실시</li>
+          <li>@oouuua1 프로필 링크 실제 URL — 표시 텍스트 비어 있음</li>
+          <li>쿠팡 수익의 계정별 분해 — 7계정 화면에 같은 값(계정 단위 집계)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <b>드레쓰 &amp; 스레드 분석방</b> · 스레드 7계정 대시보드 · 마지막 갱신 2026-11-30 ·
+      <a href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 분석방</a>
+    </div>
+    <ul>
+      <li>운영·예약·발행: 피클2 · 페르소나·기준·검수: 피클3 · 프로필 설정 변경: 대표님</li>
+      <li>이 페이지는 실측·확정 데이터만 담았고, 확인되지 않은 수치는 넣지 않았습니다.</li>
+    </ul>
+  </footer>
+</main>
+
+<div class="toplink"><a href="#summary" aria-label="맨 위로">↑</a></div>
+
+<script>
+(function(){
+  // 계정 카드 검색 · 필터
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.acct-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var countEl = document.getElementById('count');
+  var filter = 'all';
+
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var st = (c.dataset.status || '').split(' ');
+      var okFilter = filter === 'all' || st.indexOf(filter) !== -1;
+      var hay = (c.dataset.key || '') + ' ' + c.textContent.toLowerCase();
+      var okTerm = !term || hay.toLowerCase().indexOf(term) !== -1;
+      var show = okFilter && okTerm;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    countEl.textContent = shown + '개 표시';
+  }
+  q.addEventListener('input', apply);
+  chips.forEach(function(b){
+    b.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      filter = b.dataset.filter;
+      apply();
+    });
+  });
+
+  // 체크리스트 저장 (이 브라우저에만)
+  var KEY = 'dreaths-threads-checklist-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  document.querySelectorAll('#checklist input[type=checkbox]').forEach(function(box){
+    if (saved[box.dataset.k]) box.checked = true;
+    box.addEventListener('change', function(){
+      saved[box.dataset.k] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    });
+  });
+
+  // 현재 섹션 표시
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y = window.scrollY + 90, idx = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>
