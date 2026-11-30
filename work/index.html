@@ -200,6 +200,7 @@ button{font-family:inherit;color:inherit}
 .cm .ctx.fold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;
   background:linear-gradient(rgba(255,255,255,0),#fff)}
 .cfold{align-self:flex-start;height:22px;padding:0 9px;margin-top:1px;border:1px solid var(--line);
+  line-height:1;white-space:nowrap;
   border-radius:999px;background:#fff;font-size:10px;font-weight:800;color:var(--brand-d);cursor:pointer}
 .cfold:hover{border-color:#FFC9BB;background:var(--brand-soft)}
 .cguide{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
@@ -225,9 +226,19 @@ button{font-family:inherit;color:inherit}
 .cm .cmh .rl{font-size:9px;font-weight:700;color:var(--ink3);background:#F6F3ED;border-radius:5px;padding:1px 5px;
   white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .cm .cmh time{font-size:9.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
-.cm .creply{font-size:10px;font-weight:700;color:var(--ink3);background:#FAF8F4;border-left:2px solid #E4DFD5;
-  padding:2px 7px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm .creply b{color:var(--ink2);margin-right:3px}
+.cm .creply{display:flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;
+  font-size:10px;font-weight:700;color:var(--ink3);background:#FAF8F4;border-left:2.5px solid #FFC9BB;
+  padding:3px 7px;border-radius:4px 7px 7px 4px;overflow:hidden;white-space:nowrap}
+.cm .creply .who{flex:0 0 auto;max-width:46%;font-weight:800;color:var(--brand-d);
+  overflow:hidden;text-overflow:ellipsis}
+.cm .creply .sn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cm .creply.gone{border-left-color:#E4DFD5;color:var(--ink3);font-weight:700}
+.cm .cacts{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:1px}
+.cm .cacts button{flex:0 0 auto;height:21px;padding:0 8px;border:1px solid var(--line2);
+  border-radius:999px;background:#fff;font-size:9.5px;font-weight:800;color:var(--ink3);
+  cursor:pointer;line-height:1;white-space:nowrap}
+.cm .cacts button:hover{border-color:#FFC9BB;background:var(--brand-soft);color:var(--brand-d)}
+.cm .cacts .cfold{align-self:auto;margin-top:0;height:21px;padding:0 8px;font-size:9.5px}
 .cm .ctx{background:#fff;border:1px solid var(--line);border-radius:4px 12px 12px 12px;
   padding:7px 10px;font-size:12.5px;line-height:1.55;color:var(--ink);
   white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
@@ -240,6 +251,15 @@ button{font-family:inherit;color:inherit}
 
 .cform{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   background:#fff;border-top:1px solid var(--line)}
+.crepbar{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 5px 4px 9px;
+  border:1px solid #FFD9CE;background:var(--brand-soft);border-radius:9px;
+  font-size:10.5px;font-weight:800;color:var(--brand-d);line-height:1.3}
+.crepbar[hidden]{display:none}
+.crepbar .tx{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crepbar .tx b{font-weight:800}
+.crepbar .tx .id{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.crepbar button{flex:0 0 auto;height:22px;padding:0 9px;border:1px solid #FFC9BB;border-radius:999px;
+  background:#fff;color:var(--brand-d);font-size:10px;font-weight:800;cursor:pointer;line-height:1}
 .cform textarea{width:100%;min-height:38px;max-height:110px;resize:none;border:1px solid var(--line);
   border-radius:11px;padding:9px 10px;font:inherit;font-size:12.5px;line-height:1.5;color:var(--ink);
   outline:none;background:#FCFBF8}
@@ -515,6 +535,10 @@ button{font-family:inherit;color:inherit}
       <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
     </div>
     <div class="cform">
+      <div class="crepbar" id="cReply" hidden>
+        <span class="tx" id="cReplyTx"></span>
+        <button type="button" id="cReplyCancel" aria-label="답글 취소">취소</button>
+      </div>
       <div class="ctray" id="cTray" hidden></div>
       <textarea id="cInput" rows="1" placeholder="완료 보고 · OK 확인 · 지시" title="Enter 전송 · Shift+Enter 줄바꿈"></textarea>
       <div class="crow">
@@ -894,7 +918,8 @@ button{font-family:inherit;color:inherit}
       elCStat = $('#cStat'), elCDot = $('#cDot'), elCSender = $('#cSender'),
       elCInput = $('#cInput'), elCSend = $('#cSend'),
       elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFNum = $('#cFNum'),
-      elCTray = $('#cTray'), elCAttach = $('#cAttach'), elCFile = $('#cFile'), elCDrop = $('#cDrop');
+      elCTray = $('#cTray'), elCAttach = $('#cAttach'), elCFile = $('#cFile'), elCDrop = $('#cDrop'),
+      elCReply = $('#cReply'), elCReplyTx = $('#cReplyTx'), elCReplyCancel = $('#cReplyCancel');
 
   /* 15개씩 끊어 보기 · '오늘·핵심만' 필터 · 4줄 넘으면 접기 */
   var CH_LOAD_LIMIT = 200;    // 한 번에 받아 두는 메시지 수
@@ -912,6 +937,7 @@ button{font-family:inherit;color:inherit}
   var chKey = read(CK.key, '');
   if(typeof chKey !== 'string') chKey = '';
   var chList = [], chBusy = false, chLastAt = '', chSig = '';
+  var chReply = null;   /* {id, sender} — 지금 답글 중인 원본 메시지 */
 
   CH_SENDERS.forEach(function(s){
     var o = document.createElement('option');
@@ -1096,6 +1122,42 @@ button{font-family:inherit;color:inherit}
     return '<div class="catt"><a class="f" href="' + escHtml(au) + '" target="_blank" rel="noopener" download="' +
       escHtml(an) + '"><span>📄</span><b>' + escHtml(an) + '</b><em>(' + chKB(a.size) + ')</em></a></div>';
   }
+  /* ── 답글 ── */
+  function chFindMsg(id){
+    var n = String(id == null ? '' : id);
+    for(var i = chList.length - 1; i >= 0; i--){
+      if(String(chList[i].id) === n) return chList[i];
+    }
+    return null;
+  }
+  /* 답글 원본 인용 박스: reply_to.sender + 요약 1줄 */
+  function chQuoteHtml(m){
+    if(!m || typeof m !== 'object') return '';
+    var r = m.reply_to || null;
+    if(!r){
+      if(!m.reply_to_id) return '';
+      return '<div class="creply gone">원본 메시지를 찾을 수 없어요</div>';
+    }
+    var who = String(r.sender || '');
+    var em = who ? (chInfo(who).emoji || '') : '';
+    var one = String(r.content == null ? '' : r.content).replace(/\s+/g, ' ').trim();
+    if(!one) one = '\ud83d\udcce \ucca8\ubd80';
+    return '<div class="creply"><span class="who">\u21a9\ufe0f ' + escHtml((em ? em + ' ' : '') + who) +
+      '</span><span class="sn">' + escHtml(one) + '</span></div>';
+  }
+  function chShowReply(m){
+    if(!m || m.id == null) return;
+    chReply = { id: m.id, sender: String(m.sender || '') };
+    elCReplyTx.innerHTML = '\u21a9\ufe0f <b>@' + escHtml(chReply.sender) + '</b> ' +
+      '<span class="id">(#' + escHtml(String(chReply.id)) + ')</span>\uc5d0\uac8c \ub2f5\uae00 \uc911';
+    elCReply.hidden = false;
+    try{ elCInput.focus(); }catch(e){}
+  }
+  function chClearReply(){
+    chReply = null;
+    elCReply.hidden = true;
+    elCReplyTx.textContent = '';
+  }
   function chFilterBar(){
     if(!elFCore || !elFAll) return;
     elFCore.classList.toggle('on', chFilter === 'core');
@@ -1176,12 +1238,15 @@ button{font-family:inherit;color:inherit}
           escHtml((emoji ? emoji + ' ' : '') + (m.sender || '')) + '</b>' +
           (m.role ? '<span class="rl">' + escHtml(m.role) + '</span>' : '') +
           '<time>' + escHtml(chTime(m.created_at)) + '</time></div>' +
-        (m.reply_to ? '<div class="creply"><b>' + escHtml(m.reply_to.sender) + '</b>' +
-          escHtml(String(m.reply_to.content || '').slice(0, 80)) + '</div>' : '') +
+        chQuoteHtml(m) +
         (body ? '<div class="ctx' + (folded ? ' fold' : '') + '">' + escHtml(body) + '</div>' : '') +
         chAttHtml(m) +
-        (foldable ? '<button type="button" class="cfold" data-act="fold" data-mid="' + escHtml(id) + '">' +
-          (folded ? '더보기' : '접기') + '</button>' : '') +
+        '<div class="cacts">' +
+          '<button type="button" data-act="reply" data-mid="' + escHtml(id) + '" title="이 메시지에 답글"' +
+            (id ? '' : ' disabled') + '>\u21a9\ufe0f 답글</button>' +
+          (foldable ? '<button type="button" class="cfold" data-act="fold" data-mid="' + escHtml(id) + '">' +
+            (folded ? '더보기' : '접기') + '</button>' : '') +
+        '</div>' +
         '</div></div>';
       prev = m;
     });
@@ -1250,12 +1315,14 @@ button{font-family:inherit;color:inherit}
     var queue = chFiles.slice();
     var withText = !!text;
     var sent = 0, failed = null;
+    var rid = chReply ? chReply.id : null;
     elCSend.disabled = true;
     var chain = Promise.resolve();
     queue.forEach(function(f){
       chain = chain.then(function(){
         var body = { sender: elCSender.value, content: withText ? text : '',
           attachment: { filename: f.name, mime_type: f.mime, data_base64: f.b64 } };
+        if(rid != null) body.reply_to_id = rid;
         return chApi('/api/rooms/' + CHAT_ROOM + '/messages', {method:'POST', body: JSON.stringify(body)})
           .then(function(d){
             withText = false; sent++;
@@ -1271,6 +1338,7 @@ button{font-family:inherit;color:inherit}
         elCInput.style.height = 'auto';
         chFiles = [];
         chTray();
+        if(rid != null) chClearReply();
         toast('💬 첨부 ' + sent + '개 올렸어요' + (failed ? ' · ' + (failed.message || '일부 실패') : ''));
         elCMsgs.scrollTop = elCMsgs.scrollHeight;
         return chLoad(true);
@@ -1288,13 +1356,17 @@ button{font-family:inherit;color:inherit}
     if(!chKey){ chShowGate('먼저 방 키를 넣어 주세요.'); return; }
     if(!text && !chFiles.length){ elCInput.focus(); return; }
     if(chFiles.length){ return chSendWithFiles(text); }
+    var payload = {sender: elCSender.value, content: text};
+    var rid = chReply ? chReply.id : null;
+    if(rid != null) payload.reply_to_id = rid;
     elCSend.disabled = true;
     chApi('/api/rooms/' + CHAT_ROOM + '/messages', {
       method:'POST',
-      body: JSON.stringify({sender: elCSender.value, content: text})
+      body: JSON.stringify(payload)
     }).then(function(d){
       elCInput.value = '';
       elCInput.style.height = 'auto';
+      if(rid != null) chClearReply();
       if(d.message){
         chList = chList.concat([d.message]);
         if(chShown < CH_PAGE_FIRST) chShown = CH_PAGE_FIRST;
@@ -1324,11 +1396,17 @@ button{font-family:inherit;color:inherit}
     var act = b.getAttribute('data-act');
     if(act === 'more'){ chMore(); return; }
     if(act === 'all'){ chSetFilter('all'); return; }
+    if(act === 'reply'){
+      var rm = chFindMsg(b.getAttribute('data-mid') || '');
+      if(rm) chShowReply(rm);
+      return;
+    }
     if(act === 'fold'){
       var mid = b.getAttribute('data-mid') || '';
       var open = !!chExpanded[mid];
       if(open) delete chExpanded[mid]; else chExpanded[mid] = true;
-      var box = b.parentNode ? b.parentNode.querySelector('.ctx') : null;
+      var cbx = b.closest ? b.closest('.cb') : (b.parentNode ? b.parentNode.parentNode : null);
+      var box = cbx ? cbx.querySelector('.ctx') : null;
       if(box) box.classList.toggle('fold', !chExpanded[mid]);
       b.textContent = chExpanded[mid] ? '접기' : '더보기';
     }
@@ -1341,6 +1419,7 @@ button{font-family:inherit;color:inherit}
     chExpanded = {};
     chFiles = [];
     chTray();
+    chClearReply();
     chRender(false);
     chStatus('', '🔑 방 키를 넣어 주세요');
     chNote();
@@ -1349,6 +1428,7 @@ button{font-family:inherit;color:inherit}
   elCKey.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); chSaveKey(); } });
   $('#cReload').addEventListener('click', function(){ chLoad(); });
   elCSend.addEventListener('click', chSendMsg);
+  elCReplyCancel.addEventListener('click', function(){ chClearReply(); try{ elCInput.focus(); }catch(e){} });
   /* ── 첨부: 📎 선택 · 붙여넣기 · 끌어놓기 ── */
   elCAttach.addEventListener('click', function(){ elCFile.click(); });
   elCFile.addEventListener('change', function(){ chAddFiles(elCFile.files); elCFile.value = ''; });
@@ -1399,6 +1479,7 @@ button{font-family:inherit;color:inherit}
     elCInput.style.height = Math.min(elCInput.scrollHeight, 110) + 'px';
   });
   elCInput.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && chReply){ e.preventDefault(); chClearReply(); return; }
     if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); chSendMsg(); }
   });
 
