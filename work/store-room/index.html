@@ -661,9 +661,6 @@ html.embed .wrap{padding-top:12px}
       if(!w) return;
       var k = w.toLowerCase();
       if(seen[k]) return;
-      /* 다른 말에 이미 들어 있는 나이 단어(유아모자 + 유아)는 따로 쓰지 않아요 */
-      if(isTarget(w) && out.concat([w]).some(function(o){ return o !== w && o.indexOf(w) >= 0; })) return;
-      if(out.some(function(o){ return o !== w && o.indexOf(w) >= 0 && isTarget(w); })) return;
       seen[k] = 1;
       out.push(w);
     });
@@ -673,12 +670,24 @@ html.embed .wrap{padding-top:12px}
     return name;
   }
 
+  /* ‘아기보넷’ → ‘아기 보넷’ — 실측 상위와 우리 1·4위 상품명이 모두 띄어 쓴다 (11/29 ‘유아 보넷’ 정규화 건과 같은 규칙) */
+  function splitCompound(w){
+    for(var i = 0; i < TARGETS.length; i++){
+      var tg = TARGETS[i];
+      if(w.length > tg.length && w.indexOf(tg) === 0){
+        var rest = w.slice(tg.length);
+        if(GENERIC_CORES.some(function(c){ return rest === c || rest.indexOf(c) === 0; })) return tg + ' ' + rest;
+      }
+    }
+    return w;
+  }
+
   function nameChecks(name, core, target){
     var ws = name.split(' ');
     var dup = false;
     for(var i = 0; i < ws.length; i++){
       for(var j = i + 1; j < ws.length; j++){
-        if(ws[i] && ws[j] && (ws[i].indexOf(ws[j]) >= 0 || ws[j].indexOf(ws[i]) >= 0)) dup = true;
+        if(ws[i] && ws[j] && ws[i] === ws[j]) dup = true;
       }
     }
     var head = name.slice(0, 30);
@@ -692,7 +701,7 @@ html.embed .wrap{padding-top:12px}
   function dbNames(e, text){
     var tgt = findTarget(text) || e.tgt;
     var core = coreOf(e, text);
-    var tgt2 = (tgt === e.tgt) ? e.tgt2 : e.tgt;
+    var tgt2 = (e.tgt2 && e.tgt2 !== tgt) ? e.tgt2 : (e.tgt !== tgt ? e.tgt : '');
     var core2 = e.cores.filter(function(c){ return c !== core; })[0] || '';
     var labels = ['실측 상위 패턴형', '모바일 30자형', '누락 키워드형'];
     var out = [];
@@ -1099,10 +1108,11 @@ html.embed .wrap{padding-top:12px}
     if(!raw) return {before:'', after:'', family:null, tags:[]};
     var e = matchDb(raw);
     var dropped = [];
-    var toks = raw.split(' ').filter(function(w){
-      if(!w) return false;
-      if(bannedHit(w)){ dropped.push(w); return false; }
-      return true;
+    var toks = [];
+    raw.split(' ').forEach(function(w){
+      if(!w) return;
+      if(bannedHit(w)){ dropped.push(w); return; }
+      splitCompound(w).split(' ').forEach(function(p){ if(p) toks.push(p); });
     });
     var targets = [], cores = [], rest = [];
     toks.forEach(function(w){
@@ -1123,13 +1133,13 @@ html.embed .wrap{padding-top:12px}
         return w !== tgt && w !== core && cores.indexOf(w) < 0 && rest.indexOf(w) < 0;
       }));
     }
-    /* 금지어·중복 제거한 순서에서 다시 조립 */
+    /* 금지어·중복 제거한 순서에서 다시 조립 — 나이 단어는 문장 안에서 두 번까지 그대로 둬요 */
     var out = [];
     seq.forEach(function(w){
       if(!w) return;
       if(bannedHit(w)) return;
+      if(isTarget(w)){ out.push(w); return; }
       if(out.indexOf(w) >= 0) return;
-      if(isTarget(w) && (out.some(function(o){ return o.indexOf(w) >= 0; }) || seq.some(function(o){ return o !== w && o.indexOf(w) >= 0; }))) return;
       out.push(w);
     });
     var name = out.join(' ');
@@ -1163,8 +1173,8 @@ html.embed .wrap{padding-top:12px}
         })).then(function(list){
           var plans = [];
           list.forEach(function(item){
-            var patched = patchSheet(item.xml, shared);
-            if(patched) plans.push({name:item.entry.name, entry:item.entry, xml:patched.xml, header:patched.header, rows:patched.rows});
+            if(!patched) return;
+            plans.push({name:item.entry.name, entry:item.entry, xml:patched.xml, header:patched.header, rows:patched.rows, scanned:patched.scanned});
           });
           if(!plans.length) throw new Error('‘상품명’ 열을 찾지 못했어요 — 머리글에 상품명이 있는 일괄수정 양식인지 확인해 주세요');
           return {file:file, entries:entries, plans:plans};
