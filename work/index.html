@@ -806,7 +806,7 @@ button{font-family:inherit;color:inherit}
 
   var chKey = read(CK.key, '');
   if(typeof chKey !== 'string') chKey = '';
-  var chList = [], chBusy = false, chLastAt = '';
+  var chList = [], chBusy = false, chLastAt = '', chSig = '';
 
   CH_SENDERS.forEach(function(s){
     var o = document.createElement('option');
@@ -926,9 +926,23 @@ button{font-family:inherit;color:inherit}
     chRender(false);
     elCMsgs.scrollTop = top + (elCMsgs.scrollHeight - before);
   }
+  function chSigOf(){
+    var parts = [chFilter, chShown, Object.keys(chExpanded).join(',')];
+    for(var i=0;i<chList.length;i++){
+      var m = chList[i];
+      parts.push(m.id, m.sender, String(m.content || '').length, m.created_at);
+    }
+    return parts.join('|');
+  }
   function chRender(stick){
     if(typeof stick !== 'boolean') stick = chNearBottom();
     chFilterBar();
+    var sig = chSigOf();
+    if(sig === chSig){
+      if(stick) elCMsgs.scrollTop = elCMsgs.scrollHeight;
+      return;
+    }
+    chSig = sig;
     if(!chList.length){
       elCMsgs.innerHTML = '<div class="cempty"><div>💬<br>아직 메시지가 없어요.<br>완료 보고나 OK 확인을 남겨 보세요.</div></div>';
       return;
