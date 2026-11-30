@@ -1,7 +1,45 @@
 {
-  "updated_at": "2026-11-30T17:05:00+09:00",
+  "updated_at": "2026-12-01T08:40:00+09:00",
   "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다.",
   "items": [
+    {
+      "id": "boiler-shorts",
+      "series": "발난로",
+      "ep": null,
+      "title": "숏츠 완성본 (KR 30.9초 · JP 33.7초)",
+      "title_jp": "ストーブ ショート完成版",
+      "published_at": "2026-12-01",
+      "state": "완성본 준비 · 나레이션 선택 대기",
+      "posts": []
+    },
+    {
+      "id": "unic-1130",
+      "series": "유닉",
+      "ep": null,
+      "title": "우주정거장 불꽃 릴스",
+      "published_at": "2026-11-30",
+      "state": "완성본 업로드 · 발행 전",
+      "posts": [
+        {
+          "channel": "drive-reels",
+          "state": "1편 · 발행·예약 전"
+        }
+      ]
+    },
+    {
+      "id": "hahah-1130",
+      "series": "하하",
+      "ep": null,
+      "title": "칼치기 · 브레이크 점검 릴스 2편",
+      "published_at": "2026-11-30",
+      "state": "완성본 업로드 · 발행 전",
+      "posts": [
+        {
+          "channel": "drive-reels",
+          "state": "2편 · 발행·예약 전"
+        }
+      ]
+    },
     {
       "id": "sealing5",
       "series": "실링홈",
