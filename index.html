@@ -339,6 +339,37 @@
     .sec .sub{flex:1 1 100%;margin-left:0;text-align:left;font-size:10px}
   }
 
+
+  /* ── 예약 상세 드로어 ── */
+  .cd[data-date]{cursor:pointer}
+  .cd[data-date]:hover{border-color:#D8CFC0}
+  #p-calendar .prow[data-acct]:hover{border-color:#E2D8C8}
+  .rdBg{position:fixed;inset:0;z-index:60;background:rgba(20,20,25,.42);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .rdBg[hidden]{display:none}
+  .rd{width:100%;max-width:560px;max-height:84vh;background:#fff;border-radius:18px 18px 0 0;display:flex;flex-direction:column;
+    box-shadow:0 -12px 44px rgba(20,20,25,.28)}
+  @media(min-width:640px){.rdBg{align-items:center;padding:20px}.rd{border-radius:18px}}
+  .rd-h{display:flex;align-items:flex-start;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .rd-h h3{font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .rd-h p{font-size:10.5px;color:var(--ink3);margin-top:2px;line-height:1.45}
+  .rd-h button{margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:9px;
+    padding:5px 10px;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer}
+  .rd-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 4px;display:flex;flex-direction:column;gap:6px}
+  .rd-date{font-size:10.5px;font-weight:800;color:var(--ink2);margin:6px 0 1px}
+  .rd-item{border:1px solid var(--line2);border-radius:11px;padding:8px 10px;background:#FCFBF8;min-width:0}
+  .rd-item .rh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .rd-item .rt{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .rd-item .ra{font-size:11px;font-weight:800;color:var(--ink2)}
+  .rd-item .top{font-size:11.5px;font-weight:800;margin-top:3px;line-height:1.45;word-break:keep-all}
+  .rd-item .meta{font-size:10px;color:var(--ink3);margin-top:2px;line-height:1.45}
+  .rd-item .none{font-size:10.5px;color:#B3B9C3;margin-top:3px}
+  .rd-src{font-size:9px;font-weight:800;border-radius:5px;padding:1px 6px;background:#F1F1F4;color:#7C828E;white-space:nowrap}
+  .rd-src.now{background:#EAF1FF;color:#2B6CF0}
+  .rd-foot{border-top:1px solid var(--line);padding:9px 14px 12px;background:#FCFBF8}
+  .rd-foot p{font-size:10.5px;color:var(--ink2);line-height:1.5}
+  .rd-foot b{color:var(--ink)}
+  .rd-empty{font-size:11.5px;color:var(--ink3);padding:14px 4px;line-height:1.6}
+
   /* ── 통합 작업실 안에서 열릴 때 ── */
   html.embed .app-header{display:none}
   html.embed .top{padding-top:6px}
@@ -370,7 +401,7 @@
 
 <main>
 
-  <!-- ══════════ 첫 화면: 예약 캘린더 + 발행 조회수 ══════════ -->
+  <!-- ══════════ 첫 화면: 예약 캘린더(날짜 누르면 상세) ══════════ -->
   <div class="sec"><h2>예약 캘린더</h2><span class="cnt">11/30~12/10 · 108건</span><span class="sub">drt.agczero.com 실측 11/30 15:26</span></div>
 
   <section class="card homecard" aria-labelledby="homeCalT">
@@ -378,47 +409,22 @@
     <div class="cal" aria-label="11월 30일부터 12월 12일까지 날짜별 남은 예약 건수">
       <div class="wd sun">일</div><div class="wd">월</div><div class="wd">화</div><div class="wd">수</div><div class="wd">목</div><div class="wd">금</div><div class="wd">토</div>
       <div class="cd off" aria-hidden="true"></div>
-      <div class="cd today" aria-label="11월 30일 월요일, 오늘, 남은 예약 1건"><span class="dn">11/30</span><span class="dc">1</span><span class="dl">오늘</span></div>
-      <div class="cd" aria-label="12월 1일 화요일, 남은 예약 4건"><span class="dn">12/01</span><span class="dc">4</span><span class="dl">화</span></div>
-      <div class="cd" aria-label="12월 2일 수요일, 남은 예약 3건"><span class="dn">12/02</span><span class="dc">3</span><span class="dl">수</span></div>
-      <div class="cd" aria-label="12월 3일 목요일, 남은 예약 2건"><span class="dn">12/03</span><span class="dc">2</span><span class="dl">목</span></div>
-      <div class="cd full" aria-label="12월 4일 금요일, 남은 예약 14건"><span class="dn">12/04</span><span class="dc">14</span><span class="dl">금</span></div>
-      <div class="cd full" aria-label="12월 5일 토요일, 남은 예약 14건"><span class="dn">12/05</span><span class="dc">14</span><span class="dl">토</span></div>
-      <div class="cd full" aria-label="12월 6일 일요일, 남은 예약 14건"><span class="dn">12/06</span><span class="dc">14</span><span class="dl">일</span></div>
-      <div class="cd full" aria-label="12월 7일 월요일, 남은 예약 14건"><span class="dn">12/07</span><span class="dc">14</span><span class="dl">월</span></div>
-      <div class="cd full" aria-label="12월 8일 화요일, 남은 예약 14건"><span class="dn">12/08</span><span class="dc">14</span><span class="dl">화</span></div>
-      <div class="cd full" aria-label="12월 9일 수요일, 남은 예약 14건"><span class="dn">12/09</span><span class="dc">14</span><span class="dl">수</span></div>
-      <div class="cd full" aria-label="12월 10일 목요일, 남은 예약 14건"><span class="dn">12/10</span><span class="dc">14</span><span class="dl">목</span></div>
-      <div class="cd zero" aria-label="12월 11일 금요일, 남은 예약 0건"><span class="dn">12/11</span><span class="dc">0</span><span class="dl">금</span></div>
-      <div class="cd zero" aria-label="12월 12일 토요일, 남은 예약 0건"><span class="dn">12/12</span><span class="dc">0</span><span class="dl">토</span></div>
+      <div class="cd today" data-date="2026-11-30" role="button" tabindex="0" aria-label="11월 30일 월요일, 오늘, 남은 예약 1건"><span class="dn">11/30</span><span class="dc">1</span><span class="dl">오늘</span></div>
+      <div class="cd" data-date="2026-12-01" role="button" tabindex="0" aria-label="12월 1일 화요일, 남은 예약 4건"><span class="dn">12/01</span><span class="dc">4</span><span class="dl">화</span></div>
+      <div class="cd" data-date="2026-12-02" role="button" tabindex="0" aria-label="12월 2일 수요일, 남은 예약 3건"><span class="dn">12/02</span><span class="dc">3</span><span class="dl">수</span></div>
+      <div class="cd" data-date="2026-12-03" role="button" tabindex="0" aria-label="12월 3일 목요일, 남은 예약 2건"><span class="dn">12/03</span><span class="dc">2</span><span class="dl">목</span></div>
+      <div class="cd full" data-date="2026-12-04" role="button" tabindex="0" aria-label="12월 4일 금요일, 남은 예약 14건"><span class="dn">12/04</span><span class="dc">14</span><span class="dl">금</span></div>
+      <div class="cd full" data-date="2026-12-05" role="button" tabindex="0" aria-label="12월 5일 토요일, 남은 예약 14건"><span class="dn">12/05</span><span class="dc">14</span><span class="dl">토</span></div>
+      <div class="cd full" data-date="2026-12-06" role="button" tabindex="0" aria-label="12월 6일 일요일, 남은 예약 14건"><span class="dn">12/06</span><span class="dc">14</span><span class="dl">일</span></div>
+      <div class="cd full" data-date="2026-12-07" role="button" tabindex="0" aria-label="12월 7일 월요일, 남은 예약 14건"><span class="dn">12/07</span><span class="dc">14</span><span class="dl">월</span></div>
+      <div class="cd full" data-date="2026-12-08" role="button" tabindex="0" aria-label="12월 8일 화요일, 남은 예약 14건"><span class="dn">12/08</span><span class="dc">14</span><span class="dl">화</span></div>
+      <div class="cd full" data-date="2026-12-09" role="button" tabindex="0" aria-label="12월 9일 수요일, 남은 예약 14건"><span class="dn">12/09</span><span class="dc">14</span><span class="dl">수</span></div>
+      <div class="cd full" data-date="2026-12-10" role="button" tabindex="0" aria-label="12월 10일 목요일, 남은 예약 14건"><span class="dn">12/10</span><span class="dc">14</span><span class="dl">목</span></div>
+      <div class="cd zero" data-date="2026-12-11" role="button" tabindex="0" aria-label="12월 11일 금요일, 남은 예약 0건"><span class="dn">12/11</span><span class="dc">0</span><span class="dl">금</span></div>
+      <div class="cd zero" data-date="2026-12-12" role="button" tabindex="0" aria-label="12월 12일 토요일, 남은 예약 0건"><span class="dn">12/12</span><span class="dc">0</span><span class="dl">토</span></div>
     </div>
-    <p class="cal-leg">숫자 = 그날 남은 예약 건수 · <b>0</b> = 예약 없음 · 7계정 모두 <b>12/10</b>이 마지막 예약이에요.</p>
+    <p class="cal-leg">숫자 = 그날 남은 예약 건수 · <b>날짜를 누르면</b> 그날 예약이 열려요 · <b>0</b> = 예약 없음 · 7계정 모두 <b>12/10</b>이 마지막 예약이에요.</p>
 
-    <div class="acctmin" aria-label="계정별 남은 예약 요약">
-      <div class="am"><div class="am-n"><b>@gracemama0</b><span>16</span></div><div class="am-d">빈 날 12/03</div></div>
-      <div class="am"><div class="am-n"><b>@nan10102222</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 1</span> 빈 날 12/01·03</div></div>
-      <div class="am"><div class="am-n"><b>@apple_2rang</b><span>17</span></div><div class="am-d">빈 날 없음</div></div>
-      <div class="am"><div class="am-n"><b>@unic.130</b><span>15</span></div><div class="am-d">빈 날 12/02·03</div></div>
-      <div class="am"><div class="am-n"><b>@nadoongdoo</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 3</span> 빈 날 오늘·12/01·02</div></div>
-      <div class="am"><div class="am-n"><b>@silring.h</b><span>15</span></div><div class="am-d"><span class="b b-danger">실패 1</span> 빈 날 12/01~03</div></div>
-      <div class="am"><div class="am-n"><b>@oouuua1</b><span>15</span></div><div class="am-d">빈 날 12/02·03</div></div>
-      <div class="am"><div class="am-n"><b>7계정 합계</b><span>108</span></div><div class="am-d">오늘 발행 6건</div></div>
-    </div>
-  </section>
-
-  <div class="sec"><h2>발행 게시물 조회수</h2><span class="cnt">최근 7일 11/23~29 · 96건</span><span class="sub">드레쓰 인사이트 11/29 실측</span></div>
-
-  <section class="card homecard" aria-labelledby="homeViewT">
-    <div class="hc-h"><h2 id="homeViewT">계정별 조회수</h2><span class="cnt">합계</span><span class="sub">좋아요 75 · 답글 10 · 링크 클릭 54</span></div>
-    <div class="vtotal"><b>80,274</b><span class="u">회</span><span class="s">한 계정(@apple_2rang) 86%<br>나머지 6계정 14%</span></div>
-    <div class="vrow"><b>@apple_2rang</b><span class="hbar"><i style="width:100%"></i></span><span class="n">69,000</span></div>
-    <div class="vrow"><b>@nan10102222</b><span class="hbar"><i style="width:8.5%"></i></span><span class="n">5,821</span></div>
-    <div class="vrow"><b>@nadoongdoo</b><span class="hbar"><i style="width:3.5%"></i></span><span class="n">2,445</span></div>
-    <div class="vrow"><b>@unic.130</b><span class="hbar"><i style="width:1.9%"></i></span><span class="n">1,318</span></div>
-    <div class="vrow"><b>@oouuua1</b><span class="hbar"><i style="width:1.3%"></i></span><span class="n">880</span></div>
-    <div class="vrow"><b>@gracemama0</b><span class="hbar"><i style="width:.7%"></i></span><span class="n">443</span></div>
-    <div class="vrow"><b>@silring.h</b><span class="hbar"><i style="width:.5%"></i></span><span class="n">367</span></div>
-    <p class="note">최근 3일(11/27~29) 발행 42건은 합계 <b>3,263회</b> · 글당 78회 · 3,000회 넘은 글 <b>0건</b>이에요. 계정별 상세는 <b>상품 반응</b>·<b>7일 성과</b> 탭에 있어요.</p>
   </section>
 
   <details class="fold homefold">
@@ -477,7 +483,7 @@
   <div class="todo">
     <div class="th">오늘 손댈 것<span>조치 필요 6계정</span></div>
     <ol>
-      <li><em>1</em><div><b>12/03 @nadoongdoo</b> 예약 교체 <span class="muted">피클2</span></div></li>
+      <li><em>1</em><div><b>12/03 @nadoongdoo</b> 예약 교체</div></li>
       <li><em>2</em><div><b>@apple_2rang 반복 8건</b> 중 6건 삭제(11/30) · 남은 2건 확인 <span class="muted">스크랩 리스크</span></div></li>
       <li><em>3</em><div><b>프로필 6계정</b> 이름·소개글 정비 <span class="muted">대표님</span></div></li>
     </ol>
@@ -580,7 +586,7 @@
         <div class="stats">
           <div><em>7일 조회</em><b>2,445</b></div><div><em>3일 조회</em><b>1,002</b></div><div><em>좋아요</em><b>6 → 3</b></div><div><em>답글</em><b>2</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>12/03 09:00 예약 → 자취·집밥 소재로 교체 (피클2)</div>
+        <div class="next"><b>다음 액션</b>12/03 09:00 예약 → 자취·집밥 소재로 교체</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
@@ -755,37 +761,14 @@
       </div>
       <div class="prow">
         <div class="ph"><b>아직 대기</b><span class="b b-wait">미반영</span></div>
-        <div class="tt">① <b>@nadoongdoo</b> 12/03 09:24 반려동물 기예약 교체 ② 초기 4계정(@gracemama0·@nan10102222·@unic.130·@silring.h) 자기소개+맞팔 첫 글 — 나 님 쪽 확인·처리 뒤 다시 공유받기로 했어요</div>
-      </div>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi accent">
-        <div class="k">예약 대기 · 11/30~12/10</div>
-        <div class="v">108<small>건</small></div>
-        <div class="n">연동 7계정 · 12/04~10 계정당 14건</div>
-      </div>
-      <div class="kpi warn">
-        <div class="k">실패</div>
-        <div class="v">5<small>건</small></div>
-        <div class="n">@nadoongdoo 3 · @nan10102222 1 · @silring.h 1</div>
-      </div>
-      <div class="kpi good">
-        <div class="k">오늘 발행</div>
-        <div class="v">6<small>건</small></div>
-        <div class="n">보관함 집계(15:26) · 계정별로는 안 나눠 봤어요</div>
-      </div>
-      <div class="kpi">
-        <div class="k">가장 늦은 예약</div>
-        <div class="v">12/10<small>목</small></div>
-        <div class="n">7계정 모두 12/10까지 · 시각은 새 배치에서 미확인</div>
+        <div class="tt">① <b>@nadoongdoo</b> 12/03 09:24 반려동물 기예약 교체 ② 초기 4계정(@gracemama0·@nan10102222·@unic.130·@silring.h) 자기소개+맞팔 첫 글 — 확인할 내용이 정리되면 여기에 바로 반영돼요</div>
       </div>
     </div>
 
     <div class="sec"><h2>계정별 남은 예약</h2><span class="cnt">7계정</span><span class="sub">마지막 예약 · 12/04~10 · 실패 · 비어 있는 날</span></div>
 
     <div class="card">
-      <div class="prow">
+      <div class="prow" data-acct="@gracemama0">
         <div class="ph"><b>@gracemama0</b><span class="b b-ok">실패 0</span><span class="v">16건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -795,7 +778,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/03</b></div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@nan10102222">
         <div class="ph"><b>@nan10102222</b><span class="b b-danger">실패 1</span><span class="v">15건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -805,7 +788,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/01·12/03</b></div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@apple_2rang">
         <div class="ph"><b>@apple_2rang</b><span class="b b-ok">실패 0</span><span class="v">17건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -815,7 +798,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>매일 채워짐 (12/01~12/10)</b></div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@unic.130">
         <div class="ph"><b>@unic.130</b><span class="b b-ok">실패 0</span><span class="v">15건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -825,7 +808,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/02·12/03</b></div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@nadoongdoo">
         <div class="ph"><b>@nadoongdoo</b><span class="b b-danger">실패 3</span><span class="v">15건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -835,7 +818,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>오늘·12/01·12/02</b> · 12/03 09:24 교체 대기</div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@silring.h">
         <div class="ph"><b>@silring.h</b><span class="b b-danger">실패 1</span><span class="v">15건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -845,7 +828,7 @@
         </div>
         <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/01~12/03</b> (오늘 19:08 1건 남음)</div>
       </div>
-      <div class="prow">
+      <div class="prow" data-acct="@oouuua1">
         <div class="ph"><b>@oouuua1</b><span class="b b-ok">실패 0</span><span class="v">15건</span></div>
         <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
         <div class="prow-n">
@@ -857,22 +840,6 @@
       </div>
       <p class="note">비어 있는 날은 <b>예약이 남아 있지 않은 날</b>이에요. 오늘 이미 발행한 계정은 오늘 칸이 비어 보이지 않습니다. 실패는 예약 대기와 별개 상태라 배지만 확인했어요(내용은 열어 보지 않음).
         12/04~12/10은 11/30 15:26에 <b>98건으로 다시 채워</b> 7계정 모두 하루 2건씩 들어 있어요. 마지막 예약은 날짜만 적었습니다 — 새 배치의 시각은 달력 화면에 나오지 않아 15:12에 읽은 시각은 지웠어요.</p>
-    </div>
-
-    <div class="sec"><h2>날짜별 남은 예약</h2><span class="cnt">11/30~12/10 · 108건</span><span class="sub">한 칸 = 그날 남은 예약 건수</span></div>
-
-    <div class="strip" aria-label="날짜별 남은 예약 건수">
-      <div class="d"><div class="n">11/30</div><div class="c">1</div><div class="g"><i style="height:7%"></i></div></div>
-      <div class="d"><div class="n">12/01</div><div class="c">4</div><div class="g"><i style="height:29%"></i></div></div>
-      <div class="d"><div class="n">12/02</div><div class="c">3</div><div class="g"><i style="height:21%"></i></div></div>
-      <div class="d"><div class="n">12/03</div><div class="c">2</div><div class="g"><i style="height:14%"></i></div></div>
-      <div class="d"><div class="n">12/04</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/05</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/06</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/07</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/08</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/09</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
-      <div class="d"><div class="n">12/10</div><div class="c">14</div><div class="g"><i style="height:100%"></i></div></div>
     </div>
 
     <details class="fold">
@@ -1094,7 +1061,7 @@
 
 <footer>
   <div><b>드레쓰 &amp; 스레드 분석방</b> · 7계정 대시보드 · 갱신 2026-11-30 · <a href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 ↗</a></div>
-  <div class="fl"><span>운영·예약·발행: 피클2</span><span>페르소나·검수: 피클3</span><span>프로필 설정: 대표님</span></div>
+  <div class="fl"><span>계정 운영 기준: 2026-11-29 확정</span><span>프로필 설정: 직접 진행</span></div>
 </footer>
 
 <noscript><style>.panel{display:block!important}.tabbar{display:none}</style></noscript>
@@ -1233,6 +1200,191 @@
   document.getElementById('smodalClose').addEventListener('click', closeSmodal);
   smBg.addEventListener('click', function(e){ if(e.target === smBg) closeSmodal(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !smBg.hidden) closeSmodal(); });
+
+  /* ── 예약 상세 드로어 (날짜·계정 누르면 열림) ── */
+  var RESV_ITEMS = [
+    '2026-11-30|08:42|@nan10102222|연말정산 미리보기(12/18 마감)|타래2 링크 2 · 사진 2장 · 본문 339자|발췌',
+    '2026-11-30|09:35|@apple_2rang|크리스마스 코인 키링|타래2 링크 1 · 영상1+사진1 · 본문 159자 · 스크랩 미디어|발췌',
+    '2026-11-30|19:08|@silring.h|겨울 결로·곰팡이|타래2 링크 2 · 사진 2장 · 본문 369자|발췌',
+    '2026-12-01|08:37|@gracemama0|부모님 댁 보일러 온도|타래2 링크 2 · 사진 2장 · 본문 357자|발췌',
+    '2026-12-01|09:05|@unic.130|가습기 물·세척(살균제 금지)|타래2 링크 2 · 사진 2장 · 본문 330자|발췌',
+    '2026-12-01|19:12|@apple_2rang|카드포인트·마일리지 소멸|타래2 링크 2 · 사진 2장 · 본문 417자|발췌',
+    '2026-12-01|19:47|@oouuua1|난방비 1℃ = 7%|타래2 링크 2 · 사진 2장 · 본문 364자|발췌',
+    '2026-12-02|08:53|@nan10102222|양은냄비·생닭 안전|타래2 링크 2 · 사진 2장 · 본문 343자|발췌',
+    '2026-12-02|19:31|@gracemama0|수건 쉰내(모락셀라)|타래2 링크 2 · 사진 2장 · 본문 353자|발췌',
+    '2026-12-02|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어|발췌',
+    '2026-12-03|08:56|@apple_2rang|크리스마스 배송 마감 역산|타래2 링크 2 · 사진 2장 · 본문 374자|발췌',
+    '2026-12-03|09:24|@nadoongdoo|겨울 반려동물 산책·발 관리|타래2 링크 2 · 사진 2장 · 본문 395자 · 반려 축 폐기|발췌',
+    '2026-12-04|08:00|@gracemama0|||시각',
+    '2026-12-04|08:15|@nan10102222|||시각',
+    '2026-12-04|08:30|@apple_2rang|||시각',
+    '2026-12-04|08:45|@unic.130|||시각',
+    '2026-12-04|09:00|@nadoongdoo|||시각',
+    '2026-12-04|09:15|@silring.h|||시각',
+    '2026-12-04|09:30|@oouuua1|||시각',
+    '2026-12-04|09:35|@apple_2rang|코인 키링|타래2 링크 1 · 영상1+사진1 · 본문 159자 · 스크랩 미디어|발췌',
+    '2026-12-04|18:00|@unic.130|||시각',
+    '2026-12-04|18:15|@gracemama0|||시각',
+    '2026-12-04|18:30|@oouuua1|||시각',
+    '2026-12-04|18:45|@apple_2rang|||시각',
+    '2026-12-04|19:00|@nadoongdoo|||시각',
+    '2026-12-04|19:15|@silring.h|||시각',
+    '2026-12-04|19:30|@nan10102222|||시각',
+    '2026-12-05|08:00|@nadoongdoo|||시각',
+    '2026-12-05|08:15|@silring.h|||시각',
+    '2026-12-05|08:30|@gracemama0|||시각',
+    '2026-12-05|08:45|@apple_2rang|||시각',
+    '2026-12-05|09:00|@nan10102222|||시각',
+    '2026-12-05|09:15|@oouuua1|||시각',
+    '2026-12-05|09:30|@unic.130|||시각',
+    '2026-12-05|18:00|@gracemama0|||시각',
+    '2026-12-05|18:15|@nan10102222|||시각',
+    '2026-12-05|18:30|@unic.130|||시각',
+    '2026-12-05|18:45|@silring.h|||시각',
+    '2026-12-05|19:00|@apple_2rang|||시각',
+    '2026-12-05|19:15|@nadoongdoo|||시각',
+    '2026-12-05|19:30|@oouuua1|||시각',
+    '2026-12-06|08:00|@gracemama0|||시각',
+    '2026-12-06|08:15|@nan10102222|||시각',
+    '2026-12-06|08:30|@apple_2rang|||시각',
+    '2026-12-06|08:45|@unic.130|||시각',
+    '2026-12-06|09:00|@nadoongdoo|||시각',
+    '2026-12-06|09:15|@silring.h|||시각',
+    '2026-12-06|09:30|@oouuua1|||시각',
+    '2026-12-06|18:00|@gracemama0|||시각',
+    '2026-12-06|18:15|@nan10102222|||시각',
+    '2026-12-06|18:30|@apple_2rang|||시각',
+    '2026-12-06|18:45|@unic.130|||시각',
+    '2026-12-06|19:00|@nadoongdoo|||시각',
+    '2026-12-06|19:15|@silring.h|||시각',
+    '2026-12-06|19:30|@oouuua1|||시각',
+    '2026-12-06|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어|발췌',
+    '2026-12-07|08:00|@gracemama0|||시각',
+    '2026-12-07|08:15|@nan10102222|||시각',
+    '2026-12-07|08:30|@apple_2rang|||시각',
+    '2026-12-07|08:45|@unic.130|||시각',
+    '2026-12-07|09:00|@nadoongdoo|||시각',
+    '2026-12-07|09:15|@silring.h|||시각',
+    '2026-12-07|09:30|@oouuua1|||시각',
+    '2026-12-07|09:35|@apple_2rang|코인 키링|타래2 링크 1 · 영상1+사진1 · 본문 159자 · 스크랩 미디어|발췌',
+    '2026-12-07|18:00|@gracemama0|||시각',
+    '2026-12-07|18:15|@nan10102222|||시각',
+    '2026-12-07|18:30|@apple_2rang|||시각',
+    '2026-12-07|18:45|@unic.130|||시각',
+    '2026-12-07|19:00|@nadoongdoo|||시각',
+    '2026-12-07|19:15|@silring.h|||시각',
+    '2026-12-07|19:30|@oouuua1|||시각',
+    '2026-12-08|08:00|@gracemama0|||시각',
+    '2026-12-08|08:15|@nan10102222|||시각',
+    '2026-12-08|08:30|@apple_2rang|||시각',
+    '2026-12-08|08:45|@unic.130|||시각',
+    '2026-12-08|09:00|@nadoongdoo|||시각',
+    '2026-12-08|09:15|@silring.h|||시각',
+    '2026-12-08|09:30|@oouuua1|||시각',
+    '2026-12-08|18:00|@gracemama0|||시각',
+    '2026-12-08|18:15|@nan10102222|||시각',
+    '2026-12-08|18:30|@apple_2rang|||시각',
+    '2026-12-08|18:45|@unic.130|||시각',
+    '2026-12-08|19:00|@nadoongdoo|||시각',
+    '2026-12-08|19:15|@silring.h|||시각',
+    '2026-12-08|19:30|@oouuua1|||시각',
+    '2026-12-09|08:00|@gracemama0|||시각',
+    '2026-12-09|08:15|@nan10102222|||시각',
+    '2026-12-09|08:30|@apple_2rang|||시각',
+    '2026-12-09|08:45|@unic.130|||시각',
+    '2026-12-09|09:00|@nadoongdoo|||시각',
+    '2026-12-09|09:15|@silring.h|||시각',
+    '2026-12-09|09:30|@oouuua1|||시각',
+    '2026-12-09|18:00|@gracemama0|||시각',
+    '2026-12-09|18:15|@nan10102222|||시각',
+    '2026-12-09|18:30|@apple_2rang|||시각',
+    '2026-12-09|18:45|@unic.130|||시각',
+    '2026-12-09|19:00|@nadoongdoo|||시각',
+    '2026-12-09|19:15|@silring.h|||시각',
+    '2026-12-09|19:30|@oouuua1|||시각',
+    '2026-12-09|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어|발췌',
+    '2026-12-10|08:00|@gracemama0|||시각',
+    '2026-12-10|08:00|@nadoongdoo|||시각',
+    '2026-12-10|08:15|@nan10102222|||시각',
+    '2026-12-10|08:30|@apple_2rang|||시각',
+    '2026-12-10|08:45|@unic.130|||시각',
+    '2026-12-11|09:35|@apple_2rang|코인 키링|타래2 링크 1 · 영상1+사진1 · 본문 159자 · 스크랩 미디어|발췌',
+    '2026-12-13|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어|발췌'
+  ].map(function(x){ var p = x.split("|"); return { d:p[0], t:p[1], a:p[2], topic:p[3]||"", meta:p[4]||"", src:p[5] }; });
+
+  var rdBg = document.getElementById('rdBg');
+  var rdTitle = document.getElementById('rdTitle');
+  var rdSub = document.getElementById('rdSub');
+  var rdBody = document.getElementById('rdBody');
+  var rdFoot = document.getElementById('rdFoot');
+  var WD = ['일','월','화','수','목','금','토'];
+  function rdEsc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function dLabel(d){
+    var p = d.split('-');
+    var dt = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    return (+p[1]) + '/' + p[2] + ' (' + WD[dt.getDay()] + ')';
+  }
+  function itemHtml(it){
+    var cls = it.src === '시각' ? 'rd-src now' : 'rd-src';
+    return '<div class="rd-item">' +
+      '<div class="rh"><span class="rt">' + rdEsc(it.t) + '</span><span class="ra">' + rdEsc(it.a) + '</span>' +
+        '<span class="' + cls + '">' + (it.src === '시각' ? '시각 목록' : '11/29 발췌') + '</span></div>' +
+      (it.topic ? '<div class="top">' + rdEsc(it.topic) + '</div>' : '<div class="none">주제·본문 미기록</div>') +
+      (it.meta ? '<div class="meta">' + rdEsc(it.meta) + '</div>' : '') +
+    '</div>';
+  }
+  function footHtml(){
+    rdFoot.innerHTML = '<p><b>아직 없는 것</b> — 글 본문 전문 · 드레쓰 예약 완료 링크. ' +
+      '지금 데이터에는 계정·예약 시각·(일부) 주제만 있어서, 본문과 링크를 받으면 이 칸에 그대로 열려요.</p>';
+  }
+  function openDay(d){
+    var rows = RESV_ITEMS.filter(function(it){ return it.d === d; });
+    var hasTopic = rows.some(function(it){ return !!it.topic; });
+    rdTitle.textContent = dLabel(d) + ' 예약 ' + rows.length + '건';
+    rdSub.textContent = hasTopic
+      ? '시각 목록(15:12 기준) + 11/29 발췌를 합쳐 보여 줘요'
+      : '15:12에 보관함에서 읽은 시각 목록이에요';
+    rdBody.innerHTML = rows.length ? rows.map(itemHtml).join('')
+      : '<div class="rd-empty">이 날은 적어 둔 예약이 없어요. 예약이 0건인 날이거나 시각을 아직 못 읽은 날이에요.</div>';
+    footHtml();
+    rdBg.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function openAcct(acct){
+    var rows = RESV_ITEMS.filter(function(it){ return it.a === acct; });
+    rdTitle.textContent = acct + ' 예약 ' + rows.length + '건';
+    rdSub.textContent = '날짜별로 묶어서 보여 줘요 · 계정을 누르면 이 화면이 열려요';
+    if(!rows.length){
+      rdBody.innerHTML = '<div class="rd-empty">이 계정은 적어 둔 예약 시각이 없어요.</div>';
+    }else{
+      var byDate = {}, order = [];
+      rows.forEach(function(it){ if(!byDate[it.d]){ byDate[it.d] = []; order.push(it.d); } byDate[it.d].push(it); });
+      order.sort();
+      rdBody.innerHTML = order.map(function(d){
+        return '<div class="rd-date">' + dLabel(d) + ' · ' + byDate[d].length + '건</div>' +
+          byDate[d].map(itemHtml).join('');
+      }).join('');
+    }
+    footHtml();
+    rdBg.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeRd(){ rdBg.hidden = true; document.body.style.overflow = ''; }
+  Array.prototype.slice.call(document.querySelectorAll('.cd[data-date]')).forEach(function(c){
+    c.addEventListener('click', function(){ openDay(c.getAttribute('data-date')); });
+    c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDay(c.getAttribute('data-date')); } });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('#p-calendar .prow[data-acct]')).forEach(function(r){
+    r.style.cursor = 'pointer';
+    r.setAttribute('role', 'button');
+    r.setAttribute('tabindex', '0');
+    r.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      openAcct(r.getAttribute('data-acct'));
+    });
+    r.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ openAcct(r.getAttribute('data-acct')); } });
+  });
+  document.getElementById('rdClose').addEventListener('click', closeRd);
+  rdBg.addEventListener('click', function(e){ if(e.target === rdBg) closeRd(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !rdBg.hidden) closeRd(); });
 })();
 </script>
 </body>

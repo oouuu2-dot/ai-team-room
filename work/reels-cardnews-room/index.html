@@ -462,6 +462,22 @@ details.guard-d .guard{border-radius:0 0 11px 11px;border-top:0;margin-bottom:0}
 .vsum>div.warn{background:linear-gradient(180deg,#FFFCF4,#fff);border-color:#F6DDAD}
 .vsum>div.warn b{color:#A96400}
 
+.drvtable{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.4)}
+.drvthead{background:#FCFBF8;border-bottom:1px solid var(--line);font-size:9.5px;font-weight:800;
+  color:var(--ink3);letter-spacing:-.2px}
+.drvthead,.drvrow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.75fr) minmax(0,1.9fr) minmax(0,1.1fr);
+  gap:9px;align-items:start;padding:9px 11px}
+.drvrow{border-bottom:1px solid var(--line2);font-size:11px;color:var(--ink2)}
+.drvrow:last-child{border-bottom:0}
+.drvrow .fname{font-size:10px;font-weight:800;color:var(--ink);background:#F7F5F0;border-radius:5px;padding:0 4px}
+.drvrow .lnk{display:inline-flex;margin-top:2px;margin-right:4px;font-size:9.5px;font-weight:800;
+  text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#2B6CF0;background:#fff}
+@media(max-width:640px){
+  .drvthead{display:none}
+  .drvrow{grid-template-columns:1fr;gap:3px}
+  .drvrow .rvc:nth-child(2)::before{content:"마지막 ";color:var(--ink3);font-size:9.5px}
+}
 .rvtable,.vwtable{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
   box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 26px -26px rgba(20,20,25,.4)}
 .rvthead,.vwthead{background:#FCFBF8;border-bottom:1px solid var(--line);font-size:9.5px;font-weight:800;
@@ -700,7 +716,7 @@ html.embed .wrap{padding-top:12px}
             <div class="hooks" id="hookGrid"></div>
             <details class="fold">
               <summary>자막 규격 자세히 보기</summary>
-              <div class="notes">1080×1920에서 후킹 자막은 위쪽 4:5 안전영역(y 296~586)에 두 줄까지, 흰 글씨에 얇은 검은 외곽선과 그림자 — 실링홈 숏츠 방식 그대로예요.</div>
+              <div class="notes">1080×1920에서 후킹 자막은 위쪽 4:5 안전영역(y 296~586)에 두 줄까지, 흰 글씨에 얇은 검은 외곽선과 그림자 — 지금까지 확정된 자막 규격이에요.</div>
             </details>
           </div>
         </section>
@@ -746,7 +762,6 @@ html.embed .wrap{padding-top:12px}
             <div class="accts" id="acctGrid"></div>
             <div class="quick" id="acctFilter">
               <button class="qchip on" data-a="all" type="button">전체</button>
-              <button class="qchip" data-a="silring" type="button">실링홈</button>
               <button class="qchip" data-a="haha" type="button">하하</button>
               <button class="qchip" data-a="zibi" type="button">지비</button>
               <button class="qchip" data-a="unic" type="button">유닉</button>
@@ -986,18 +1001,18 @@ html.embed .wrap{padding-top:12px}
     </div>
 
     <div class="flow">
-      <span class="fi on"><span class="emoji">1</span> 어디까지 예약됐나</span><span class="ar">›</span>
-      <span class="fi on"><span class="emoji">2</span> 날짜별 조회수</span><span class="ar">›</span>
-      <span class="fi on"><span class="emoji">3</span> 다음 올릴 날 채우기</span>
+      <span class="fi on"><span class="emoji">1</span> 카드뉴스는 Meta 예약</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">2</span> 릴스는 Drive 준비</span><span class="ar">›</span>
+      <span class="fi on"><span class="emoji">3</span> 날짜별 조회수</span>
     </div>
 
-    <!-- 1. 예약 현황판 -->
+    <!-- 1. 카드뉴스 Meta 예약 -->
     <section class="card step">
       <div class="step-head">
         <div class="step-no">1</div>
         <div>
-          <h2>어디까지 예약됐나 — 예약 현황판</h2>
-          <div class="step-sub">계정별 <b>마지막 예약·건수·다음 올릴 날</b>을 적어 두면 새로고침해도 그대로 남아요</div>
+          <h2>카드뉴스 (Meta 예약)</h2>
+          <div class="step-sub">카드뉴스만 Meta 예약으로 올라가요 — 계정별 <b>마지막 예약·건수·다음 올릴 날</b>을 적어 두면 새로고침해도 그대로 남아요</div>
         </div>
         <div class="spacer">
           <span class="bdg live sm">● 실측 11/29 확인</span>
@@ -1017,10 +1032,46 @@ html.embed .wrap{padding-top:12px}
       </div>
     </section>
 
-    <!-- 2. 날짜별 조회수 -->
+    <!-- 2. 릴스 Drive 준비 현황 -->
     <section class="card step">
       <div class="step-head">
         <div class="step-no">2</div>
+        <div>
+          <h2>릴스 (Drive 준비 현황)</h2>
+          <div class="step-sub">릴스는 예약하지 않고 <b>Drive 날짜별 폴더에 넣어 두면 직접 올리는</b> 방식이에요 — 계정별로 어디까지 준비됐는지만 봐요</div>
+        </div>
+        <div class="spacer"><span class="bdg live sm">● Drive 12/01 확인</span></div>
+      </div>
+      <div class="step-body">
+        <div class="drvtable">
+          <div class="drvthead"><span>계정</span><span>Drive 마지막 날짜</span><span>편수 · 위치</span><span>상태</span></div>
+          <div class="drvrow">
+            <div class="rvc"><div class="rvname">지비</div><div class="rvh">@zivizizi</div></div>
+            <div class="rvc"><b>12/05 (토)</b></div>
+            <div class="rvc">11/28~12/03 <b>6편</b>(<span class="fname">배포용_1128_1203</span>) + 12/04·12/05 <b>2편</b>(<span class="fname">배포용_1204_1205</span>)<br><a class="lnk" href="https://drive.google.com/drive/folders/1FhAlTW774AYtqGGSoy8VEEMmsNUt5PtH" target="_blank" rel="noopener">11/28~12/03 폴더 ↗</a> · <a class="lnk" href="https://drive.google.com/drive/folders/1ahE4955eXXL0D_id6LZXhUrR5ZSIMKwS" target="_blank" rel="noopener">12/04~05 폴더 ↗</a></div>
+            <div class="rvc"><span class="rs ok">준비 완료</span><div class="vmemo">예약 없이 직접 올림 · 12/06 이후는 없음</div></div>
+          </div>
+          <div class="drvrow">
+            <div class="rvc"><div class="rvname">하하</div><div class="rvh">@hahah.zip</div></div>
+            <div class="rvc"><b>11/25 (화)</b></div>
+            <div class="rvc"><span class="fname">_작업/사이다릴스</span> <b>8편</b> + <span class="fname">재후킹_1125</span>·<span class="fname">재후킹_1126</span><br><a class="lnk" href="https://drive.google.com/drive/folders/1-MEay4QLWlmfP5v7qmTxZFv-ifstWaxW" target="_blank" rel="noopener">사이다릴스 폴더 ↗</a></div>
+            <div class="rvc"><span class="rs warn">재작업 필요</span><div class="vmemo">4편 중 3편이 0:57~1:00 — 끝까지 보는 비율부터 재기</div></div>
+          </div>
+          <div class="drvrow">
+            <div class="rvc"><div class="rvname">유닉</div><div class="rvh">@unic.130</div></div>
+            <div class="rvc"><b>11/30 (월)</b></div>
+            <div class="rvc"><span class="fname">11.30(월)</span> <b>1편</b>(<span class="fname">unic_1130_flame_1080.mp4</span>) + <span class="fname">_작업/1128-1204_캡션출처</span><br><a class="lnk" href="https://drive.google.com/drive/folders/1jYBY8zYPMH09B9TnN3Ac8hF3pfVExpAz" target="_blank" rel="noopener">11.30 폴더 ↗</a></div>
+            <div class="rvc"><span class="rs warn">재작업 필요</span><div class="vmemo">12/01~12/04 4편은 Drive에 없어요 · 예약도 안 걸려 있음</div></div>
+          </div>
+        </div>
+        <p class="notes">Drive 폴더 이름으로 확인한 값이에요. 폴더가 없다고 그 영상이 없는 건 아니에요 — 지난 날짜는 휴지통으로 옮겨 둔 경우가 있어요. 카드뉴스는 위 <b>Meta 예약</b>에서 봐요.</p>
+      </div>
+    </section>
+
+    <!-- 3. 날짜별 조회수 -->
+    <section class="card step">
+      <div class="step-head">
+        <div class="step-no">3</div>
         <div>
           <h2>날짜별 조회수</h2>
           <div class="step-sub">날짜·계정·유형별로 적고, 막대로 추이를 봐요. 인사이트나 공개 화면에서 확인한 값만 적어 주세요.</div>
@@ -1106,7 +1157,7 @@ html.embed .wrap{padding-top:12px}
     if(!s || s.v !== 1) return false;
     if(Object.prototype.toString.call(s.queue) === '[object Array]') queue = s.queue.map(function(q){
       return { id:q.id || ('h_' + Math.random().toString(36).slice(2,8)), title:q.title || q.name || '', desc:q.desc || '', where:q.where || '', tags:q.tags || '', from:'reels', sent:!!q.sent };
-    });
+    }).filter(function(q){ return !/실링홈/.test(q.where || '') && !/냉장고|단열필름/.test((q.title || '') + ' ' + (q.desc || '')); });
     if(s.checks) CHECKS.forEach(function(c,i){ if(typeof s.checks[i] === 'boolean') c.on = s.checks[i]; });
     if(typeof s.view === 'string') curView = s.view;
     if(typeof s.hookFilter === 'string'){ hookFilter = s.hookFilter; }
@@ -1119,8 +1170,10 @@ html.embed .wrap{padding-top:12px}
     if(typeof s.patPick === 'string') patPick = s.patPick;
     if(typeof s.seedIdx === 'number') seedIdx = s.seedIdx;
     if(typeof s.genDone === 'boolean') genDone = s.genDone;
-    if(Object.prototype.toString.call(s.resv) === '[object Array]') resv = s.resv.map(normResv);
-    if(Object.prototype.toString.call(s.views) === '[object Array]') views = s.views.map(normView);
+    if(Object.prototype.toString.call(s.resv) === '[object Array]') resv = s.resv.map(normResv).filter(function(r){ return !isDropped(r); });
+    if(Object.prototype.toString.call(s.views) === '[object Array]') views = s.views.map(normView).filter(function(v){
+      return !isDropped({handle:v.acct});
+    });
     if(typeof s.vwAcct === 'string') vwAcct = s.vwAcct;
     if(typeof s.vwType === 'string') vwType = s.vwType;
     if(typeof s.vwSort === 'string') vwSort = s.vwSort;
@@ -1235,14 +1288,14 @@ html.embed .wrap{padding-top:12px}
       k:'ba', n:'①', t:'3초 전→후',
       lead:'엉망 화면 → 3초 뒤 <b>바뀐 화면</b>. 결과를 먼저 봤으니 “어떻게?”가 남아요.',
       cap:'‘정리 전’ → ‘정리 후’ 두 단어만, 위쪽 4:5 안에 두 줄',
-      who:'실링홈 · 하하',
+      who:'하하',
       note:'결과를 먼저 주면 볼 이유가 남아요.'
     },
     {
       k:'num', n:'②', t:'감탄·숫자',
       lead:'첫 화면에 <b>숫자 하나 크게</b> — 3,000원 · 3초 · 한 달에 한 번.',
       cap:'숫자 + 한 단어. 예) ‘한 달에 한 번이면 끝’',
-      who:'실링홈 · 지비',
+      who:'지비',
       note:'숫자는 눈이 먼저 읽어요.'
     },
     {
@@ -1256,7 +1309,7 @@ html.embed .wrap{padding-top:12px}
       k:'cap', n:'④', t:'큰 자막 · 짧은 줄',
       lead:'한 줄 <b>8~10자, 두 줄까지</b>. 흰 글씨 + 얇은 외곽선·그림자.',
       cap:'위쪽 4:5 안전영역(1080×1920에서 y 296~586)에 두 줄',
-      who:'실링홈 · 유닉',
+      who:'유닉',
       note:'작은 글씨는 안 읽혀요.'
     }
   ];
@@ -1264,7 +1317,7 @@ html.embed .wrap{padding-top:12px}
     ba:{type:'live', txt:'이 자료에서 갈린 건 길이가 아니라 끝까지 본 비율이었어요 — 안착률 52.9% ↔ 50.0%.'},
     num:{type:'demo', txt:'24.7만 회 릴스(0:41 · 안착 65.9% · 공유 357)는 끝까지 본 비율이 높았어요. 숫자 후킹이 그걸 만들었다는 근거는 아직 없어요.'},
     end:{type:'live', txt:'“결말 있는 릴스만”은 11/24 확정안이에요(대표님 OK). 확산 효과 수치는 아직 없어요.'},
-    cap:{type:'live', txt:'자막 규격은 실링홈 숏츠에서 확정. 다만 큰 자막이 조회수를 올린다는 수치는 아직 안 쟀어요.'}
+    cap:{type:'live', txt:'자막 규격은 이전 제작에서 확정된 그대로예요. 다만 큰 자막이 조회수를 올린다는 수치는 아직 안 쟀어요.'}
   };
 
   var hookFilter = 'all', hookPicked = null;
@@ -1513,14 +1566,11 @@ html.embed .wrap{padding-top:12px}
 
   /* ── 3. 계정 · 넘기기 ── */
   var ACCTS = [
-    {k:'silring', n:'실링홈', h:'@silring.h', st:['연결 대기','warn'], note:'비밀번호는 저장돼 있고 로그인만 확인하면 돼요'},
     {k:'haha', n:'하하', h:'@hahah.zip', st:['계정 추가 전','wait'], note:'팔로워 570명 · 한방배포에 아직 안 넣었어요'},
     {k:'zibi', n:'지비', h:'@zivizizi', st:['계정 추가 전','wait'], note:'팔로워 711명 · 한방배포에 아직 안 넣었어요'},
     {k:'unic', n:'유닉', h:'@unic.130', st:['계정 추가 전','wait'], note:'11/28~12/04 신규 7편을 만든 계정이에요'}
   ];
   var PICKS = [
-    {id:'s1', a:'silring', name:'냉장고 정리 (한국어 최종본)', meta:'0:21 · 유튜브·클립엔 이미 올림 · 인스타만 남았어요', st:['완성','fin']},
-    {id:'s2', a:'silring', name:'창문 단열필름 (실링홈 5번)', meta:'소스 3개만 있음 · 나레이션과 렌더는 클로드 PC', st:['만드는 중','wip']},
     {id:'h1', a:'haha', name:'도로에서 도끼 든 운전자', meta:'0:16 · 완성본 4편 중 하나', st:['완성','fin']},
     {id:'h2', a:'haha', name:'경광등 달고 따라온 흰 차', meta:'0:57 · 안착률 먼저 재보기', st:['완성','fin']},
     {id:'h3', a:'haha', name:'좌회전 금지 무시한 운전자', meta:'1:00 · 안착률 먼저 재보기', st:['완성','fin']},
@@ -1540,6 +1590,7 @@ html.embed .wrap{padding-top:12px}
     }).join('');
   }
   function renderPicks(){
+    if(acctFilter !== 'all' && !ACCTS.some(function(a){ return a.k === acctFilter; })) acctFilter = 'all';
     $('#pickList').innerHTML = PICKS.map(function(p){
       var hide = (acctFilter !== 'all' && p.a !== acctFilter) ? ' hide' : '';
       var on = selected[p.id] ? ' on' : '';
@@ -1605,9 +1656,9 @@ html.embed .wrap{padding-top:12px}
 
   /* ── 1. 카드 미리보기 ── */
   var SLIDES = [
-    {k:'1장 표지', lab:'<b>1장 표지</b> — 손을 멈추게 하는 장. 한 문장, 큰 글씨.', type:'title', cap:'냉장고 문만\n열어도 보이는 이것'},
+    {k:'1장 표지', lab:'<b>1장 표지</b> — 손을 멈추게 하는 장. 한 문장, 큰 글씨.', type:'title', cap:'비보호 좌회전,\n이 순서면 안 놀라요'},
     {k:'2장 본문', lab:'<b>2장 본문</b> — 왜 그런지 3줄까지만. 한 줄에 하나.', type:'lines',
-     head:'문 선반에는', lines:['문은 여닫을 때 흔들려요','키 큰 병은 칸 안쪽으로','문에는 작은 것만']},
+     head:'좌회전할 때는', lines:['멈춤선에서 한 번 더 확인','반대편 직진 차 먼저 보내기','차례가 오면 한 번에']},
     {k:'3장 마지막', lab:'<b>3장 마지막</b> — 저장과 공유만. 링크·댓글·프로필은 없어요.', type:'end',
      cap:'저장해 두면\n다음에 바로 써요', sub:'친구에게 보내 주세요'}
   ];
@@ -1746,18 +1797,7 @@ html.embed .wrap{padding-top:12px}
   /* ── 3. 주제 패턴 · 만들기 ── */
   var PATS = [
     {
-      k:'salim', n:'1', t:'살림 한 가지 바꾸기', who:'실링홈 @silring.h',
-      why:'집에서 바로 해 볼 수 있는 한 가지. 전→후가 한 장면에 나와서 3장이면 끝나요.',
-      tags:['냉장고','단열','수납'],
-      seeds:[
-        {t:'현관 신발장, 순서만 바꿔도 넓어져요', lines:['자주 신는 신발은 아래 두 칸','안 신는 신발은 위로 올리기','현관에 두는 건 두 켤레까지']},
-        {t:'냉장고 문 선반, 여기만 비우면 돼요', lines:['문에는 작은 것만 두기','키 큰 병은 칸 안쪽으로','무거운 건 문에 두지 않기']},
-        {t:'세탁기 고무패킹, 한 달에 한 번만', lines:['문을 닫기 전에 물기 닦기','한 달에 한 번 안쪽 닦기','세제는 표시선까지만']},
-        {t:'창문 단열필름, 기포 없이 붙이는 순서', lines:['유리를 먼저 물로 닦기','필름 앞면에 물 뿌리기','가운데서 바깥으로 밀기']}
-      ]
-    },
-    {
-      k:'doro', n:'2', t:'도로에서 결말 있는 장면', who:'하하 @hahah.zip',
+      k:'doro', n:'1', t:'도로에서 결말 있는 장면', who:'하하 @hahah.zip',
       why:'90일 상위 5건 중 도로·차 장면이 2건이었어요. 다만 하위에도 도로 장면이 있어서 소재만으로는 안 갈렸어요.',
       tags:['운전','참교육','블랙박스'],
       seeds:[
@@ -1768,7 +1808,7 @@ html.embed .wrap{padding-top:12px}
       ]
     },
     {
-      k:'issue', n:'3', t:'이슈·유머 30초 압축', who:'지비 @zivizizi',
+      k:'issue', n:'2', t:'이슈·유머 30초 압축', who:'지비 @zivizizi',
       why:'지비는 30초 이내로 정했어요. 짧게 끊고 마지막에 한 번 웃기는 구조가 반복에 강해요.',
       tags:['출근길','월요일','공감'],
       seeds:[
@@ -1778,7 +1818,7 @@ html.embed .wrap{padding-top:12px}
       ]
     },
     {
-      k:'sci', n:'4', t:'한 장면 자연·우주·인체', who:'유닉 @unic.130',
+      k:'sci', n:'3', t:'한 장면 자연·우주·인체', who:'유닉 @unic.130',
       why:'무자막 원본 위에 위쪽 후킹 자막만 얹는 형식이에요. 장면이 조용해도 자막이 이유를 만들어요.',
       tags:['심해','우주','몸'],
       seeds:[
@@ -1788,8 +1828,9 @@ html.embed .wrap{padding-top:12px}
       ]
     }
   ];
-  var patPick = 'salim', seedIdx = 0, genDone = false;
+  var patPick = 'doro', seedIdx = 0, genDone = false;
   function renderPats(){
+    if(!PATS.some(function(p){ return p.k === patPick; })) patPick = PATS[0].k;
     $('#patGrid').innerHTML = PATS.map(function(p){
       return '<button class="pat' + (patPick === p.k ? ' on' : '') + '" type="button" data-p="' + p.k + '">' +
         '<h4><span class="pn">' + p.n + '</span>' + p.t + '</h4>' +
@@ -1799,7 +1840,7 @@ html.embed .wrap{padding-top:12px}
       '</button>';
     }).join('');
   }
-  function curPat(){ return PATS.filter(function(p){ return p.k === patPick; })[0]; }
+  function curPat(){ return PATS.filter(function(p){ return p.k === patPick; })[0] || PATS[0]; }
   function renderGen(){
     var host = $('#genHost');
     if(!genDone){
@@ -1912,13 +1953,15 @@ html.embed .wrap{padding-top:12px}
       { id:'r_zibi', name:'지비', handle:'@zivizizi', kind:'Meta 카드뉴스',
         last:'2026-12-08 19:20', count:'', next:'2026-12-09 08:20', state:'done', src:'live', edited:false,
         memo:'두 채널 모두 12/08 19:20까지 예약 완료 · 12/09 08:20이 비어 있어요 (11/29 확인)' },
-      { id:'r_unic', name:'유닉', handle:'@unic.130', kind:'릴스 · 캐러셀',
+      { id:'r_unic', name:'유닉', handle:'@unic.130', kind:'카드뉴스',
         last:'2026-11-27', count:'', next:'', state:'none', src:'live', edited:false,
-        memo:'11/27 예약 종료. 보낼 5편(11/30·12/01~12/04)은 Drive에 있어요 (11/30 복원). 지난 날짜(11/26·11/28·11/29)는 휴지통에 있어요. 예약은 안 걸려 있어요 (직접 올리기)' },
-      { id:'r_silring', name:'실링홈', handle:'@silring.h', kind:'—',
-        last:'', count:'', next:'', state:'wait', src:'live', edited:false,
-        memo:'한방배포 계정 연결 대기 · 인스타 로그인 확인 전' }
+        memo:'11/27 예약 종료. 지금은 예약 없이 직접 올리는 상태예요 (11/30 확인)' }
     ];
+  }
+  function isDropped(r){
+    var h = String(r && r.handle || '').toLowerCase();
+    var n = String(r && r.name || '');
+    return h === '@silring.h' || h === '@silling13241' || /실링홈/.test(n);
   }
   var resv = seedResv();
   var rvEdit = null;
@@ -2086,9 +2129,7 @@ html.embed .wrap{padding-top:12px}
       { id:'v_1128_haha', date:'2026-11-28', acct:'@hahah.zip', type:'릴스', views:410, src:'live',
         title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' },
       { id:'v_1128_zibi', date:'2026-11-28', acct:'@zivizizi', type:'릴스', views:481, src:'live',
-        title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' },
-      { id:'v_1127_silring', date:'2026-11-27', acct:'@silring.h', type:'스레드', views:97, src:'live',
-        title:'정수기 정리함', memo:'스레드 개별 글 상단 조회 · 좋아요 1 · 댓글 2' }
+        title:'최근 릴스 12편 조회 중앙값', memo:'공개 화면 비로그인 집계 · 개별 영상 값이 아니에요' }
     ];
   }
   var views = seedViews();
