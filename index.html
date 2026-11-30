@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>드레쓰 &amp; 스레드 분석방 · 7계정 대시보드</title>
-<meta name="description" content="스레드 7계정 성과·예약·개선 액션 통합 대시보드 (2026-11-29 실측 기준)">
+<meta name="description" content="스레드 7계정 페르소나·업뎃예정 캘린더·업뎃한 상품 반응·7일 성과 대시보드 (2026-11-29 실측 기준)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F8F2E7">
@@ -209,27 +209,8 @@
   .say.warn b{color:var(--wait-fg)}
   .say + .say{margin-top:8px}
 
-  /* ── donut ──────────────────────────────────────────── */
-  .donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
-  .donut{
-    position:relative;flex:0 0 auto;width:122px;height:122px;border-radius:50%;
-    background:conic-gradient(#A45A18 0 85.9%,#C98A3F 85.9% 93.2%,#8F9E76 93.2% 96.2%,#E4D6BF 96.2% 100%);
-  }
-  .donut::after{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--card)}
-  .donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
-  .donut .mid b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-  .donut .mid span{font-size:10.5px;color:var(--muted)}
-  .legend{flex:1 1 190px;min-width:0}
-  .legend li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);margin-bottom:5px;line-height:1.5}
-  .dot{flex:0 0 auto;width:9px;height:9px;border-radius:3px}
-  @media (max-width:559px){.legend li{font-size:11.5px}}
   @media (min-width:720px){
     .kpi .n{font-size:11.5px}
-    .donut{width:146px;height:146px}
-    .donut::after{inset:28px}
-    .donut .mid b{font-size:24px}
-    .legend{max-width:430px}
-    .legend li{font-size:13px;margin-bottom:6px}
   }
 
   /* ── bars ───────────────────────────────────────────── */
@@ -440,268 +421,18 @@
   </header>
 
   <nav class="tabbar" role="tablist" aria-label="대시보드 탭">
-    <button class="tab" type="button" role="tab" id="tab-summary" aria-controls="p-summary" aria-selected="true" data-tab="summary"><span class="ico">📊</span>요약</button>
-    <button class="tab" type="button" role="tab" id="tab-accounts" aria-controls="p-accounts" aria-selected="false" data-tab="accounts"><span class="ico">👥</span>7계정</button>
-    <button class="tab" type="button" role="tab" id="tab-bench" aria-controls="p-bench" aria-selected="false" data-tab="bench"><span class="ico">🔥</span>상위노출</button>
-    <button class="tab" type="button" role="tab" id="tab-schedule" aria-controls="p-schedule" aria-selected="false" data-tab="schedule"><span class="ico">📅</span>예약현황</button>
-    <button class="tab" type="button" role="tab" id="tab-actions" aria-controls="p-actions" aria-selected="false" data-tab="actions"><span class="ico">✅</span>액션·규칙</button>
+    <button class="tab" type="button" role="tab" id="tab-persona" aria-controls="p-persona" aria-selected="true" data-tab="persona"><span class="ico">👥</span>페르소나 분석</button>
+    <button class="tab" type="button" role="tab" id="tab-calendar" aria-controls="p-calendar" aria-selected="false" data-tab="calendar"><span class="ico">📅</span>업뎃예정 캘린더</button>
+    <button class="tab" type="button" role="tab" id="tab-posts" aria-controls="p-posts" aria-selected="false" data-tab="posts"><span class="ico">📈</span>업뎃한 상품 반응</button>
+    <button class="tab" type="button" role="tab" id="tab-week" aria-controls="p-week" aria-selected="false" data-tab="week"><span class="ico">📊</span>7일 성과</button>
   </nav>
 </div>
 
 <main>
 
   <!-- ══════════ 요약 ══════════ -->
-  <section class="panel on" id="p-summary" role="tabpanel" aria-labelledby="tab-summary">
-    <p class="lead">7계정 7일 조회 80,274회 중 <b>86%</b>가 계정 1개의 인기글 1건에서 나왔습니다. 나머지 6계정은 글당 조회 139회 · 좋아요 0.15개입니다.</p>
-
-    <div class="kpis five">
-      <div class="kpi accent">
-        <div class="k">7일 총 조회 (7계정 · 96건)</div>
-        <div class="v">80,274<small>회</small></div>
-        <div class="n">11/23~11/29 · 좋아요 75 · 답글 10 · 링크 클릭 54</div>
-      </div>
-      <div class="kpi warn">
-        <div class="k">조회 집중도 · @apple_2rang</div>
-        <div class="v">86<small>%</small></div>
-        <div class="n">좋아요 84% · 링크 클릭 65% / 2위 @nan10102222 7.3%</div>
-      </div>
-      <div class="kpi">
-        <div class="k">최근 3일 발행 (42건)</div>
-        <div class="v">3,263<small>회</small></div>
-        <div class="n">좋아요 5 · 글당 평균 78회 · 3,000회 넘은 글 0건</div>
-      </div>
-      <div class="kpi good">
-        <div class="k">쿠팡 파트너스 수익</div>
-        <div class="v">1.7<small>만원 / 7일</small></div>
-        <div class="n">30일 8.8만원 (+99%) · 전환율 11.8% / 13.4%</div>
-      </div>
-      <div class="kpi warn">
-        <div class="k">기예약 18건 (11/30~12/13)</div>
-        <div class="v">18<small>건</small></div>
-        <div class="n">12/04부터 @apple_2rang 반복 글 8건 외 6계정 공백</div>
-      </div>
-    </div>
-
-    <div class="sec"><h2>한 줄 결론</h2></div>
-    <div class="say">
-      <b>7계정이 일괄 저조한 건 글솜씨가 아니라 구조입니다.</b>
-      모든 글에 3~5분 뒤 쿠팡 링크 답글이 1:1로 붙어 있고(본문·타래 링크 100%), 6/7이 소개글 없음 · 4/7이 프로필 링크 없음입니다.
-      반대로 상위노출 글은 전부 <b>1~3줄 · 링크 없음 · 이분법 질문/감탄</b>이었습니다.
-    </div>
-
-    <div class="card" style="margin-top:10px">
-      <div class="donut-wrap">
-        <div class="donut" aria-hidden="true"><div class="mid"><b>86%</b><span>조회 편중</span></div></div>
-        <ul class="legend">
-          <li><span class="dot" style="background:#A45A18"></span> @apple_2rang 69,000회 (85.9%)</li>
-          <li><span class="dot" style="background:#C98A3F"></span> @nan10102222 5,821회 (7.3%)</li>
-          <li><span class="dot" style="background:#8F9E76"></span> @nadoongdoo 2,445회 (3.0%)</li>
-          <li><span class="dot" style="background:#E4D6BF"></span> 나머지 4계정 3,008회 (3.7%)</li>
-        </ul>
-      </div>
-      <p class="note">‘마트 카트 100원’ 글 1건이 46,507회로 <b>7일 전체 조회의 58%</b>입니다. 성장은 계정이 아니라 글 하나 단위로 일어납니다.</p>
-    </div>
-
-    <div class="sec"><h2>우리 계정 vs 상위노출</h2><span class="cnt">5개 격차</span></div>
-    <div class="card">
-      <div class="cmp-h"><span>항목</span><span>상위노출</span><span>우리 7계정</span></div>
-      <div class="cmp-r"><span class="cmp-k">길이</span><span class="cmp-good">1~3줄</span><span class="cmp-bad">4~6줄 제품 후기</span></div>
-      <div class="cmp-r"><span class="cmp-k">첫 줄</span><span class="cmp-good">관찰·질문·감탄</span><span class="cmp-bad">“~했음 / ~샀는데”</span></div>
-      <div class="cmp-r"><span class="cmp-k">링크</span><span class="cmp-good">없음 (프로필 유도)</span><span class="cmp-bad">전 글에 쿠팡 답글</span></div>
-      <div class="cmp-r"><span class="cmp-k">댓글 유도</span><span class="cmp-good">이분법 질문</span><span class="cmp-bad">약한 “다들 ~ 씀?”</span></div>
-      <div class="cmp-r"><span class="cmp-k">계정 정체성</span><span class="cmp-good">이름·소개글에 니치</span><span class="cmp-bad">6/7 소개글 없음</span></div>
-    </div>
-
-    <div class="sec"><h2>7일 성과</h2><span class="cnt">11/23~11/29 · 96건</span></div>
-    <p class="lead">드레쓰 인사이트 실측 · 마지막 수집 11/29 12:06. 조회수와 좋아요는 계정별로 나뉘지만, 쿠팡 수익은 7계정 화면에 같은 값이 표시됩니다(계정 단위 집계).</p>
-
-    <div class="card">
-      <ul class="bars">
-        <li><div class="top"><b>@apple_2rang</b><span class="val">69,000 · 85.9%</span></div><div class="track"><i style="width:100%"></i></div></li>
-        <li><div class="top"><b>@nan10102222</b><span class="val">5,821 · 7.3%</span></div><div class="track"><i style="width:8.5%"></i></div></li>
-        <li><div class="top"><b>@nadoongdoo</b><span class="val">2,445 · 3.0%</span></div><div class="track"><i style="width:3.5%"></i></div></li>
-        <li><div class="top"><b>@unic.130</b><span class="val">1,318 · 1.6%</span></div><div class="track"><i style="width:1.9%"></i></div></li>
-        <li><div class="top"><b>@oouuua1</b><span class="val">880 · 1.1%</span></div><div class="track"><i style="width:1.3%"></i></div></li>
-        <li><div class="top"><b>@gracemama0</b><span class="val">443 · 0.6%</span></div><div class="track"><i style="width:.7%"></i></div></li>
-        <li><div class="top"><b>@silring.h</b><span class="val">367 · 0.5%</span></div><div class="track"><i style="width:.5%"></i></div></li>
-      </ul>
-      <p class="note">표시 폭은 전체 조회 대비 비중입니다. 나머지 6계정 합계는 81건 · 11,274회(글당 약 139회) · 좋아요 12개(글당 0.15개).</p>
-    </div>
-
-    <div class="card">
-      <div class="prow">
-        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">성장 견인</span><span class="b inc">+980%</span></div>
-        <div class="track"><i style="width:100%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>15</b></span><span><em>조회</em><b>69,000</b></span><span><em>좋아요</em><b>63</b></span><span><em>답글</em><b>5</b></span><span><em>리포스트</em><b>2</b></span><span><em>링크 클릭</em><b>35</b></span><span><em>팔로워</em><b class="dec">−2</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@nan10102222</b><span class="b dec">−38%</span></div>
-        <div class="track"><i style="width:8.5%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>14</b></span><span><em>조회</em><b>5,821</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@nadoongdoo</b><span class="b dec">−26%</span></div>
-        <div class="track"><i style="width:3.5%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>12</b></span><span><em>조회</em><b>2,445</b></span><span><em>좋아요</em><b>6</b></span><span><em>답글</em><b>2</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>0</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@unic.130</b><span class="b inc">+6%</span></div>
-        <div class="track"><i style="width:1.9%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>14</b></span><span><em>조회</em><b>1,318</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>11</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@oouuua1</b><span class="b inc">+67%</span></div>
-        <div class="track"><i style="width:1.3%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>13</b></span><span><em>조회</em><b>880</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>3</b></span><span><em>팔로워</em><b>0</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@gracemama0</b><span class="b dec">−4%</span></div>
-        <div class="track"><i style="width:.7%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>15</b></span><span><em>조회</em><b>443</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>2</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@silring.h</b><span class="b dec">−28%</span></div>
-        <div class="track"><i style="width:.5%"></i></div>
-        <div class="prow-n">
-          <span><em>글</em><b>13</b></span><span><em>조회</em><b>367</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>2</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
-        </div>
-      </div>
-      <div class="prow" style="border-top:1px solid var(--line);border-bottom:0;margin-top:2px">
-        <div class="ph"><b>합계</b><span class="b b-mute">7계정</span></div>
-        <div class="prow-n">
-          <span><em>글</em><b>96</b></span><span><em>조회</em><b>80,274</b></span><span><em>좋아요</em><b>75</b></span><span><em>답글</em><b>10</b></span><span><em>리포스트</em><b>4</b></span><span><em>링크 클릭</em><b>54</b></span><span><em>팔로워</em><b class="inc">+2</b></span>
-        </div>
-      </div>
-      <p class="note"><span class="inc">초록</span> = 증가, <span class="dec">붉은색</span> = 감소. 팔로워 합계 614명 중 @apple_2rang이 479명(78%)입니다.</p>
-    </div>
-
-    <div class="card">
-      <div class="sec" style="margin:0 0 8px"><h2 style="font-size:14px">계정별 인기글 1위</h2><span class="cnt">조회</span></div>
-      <div class="prow">
-        <div class="ph"><b>@apple_2rang</b><span style="margin-left:auto;font-size:13px;font-weight:800">46,507</span></div>
-        <div class="smeta" style="margin-top:0">마트 카트 100원</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@nan10102222</b><span style="margin-left:auto;font-size:13px;font-weight:800">847</span></div>
-        <div class="smeta" style="margin-top:0">—</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@nadoongdoo</b><span style="margin-left:auto;font-size:13px;font-weight:800">581</span></div>
-        <div class="smeta" style="margin-top:0">고양이 방석</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@unic.130</b><span style="margin-left:auto;font-size:13px;font-weight:800">251</span></div>
-        <div class="smeta" style="margin-top:0">회사 화장실</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@gracemama0</b><span style="margin-left:auto;font-size:13px;font-weight:800">237</span></div>
-        <div class="smeta" style="margin-top:0">이케아 인형</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@oouuua1</b><span style="margin-left:auto;font-size:13px;font-weight:800">222</span></div>
-        <div class="smeta" style="margin-top:0">수세미 17년</div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@silring.h</b><span style="margin-left:auto;font-size:13px;font-weight:800">101</span></div>
-        <div class="smeta" style="margin-top:0">정수기 정리함</div>
-      </div>
-      <p class="note">7일 조회는 대부분 <b>11/23~26에 올린 인기글 1~2개</b>가 만든 수치입니다. 이번 주 새로 올린 글은 아직 낮습니다(아래).</p>
-    </div>
-
-    <div class="sec"><h2>최근 3일 발행분</h2><span class="cnt">11/27~11/29 · 42건</span></div>
-    <p class="lead">7계정 × 하루 2건 = 42건. 전부 “상황 훅 → 실사용 후기 → 구체 수치 → 질문” 제품 후기형이고, 공공기관 근거를 붙인 정보형 글은 0건입니다.</p>
-
-    <div class="kpis">
-      <div class="kpi"><div class="k">3일 조회</div><div class="v">3,263<small>회</small></div><div class="n">글당 평균 약 78회</div></div>
-      <div class="kpi"><div class="k">좋아요</div><div class="v">5<small>개</small></div><div class="n">42건 합계 · 답글 대부분 자기 링크 답글</div></div>
-      <div class="kpi"><div class="k">3,000회 넘은 글</div><div class="v">0<small>건</small></div><div class="n">최고 @nadoongdoo 고양이 방석 581회</div></div>
-      <div class="kpi"><div class="k">정보형 글 비중</div><div class="v">0<small>%</small></div><div class="n">11/30부터 들어가는 10건이 첫 실험군</div></div>
-    </div>
-
-    <div class="card" style="margin-top:10px">
-      <ul class="bars">
-        <li><div class="top"><b>@nadoongdoo</b><span class="val">1,002 · 30.7%</span></div><div class="track"><i style="width:100%"></i></div></li>
-        <li><div class="top"><b>@unic.130</b><span class="val">765 · 23.4%</span></div><div class="track"><i style="width:76.3%"></i></div></li>
-        <li><div class="top"><b>@apple_2rang</b><span class="val">724 · 22.2%</span></div><div class="track"><i style="width:72.3%"></i></div></li>
-        <li><div class="top"><b>@nan10102222</b><span class="val">407 · 12.5%</span></div><div class="track"><i style="width:40.6%"></i></div></li>
-        <li><div class="top"><b>@oouuua1</b><span class="val">300 · 9.2%</span></div><div class="track"><i style="width:29.9%"></i></div></li>
-        <li><div class="top"><b>@gracemama0</b><span class="val">41 · 1.3%</span></div><div class="track"><i style="width:4.1%"></i></div></li>
-        <li><div class="top"><b>@silring.h</b><span class="val">24 · 0.7%</span></div><div class="track"><i style="width:2.4%"></i></div></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="prow">
-        <div class="ph"><b>@nadoongdoo</b><span class="b b-ok">3일 1위</span></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>1,002</b></span><span><em>좋아요</em><b>3</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">방석 581 · 답글 2</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@unic.130</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>765</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">파우더 251 · 정전기 141</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@apple_2rang</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>724</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">카세트 291 · 텀블러 202</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@nan10102222</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>407</b></span><span><em>좋아요</em><b>1</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">미숫가루 220</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@oouuua1</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>300</b></span><span><em>좋아요</em><b>1</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">사각어묵 119 · 미역국 96</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@gracemama0</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>41</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">최고 11회</b></span>
-        </div>
-      </div>
-      <div class="prow">
-        <div class="ph"><b>@silring.h</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>24</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">최고 10회</b></span>
-        </div>
-      </div>
-      <div class="prow" style="border-top:1px solid var(--line);border-bottom:0;margin-top:2px">
-        <div class="ph"><b>합계</b></div>
-        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
-          <span><em>조회</em><b>3,263</b></span><span><em>좋아요</em><b>5</b></span><span><em>글당 평균</em><b>78회</b></span>
-        </div>
-      </div>
-      <p class="note">보관함 카드의 조회·좋아요는 마지막 배치 동기화 값이라 실제와 다릅니다(예: 방석 카드 14 vs 인사이트 581). 판단은 게시글 관리·계정 인사이트 수치로 해야 합니다.</p>
-    </div>
-
-    <div class="say warn" style="margin-top:10px">
-      <b>읽는 법</b> — @apple_2rang 2위 글(텀블러 202 · 캔들워머 118)이 <b>중가 생활가전</b>이라,
-      4.6만 조회를 만든 ‘카트 100원(1천원대)’ 공식에서 벗어난 상태가 수치로도 확인됩니다.
-    </div>
-  </section>
-
-  <!-- ══════════ 7계정 ══════════ -->
-  <section class="panel" id="p-accounts" role="tabpanel" aria-labelledby="tab-accounts" hidden>
+  <!-- ══════════ 페르소나 분석 ══════════ -->
+  <section class="panel on" id="p-persona" role="tabpanel" aria-labelledby="tab-persona">
     <p class="lead">표시이름·소개글은 11/29 공개 화면 실측, 페르소나는 11/29 확정본입니다. 카드 오른쪽 위 배지가 지금 손댈 곳입니다.</p>
 
     <div class="toolbar">
@@ -908,121 +639,8 @@
     <p class="note">프로필 고정 URL은 <b>현행 유지</b>로 확정(11/29). 표시이름·소개글·사진 변경은 계정 설정 작업이라 대표님 직접 진행 항목입니다.</p>
   </section>
 
-  <!-- ══════════ 상위노출 ══════════ -->
-  <section class="panel" id="p-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
-    <p class="lead">2026-11-29 threads.com 비로그인 검색 실측(육아템 · 살림템 · 핫딜 · 고양이 집사). 숫자는 [좋아요 / 댓글 / 리포스트 / 공유].</p>
-
-    <div class="sec"><h2>벤치마크</h2><span class="cnt">10건</span><span class="sub">숫자 = 좋아요 / 댓글 / 리포스트 / 공유</span></div>
-
-    <div class="bench-grid">
-      <article class="bench">
-        <div class="bench-h"><span class="kw">고양이 집사</span><b class="nick">kkomi5508</b><span class="fmt">2줄 이분법 질문</span></div>
-        <p class="quote">“빠진 수염이랑 발톱까지 모으는 집사님들 있다? 없다?”</p>
-        <div class="met"><span>좋아요 <b>757</b></span><span>댓글 <b>196</b></span><span>리포스트 <b>20</b></span><span>공유 <b>687</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">고양이 집사</span><b class="nick">jj3onghee</b><span class="fmt">1줄 관찰 유머</span></div>
-        <p class="quote">“라면 끓이는데 저멀리서 우웩.. 헤어볼 뱉는중.. 🤦”</p>
-        <div class="met"><span>좋아요 <b>298</b></span><span>댓글 <b>128</b></span><span>리포스트 <b>–</b></span><span>공유 <b>8</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">육아템</span><b class="nick">sweet_life0713</b><span class="fmt">3줄 감탄</span></div>
-        <p class="quote">“내가 가장 잘 산 육아템 / 체력 빼는 덴 최고” (제품명 없음)</p>
-        <div class="met"><span>좋아요 <b>228</b></span><span>댓글 <b>16</b></span><span>리포스트 <b>5</b></span><span>공유 <b>106</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">살림템</span><b class="nick">salimlab15</b><span class="fmt">자기소개 + 대화</span></div>
-        <p class="quote">자취 12년차 자기소개 + “스하리 = 반하리 무조건 갑니다”</p>
-        <div class="met"><span>좋아요 <b>118</b></span><span>댓글 <b>108</b></span><span>리포스트 <b>74</b></span><span>공유 <b>–</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">살림템</span><b class="nick">ddeogu_zip</b><span class="fmt">질문형 소개</span></div>
-        <p class="quote">“스레드 처음인데 스하리 천명 이거부터 하면 좋은건가?”</p>
-        <div class="met"><span>좋아요 <b>53</b></span><span>댓글 <b>88</b></span><span>리포스트 <b>38</b></span><span>공유 <b>–</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">핫딜</span><b class="nick">esoccer161</b><span class="fmt">2줄 감탄</span></div>
-        <p class="quote">“와 토스 핫딜 가격 진짜? 이렇게 다 주는데 남는게 있나!!”</p>
-        <div class="met"><span>좋아요 <b>83</b></span><span>댓글 <b>6</b></span><span>리포스트 <b>1</b></span><span>공유 <b>3</b></span></div>
-      </article>
-
-      <article class="bench">
-        <div class="bench-h"><span class="kw">핫딜</span><b class="nick">chcusi</b><span class="fmt">조건·가격 정리</span></div>
-        <p class="quote">Walmart $35 이상 $10 할인, 코드 TRIPLE10 — 링크 없이 조건만</p>
-        <div class="met"><span>좋아요 <b>41</b></span><span>댓글 <b>3</b></span><span>리포스트 <b>5</b></span><span>공유 <b>21</b></span></div>
-      </article>
-
-      <article class="bench low">
-        <div class="bench-h"><span class="kw">살림템</span><b class="nick">wani198303</b><span class="b b-danger">최하위</span><span class="fmt">본문 링크 홍보</span></div>
-        <p class="quote">진공포장기 홍보 + <b>본문에 구매 링크</b> + 해시태그 10개</p>
-        <div class="met"><span>좋아요 <b>6</b></span><span>댓글 <b>2</b></span><span>리포스트 <b>3</b></span><span>공유 <b>–</b></span></div>
-      </article>
-
-      <article class="bench low">
-        <div class="bench-h"><span class="kw">육아템</span><b class="nick">meongunnya</b><span class="b b-danger">최하위</span><span class="fmt">AI 표시 + 댓글 링크</span></div>
-        <p class="quote">수건걸이 + “제품 정보는 댓글에” (<b>AI 콘텐츠 라벨</b>)</p>
-        <div class="met"><span>좋아요 <b>2</b></span><span>댓글 <b>–</b></span><span>리포스트 <b>–</b></span><span>공유 <b>–</b></span></div>
-      </article>
-
-      <article class="bench low">
-        <div class="bench-h"><span class="kw">살림템</span><b class="nick">zzang__house</b><span class="b b-danger">최하위</span><span class="fmt">AI 표시 제품글</span></div>
-        <p class="quote">수전 물때 매트 설명 + 해시태그 (<b>AI 콘텐츠 라벨</b>)</p>
-        <div class="met"><span>좋아요 <b>1</b></span><span>댓글 <b>3</b></span><span>리포스트 <b>–</b></span><span>공유 <b>–</b></span></div>
-      </article>
-    </div>
-    <p class="note">‘최하위’ 3건 = 최하위 그룹. 본문 링크 홍보(6) · AI 콘텐츠 라벨 제품글(1~2)이 바닥이고, 링크 없이 짧게 던진 글(757 · 298 · 228)이 정점입니다.</p>
-
-    <div class="sec"><h2>상위노출 공식</h2><span class="cnt">7가지</span></div>
-    <ol class="formula">
-      <li><b>길이 1~3줄.</b> 상위 글은 예외 없이 3줄 이내, 문장마다 줄바꿈</li>
-      <li><b>첫 줄에 제품명·가격·링크 없음.</b> 관찰 / 이분법 질문 / 감탄 중 하나</li>
-      <li><b>댓글이 좋아요보다 많거나 비슷한 글이 가장 멀리 감</b> (196·128·94·88댓글)</li>
-      <li><b>링크는 본문에 두지 않음.</b> 잘 된 핫딜도 조건·가격·코드만 쓰고 “저장·태그”로 끝</li>
-      <li><b>최하위 = 본문 링크 홍보(6) · AI 콘텐츠 라벨 제품글(1~2)</b></li>
-      <li><b>이미지는 상황이 보이는 실사.</b> 텍스트만인 상위 글은 드묾</li>
-      <li><b>자조·실패담도 먹힘</b> — “조회수 100도 안 나옴ㅋㅋㅋ” 13좋아요</li>
-    </ol>
-
-    <div class="sec"><h2>잘된 것 / 못된 것</h2><span class="cnt">7건</span></div>
-    <div class="card">
-      <div class="ks">
-        <div class="kt"><span class="b b-ok">유지</span> 카트 코인 글 4.6만 조회</div>
-        <div class="ka">‘천원~만원 해결’로 축 고정</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-ok">유지</span> 정수기 정리함 97회·답글 2</div>
-        <div class="ka">3줄 질문형 리메이크</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-ok">유지</span> 사무실·재택 주제 일관성</div>
-        <div class="ka">‘반박 불가?’ 시그니처 복구</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-danger">중단</span> 전 글 쿠팡 링크 답글 100%</div>
-        <div class="ka">12/04부터 링크 0건</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-danger">중단</span> 프로필 미정비 6/7</div>
-        <div class="ka">이름·소개글·사진 정비</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-danger">중단</span> 성공 소재 이탈(중가 가전)</div>
-        <div class="ka">3만원 이상은 선물 계정 이관</div>
-      </div>
-      <div class="ks">
-        <div class="kt"><span class="b b-danger">중단</span> 약한 댓글 유도(“다들 ~ 씀?”)</div>
-        <div class="ka">이분법 질문 주 2회</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ 예약현황 ══════════ -->
-  <section class="panel" id="p-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+  <!-- ══════════ 업뎃예정 캘린더 ══════════ -->
+  <section class="panel" id="p-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
     <p class="lead">전수 확인 결과입니다. 발행 30분 전까지 타래·예약 시각 수정 가능, 30분이 지나면 수정 불가입니다.</p>
 
     <div class="strip" aria-label="날짜별 예약 건수">
@@ -1099,142 +717,226 @@
       <div class="dayhead"><b>12/13 (일)</b><span>1건</span></div>
       <div class="srow"><div class="stime">20:10</div><div><div class="st"><span class="acctn">@apple_2rang</span><span class="b b-wait">반복</span></div><div class="stopic">립에센스</div><div class="smeta"><span>타래2 링크 1</span><span>사진 3장</span><span>본문 147자</span><span>스크랩 미디어</span></div></div></div>
     </div>
-
-    <div class="sec"><h2>구성 요약</h2></div>
-    <div class="card">
-      <ul class="src">
-        <li>11/30~12/03 일반(정보형) 10건 — 7계정에 1~2건씩 고르게 배분</li>
-        <li>@apple_2rang 반복 8건 — 코인 키링 4 · 립에센스 4 (147~159자)</li>
-        <li>타래1 외부 링크 0건 · 타래2는 공정위 문구 + 단축링크 · 링크 미리보기 꺼짐(18/18)</li>
-        <li>보관함 전체 2,906 · 발행 완료 1,017 · 임시저장 1,867 · 실패 5(모두 과거 건)</li>
-      </ul>
-    </div>
-
-    <div class="sec"><h2>주의 3가지</h2></div>
-    <div class="say warn">
-      ① 12/03 09:24 @nadoongdoo 반려동물 소재 → 자취·집밥으로 교체(09:00까지 수정 가능)<br>
-      ② 반복 8건 미디어가 남의 게시물 스크랩 영상·사진 → 계정 리스크<br>
-      ③ 12/04 이후 6계정 예약 공백 — 하루 2건 원칙 대비
-    </div>
-    <p class="note">반복 8건은 같은 문구를 3~4일 간격으로 4회씩 반복하므로 같은 타임라인에 동일 문장이 다시 노출됩니다.</p>
   </section>
 
-  <!-- ══════════ 액션·규칙 ══════════ -->
-  <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="tab-actions" hidden>
-    <p class="lead">담당과 기한이 붙은 실행 목록입니다. 계정 설정 변경(이름·소개글·사진·링크)은 대표님 직접, 예약·발행은 피클2, 기준·검수는 피클3입니다.</p>
-
-    <div class="sec"><h2>개선 액션</h2><span class="cnt">11건</span></div>
+  <!-- ══════════ 업뎃한 상품 반응 ══════════ -->
+  <section class="panel" id="p-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
     <div class="card">
-      <div class="arow">
-        <div class="anum">1</div>
-        <div><div class="at">7계정 표시이름·소개글·프로필 사진 정비</div><div class="ameta"><span class="who">대표님</span><span class="b b-wait">대기</span><span class="due">12/03</span></div></div>
+      <div class="sec" style="margin:0 0 8px"><h2 style="font-size:14px">계정별 인기글 1위</h2><span class="cnt">조회</span></div>
+      <div class="prow">
+        <div class="ph"><b>@apple_2rang</b><span style="margin-left:auto;font-size:13px;font-weight:800">46,507</span></div>
+        <div class="smeta" style="margin-top:0">마트 카트 100원</div>
       </div>
-      <div class="arow">
-        <div class="anum">2</div>
-        <div><div class="at">프로필 고정 URL 방향 결정</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">확정 · 현행 유지</span><span class="due plain">완료</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@nan10102222</b><span style="margin-left:auto;font-size:13px;font-weight:800">847</span></div>
+        <div class="smeta" style="margin-top:0">—</div>
       </div>
-      <div class="arow">
-        <div class="anum">3</div>
-        <div><div class="at">@oouuua1 실명 표시이름 → 오우 | 홈트·일상</div><div class="ameta"><span class="who">대표님</span><span class="b b-ok">변경 완료</span><span class="due plain">완료</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@nadoongdoo</b><span style="margin-left:auto;font-size:13px;font-weight:800">581</span></div>
+        <div class="smeta" style="margin-top:0">고양이 방석</div>
       </div>
-      <div class="arow">
-        <div class="anum">4</div>
-        <div><div class="at">@nadoongdoo 반려동물 축 폐기 → 자취·집밥 전환</div><div class="ameta"><span class="who">피클2</span><span class="b b-ok">확정</span><span class="b b-danger">12/03 예약 교체</span><span class="due">12/03 09:00</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@unic.130</b><span style="margin-left:auto;font-size:13px;font-weight:800">251</span></div>
+        <div class="smeta" style="margin-top:0">회사 화장실</div>
       </div>
-      <div class="arow">
-        <div class="anum">5</div>
-        <div><div class="at">12/04 예약분부터 본문·타래 링크 제외 · 프로필 유도</div><div class="ameta"><span class="who">피클2</span><span class="b b-info">전달 완료</span><span class="due">12/04</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@gracemama0</b><span style="margin-left:auto;font-size:13px;font-weight:800">237</span></div>
+        <div class="smeta" style="margin-top:0">이케아 인형</div>
       </div>
-      <div class="arow">
-        <div class="anum">6</div>
-        <div><div class="at">초기 4계정 자기소개 + 맞팔 첫 글 1회</div><div class="ameta"><span class="who">피클2</span><span class="b b-ok">승인 완료 · 1회만</span><span class="due plain">—</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@oouuua1</b><span style="margin-left:auto;font-size:13px;font-weight:800">222</span></div>
+        <div class="smeta" style="margin-top:0">수세미 17년</div>
       </div>
-      <div class="arow">
-        <div class="anum">7</div>
-        <div><div class="at">12/04~12/10 예약 채우기 (6계정 공백)</div><div class="ameta"><span class="who">피클2</span><span class="b b-wait">필요</span><span class="due">12/03</span></div></div>
+      <div class="prow">
+        <div class="ph"><b>@silring.h</b><span style="margin-left:auto;font-size:13px;font-weight:800">101</span></div>
+        <div class="smeta" style="margin-top:0">정수기 정리함</div>
       </div>
-      <div class="arow">
-        <div class="anum">8</div>
-        <div><div class="at">실링 정수기 글 3줄 리메이크 재발행</div><div class="ameta"><span class="who">피클2</span><span class="b b-info">제안</span><span class="due">12/05</span></div></div>
-      </div>
-      <div class="arow">
-        <div class="anum">9</div>
-        <div><div class="at">예약 전/후 검수 체크리스트 운영</div><div class="ameta"><span class="who">피클3</span><span class="b b-info">진행</span><span class="due">상시</span></div></div>
-      </div>
-      <div class="arow">
-        <div class="anum">10</div>
-        <div><div class="at">계정 상태(추천 제한 여부) 캡처 확보</div><div class="ameta"><span class="who">대표님·피클2</span><span class="b b-mute">미착수</span><span class="due">12/02</span></div></div>
-      </div>
-      <div class="arow">
-        <div class="anum">11</div>
-        <div><div class="at">7일 후 계정별 좋아요·댓글 비교</div><div class="ameta"><span class="who">피클3</span><span class="b b-mute">예정</span><span class="due">12/11</span></div></div>
-      </div>
+      <p class="note">7일 조회는 대부분 <b>11/23~26에 올린 인기글 1~2개</b>가 만든 수치입니다. 이번 주 새로 올린 글은 아직 낮습니다(아래).</p>
     </div>
 
-    <div class="sec"><h2>예약 전 검수 체크리스트</h2><span class="cnt">9항목 · 로컬 저장</span></div>
-    <div class="card">
-      <ul class="check" id="checklist">
-        <li><label><input type="checkbox" data-k="c1"><span>본문·타래에 http·https·단축 도메인 0건</span></label></li>
-        <li><label><input type="checkbox" data-k="c2"><span>첫 줄에 제품명·가격 없음</span></label></li>
-        <li><label><input type="checkbox" data-k="c3"><span>3~6줄, 500자 이내, 문장마다 줄바꿈</span></label></li>
-        <li><label><input type="checkbox" data-k="c4"><span>이분법 질문 또는 감탄으로 끝남</span></label></li>
-        <li><label><input type="checkbox" data-k="c5"><span>계정 시그니처 1회 포함</span></label></li>
-        <li><label><input type="checkbox" data-k="c6"><span>프로필 유도 문구는 전환형에만</span></label></li>
-        <li><label><input type="checkbox" data-k="c7"><span>AI·누끼 이미지 아님, 출처 기록됨</span></label></li>
-        <li><label><input type="checkbox" data-k="c8"><span>@oouuua1 ↔ @apple_2rang 동일 상품 중복 없음</span></label></li>
-        <li><label><input type="checkbox" data-k="c9"><span>실명·연락처 노출 없음</span></label></li>
-      </ul>
-      <p class="note">체크 상태는 이 브라우저에만 저장됩니다(서버 전송 없음).</p>
+    <div class="sec"><h2>최근 3일 발행분</h2><span class="cnt">11/27~11/29 · 42건</span></div>
+    <p class="lead">7계정 × 하루 2건 = 42건. 전부 “상황 훅 → 실사용 후기 → 구체 수치 → 질문” 제품 후기형이고, 공공기관 근거를 붙인 정보형 글은 0건입니다.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">3일 조회</div><div class="v">3,263<small>회</small></div><div class="n">글당 평균 약 78회</div></div>
+      <div class="kpi"><div class="k">좋아요</div><div class="v">5<small>개</small></div><div class="n">42건 합계 · 답글 대부분 자기 링크 답글</div></div>
+      <div class="kpi"><div class="k">3,000회 넘은 글</div><div class="v">0<small>건</small></div><div class="n">최고 @nadoongdoo 고양이 방석 581회</div></div>
+      <div class="kpi"><div class="k">정보형 글 비중</div><div class="v">0<small>%</small></div><div class="n">11/30부터 들어가는 10건이 첫 실험군</div></div>
     </div>
 
-    <div class="sec"><h2>운영 규칙</h2><span class="cnt">12/04 예약분부터</span></div>
-    <p class="lead">계정당 하루 2건 기준. 비링크형 훅 80% : 프로필 유도 20%, 본문·타래 링크 0건.</p>
-    <div class="card">
-      <div class="rule"><span class="day">월 · 수 · 금</span><div class="fmt">전환형 — 1인칭 불편 훅 + 프로필 유도 댓글</div><div class="ex">“마트 카트 앞에서 지갑 탈탈…” → 프로필 링크 안내</div></div>
-      <div class="rule"><span class="day">화 · 목</span><div class="fmt">이분법 질문형 — 링크·유도 없음</div><div class="ex">“있다? 없다?” · “~파야 ~파야?”</div></div>
-      <div class="rule"><span class="day">토</span><div class="fmt">2~3줄 감탄형 — 뭘 샀는지 본문에 안 씀</div><div class="ex">“내가 가장 잘 산 것 / 아침이 달라짐 ㅋㅋ”</div></div>
-      <div class="rule"><span class="day">일</span><div class="fmt">리메이크 — 반응 있었던 소재 재발행</div><div class="ex">카트 코인 · 정수기 정리함</div></div>
-    </div>
-
-    <div class="sec"><h2>글쓰기 공통 규칙</h2></div>
-    <div class="card">
-      <ul class="src">
-        <li>본문·타래 외부 링크 0건 (단축 URL·제휴 링크 포함)</li>
-        <li>첫 줄 제품명·가격 금지 / 3~6줄 · 500자 이내</li>
-        <li>계정 시그니처 1문장 고정 / 이모지 계정별 1개 이하</li>
-        <li>지어낸 후기·확인 안 된 수치 금지 / AI·누끼 이미지 금지</li>
-        <li>실명·연락처·주소 노출 금지</li>
+    <div class="card" style="margin-top:10px">
+      <ul class="bars">
+        <li><div class="top"><b>@nadoongdoo</b><span class="val">1,002 · 30.7%</span></div><div class="track"><i style="width:100%"></i></div></li>
+        <li><div class="top"><b>@unic.130</b><span class="val">765 · 23.4%</span></div><div class="track"><i style="width:76.3%"></i></div></li>
+        <li><div class="top"><b>@apple_2rang</b><span class="val">724 · 22.2%</span></div><div class="track"><i style="width:72.3%"></i></div></li>
+        <li><div class="top"><b>@nan10102222</b><span class="val">407 · 12.5%</span></div><div class="track"><i style="width:40.6%"></i></div></li>
+        <li><div class="top"><b>@oouuua1</b><span class="val">300 · 9.2%</span></div><div class="track"><i style="width:29.9%"></i></div></li>
+        <li><div class="top"><b>@gracemama0</b><span class="val">41 · 1.3%</span></div><div class="track"><i style="width:4.1%"></i></div></li>
+        <li><div class="top"><b>@silring.h</b><span class="val">24 · 0.7%</span></div><div class="track"><i style="width:2.4%"></i></div></li>
       </ul>
     </div>
 
-    <div class="sec"><h2>하루 루틴</h2></div>
     <div class="card">
-      <ul class="src">
-        <li>발행 후 1시간 내 내 글 댓글 전부 답글</li>
-        <li>하루 5건 이상 같은 니치 계정에 답글</li>
-        <li>예약 30분 전까지 타래·시각 수정 가능 → 임박 건은 미리 손댐</li>
-        <li>판단은 보관함 카드가 아니라 게시글 관리·인사이트 수치로</li>
-      </ul>
-    </div>
-
-    <div class="sec"><h2>출처 · 미확인 항목</h2></div>
-    <div class="card">
-      <div class="sec" style="margin:0 0 8px"><h2 style="font-size:13px">수치 출처</h2></div>
-      <ul class="src">
-        <li>드레쓰 인사이트 · 보관함 · 게시글 관리 (7계정 연결, 읽기 전용 점검 2026-11-29 21:00)</li>
-        <li>인사이트 기간 11/23~11/29, 마지막 수집 11/29 12:06 / 쿠팡 파트너스는 11/27 실적까지</li>
-        <li>threads.com 비로그인 검색 실측 (육아템·살림템·핫딜·고양이 집사, 11/29 20:56~21:05)</li>
-        <li>점검 중 변경·발행·예약·취소 없음 — 점검 종료 시 예약 18건 그대로</li>
-      </ul>
-      <div class="sec" style="margin:14px 0 8px"><h2 style="font-size:13px">아직 확인 안 된 것</h2></div>
-      <ul class="src un">
-        <li>추천 제한(섀도우밴) 여부 — 계정 상태 화면 캡처 필요</li>
-        <li>이미지 원본성(직접 촬영 vs 벤치마킹) — 역이미지 검색 미실시</li>
-        <li>@oouuua1 프로필 링크 실제 URL — 표시 텍스트 비어 있음</li>
-        <li>쿠팡 수익의 계정별 분해 — 7계정 화면에 같은 값(계정 단위 집계)</li>
-      </ul>
+      <div class="prow">
+        <div class="ph"><b>@nadoongdoo</b><span class="b b-ok">3일 1위</span></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>1,002</b></span><span><em>좋아요</em><b>3</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">방석 581 · 답글 2</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@unic.130</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>765</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">파우더 251 · 정전기 141</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@apple_2rang</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>724</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">카세트 291 · 텀블러 202</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@nan10102222</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>407</b></span><span><em>좋아요</em><b>1</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">미숫가루 220</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@oouuua1</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>300</b></span><span><em>좋아요</em><b>1</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">사각어묵 119 · 미역국 96</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@gracemama0</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>41</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">최고 11회</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@silring.h</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>24</b></span><span><em>좋아요</em><b>0</b></span><span><em>최고 글</em><b style="font-size:11.5px;white-space:normal">최고 10회</b></span>
+        </div>
+      </div>
+      <div class="prow" style="border-top:1px solid var(--line);border-bottom:0;margin-top:2px">
+        <div class="ph"><b>합계</b></div>
+        <div class="prow-n" style="grid-template-columns:repeat(3,1fr)">
+          <span><em>조회</em><b>3,263</b></span><span><em>좋아요</em><b>5</b></span><span><em>글당 평균</em><b>78회</b></span>
+        </div>
+      </div>
+      <p class="note">보관함 카드의 조회·좋아요는 마지막 배치 동기화 값이라 실제와 다릅니다(예: 방석 카드 14 vs 인사이트 581). 판단은 게시글 관리·계정 인사이트 수치로 해야 합니다.</p>
     </div>
   </section>
+
+  <!-- ══════════ 7일 성과 ══════════ -->
+  <section class="panel" id="p-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+    <p class="lead">7계정 7일 조회 80,274회 중 <b>86%</b>가 계정 1개의 인기글 1건에서 나왔습니다. 나머지 6계정은 글당 조회 139회 · 좋아요 0.15개입니다.</p>
+
+    <div class="kpis five">
+      <div class="kpi accent">
+        <div class="k">7일 총 조회 (7계정 · 96건)</div>
+        <div class="v">80,274<small>회</small></div>
+        <div class="n">11/23~11/29 · 좋아요 75 · 답글 10 · 링크 클릭 54</div>
+      </div>
+      <div class="kpi warn">
+        <div class="k">조회 집중도 · @apple_2rang</div>
+        <div class="v">86<small>%</small></div>
+        <div class="n">좋아요 84% · 링크 클릭 65% / 2위 @nan10102222 7.3%</div>
+      </div>
+      <div class="kpi">
+        <div class="k">최근 3일 발행 (42건)</div>
+        <div class="v">3,263<small>회</small></div>
+        <div class="n">좋아요 5 · 글당 평균 78회 · 3,000회 넘은 글 0건</div>
+      </div>
+      <div class="kpi good">
+        <div class="k">쿠팡 파트너스 수익</div>
+        <div class="v">1.7<small>만원 / 7일</small></div>
+        <div class="n">30일 8.8만원 (+99%) · 전환율 11.8% / 13.4%</div>
+      </div>
+      <div class="kpi warn">
+        <div class="k">기예약 18건 (11/30~12/13)</div>
+        <div class="v">18<small>건</small></div>
+        <div class="n">12/04부터 @apple_2rang 반복 글 8건 외 6계정 공백</div>
+      </div>
+    </div>
+
+    <div class="sec"><h2>7일 성과</h2><span class="cnt">11/23~11/29 · 96건</span></div>
+    <p class="lead">드레쓰 인사이트 실측 · 마지막 수집 11/29 12:06. 조회수와 좋아요는 계정별로 나뉘지만, 쿠팡 수익은 7계정 화면에 같은 값이 표시됩니다(계정 단위 집계).</p>
+
+    <div class="card">
+      <ul class="bars">
+        <li><div class="top"><b>@apple_2rang</b><span class="val">69,000 · 85.9%</span></div><div class="track"><i style="width:100%"></i></div></li>
+        <li><div class="top"><b>@nan10102222</b><span class="val">5,821 · 7.3%</span></div><div class="track"><i style="width:8.5%"></i></div></li>
+        <li><div class="top"><b>@nadoongdoo</b><span class="val">2,445 · 3.0%</span></div><div class="track"><i style="width:3.5%"></i></div></li>
+        <li><div class="top"><b>@unic.130</b><span class="val">1,318 · 1.6%</span></div><div class="track"><i style="width:1.9%"></i></div></li>
+        <li><div class="top"><b>@oouuua1</b><span class="val">880 · 1.1%</span></div><div class="track"><i style="width:1.3%"></i></div></li>
+        <li><div class="top"><b>@gracemama0</b><span class="val">443 · 0.6%</span></div><div class="track"><i style="width:.7%"></i></div></li>
+        <li><div class="top"><b>@silring.h</b><span class="val">367 · 0.5%</span></div><div class="track"><i style="width:.5%"></i></div></li>
+      </ul>
+      <p class="note">표시 폭은 전체 조회 대비 비중입니다. 나머지 6계정 합계는 81건 · 11,274회(글당 약 139회) · 좋아요 12개(글당 0.15개).</p>
+    </div>
+
+    <div class="card">
+      <div class="prow">
+        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">성장 견인</span><span class="b inc">+980%</span></div>
+        <div class="track"><i style="width:100%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>15</b></span><span><em>조회</em><b>69,000</b></span><span><em>좋아요</em><b>63</b></span><span><em>답글</em><b>5</b></span><span><em>리포스트</em><b>2</b></span><span><em>링크 클릭</em><b>35</b></span><span><em>팔로워</em><b class="dec">−2</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@nan10102222</b><span class="b dec">−38%</span></div>
+        <div class="track"><i style="width:8.5%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>14</b></span><span><em>조회</em><b>5,821</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@nadoongdoo</b><span class="b dec">−26%</span></div>
+        <div class="track"><i style="width:3.5%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>12</b></span><span><em>조회</em><b>2,445</b></span><span><em>좋아요</em><b>6</b></span><span><em>답글</em><b>2</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>0</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@unic.130</b><span class="b inc">+6%</span></div>
+        <div class="track"><i style="width:1.9%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>14</b></span><span><em>조회</em><b>1,318</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>11</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@oouuua1</b><span class="b inc">+67%</span></div>
+        <div class="track"><i style="width:1.3%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>13</b></span><span><em>조회</em><b>880</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>3</b></span><span><em>팔로워</em><b>0</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@gracemama0</b><span class="b dec">−4%</span></div>
+        <div class="track"><i style="width:.7%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>15</b></span><span><em>조회</em><b>443</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>2</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>@silring.h</b><span class="b dec">−28%</span></div>
+        <div class="track"><i style="width:.5%"></i></div>
+        <div class="prow-n">
+          <span><em>글</em><b>13</b></span><span><em>조회</em><b>367</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>2</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b class="inc">+1</b></span>
+        </div>
+      </div>
+      <div class="prow" style="border-top:1px solid var(--line);border-bottom:0;margin-top:2px">
+        <div class="ph"><b>합계</b><span class="b b-mute">7계정</span></div>
+        <div class="prow-n">
+          <span><em>글</em><b>96</b></span><span><em>조회</em><b>80,274</b></span><span><em>좋아요</em><b>75</b></span><span><em>답글</em><b>10</b></span><span><em>리포스트</em><b>4</b></span><span><em>링크 클릭</em><b>54</b></span><span><em>팔로워</em><b class="inc">+2</b></span>
+        </div>
+      </div>
+      <p class="note"><span class="inc">초록</span> = 증가, <span class="dec">붉은색</span> = 감소. 팔로워 합계 614명 중 @apple_2rang이 479명(78%)입니다.</p>
+    </div>
+  </section>
+
 
 </main>
 
@@ -1251,10 +953,10 @@
   /* ── 탭 전환 ─────────────────────────────────────── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var panels = tabs.map(function(t){ return document.getElementById('p-' + t.dataset.tab); });
-  var valid = {summary:1, accounts:1, bench:1, schedule:1, actions:1};
+  var valid = {persona:1, calendar:1, posts:1, week:1};
 
   function show(name, updateHash){
-    if(!valid[name]) name = 'summary';
+    if(!valid[name]) name = 'persona';
     tabs.forEach(function(t){
       var on = t.dataset.tab === name;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -1280,11 +982,13 @@
 
   var initial = (location.hash || '').replace('#','');
   if(!valid[initial]){
-    if(initial === 'insight' || initial === 'recent') initial = 'summary';
-    else if(initial === 'rules' || initial === 'sources') initial = 'actions';
-    else if(initial === 'benchmark') initial = 'bench';
+    if(initial === 'summary' || initial === 'insight') initial = 'week';
+    else if(initial === 'accounts') initial = 'persona';
+    else if(initial === 'schedule') initial = 'calendar';
+    else if(initial === 'recent') initial = 'posts';
+    else if(initial === 'bench' || initial === 'benchmark' || initial === 'rules' || initial === 'sources' || initial === 'actions') initial = 'persona';
   }
-  show(valid[initial] ? initial : 'summary', false);
+  show(valid[initial] ? initial : 'persona', false);
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
     if(valid[h]) show(h, false);
@@ -1324,17 +1028,6 @@
     apply();
   }
 
-  /* ── 체크리스트 저장 (이 브라우저에만) ───────────── */
-  var KEY = 'dreaths-threads-checklist-v1';
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
-  document.querySelectorAll('#checklist input[type=checkbox]').forEach(function(box){
-    if(saved[box.dataset.k]) box.checked = true;
-    box.addEventListener('change', function(){
-      saved[box.dataset.k] = box.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
-    });
-  });
 })();
 </script>
 </body>
