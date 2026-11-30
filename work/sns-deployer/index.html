@@ -986,34 +986,9 @@ html.embed .inbox-empty{padding:6px 2px}
       <section class="card tl">
         <div class="tl-head"><h3>이번 주 예약 타임라인</h3><span class="demo">시안 예시</span></div>
         <div class="tl-row">
-          <span class="tl-when"><em>오늘</em>18:00</span>
-          <span class="tl-title">냉장고 정리, 30초면 끝</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
-        </div>
-        <div class="tl-row">
           <span class="tl-when"><em>오늘</em>20:30</span>
           <span class="tl-title">창문 단열필름, 이렇게 붙이세요</span>
           <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
-        </div>
-        <div class="tl-row">
-          <span class="tl-when"><em>오늘</em>22:00</span>
-          <span class="tl-title">겨울 이불 빨래, 하루면 충분해요</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
-        </div>
-        <div class="tl-row">
-          <span class="tl-when">12/1 (월) 09:00</span>
-          <span class="tl-title">선반 밑 수납함 (일본판)</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
-        </div>
-        <div class="tl-row">
-          <span class="tl-when">12/2 (화) 19:00</span>
-          <span class="tl-title">냉장고 문 포켓 정리</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip priv"><i class="dot"></i>클립</span></span>
-        </div>
-        <div class="tl-row">
-          <span class="tl-when">12/3 (수) 21:00</span>
-          <span class="tl-title">아기 겨울 목도리</span>
-          <span class="tl-chips"><span class="chip sched"><i class="dot"></i>유튜브</span><span class="chip sched"><i class="dot"></i>유튜브 JP</span></span>
         </div>
         <p class="tl-foot">미연결 채널(인스타·틱톡)은 예약에 포함되지 않아요. 연결되면 같은 시간에 함께 들어가요.</p>
       </section>
@@ -1388,18 +1363,9 @@ async function makeJob(keys){
 /* ── 현황판 시드 ── */
 function chips(map){return Object.entries(map).map(([key,status])=>({key,status}));}
 let board=[
- {id:'p1',title:'냉장고 정리, 30초면 끝',when:'오늘 18:00',status:'sched',today:true,
-  grad:'linear-gradient(135deg,#FFB88C,#FF6B4A)',
-  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})},
  {id:'p2',title:'창문 단열필름, 이렇게 붙이세요',when:'오늘 20:30',status:'sched',today:true,
   grad:'linear-gradient(135deg,#9FD3FF,#4E8CE8)',
-  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})},
- {id:'p3',title:'겨울 이불 빨래, 하루면 충분해요',when:'오늘 22:00',status:'sched',today:true,
-  grad:'linear-gradient(135deg,#C9C0FF,#7E6BE8)',
-  chips:chips({yt_kr:'sched',yt_jp:'sched'})},
- {id:'p4',title:'주방 수납, 이렇게 바꿨어요',when:'오늘 09:00',status:'done',today:true,
-  grad:'linear-gradient(135deg,#A9E5C8,#3FAE7E)',
-  chips:chips({yt_kr:'done',clip_kr:'done',yt_jp:'done'})}
+  chips:chips({yt_kr:'sched',clip_kr:'priv',yt_jp:'sched'})}
 ];
 
 /* ── 인사이트 데이터 (조회수는 11/29 실측) ── */
