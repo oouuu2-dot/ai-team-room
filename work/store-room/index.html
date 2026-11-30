@@ -98,6 +98,13 @@ a{color:var(--brand-d)}
 .srcline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--ink2);background:#FCFBF8;
   border:1px solid var(--line2);border-radius:10px;padding:7px 9px;margin:11px 0 8px;line-height:1.5}
 .srcline b{color:var(--ink);font-weight:800}
+.kwbox{border:1px solid var(--auto-line);background:linear-gradient(180deg,#F7FDFA,#fff 60%);border-radius:14px;padding:11px 12px;margin-top:10px}
+.kwmain{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kwmain em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3)}
+.kwmain b{font-size:19px;font-weight:800;letter-spacing:-.5px;color:#0A7A54;word-break:keep-all;line-height:1.3}
+.kwsub{margin-top:10px}
+.kwsub > em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3);margin-bottom:4px}
+.kwsub > em b{color:var(--ink2);font-variant-numeric:tabular-nums}
 
 .db{border:1px solid var(--auto-line);background:linear-gradient(180deg,#F7FDFA,#fff 60%);border-radius:14px;padding:12px;margin-top:10px}
 .dbh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
@@ -292,7 +299,7 @@ html.embed .wrap{padding-top:12px}
       <div class="ih">
         <div>
           <h2>단어 → 노출에 유리한 키워드</h2>
-          <p>내장 실측 DB에서 카테고리 코드·경쟁 상위 상품명·검색태그를 꺼내 2~3안을 만들어요</p>
+          <p>단어를 넣으면 메인 키워드·서브 키워드와 상품명 2~3안을 만들어요</p>
         </div>
         <div class="right"><span class="bdg live">● 실측 DB 적용</span></div>
       </div>
@@ -311,15 +318,8 @@ html.embed .wrap{padding-top:12px}
         <button class="qchip" type="button" data-ex="보넷">보넷</button>
         <button class="qchip" type="button" data-ex="아기 턱받이">아기 턱받이</button>
       </div>
-      <p class="notes">정적 HTML이라 <b>네이버 실시간 검색·검색량 API를 부르지 않아요.</b> 아래 값은 2026-11-28~29에 직접 확인한 실측 기록이에요. DB에 없는 품목은 기본 SEO 구조 규칙으로만 만들어요.</p>
-
       <div id="kwOut"></div>
     </section>
-
-    <details class="card" id="dbFold" style="padding:0 14px">
-      <summary style="list-style:none;cursor:pointer;padding:12px 0;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px">내장 실측 DB — 6품목 <span class="bdg demo sm" style="margin-left:auto">카테고리 코드·검색태그·경쟁 상위</span></summary>
-      <div id="dbList" style="padding:0 0 12px"></div>
-    </details>
   </div>
 
   <!-- ══════════ 2. 엑셀 상품명 변경 ══════════ -->
@@ -402,7 +402,7 @@ html.embed .wrap{padding-top:12px}
           <tbody id="kw17Body"></tbody>
         </table>
       </div>
-      <p class="notes">이 표의 클릭수는 키워드 단위라 비워 두었어요 — 상품 단위 클릭수는 아래 <b>수정 대상 10건</b>에 있어요. 직접 적은 값은 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).<br><b>🔍 실시간 확인</b>을 누르면 그 키워드로 네이버 쇼핑 검색이 새 탭에 열려요 — 위 표의 실측 순위는 11/29 <b>PC·비로그인</b> 값이라 지금 화면(모바일·로그인·광고 포함)과 다를 수 있어요.</p>
+      <p class="notes">이 표의 클릭수는 키워드 단위라 비워 두었어요 — 상품 단위 클릭수는 아래 <b>수정 대상 10건</b>에 있어요. 직접 적은 값은 이 브라우저에 저장됩니다(localStorage <b>store.seo.v2</b>).<br><b>🔍 실시간 확인</b>은 <b>80위 안에 든 키워드에만</b> 붙어요 — 누르면 그 키워드로 네이버 쇼핑 검색이 새 탭에 열립니다. 위 표의 실측 순위는 11/29 <b>PC·비로그인</b> 값이라 지금 화면(모바일·로그인·광고 포함)과 다를 수 있어요.</p>
     </section>
 
     <section class="card">
@@ -416,7 +416,7 @@ html.embed .wrap{padding-top:12px}
           <tbody id="tgt10Body"></tbody>
         </table>
       </div>
-      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 판매자센터 원본에 상품명 대신 ‘(이번 주 방문 0)’으로 적혀 있던 줄은 이름을 지어내지 않고 상품번호만 적었어요.<br>주 키워드는 상품명에서 뽑은 대표 검색어예요 — <b>🔍 실시간 확인</b>이 그 키워드로 네이버 쇼핑을 열어요. 상품명이 없는 4건은 키워드도 없어 링크를 걸지 않았어요.</p>
+      <p class="notes">순위는 <b>주간(11/23~29) 판매자센터 노출 순위</b>예요 — 네이버 쇼핑 유기 순위와는 다른 숫자예요. 판매자센터 원본에 상품명 대신 ‘(이번 주 방문 0)’으로 적혀 있던 줄은 이름을 지어내지 않고 상품번호만 적었어요.<br>주 키워드는 상품명에서 뽑은 대표 검색어예요 — <b>🔍 실시간 확인</b>은 <b>80위 안에 든 상품에만</b> 붙어요.</p>
     </section>
 
     <section class="card">
@@ -425,7 +425,7 @@ html.embed .wrap{padding-top:12px}
         <div class="right"><span class="bdg live">● 실측</span></div>
       </div>
       <div class="plist2" id="prodList"></div>
-      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.<br><b>🔍 실시간 확인</b>은 그 상품의 주 키워드로 네이버 쇼핑 검색을 여는 링크예요.</p>
+      <p class="notes">같은 상품도 보는 화면(PC/모바일·광고 포함 여부)에 따라 순위가 달라져요. 여기 숫자는 <b>광고를 뺀 PC 화면</b> 기준이에요. 클릭수는 판매자센터에 보이는 숫자를 그대로 적으면 바꿔 저장돼요.<br><b>🔍 실시간 확인</b>은 <b>80위 안 상품에만</b> 붙어요.</p>
     </section>
   </div>
 
@@ -790,14 +790,37 @@ html.embed .wrap{padding-top:12px}
     }
     if(!core) core = toks[toks.length - 1] || '';
     if(!core) return [];
-    var out = [tgt + core, core + ' 아기', '유아 ' + core, core + ' 겨울', core + ' 선물', core + ' 어린이집'];
+    var out = [tgt + ' ' + core, core, '유아 ' + core, '신생아 ' + core, '아동 ' + core,
+      core + ' 겨울', core + ' 선물', core + ' 어린이집', core + ' 세트', core + ' 골지',
+      core + ' 미끄럼방지', core + ' 등원룩'];
     var seen = {};
     return out.filter(function(t){
       t = t.trim();
       if(!t || seen[t]) return false;
       seen[t] = 1;
       return true;
-    }).slice(0, 8);
+    }).slice(0, 12);
+  }
+
+  /* 서브 키워드 — 실측 DB는 검색태그 10개 + 빠진 태그를 합쳐 12개까지, DB에 없으면 기본 규칙 12개 */
+  function subKeywords(s){
+    var e = s && s.entry;
+    var out = [], seen = {};
+    function add(t){
+      t = String(t == null ? '' : t).replace(/^#/, '').replace(/\s+/g, ' ').trim();
+      if(!t) return;
+      var k = t.toLowerCase();
+      if(seen[k]) return;
+      seen[k] = 1;
+      out.push(t);
+    }
+    if(e){
+      e.tags.forEach(add);
+      (e.miss || []).forEach(add);
+    }else if(s){
+      genericTags(s.seed).forEach(add);
+    }
+    return out.slice(0, 12);
   }
 
   /* ══════════ 링크 입력 해석 ══════════ */
@@ -853,46 +876,20 @@ html.embed .wrap{padding-top:12px}
     var box = $('#kwOut');
     if(!kwState){ box.innerHTML = ''; return; }
     var s = kwState, e = s.entry, h = '';
-    h += '<div class="srcline"><span class="bdg ' + (e ? 'live' : 'demo') + ' sm">' + (e ? '● 실측 DB' : '◇ DB에 없음') + '</span>' +
-      '<b>' + esc(s.seed) + '</b><span style="margin-left:auto">' + esc(s.how) + '</span></div>';
+    var main = (e ? ((findTarget(s.seed) || e.tgt) + ' ' + coreOf(e, s.seed)) : String(s.seed || ''))
+      .replace(/\s+/g, ' ').trim();
+    var subs = subKeywords(s);
+    h += '<div class="srcline"><span class="bdg ' + (e ? 'live' : 'demo') + ' sm">' + (e ? '● 실측 DB' : '◇ 기본 규칙') + '</span>' +
+      '<b>' + esc(e ? e.label : '실측 DB에 없는 품목') + '</b></div>';
 
-    if(e){
-      h += '<div class="db">';
-      h += '<div class="dbh"><span class="bdg live sm">● 실측 DB</span><b>' + esc(e.label) + '</b><span class="m">' + DB_META + '</span></div>';
-      h += '<div class="dbgrid">';
-      h += '<div class="dbitem"><em>권장 카테고리</em><b class="code">' + (e.category.code ? esc(e.category.code) : '코드 미확인') + '</b>' +
-           '<span>' + esc(e.category.path) + ' · ' + esc(e.category.verdict) + '</span></div>';
-      h += '<div class="dbitem"><em>경쟁 상위 상품명 구조</em><span>' + esc(e.pattern) + '</span></div>';
-      h += '</div>';
-      h += '<div class="dbnote">' + esc(e.catNote) + '</div>';
-      h += '<div class="tagrow"><em>지금 상품에 달린 검색태그 (실측)' + (e.haveNote ? ' — ' + esc(e.haveNote) : '') + '</em><div class="tagset">' +
-        (e.have.length ? e.have.map(function(t){ return '<span class="tg have">#' + esc(t) + '</span>'; }).join('') : '<span class="tg">확인 안 됨</span>') + '</div></div>';
-      h += '<div class="tagrow"><em>빠진 검색태그 — 이걸 채우면 새로 열려요</em><div class="tagset">' +
-        e.miss.map(function(t){ return '<span class="tg miss">' + esc(t) + '</span>'; }).join('') + '</div></div>';
-      h += '<div class="tagrow"><em>추천 검색태그 10개</em><div class="tagset">' +
-        e.tags.map(function(t){ return '<span class="tg rec">#' + esc(t) + '</span>'; }).join('') + '</div>' +
-        '<div class="cand-b"><button class="btn ghost sm" type="button" data-act="copytags">태그 10개 복사</button></div></div>';
-      if(e.rivals && e.rivals.length){
-        h += '<div class="rivals"><table><thead><tr><th>실측 상위 상품명</th><th>가격</th><th>리뷰</th></tr></thead><tbody>' +
-          e.rivals.map(function(r){
-            return '<tr><td>' + esc(r[0]) + '</td><td class="pr">' + esc(r[1]) + '</td><td class="rv">' + esc(r[2]) + '</td></tr>';
-          }).join('') + '</tbody></table></div>';
-      }
-      if(e.facts && e.facts.length){
-        h += '<div class="facts">' + e.facts.map(function(f){ return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
-      }
-      if(e.warn) h += '<div class="dbnote"><b>주의</b> ' + esc(e.warn) + '</div>';
-      h += '</div>';
-    }else{
-      var gtags = genericTags(s.seed);
-      h += '<div class="warnbox"><b>실측 DB에 없는 품목이에요.</b> 기본 SEO 구조 규칙(나이 + 상품어 + 특징 + 계절)으로만 만들었어요. ' +
-        '양말·레깅스·목도리·신발·보행기화·보넷·턱받이는 실측 DB가 있으니 그 단어로 다시 검색해 보세요.</div>';
-      if(gtags.length){
-        h += '<div class="tagrow"><em>기본 규칙 태그 (검색량 미측정)</em><div class="tagset">' +
-          gtags.map(function(t){ return '<span class="tg rec">#' + esc(t.replace(/\s+/g, '')) + '</span>'; }).join('') + '</div>' +
-          '<div class="cand-b"><button class="btn ghost sm" type="button" data-act="copyfallbacktags">태그 복사</button></div></div>';
-      }
+    h += '<div class="kwbox">';
+    h += '<div class="kwmain"><em>메인 키워드</em><b>' + esc(main) + '</b></div>';
+    if(subs.length){
+      h += '<div class="kwsub"><em>서브 키워드 <b>' + subs.length + '</b>개</em><div class="tagset">' +
+        subs.map(function(t){ return '<span class="tg rec">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+      h += '<div class="cand-b"><button class="btn ghost sm" type="button" data-act="copykws">서브 키워드 복사</button></div>';
     }
+    h += '</div>';
 
     if(!s.names.length){
       h += '<div class="empty">상품 종류를 나타내는 단어를 하나 넣어 주세요 (예: 유아 양말).</div>';
@@ -913,24 +910,8 @@ html.embed .wrap{padding-top:12px}
         '</div>';
       }).join('') + '</div>';
     }
-    h += '<p class="notes"><b>이 화면은 실시간 검색·검색량을 부르지 않아요.</b> 카테고리·태그·경쟁 상품명은 2026-11-28~29에 네이버 쇼핑에서 직접 확인한 값이고, 검색량은 아직 미측정(검색광고 API 키 필요)이에요.</p>';
     box.innerHTML = h;
     $('#kwMeta').textContent = (e ? e.label + ' 실측 DB' : '기본 규칙') + ' · 상품명 ' + s.names.length + '안';
-  }
-
-  function renderDbList(){
-    var host = $('#dbList');
-    if(!host) return;
-    host.innerHTML = SEO_DB.map(function(e){
-      return '<div style="border:1px solid var(--line2);border-radius:10px;background:#FCFBF8;padding:8px 10px;margin-bottom:5px">' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-          '<b style="font-size:11.5px">' + esc(e.label) + '</b>' +
-          '<span class="bdg ' + (e.category.tone === 'warn' ? 'warn' : 'live') + ' sm">' + (e.category.code || '코드 미확인') + '</span>' +
-          '<span style="margin-left:auto;font-size:9.5px;color:var(--ink3)">' + esc(e.category.path) + '</span></div>' +
-        '<div style="font-size:10px;color:var(--ink2);margin-top:3px;line-height:1.45">' + esc(e.pattern) + '</div>' +
-        '<div class="tagset" style="margin-top:4px">' + e.tags.slice(0, 6).map(function(t){ return '<span class="tg">#' + esc(t) + '</span>'; }).join('') +
-          '<span class="tg">+' + (e.tags.length - 6) + '</span></div></div>';
-    }).join('') + '<p class="notes">모든 값은 2026-11-28~29 실측 기록이에요. 순위·노출은 개인화·시간대에 따라 달라질 수 있어요.</p>';
   }
 
   $('#kwBtn').addEventListener('click', runKw);
@@ -950,8 +931,10 @@ html.embed .wrap{padding-top:12px}
     if(!b) return;
     var act = b.getAttribute('data-act');
     if(act === 'copy') copyText(b.getAttribute('data-name'), '상품명을 복사했어요');
-    else if(act === 'copytags' && kwState && kwState.entry) copyText(kwState.entry.tags.join(' '), '검색태그 10개를 복사했어요');
-    else if(act === 'copyfallbacktags' && kwState) copyText(genericTags(kwState.seed).join(' '), '태그를 복사했어요');
+    else if(act === 'copykws' && kwState){
+      var subs = subKeywords(kwState);
+      copyText(subs.join(' '), '서브 키워드 ' + subs.length + '개를 복사했어요');
+    }
   });
 
   /* ══════════ 2뷰: 엑셀 상품명 변경 ══════════ */
@@ -1392,6 +1375,18 @@ html.embed .wrap{padding-top:12px}
       ' title="' + esc(String(kw).trim()) + ' · 네이버 쇼핑 실시간 순위">🔍 <span class="full">실시간 확인</span><span class="mini">확인</span></a>';
   }
 
+  /* 80위 안(1~80위)에 든 상품에만 실시간 확인 링크를 붙여요 */
+  function rankIn80(rk){
+    var t = String(rk == null ? '' : rk);
+    if(!t || t.indexOf('밖') >= 0) return false;
+    var m = t.match(/\d+/g) || [];
+    for(var i = 0; i < m.length; i++){
+      var n = parseInt(m[i], 10);
+      if(n >= 1 && n <= 80) return true;
+    }
+    return false;
+  }
+
   /* ══════════ 3뷰: 순위·노출 현황 ══════════ */
   var KW17 = [
     {k:'아기 귀도리모자', n:1914, inn:true, rk:'19위', cnt:1},
@@ -1442,7 +1437,7 @@ html.embed .wrap{padding-top:12px}
         '<td><b style="font-weight:700">' + esc(r.name) + '</b>' +
           '<div class="kwline">' +
             (r.kw ? '<span class="kw">주 키워드 · <b>' + esc(r.kw) + '</b></span>' : '<span class="kw dash">주 키워드 없음</span>') +
-            liveLink(r.kw) +
+            (rankIn80(r.rank) && r.kw ? liveLink(r.kw) : '') +
           '</div></td>' +
         '<td>' + esc(r.rank) + '</td>' +
         '<td>' + esc(r.wk) + '</td>' +
@@ -1498,7 +1493,7 @@ html.embed .wrap{padding-top:12px}
         '<td class="c-cnt">' + r.n.toLocaleString('ko-KR') + '</td>' +
         '<td>' + (r.inn ? '<span class="rk">' + esc(r.rk) + '</span>' + (r.cnt > 1 ? ' <span class="rk">' + r.cnt + '건</span>' : '') : '<span class="rk x">80위 밖</span>') + '</td>' +
         '<td><input class="clkin" type="text" inputmode="numeric" data-ki="' + i + '" value="' + esc(r.click) + '" placeholder="미측정" aria-label="' + esc(r.k) + ' 클릭수"></td>' +
-        '<td class="c-live">' + liveLink(r.k) + '</td>' +
+        '<td class="c-live">' + (r.inn ? liveLink(r.k) : '') + '</td>' +
       '</tr>';
     }).join('');
     $('#prodList').innerHTML = PRODUCTS.map(function(p, i){
@@ -1509,7 +1504,7 @@ html.embed .wrap{padding-top:12px}
           (p.review ? '<span>리뷰 <b>' + esc(p.review) + '</b></span>' : '') +
           (p.buy ? '<span>구매 <b>' + esc(p.buy) + '</b></span>' : '') +
           '<span>' + esc(p.note) + '</span></div>' +
-        '<div class="clk">' + liveLink(p.kw) +
+        '<div class="clk">' + (rankIn80(p.rank) ? liveLink(p.kw) : '') +
           '<label>판매자센터 클릭수</label>' +
           '<input type="text" inputmode="numeric" data-pi="' + i + '" value="' + esc(p.clicks) + '" placeholder="미측정" aria-label="클릭수"></div>' +
       '</div>';
@@ -1532,7 +1527,6 @@ html.embed .wrap{padding-top:12px}
 
   /* ══════════ 시작 ══════════ */
   loadState();
-  renderDbList();
   renderRank();
   runKw();
   navTo((location.hash || '').replace('#', '') || 'kw');

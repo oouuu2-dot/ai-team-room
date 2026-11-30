@@ -133,9 +133,14 @@ button{font-family:inherit;color:inherit}
 .cfilter .fb{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
   border:1px solid var(--line);background:#fff;color:var(--ink2);
   font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cfilter .fb{flex:0 0 auto}
 .cfilter .fb:hover{border-color:#FFC9BB}
 .cfilter .fb.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-d)}
-.cfilter .cnum{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3);
+.cfilter .fb.needs{color:#B42318;border-color:#FFD0C4;background:#FFF7F4}
+.cfilter .fb.needs:hover{border-color:#FF8A70;background:#FFEEE8}
+.cfilter .fb.needs.on{border-color:#E5484D;background:#E5484D;color:#fff}
+.cfilter .fb .n{margin-left:3px;font-variant-numeric:tabular-nums}
+.cfilter .cnum{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:var(--ink3);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmorebar{flex:0 0 auto;display:flex;justify-content:center;padding:0 0 2px}
 .cmorebar button{height:26px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:999px;
@@ -171,6 +176,12 @@ button{font-family:inherit;color:inherit}
 .cm .cmh .rl{font-size:9px;font-weight:700;color:var(--ink3);background:#F6F3ED;border-radius:5px;padding:1px 5px;
   white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .cm .cmh time{font-size:9.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cm .cmh .ckb{flex:0 0 auto;font-size:9px;font-weight:900;line-height:1.35;letter-spacing:-.2px;
+  color:#fff;border-radius:999px;padding:1px 6px;white-space:nowrap;
+  background:linear-gradient(135deg,#FF6B35,#E5484D);box-shadow:0 1px 2px rgba(229,72,77,.28)}
+.cm.needs .cav{background:#FFE9E1}
+.cm.needs .ctx{border-color:#FFAE97;background:#FFF8F5;
+  box-shadow:0 0 0 3px rgba(255,107,53,.08)}
 .cm .creply{display:flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;
   font-size:10px;font-weight:700;color:var(--ink3);background:#FAF8F4;border-left:2.5px solid #FFC9BB;
   padding:3px 7px;border-radius:4px 7px 7px 4px;overflow:hidden;white-space:nowrap}
@@ -365,7 +376,7 @@ button{font-family:inherit;color:inherit}
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261130h" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./store-room/index.html?embed=1&v=20261130i" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
@@ -409,6 +420,7 @@ button{font-family:inherit;color:inherit}
     <div class="cfilter" id="cFilter" role="group" aria-label="소통방 필터">
       <button type="button" class="fb" id="cFAll">전체</button>
       <button type="button" class="fb on" id="cFCore">오늘·핵심만</button>
+      <button type="button" class="fb needs" id="cFCheck" title="똑똑이 확인·결정이 필요한 글만">🔥 확인 필요만</button>
       <span class="cnum" id="cFNum"></span>
     </div>
     <div class="cmsgs" id="cMsgs" aria-live="polite">
@@ -747,7 +759,7 @@ button{font-family:inherit;color:inherit}
   var elCMsgs = $('#cMsgs'), elCGate = $('#cGate'), elCKey = $('#cKey'), elCKeyErr = $('#cKeyErr'),
       elCStat = $('#cStat'), elCDot = $('#cDot'), elCSender = $('#cSender'),
       elCInput = $('#cInput'), elCSend = $('#cSend'),
-      elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFNum = $('#cFNum'),
+      elFCore = $('#cFCore'), elFAll = $('#cFAll'), elFCheck = $('#cFCheck'), elFNum = $('#cFNum'),
       elCTray = $('#cTray'), elCAttach = $('#cAttach'), elCFile = $('#cFile'), elCDrop = $('#cDrop'),
       elCReply = $('#cReply'), elCReplyTx = $('#cReplyTx'), elCReplyCancel = $('#cReplyCancel');
 
@@ -858,7 +870,43 @@ button{font-family:inherit;color:inherit}
   }
   function chFiltered(){
     if(chFilter === 'all') return chList;
+    if(chFilter === 'check') return chList.filter(chNeedsCheck);
     return chList.filter(chIsCore);
+  }
+  /* ── 확인 필요(🔥 똑똑이 확인) 판별 ──
+     본문에서 확인·결정을 "요청"하는 문맥만 잡는다.
+     · 완료 보고(“승인 완료”·“확인했습니다”)는 제외
+     · URL·쿼리스트링의 '?'는 물음표로 보지 않는다 */
+  var CH_HOT_PHRASES = [
+    '똑똑이 확인', '대표님 확인', '확인 부탁', '확인부탁', '확인 바랍', '확인 필요',
+    '확인해 주', '확인해주', '확인만 해', '확인 좀',
+    '결정 필요', '결정 부탁', '결정해', '결정을 내',
+    '승인 필요', '승인 요청', '승인 부탁', '승인 바랍', '승인해',
+    '알려주세요', '알려줘', '알려 주세요',
+    '할까요', '할까?', '괜찮을까', '어떨까요', '가능할까', '어떻게 할',
+    '검토 부탁', '검토해'
+  ];
+  function chUrlToken(t){
+    if(!t) return false;
+    if(/^(https?:\/\/|www\.)/i.test(t)) return true;
+    if(t.indexOf('://') > -1) return true;
+    if(/\u003f[^\s]*=/.test(t)) return true;                          /* ?utm_source=… */
+    if(/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(t)) return true;           /* example.com/… */
+    return false;
+  }
+  function chNeedsCheck(m){
+    if(!m) return false;
+    var c = String(m.content == null ? '' : m.content);
+    if(!c.trim()) return false;
+    var low = c.toLowerCase();
+    for(var i = 0; i < CH_HOT_PHRASES.length; i++){
+      if(low.indexOf(CH_HOT_PHRASES[i].toLowerCase()) > -1) return true;
+    }
+    var toks = c.split(/\s+/), rest = [];
+    for(var k = 0; k < toks.length; k++){
+      if(toks[k] && !chUrlToken(toks[k])) rest.push(toks[k]);
+    }
+    return /[?\uff1f]/.test(rest.join(' '));
   }
   function chNeedFold(text){
     var t = String(text == null ? '' : text);
@@ -989,16 +1037,18 @@ button{font-family:inherit;color:inherit}
     elCReplyTx.textContent = '';
   }
   function chFilterBar(){
-    if(!elFCore || !elFAll) return;
+    if(!elFCore || !elFAll || !elFCheck) return;
     elFCore.classList.toggle('on', chFilter === 'core');
     elFAll.classList.toggle('on', chFilter === 'all');
+    elFCheck.classList.toggle('on', chFilter === 'check');
+    var nc = 0;
+    for(var i = 0; i < chList.length; i++){ if(chNeedsCheck(chList[i])) nc++; }
+    elFCheck.innerHTML = '🔥 확인 필요만' + (nc ? '<span class="n">' + nc + '</span>' : '');
     if(!chList.length){ elFNum.textContent = ''; return; }
-    elFNum.textContent = chFilter === 'core'
-      ? '핵심 ' + chFiltered().length + ' · 전체 ' + chList.length
-      : '전체 ' + chList.length;
+    elFNum.textContent = (nc ? '확인 ' + nc + ' · ' : '') + '전체 ' + chList.length;
   }
   function chSetFilter(f){
-    if(f !== 'core' && f !== 'all') return;
+    if(f !== 'core' && f !== 'all' && f !== 'check') return;
     chFilter = f;
     chShown = CH_PAGE_FIRST;
     chExpanded = {};
