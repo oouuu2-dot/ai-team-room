@@ -1171,6 +1171,14 @@ html.embed .wrap{padding-top:12px}
     if(typeof s.seedIdx === 'number') seedIdx = s.seedIdx;
     if(typeof s.genDone === 'boolean') genDone = s.genDone;
     if(Object.prototype.toString.call(s.resv) === '[object Array]') resv = s.resv.map(normResv).filter(function(r){ return !isDropped(r); });
+    /* 기본 줄은 원본(seed) 기준으로 맞추고, 직접 고친 줄만 그대로 둬요 */
+    var seedMap = {};
+    seedResv().forEach(function(x){ seedMap[x.id] = x; });
+    resv.forEach(function(r){
+      var sd = seedMap[r.id];
+      if(!sd || r.edited) return;
+      r.kind = sd.kind; r.last = sd.last; r.next = sd.next; r.state = sd.state; r.memo = sd.memo;
+    });
     if(Object.prototype.toString.call(s.views) === '[object Array]') views = s.views.map(normView).filter(function(v){
       return !isDropped({handle:v.acct});
     });
