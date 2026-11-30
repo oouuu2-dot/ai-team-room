@@ -308,9 +308,10 @@ button{font-family:inherit;color:inherit}
   .ovn{font-size:10px}
 }
 @media(min-width:860px){
-  .cmsgs{padding:14px 16px}
+  .ctop{padding-left:max(16px,calc((100% - 860px)/2));padding-right:max(16px,calc((100% - 860px)/2))}
+  .cmsgs{padding:14px max(16px,calc((100% - 860px)/2))}
+  .cform{padding:10px max(16px,calc((100% - 860px)/2)) 12px}
   .cm .cb{max-width:min(680px,calc(100% - 30px))}
-  .cform{padding:10px 16px}
   .cgbox{max-width:360px}
 }
 </style>
