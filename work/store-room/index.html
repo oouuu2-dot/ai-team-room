@@ -156,8 +156,8 @@ a{color:var(--brand-d)}
 @media(max-width:640px){.xlsmeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mi{border:1px solid var(--line2);border-radius:10px;background:#fff;padding:7px 9px;min-width:0}
 .mi em{display:block;font-style:normal;font-size:9px;font-weight:800;color:var(--ink3);margin-bottom:1px}
-.mi b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.mi span{font-size:9.5px;color:var(--ink3)}
+.mi b{display:block;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.mi span{display:block;font-size:9.5px;color:var(--ink3)}
 .plist{display:flex;flex-direction:column;gap:6px;margin-top:9px}
 .prow{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px 10px;min-width:0}
 .prow .ph{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
@@ -1167,7 +1167,31 @@ html.embed .wrap{padding-top:12px}
             return tags(doc, 'si').map(function(si){ return textOf(si).replace(/\s+/g, ' ').trim(); });
           })
         : Promise.resolve([]);
-      return sharedP.then(function(shared){
+      var NSR = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+      var namesP = Promise.all([
+        byName['xl/workbook.xml'] ? readEntry(byName['xl/workbook.xml']) : Promise.resolve(null),
+        byName['xl/_rels/workbook.xml.rels'] ? readEntry(byName['xl/_rels/workbook.xml.rels']) : Promise.resolve(null)
+      ]).then(function(pair){
+        var map = {};
+        try{
+          if(pair[0] && pair[1]){
+            var wbDoc = new DOMParser().parseFromString(new TextDecoder('utf-8').decode(pair[0]), 'application/xml');
+            var relDoc = new DOMParser().parseFromString(new TextDecoder('utf-8').decode(pair[1]), 'application/xml');
+            var relMap = {};
+            tags(relDoc, 'Relationship').forEach(function(r){ relMap[r.getAttribute('Id')] = r.getAttribute('Target') || ''; });
+            tags(wbDoc, 'sheet').forEach(function(s){
+              var rid = s.getAttribute('r:id') || s.getAttributeNS(NSR, 'id');
+              var t = relMap[rid];
+              if(!t) return;
+              t = t.replace(/^\/?xl\//, '').replace(/^\//, '');
+              map['xl/' + t] = s.getAttribute('name') || '';
+            });
+          }
+        }catch(e){}
+        return map;
+      });
+      return Promise.all([sharedP, namesP]).then(function(both){
+        var shared = both[0], sheetNames = both[1] || {};
         return Promise.all(sheets.map(function(e){
           return readEntry(e).then(function(u8){ return {entry:e, xml:new TextDecoder('utf-8').decode(u8)}; });
         })).then(function(list){
@@ -1175,7 +1199,8 @@ html.embed .wrap{padding-top:12px}
           list.forEach(function(item){
             var patched = patchSheet(item.xml, shared);
             if(!patched) return;
-            plans.push({name:item.entry.name, entry:item.entry, xml:patched.xml, header:patched.header, rows:patched.rows, scanned:patched.scanned});
+            plans.push({name:item.entry.name, sheet:sheetNames[item.entry.name] || '', entry:item.entry, xml:patched.xml,
+              header:patched.header, rows:patched.rows, scanned:patched.scanned});
           });
           if(!plans.length) throw new Error('‘상품명’ 열을 찾지 못했어요 — 머리글에 상품명이 있는 일괄수정 양식인지 확인해 주세요');
           return {file:file, entries:entries, plans:plans};
@@ -1184,20 +1209,31 @@ html.embed .wrap{padding-top:12px}
     });
   }
 
+  function deflateRaw(u8){
+    if(typeof CompressionStream === 'undefined') return Promise.resolve(null);
+    try{
+      var stream = new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      return new Response(stream).arrayBuffer().then(function(b){ return new Uint8Array(b); }).catch(function(){ return null; });
+    }catch(e){ return Promise.resolve(null); }
+  }
   function buildXlsx(state){
     var byPlan = {};
     state.plans.forEach(function(p){ byPlan[p.name] = p; });
-    var out = state.entries.map(function(e){
+    var jobs = state.entries.map(function(e){
       var p = byPlan[e.name];
-      if(!p){
-        return {nameBytes:e.nameBytes, extra:e.extra, comment:e.comment, time:e.time, date:e.date, madeBy:e.madeBy,
-          iattr:e.iattr, eattr:e.eattr, method:e.method, data:e.data, crc:e.crc, csize:e.csize, usize:e.usize};
-      }
+      if(!p) return Promise.resolve({nameBytes:e.nameBytes, extra:e.extra, comment:e.comment, time:e.time, date:e.date, madeBy:e.madeBy,
+        iattr:e.iattr, eattr:e.eattr, method:e.method, data:e.data, crc:e.crc, csize:e.csize, usize:e.usize});
       var bytes = new TextEncoder().encode(p.xml);
-      return {nameBytes:e.nameBytes, extra:e.extra, comment:e.comment, time:e.time, date:e.date, madeBy:e.madeBy,
-        iattr:e.iattr, eattr:e.eattr, method:0, data:bytes, crc:crc32(bytes), csize:bytes.length, usize:bytes.length};
+      return deflateRaw(bytes).then(function(z){
+        if(z && z.length > 0 && z.length < bytes.length){
+          return {nameBytes:e.nameBytes, extra:e.extra, comment:e.comment, time:e.time, date:e.date, madeBy:e.madeBy,
+            iattr:e.iattr, eattr:e.eattr, method:8, data:z, crc:crc32(bytes), csize:z.length, usize:bytes.length};
+        }
+        return {nameBytes:e.nameBytes, extra:e.extra, comment:e.comment, time:e.time, date:e.date, madeBy:e.madeBy,
+          iattr:e.iattr, eattr:e.eattr, method:0, data:bytes, crc:crc32(bytes), csize:bytes.length, usize:bytes.length};
+      });
     });
-    return zipBuild(out);
+    return Promise.all(jobs).then(function(out){ return zipBuild(out); });
   }
 
   function renderXls(){
@@ -1205,7 +1241,11 @@ html.embed .wrap{padding-top:12px}
     var result = $('#xlsResult');
     if(!st){ result.hidden = true; $('#xlsInfo').innerHTML = ''; return; }
     var rows = [], total = 0;
-    st.plans.forEach(function(p){ rows = rows.concat(p.rows); total += (p.scanned || 0); });
+    st.plans.forEach(function(p){
+      p.rows.forEach(function(r){ r.sheet = p.sheet || ''; });
+      rows = rows.concat(p.rows);
+      total += (p.scanned || 0);
+    });
     var changed = rows.length, matched = 0;
     rows.forEach(function(r){ if(r.family) matched++; });
 
@@ -1230,7 +1270,7 @@ html.embed .wrap{padding-top:12px}
             '<span class="st chg">변경</span></div>' +
           '<div class="old">' + esc(r.before) + '</div>' +
           '<div class="new">' + esc(r.after) + '</div>' +
-          '<div class="meta">' + r.after.length + '자 · 추천 태그 <b>' + esc(r.tags.join(' ')) + '</b></div>' +
+          '<div class="meta">' + esc(r.sheet || '') + (r.sheet ? ' · ' : '') + r.after.length + '자 · 추천 태그 <b>' + esc(r.tags.join(' ')) + '</b></div>' +
         '</div>';
       }).join('') + (rows.length > 200 ? '<p class="notes">미리보기는 200줄까지만 보여요 — 다운로드 파일에는 ' + rows.length + '줄 전부 반영돼요.</p>' : '');
     }
@@ -1280,18 +1320,21 @@ html.embed .wrap{padding-top:12px}
   $('#xlsDown').addEventListener('click', function(){
     if(!xlsState){ toast('먼저 파일을 올려 주세요'); return; }
     try{
-      var bytes = buildXlsx(xlsState);
-      var base = xlsState.file.name.replace(/\.xlsx$/i, '');
-      var stamp = new Date();
-      var name = base + '_SEO_' + stamp.getFullYear() + String(stamp.getMonth() + 1).padStart(2, '0') + String(stamp.getDate()).padStart(2, '0') + '.xlsx';
-      var blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
-      toast('다운로드 준비 — ' + name);
+      buildXlsx(xlsState).then(function(bytes){
+        var base = xlsState.file.name.replace(/\.xlsx$/i, '');
+        var stamp = new Date();
+        var name = base + '_SEO_' + stamp.getFullYear() + String(stamp.getMonth() + 1).padStart(2, '0') + String(stamp.getDate()).padStart(2, '0') + '.xlsx';
+        var blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
+        toast('다운로드 준비 — ' + name);
+      }).catch(function(err){
+        toast('파일을 만들지 못했어요: ' + (err && err.message ? err.message : err));
+      });
     }catch(err){
       toast('파일을 만들지 못했어요: ' + (err && err.message ? err.message : err));
     }
