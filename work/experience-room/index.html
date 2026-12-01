@@ -576,6 +576,16 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     d.appendChild(a);
     return d;
   }
+  function tagChips(s, skipCat){
+    var tags = el('div', 'srtags');
+    ['visit','ship','insta','blog','shop'].forEach(function(t){
+      if(s.t.indexOf(t) < 0) return;
+      var lb = tagLabel(t);
+      if(skipCat && lb === CAT[s.c]) return;
+      tags.appendChild(el('span', 't', lb));
+    });
+    return tags;
+  }
   function siteRow(s, i){
     var id = 's' + (i + 1);
     var d = el('div', 'site-row');
@@ -588,14 +598,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     nm.appendChild(el('div', 'srname', s.n));
     nm.appendChild(el('div', 'site-note', s.c + ' · ' + CAT[s.c]));
     d.appendChild(nm);
-    var tags = el('div', 'srtags');
-    ['visit','ship','insta','blog','shop'].forEach(function(t){
-      if(s.t.indexOf(t) < 0) return;
-      var lb = tagLabel(t);
-      if(lb === CAT[s.c]) return;
-      tags.appendChild(el('span', 't', lb));
-    });
-    d.appendChild(tags);
+    d.appendChild(tagChips(s, true));
     if(s.u){
       var a = document.createElement('a');
       a.className = 'go'; a.href = s.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '열기 ↗';
@@ -621,13 +624,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     d.appendChild(el('div', 'sdesc', s.d));
     var f = el('div', 'sfoot');
     if(!s.u) f.appendChild(el('span', 'bdg w', '⚠️ 주소 확인'));
-    var tags = el('div', 'srtags');
-    ['visit','ship','insta','blog','shop'].forEach(function(t){
-      if(s.t.indexOf(t) < 0) return;
-      var lb = tagLabel(t);
-      if(lb === CAT[s.c]) return;
-      tags.appendChild(el('span', 't', lb));
-    });
+    var tags = tagChips(s, false);
     f.appendChild(tags);
     var pick = el('span', 'pick');
     var box = document.createElement('input');
@@ -793,7 +790,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
       if(it.kind === 'musinsa'){
         tail = (it.group === 'close' ? ' · 오늘 마감' : ' · 12/01~12/07 모집') + ' · ' + it.ratio.toFixed(1) + ':1';
       }else{
-        tail = ' · ' + CAT[it.c];
+        tail = ' · ' + (CAT[it.cat] || '');
       }
       return (i + 1) + ') [' + it.site + '] ' + (it.kind === 'musinsa' ? it.title : it.site + ' 체험단') + tail +
         '\n   ' + (it.url || '(주소 확인 필요 — 검색으로 찾아야 해요)');
