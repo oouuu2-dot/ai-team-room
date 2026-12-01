@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QA · 체험단방 390/360 + POST 스텁 검증</title>
+<style>
+body{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:#222;color:#eee;margin:0;padding:14px}
+h1{font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.frame{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cap{font-size:11px;padding:4px 6px;background:#111;color:#9fe7c1}
+iframe{border:0;display:block;background:#F5F3EE}
+pre{background:#111;color:#9fe7c1;font-size:11px;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;max-width:100%}
+</style>
+</head>
+<body>
+<h1>QA · 체험단방 (390 / 360) · 오버플로 · POST 스텁</h1>
+<div class="row">
+  <div class="frame"><div class="cap" id="capA">390 × 844 · 체험단 탭</div><iframe id="a" width="390" height="844" src="../experience-room/index.html?embed=1&qa=1"></iframe></div>
+  <div class="frame"><div class="cap" id="capB">360 × 800 · 사이트 탭</div><iframe id="b" width="360" height="800" src="../experience-room/index.html?embed=1&tab=sites&qa=1"></iframe></div>
+</div>
+<pre id="rep">running…</pre>
+<script>
+(function(){
+  var PREV = localStorage.getItem('portal.chat.key.v1');
+  localStorage.setItem('portal.chat.key.v1', JSON.stringify('QA-TEST-KEY'));
+  var rep = { errorsA: [], errorsB: [], post: null, steps: [] };
+  var A = document.getElementById('a'), B = document.getElementById('b');
+  function done(){
+    if(PREV === null) localStorage.removeItem('portal.chat.key.v1');
+    else localStorage.setItem('portal.chat.key.v1', PREV);
+    rep.keyRestored = (localStorage.getItem('portal.chat.key.v1') === PREV);
+    document.getElementById('rep').textContent = JSON.stringify(rep, null, 1);
+    document.title = 'QA DONE';
+  }
+  function overflow(fr){
+    var d = fr.contentDocument, de = d.documentElement;
+    var over = [];
+    Array.prototype.forEach.call(d.querySelectorAll('*'), function(n){
+      var r = n.getBoundingClientRect();
+      if(r.right > de.clientWidth + 0.6) over.push((n.id ? '#' + n.id : n.className || n.tagName) + ':' + Math.round(r.right));
+    });
+    return { clientWidth: de.clientWidth, scrollWidth: de.scrollWidth, docOverflow: de.scrollWidth - de.clientWidth,
+             bodyScrollWidth: d.body.scrollWidth, widest: over.slice(0, 6) };
+  }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  function runA(){
+    var w = A.contentWindow, d = A.contentDocument;
+    w.addEventListener('error', function(e){ rep.errorsA.push(String(e.message || e)); });
+    w.addEventListener('unhandledrejection', function(e){ rep.errorsA.push('reject:' + String(e.reason)); });
+
+    var realFetch = w.fetch.bind(w);
+    w.fetch = function(u, o){
+      var url = String(u);
+      if(url.indexOf('/api/rooms/to-me/messages') >= 0 && o && o.method === 'POST'){
+        rep.post = { url: url, method: o.method, roomKey: (o.headers && o.headers['X-Room-Key']) || null, body: o.body };
+        return Promise.resolve(new w.Response(JSON.stringify({ ok: true, message: { id: 'qa', sender: 'QA' } }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return realFetch(u, o);
+    };
+
+    rep.a390 = overflow(A);
+    rep.b360 = overflow(B);
+
+    /* 체크: 캠페인 2건 + 주소 없는 사이트 1건(강남맛집) */
+    d.querySelector('[data-id="m49552"] input').click();
+    d.querySelector('[data-id="m50791"] input').click();
+    d.querySelector('[data-id="s3"] input').click();
+    rep.steps.push('checked 3');
+    rep.basketText = d.querySelector('#bkSend').textContent;
+    rep.checkedRowCount = d.querySelectorAll('.camp.on, .site-row.on').length;
+
+    /* 필터 테스트 */
+    d.querySelector('.fchip[data-f="blog"]').click();
+    rep.filterBlogMeta = d.querySelector('#fState').textContent;
+    d.querySelector('.fchip[data-f="all"]').click();
+    rep.filterAllMeta = d.querySelector('#fState').textContent;
+
+    /* 더보기 */
+    d.querySelector('#moreClose').click();
+    rep.moreCloseRows = d.querySelectorAll('#listCloseRest .camp').length;
+    d.querySelector('#moreClose').click();
+
+    /* 전송 (스텁) */
+    d.querySelector('#bkSend').click();
+    return wait(700).then(function(){
+      rep.afterSendBasket = d.querySelector('#bkSend').textContent;
+      rep.toast = d.querySelector('#toast').textContent;
+      rep.sentBadges = d.querySelectorAll('.sentbdg').length;
+      /* 상단 탭 전환 후 오버플로 재측정 */
+      d.querySelectorAll('.tabs button')[1].click();
+      return wait(200);
+    }).then(function(){
+      rep.a390sites = overflow(A);
+      d.querySelectorAll('.tabs button')[0].click();
+      return wait(120);
+    });
+  }
+
+  var loads = 0;
+  function onload(){
+    if(++loads < 2) return;
+    setTimeout(function(){
+      try{
+        runA().then(done).catch(function(e){ rep.fatal = String(e); done(); });
+      }catch(e){ rep.fatal = String(e); done(); }
+    }, 400);
+  }
+  A.addEventListener('load', onload);
+  B.addEventListener('load', onload);
+})();
+</script>
+</body>
+</html>

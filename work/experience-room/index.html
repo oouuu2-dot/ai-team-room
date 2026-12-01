@@ -327,7 +327,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
       <b>근거</b> · 노션 <a href="https://app.notion.com/p/2026-12-01-428e6e18da8681bfabcac6a0688fc526" target="_blank" rel="noopener">[체험단 브리핑] 2026-12-01 오전</a> ·
       <a href="https://app.notion.com/p/12-1-429e6e18da86812a9c49ce00f0fbee75" target="_blank" rel="noopener">[분석] 체험단 사이트 모음 + 체크 신청 설계</a><br>
       지원자 수는 07:2x~07:5x 조회 시점 값이라 계속 늘어나요. 11/30 피클1 집계(12/01 마감 45건)와 오늘 공식 목록(29건)이 달라요 — 모집 완료분이 목록에서 빠진 것으로 추정(원인 미확인).<br>
-      사이트 6곳(강남맛집·서울오빠·오마이블로그·유앤준·리뷰윙·가보자체험단·블로그원정대·체리플·클라우드리뷰)은 주소가 지금 열리지 않아 <b>주소 확인 필요</b>로 표시했어요.
+      사이트 9곳(강남맛집·서울오빠·오마이블로그·유앤준·리뷰윙·가보자체험단·블로그원정대·체리플·클라우드리뷰)은 주소가 지금 열리지 않아 <b>주소 확인 필요</b>로 표시했어요.
     </p>
   </section>
 
@@ -541,6 +541,9 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
   }
 
   /* ─────────────────────────── 렌더 ─────────────────────────── */
+  function tagLabel(t){
+    return t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱';
+  }
   function el(tag, cls, txt){
     var n = document.createElement(tag);
     if(cls) n.className = cls;
@@ -583,11 +586,14 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     var nm = el('div', null);
     nm.style.minWidth = '0';
     nm.appendChild(el('div', 'srname', s.n));
-    nm.appendChild(el('div', 'site-note', CAT[s.c]));
+    nm.appendChild(el('div', 'site-note', s.c + ' · ' + CAT[s.c]));
     d.appendChild(nm);
     var tags = el('div', 'srtags');
     ['visit','ship','insta','blog','shop'].forEach(function(t){
-      if(s.t.indexOf(t) >= 0) tags.appendChild(el('span', 't', t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱'));
+      if(s.t.indexOf(t) < 0) return;
+      var lb = tagLabel(t);
+      if(lb === CAT[s.c]) return;
+      tags.appendChild(el('span', 't', lb));
     });
     d.appendChild(tags);
     if(s.u){
@@ -617,7 +623,10 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     if(!s.u) f.appendChild(el('span', 'bdg w', '⚠️ 주소 확인'));
     var tags = el('div', 'srtags');
     ['visit','ship','insta','blog','shop'].forEach(function(t){
-      if(s.t.indexOf(t) >= 0) tags.appendChild(el('span', 't', t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱'));
+      if(s.t.indexOf(t) < 0) return;
+      var lb = tagLabel(t);
+      if(lb === CAT[s.c]) return;
+      tags.appendChild(el('span', 't', lb));
     });
     f.appendChild(tags);
     var pick = el('span', 'pick');
