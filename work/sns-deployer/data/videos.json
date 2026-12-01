@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T20:45:00+09:00",
+  "updated_at": "2026-12-01T21:47:00+09:00",
   "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다.",
   "items": [
     {
@@ -9,7 +9,7 @@
       "title": "숏츠 완성본 (KR 30.9초 · JP 33.7초)",
       "title_jp": "ストーブ ショート完成版",
       "published_at": "2026-12-01",
-      "state": "한방배포 1차 — 인스타 한·일 공개 게시 · 틱톡 비공개 / 유튜브·네이버 클립 로그인 대기",
+      "state": "한방배포 2차 — 인스타 한·일·틱톡·유튜브 한·일 공개 게시(유튜브는 고정댓글까지)",
       "posts": [
         {
           "channel": "ig-kr",
@@ -23,18 +23,18 @@
         },
         {
           "channel": "tiktok-kr",
-          "state": "비공개 업로드(나만 보기)",
+          "state": "공개 업로드(모두)",
           "url": "https://www.tiktok.com/@a6060102/video/7714298312131710229"
         },
         {
           "channel": "yt-kr",
-          "state": "미완료 — 구글 로그인 필요",
-          "url": ""
+          "state": "공개 업로드 · 고정댓글 고정",
+          "url": "https://youtube.com/shorts/HDHLbNIaXHU"
         },
         {
           "channel": "yt-jp",
-          "state": "미완료 — 구글 로그인 필요",
-          "url": ""
+          "state": "공개 업로드 · 고정댓글 고정",
+          "url": "https://youtube.com/shorts/n7KO15MYvDs"
         },
         {
           "channel": "naver-clip",

@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-01T20:45:00+09:00",
-  "source": "발난로 숏츠 한방배포 실측 — 2026-12-01 (실링홈 #5 이후 2차)",
+  "updated_at": "2026-12-01T21:47:00+09:00",
+  "source": "발난로 숏츠 — 유튜브 한·일 업로드 실측 — 2026-12-01 (3차)",
   "channels": [
     {
       "id": "yt-kr",
       "platform": "YouTube",
       "label": "유튜브 한국",
       "handle": "",
-      "connected": false,
+      "connected": true,
       "auto": false,
-      "last_post": "2026-11-30",
-      "state": "로그아웃 · 구글 로그인 필요",
-      "url": "https://youtu.be/kg0qMmjiBjA"
+      "last_post": "2026-12-01",
+      "state": "공개 업로드 완료(발난로) · 고정댓글 등록",
+      "url": "https://youtube.com/shorts/HDHLbNIaXHU"
     },
     {
       "id": "yt-jp",
       "platform": "YouTube",
       "label": "유튜브 일본",
       "handle": "",
-      "connected": false,
+      "connected": true,
       "auto": false,
-      "last_post": "2026-11-30",
-      "state": "로그아웃 · 구글 로그인 필요",
-      "url": "https://youtu.be/vGJRGDHCBeE"
+      "last_post": "2026-12-01",
+      "state": "공개 업로드 완료(발난로) · 고정댓글 등록",
+      "url": "https://youtube.com/shorts/n7KO15MYvDs"
     },
     {
       "id": "naver-clip",
@@ -67,7 +67,7 @@
       "connected": true,
       "auto": false,
       "last_post": "2026-12-01",
-      "state": "비공개 업로드(발난로)",
+      "state": "공개 업로드(발난로)",
       "url": "https://www.tiktok.com/@a6060102/video/7714298312131710229",
       "connect_state": "연결 전"
     }
