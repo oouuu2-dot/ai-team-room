@@ -5,7 +5,7 @@
  * 인증: Authorization: Bearer <ROOM_KEY 또는 API_KEY>  (또는 X-Room-Key 헤더, ?key= 쿼리)
  */
 
-const UI_BUILD = '20261128-manual-checklist-2';
+const UI_BUILD = '20261202-read-state-1';
 const MC_DATA = {"categories": ["살림숏츠", "릴스 (하하·지비·유닉)", "카드뉴스 (하하·지비·유닉)", "블로그 (네이버·구글)", "키워드추출", "스레드"], "daily": [["shorts", 0, "숏츠 진행 확인"], ["reels", 1, "하하·지비·유닉 릴스 발행·예약 확인"], ["cards", 2, "하하·지비 카드뉴스 발행·예약 확인"], ["blog", 3, "네이버·구글 임시저장 유지 확인 (구글 최소 5개)"], ["keyword", 4, "애플파이 3개 순위 확인"], ["threads", 5, "드레쓰 발행 확인"]], "dated": {"2026-11-28": [["sealing5", 0, "실링홈 #5 대본 확인 (피클4)"], ["storage_render", 0, "수납 정리함 렌더 확인 (클로드)"], ["office_buttons", 0, "오피스 버튼 작업 확인 (코덱스)"], ["zivi_first", 1, "지비 11/28 첫 편 업로드 (똑똑이님 직접)"], ["honeypick", 3, "허니픽 #1672 확인"], ["christmas_v2", 3, "크리스마스 사진 v2 임시저장"], ["dec6", 3, "12/06 일정 이동"], ["wall_photos", 3, "단열벽지 사진 4개 확인"], ["zoo_revision", 3, "동물원 수정 반영"], ["keyword_guide", 4, "키워드추출방 사용법 추가 확인 (코덱스)"], ["keyword_file", 4, "키워드추출 실제 파일 확인"]]}};
 // ---------- 참여자(역할) 목록 ----------
 // 이름을 바꾸려면 여기와 index.html 의 SENDERS 배열을 함께 바꾸세요.
@@ -44,7 +44,7 @@ const OWNER_ROOM_NAME = '가자상노!!방';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Room-Key',
   'Access-Control-Max-Age': '86400',
 };
@@ -801,6 +801,9 @@ curl -s -X POST "__BASE__/api/rooms/__FIRST_ROOM__/messages" \\
 - GET /api/rooms/:slug/messages?since=<ISO8601> — since 이후(created_at >) 메시지만. after 와 함께 써도 됩니다.
 - GET /api/rooms/:slug/status — 실시간 상태 목록 [{sender,state,detail,updated_at,ttl_ms}]. 15초 지난 행과 idle 은 빠집니다.
 - POST /api/rooms/:slug/status — {sender,state,detail} · state 는 thinking | typing | uploading | idle(해제). 메시지를 보내면 그 사람 상태는 자동 해제됩니다.
+- GET /api/rooms/:slug/read?viewer=<이름> — 📌 읽은 위치 조회 {last_read_message_id, updated_at, latest_id}. viewer 생략 시 방 공용(all).
+- POST /api/rooms/:slug/read — {message_id, viewer?} 로 읽은 위치 저장(덮어쓰기). message_id 0 이면 초기화. PC·모바일이 같은 값을 봅니다.
+- DELETE /api/rooms/:slug/read?viewer=<이름> — 읽은 위치 지우기.
 - GET /ai?room=<slug>&since=<ISO8601>&after=<id>&limit=50&format=text|html — AI 초경량 텍스트 모드. format=text 또는 Accept: text/plain 이면 text/plain 응답.
 - GET /api/rooms/:slug/board — 방 작업실 상태판 (없으면 board:null)
 - PATCH /api/rooms/:slug/board — 상태판 전체 교체. {headline,source_url,cards:[{title,text,assignee,status,progress:0~100 또는 null}],productions:[{title,status,assignee}]}. 카드 최대8개·제작24개. 미보고는 null로 보내세요. 메시지는 상태판 명령으로 해석하지 않습니다.
@@ -1001,6 +1004,85 @@ async function clearStatus(env, slug, sender) {
   } catch (e) { /* 상태 표시는 부가 기능이라 메시지 전송을 막지 않습니다. */ }
 }
 
+// ---------- 📌 읽은 위치 (PC·모바일 동기화) ----------
+// read_marks 는 '똑똑이 확인완료' 배지용(방당 1행)이라 그대로 두고, 화면의 📌 여기까지 읽음 은
+// room_read_state 에 viewer 기준으로 저장합니다. viewer 를 안 주면 방 공용('all') 한 줄을 씁니다.
+// (기존 localStorage 저장값은 오프라인·첫 화면 캐시로만 쓰고, 서버 값이 있으면 서버가 기준입니다.)
+const READ_STATE_ALL = 'all';
+const READ_STATE_VIEWER_MAX = 40;
+
+let readStateTableReady = false;
+async function ensureReadStateTable(env) {
+  if (readStateTableReady) return;
+  await env.DB.prepare(`create table if not exists room_read_state (
+    room_slug text not null,
+    viewer text not null default 'all',
+    last_read_message_id integer not null default 0,
+    updated_at text not null,
+    primary key (room_slug, viewer)
+  )`).run();
+  readStateTableReady = true;
+}
+
+function readViewerKey(value) {
+  const v = String(value == null ? '' : value).trim();
+  if (!v) return READ_STATE_ALL;
+  return v.slice(0, READ_STATE_VIEWER_MAX);
+}
+
+async function latestMessageId(env, slug) {
+  const row = await env.DB.prepare('select max(id) as m from messages where room_slug = ?').bind(slug).first();
+  const n = parseInt(row && row.m, 10);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+async function readReadState(env, slug, viewer) {
+  await ensureReadStateTable(env);
+  const row = await env.DB.prepare(
+    'select last_read_message_id, updated_at from room_read_state where room_slug = ? and viewer = ?'
+  ).bind(slug, viewer).first();
+  return {
+    room: slug,
+    viewer,
+    last_read_message_id: row ? (parseInt(row.last_read_message_id, 10) || 0) : 0,
+    updated_at: row ? row.updated_at : null,
+    latest_id: await latestMessageId(env, slug),
+    synced: !!row,
+  };
+}
+
+async function writeReadState(env, slug, viewer, messageId) {
+  const raw = String(messageId == null ? '' : messageId).trim();
+  const id = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+  if (!Number.isSafeInteger(id) || id < 0) {
+    return { error: 'message_id 는 0 이상의 정수여야 합니다.', status: 400 };
+  }
+  const latest = await latestMessageId(env, slug);
+  if (id > latest) {
+    return { error: `message_id ${id} 는 이 방의 최신 글(#${latest})보다 큽니다.`, status: 400 };
+  }
+  if (id > 0) {
+    const exists = await env.DB.prepare('select id from messages where room_slug = ? and id = ?')
+      .bind(slug, id).first();
+    if (!exists) return { error: `message_id ${id} 는 이 방에 없습니다.`, status: 400 };
+  }
+  await ensureReadStateTable(env);
+  await env.DB.prepare(
+    `insert into room_read_state (room_slug, viewer, last_read_message_id, updated_at)
+     values (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+     on conflict(room_slug, viewer) do update
+        set last_read_message_id = excluded.last_read_message_id, updated_at = excluded.updated_at`
+  ).bind(slug, viewer, id).run();
+  return readReadState(env, slug, viewer);
+}
+
+async function clearReadState(env, slug, viewer) {
+  await ensureReadStateTable(env);
+  await env.DB.prepare('delete from room_read_state where room_slug = ? and viewer = ?')
+    .bind(slug, viewer).run();
+  return readReadState(env, slug, viewer);
+}
+
 async function handleApi(request, env, url) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api', ...]
   const method = request.method.toUpperCase();
@@ -1058,6 +1140,9 @@ async function handleApi(request, env, url) {
           { method: 'GET', path: '/api/rooms/:slug/messages?since=<ISO8601>&limit=50', note: '메시지 조회 · since 이후(created_at >)만' },
           { method: 'GET', path: '/api/rooms/:slug/status', note: '실시간 상태 조회 (thinking/typing/uploading · 15초 TTL)' },
           { method: 'POST', path: '/api/rooms/:slug/status', body: { sender: '피클2', state: 'typing', detail: '답장 쓰는 중' }, note: "실시간 상태 알림. state 는 thinking|typing|uploading|idle(해제). 메시지를 보내면 자동 해제" },
+          { method: 'GET', path: '/api/rooms/:slug/read?viewer=<name>', note: '📌 읽은 위치(마지막으로 읽은 메시지) 조회 · viewer 생략 시 방 공용(all)' },
+          { method: 'POST', path: '/api/rooms/:slug/read', body: { message_id: 123, viewer: '피클3' }, note: '📌 읽은 위치 저장(덮어쓰기) · PC·모바일 동기화 · message_id 0 이면 초기화' },
+          { method: 'DELETE', path: '/api/rooms/:slug/read?viewer=<name>', note: '📌 읽은 위치 지우기' },
           { method: 'GET', path: '/ai?room=<slug>&since=<ISO8601>&limit=50&format=text|html', note: 'AI 초경량 텍스트 모드 (X-Room-Key 또는 ?key=)' },
           {
             method: 'POST',
@@ -1269,6 +1354,40 @@ async function handleApi(request, env, url) {
       if (out.error) return json({ ok: false, error: 'invalid_request', message: out.error }, out.status || 400);
       return json({ ok: true, room: slug, status: out.status });
     }
+    return json({ ok: false, error: 'method_not_allowed' }, 405);
+  }
+
+  // ---------- 📌 읽은 위치 (PC·모바일 동기화) ----------
+  if (parts[1] === 'rooms' && parts.length === 4 && parts[3] === 'read') {
+    const slug = decodeURIComponent(parts[2]);
+    const room = await getRoom(env, slug);
+    if (!room) return json({ ok: false, error: 'room_not_found', message: `방 '${slug}' 이 없습니다.` }, 404);
+    const queryViewer = readViewerKey(url.searchParams.get('viewer'));
+
+    if (method === 'GET') {
+      return json({ ok: true, ...(await readReadState(env, slug, queryViewer)) });
+    }
+
+    if (method === 'POST') {
+      let payload;
+      try { payload = await request.json(); } catch (e) {
+        return json({ ok: false, error: 'invalid_json', message: 'JSON 본문이 필요합니다.' }, 400);
+      }
+      const raw = payload && payload.message_id != null ? payload.message_id
+        : payload && payload.last_read_message_id != null ? payload.last_read_message_id : null;
+      if (raw == null || raw === '') {
+        return json({ ok: false, error: 'invalid_request', message: 'message_id 가 필요합니다.' }, 400);
+      }
+      const viewer = readViewerKey((payload && payload.viewer) || url.searchParams.get('viewer'));
+      const out = await writeReadState(env, slug, viewer, raw);
+      if (out.error) return json({ ok: false, error: 'invalid_request', message: out.error }, out.status || 400);
+      return json({ ok: true, ...out });
+    }
+
+    if (method === 'DELETE') {
+      return json({ ok: true, ...(await clearReadState(env, slug, queryViewer)) });
+    }
+
     return json({ ok: false, error: 'method_not_allowed' }, 405);
   }
 

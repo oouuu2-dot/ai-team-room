@@ -23,6 +23,15 @@ create table if not exists messages (
 
 create index if not exists idx_messages_room on messages(room_slug, id);
 
+-- 📌 읽은 위치 (PC·모바일 동기화). viewer 를 비우면 'all' = 방 공용 한 줄
+create table if not exists room_read_state (
+  room_slug            text not null,
+  viewer               text not null default 'all',
+  last_read_message_id integer not null default 0,
+  updated_at           text not null,
+  primary key (room_slug, viewer)
+);
+
 -- 첨부파일 (D1 에 base64 로 보관, 파일당 약 700KB 이하)
 create table if not exists attachments (
   id          integer primary key autoincrement,
