@@ -132,6 +132,24 @@ if video_url:
     except Exception as exc:
         log(f"::warning::HEAD on video_url failed ({exc}); continuing anyway")
 
+# ------------------------------------------- 1b) facebook page linkage probe
+# Runs during CHECK_ONLY so we can learn which Facebook Pages this token can
+# manage and whether the IG account is linked to one of them.
+def probe_pages():
+    status, payload = call("graph.facebook.com", "GET", "me", {"fields": "id,name"})
+    log(f"[me] HTTP {status}: {json.dumps(payload, ensure_ascii=False)}")
+    status, payload = call("graph.facebook.com", "GET", "me/accounts", {
+        "fields": "id,name,link,category,fan_count,instagram_business_account{id,username}",
+        "limit": "50",
+    })
+    log(f"[me/accounts] HTTP {status}: {json.dumps(payload, ensure_ascii=False)}")
+    status, payload = call("graph.facebook.com", "GET", "me/permissions")
+    log(f"[me/permissions] HTTP {status}: {json.dumps(payload, ensure_ascii=False)}")
+
+
+if check_only or os.environ.get("PAGES_CHECK", "").strip().lower() in ("1", "true", "yes"):
+    probe_pages()
+
 if check_only:
     log("CHECK_ONLY=true -> stopping before creating a container.")
     sys.exit(0)
