@@ -1,6 +1,6 @@
 /* 두두리 작업실 · 공통 미니 소통방(to-me) 위젯
  * 파일: work/shared/mini-chat.js  (CSS 포함 · 파일 하나로 끝)
- * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201c" defer></script> 한 줄.
+ * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201d" defer></script> 한 줄.
  *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1 / portal.chat.readTo.v1
  *    (JSON 문자열 "abc" 와 맨 문자열 abc 둘 다 읽는다. 저장은 소통방 탭과 같은 JSON 문자열 형식)
  *  - 📌 여기까지 읽음: 글마다 📌 버튼 → 저장 + 구분선(── 📌 여기까지 읽음 ──). 상단 바의 [📌 읽은 곳으로 이동]으로 즉시 점프.
@@ -14,7 +14,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261201c';
+  var VERSION = '20261201d';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1' };
@@ -560,6 +560,7 @@
   function jumpRead() {
     var id = String(st.readTo || readMark() || '');
     if (!id) { note('저장된 읽음 위치가 없어요'); return; }
+    if (!st.key) { gate('먼저 방 키를 넣어 주세요.'); return; }
     st.readTo = id;
     paintMark();
     if (revealAndJump(id)) return;

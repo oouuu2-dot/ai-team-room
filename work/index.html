@@ -1364,6 +1364,7 @@ button{font-family:inherit;color:inherit}
   function chJumpRead(){
     var id = String(chReadTo || '');
     if(!id){ toast('저장된 읽음 위치가 없어요'); return; }
+    if(!chKey){ chShowGate(''); toast('방 키를 먼저 넣어 주세요'); return; }
     if(chMsgNode(id)){ chScrollHl(chMsgNode(id)); return; }
     if(chFindMsg(id)){ chRevealMsg(id, true); return; }
     var n = Number(id);
@@ -1842,6 +1843,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261201c" defer></script>
+<script src="shared/mini-chat.js?v=20261201d" defer></script>
 </body>
 </html>
