@@ -948,7 +948,7 @@ button{font-family:inherit;color:inherit}
     return elCMsgs.scrollHeight - elCMsgs.scrollTop - elCMsgs.clientHeight < 90;
   }
   /* ── 실시간 상태 표시 (thinking | typing | uploading · 서버 15초 TTL) ── */
-  var CH_STATE_TXT = { thinking:'님이 생각 중이에요…', typing:'님이 입력 중이에요…', uploading:'님이 파일 올리는 중이에요…' };
+  var CH_STATE_TXT = { thinking:' 님이 생각 중이에요…', typing:' 님이 입력 중이에요…', uploading:' 님이 파일 올리는 중이에요…' };
   var chPresState = '', chPresAt = 0;
   function chPaintPresence(list){
     if(!elCPresence) return;
