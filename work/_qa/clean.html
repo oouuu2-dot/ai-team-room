@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>QA · 체험단방 체크 상태 정리</title>
+<style>body{font-family:system-ui,sans-serif;background:#222;color:#9fe7c1;padding:20px;font-size:14px}</style>
+</head>
+<body>
+<pre id="o">clearing…</pre>
+<script>
+(function(){
+  var before = {};
+  ['portal.exp.checks.v1','portal.exp.sent.v1'].forEach(function(k){ before[k] = localStorage.getItem(k); });
+  localStorage.removeItem('portal.exp.checks.v1');
+  localStorage.removeItem('portal.exp.sent.v1');
+  var after = {
+    checks: localStorage.getItem('portal.exp.checks.v1'),
+    sent: localStorage.getItem('portal.exp.sent.v1'),
+    chatKey: localStorage.getItem('portal.chat.key.v1')
+  };
+  document.getElementById('o').textContent = JSON.stringify({ before: before, after: after }, null, 1);
+  document.title = 'QA CLEAN DONE';
+})();
+</script>
+</body>
+</html>
