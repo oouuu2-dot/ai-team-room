@@ -1,6 +1,6 @@
 /* 두두리 작업실 · 공통 미니 소통방(to-me) 위젯
  * 파일: work/shared/mini-chat.js  (CSS 포함 · 파일 하나로 끝)
- * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261202a" defer></script> 한 줄.
+ * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261202b" defer></script> 한 줄.
  *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1 / portal.chat.readTo.v1
  *    (JSON 문자열 "abc" 와 맨 문자열 abc 둘 다 읽는다. 저장은 소통방 탭과 같은 JSON 문자열 형식)
  *  - 📌 여기까지 읽음: 글마다 📌 버튼 → 서버(`/api/rooms/to-me/read`)와 localStorage 에 같이 저장 + 구분선(── 📌 여기까지 읽음 ──).
@@ -15,7 +15,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261202a';
+  var VERSION = '20261202b';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
@@ -77,6 +77,7 @@
   var markBusy = false;
   var markAnnounce = '';
   var markSyncedAt = '';
+  var markFirstPull = true;
   function pendingMark() { return unwrap(lsRaw(K.pending)); }
   function postMark(id) {
     var n = Number(id);
@@ -110,6 +111,8 @@
       if (pend) store(K.pending, '');
       if (d && d.updated_at) markSyncedAt = String(d.updated_at);
       if (sid > 0) {
+        var localN = Number(st.readTo);
+        if (markFirstPull && isFinite(localN) && localN > sid) { markFirstPull = false; postMark(localN); return; }
         if (String(sid) !== String(st.readTo)) {
           st.readTo = String(sid);
           store(K.readTo, st.readTo);
@@ -120,6 +123,7 @@
       } else if (st.readTo && Number(st.readTo) > 0) {
         postMark(st.readTo);
       }
+      markFirstPull = false;
       paintMark();
     }).catch(function () { markBusy = false; });
   }

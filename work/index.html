@@ -469,15 +469,15 @@ button{font-family:inherit;color:inherit}
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
-    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202a" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202b" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261202a" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./store-room/index.html?embed=1&v=20261202b" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
-    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202a" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202b" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
   </section>
   <section class="pane eb" data-room="exp" aria-label="체험단 모음 · 체크 신청">
@@ -487,7 +487,7 @@ button{font-family:inherit;color:inherit}
       <a class="a" href="./experience-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="./experience-room/index.html?embed=1&v=20261202a" title="체험단 모음 · 체크 신청"></iframe>
+      <iframe data-src="./experience-room/index.html?embed=1&v=20261202b" title="체험단 모음 · 체크 신청"></iframe>
       <div class="pload"><div><div class="spin"></div>체험단 모음 · 체크 신청을 불러오는 중…</div></div>
     </div>
   </section>
@@ -498,7 +498,7 @@ button{font-family:inherit;color:inherit}
       <a class="a" href="../index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="../index.html?embed=1&v=20261202a" title="드레쓰 &amp; 스레드 분석방"></iframe>
+      <iframe data-src="../index.html?embed=1&v=20261202b" title="드레쓰 &amp; 스레드 분석방"></iframe>
       <div class="pload"><div><div class="spin"></div>드레쓰 &amp; 스레드 분석방을 불러오는 중…</div></div>
     </div>
   </section>
@@ -1316,7 +1316,7 @@ button{font-family:inherit;color:inherit}
   /* ── 📌 읽은 위치 서버 저장 (PC ↔ 모바일) ──
      서버(room_read_state)가 기준이고 localStorage 는 첫 화면·끊겼을 때 쓰는 캐시다.
      화면을 열 때·30초마다·탭으로 돌아올 때 서버 값을 받아 오고, 서버가 비어 있으면 지금 값을 올린다. */
-  var chReadSyncBusy = false, chReadPulledAt = 0, chReadSyncedAt = '';
+  var chReadSyncBusy = false, chReadPulledAt = 0, chReadSyncedAt = '', chReadFirstPull = true;
   function chReadPending(){ var v = read(CK.pending, ''); return v == null ? '' : String(v); }
   function chReadPost(id, announce){
     var n = Number(id);
@@ -1351,12 +1351,17 @@ button{font-family:inherit;color:inherit}
       if(pend && isFinite(Number(pend)) && Number(pend) > sid){ chReadPost(Number(pend)); return; }
       if(pend) write(CK.pending, '');
       if(d && d.updated_at) chReadSyncedAt = String(d.updated_at);
+      var localN = Number(chReadTo);
       if(sid > 0){
+        /* 화면을 연 뒤 첫 동기화에서 이 기기가 더 읽어 둔 곳이 있으면 그쪽을 올린다
+           (배포 전 기기별로 따로 쌓인 위치 때문에 읽은 곳이 뒤로 밀리지 않게). 그 뒤로는 서버가 기준. */
+        if(chReadFirstPull && isFinite(localN) && localN > sid){ chReadPost(localN); chReadFirstPull = false; return; }
         write(CK.readTo, String(sid));
         if(String(sid) !== String(chReadTo)) chApplyReadTo(String(sid));
-      } else if(chReadTo && Number(chReadTo) > 0){
-        chReadPost(chReadTo);    /* 서버에 아직 없으면 지금 값을 올려 둔다 */
+      } else if(isFinite(localN) && localN > 0){
+        chReadPost(localN);    /* 서버에 아직 없으면 지금 값을 올려 둔다 */
       }
+      chReadFirstPull = false;
       chReadJumpUpdate();
     }).catch(function(){ chReadSyncBusy = false; });
   }
@@ -1918,6 +1923,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261202a" defer></script>
+<script src="shared/mini-chat.js?v=20261202b" defer></script>
 </body>
 </html>
