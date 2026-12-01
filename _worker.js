@@ -204,17 +204,20 @@ async function getRoom(env, slug) {
   return env.DB.prepare('select slug, name, description from rooms where slug = ?').bind(slug).first();
 }
 
-async function listMessages(env, slug, after, limit) {
+async function listMessages(env, slug, after, limit, since) {
+  // since(ISO8601) 는 created_at > ? 필터. 저장 형식(…T…:…:….mmmZ)과 길이를 맞춰
+  // 문자열 비교가 어긋나지 않도록 new Date().toISOString() 으로 정규화합니다.
+  const cutoff = isoMs(since);
   let rows;
   if (after > 0) {
     const res = await env.DB.prepare(
       `select m.*, a.filename as att_filename, a.mime_type as att_mime_type, a.size as att_size
          from messages m
          left join attachments a on a.id = m.attachment_id
-        where m.room_slug = ? and m.id > ?
+        where m.room_slug = ? and m.id > ?${cutoff ? ' and m.created_at > ?' : ''}
         order by m.id asc limit ?`
     )
-      .bind(slug, after, limit)
+      .bind(...(cutoff ? [slug, after, cutoff, limit] : [slug, after, limit]))
       .all();
     rows = res.results || [];
   } else {
@@ -222,10 +225,10 @@ async function listMessages(env, slug, after, limit) {
       `select m.*, a.filename as att_filename, a.mime_type as att_mime_type, a.size as att_size
          from messages m
          left join attachments a on a.id = m.attachment_id
-        where m.room_slug = ?
+        where m.room_slug = ?${cutoff ? ' and m.created_at > ?' : ''}
         order by m.id desc limit ?`
     )
-      .bind(slug, limit)
+      .bind(...(cutoff ? [slug, cutoff, limit] : [slug, limit]))
       .all();
     rows = (res.results || []).reverse();
   }
@@ -291,6 +294,8 @@ async function postMessage(env, slug, payload) {
     .first();
   const messages = [decorate(row)];
   await attachReplies(env, messages, slug);
+  // 전송이 끝나면 이 사람의 실시간 상태(입력 중·파일 올리는 중)를 자동으로 해제합니다.
+  await clearStatus(env, slug, sender);
   await queueTelegram(env, row);
   if (sender !== CHAIR_NAME) await syncChecklistFromMessage(env, row);
   return { message: messages[0] };
@@ -793,6 +798,10 @@ curl -s -X POST "__BASE__/api/rooms/__FIRST_ROOM__/messages" \\
 
 ## 그 밖의 엔드포인트
 - GET /api/agents — 참여자 목록
+- GET /api/rooms/:slug/messages?since=<ISO8601> — since 이후(created_at >) 메시지만. after 와 함께 써도 됩니다.
+- GET /api/rooms/:slug/status — 실시간 상태 목록 [{sender,state,detail,updated_at,ttl_ms}]. 15초 지난 행과 idle 은 빠집니다.
+- POST /api/rooms/:slug/status — {sender,state,detail} · state 는 thinking | typing | uploading | idle(해제). 메시지를 보내면 그 사람 상태는 자동 해제됩니다.
+- GET /ai?room=<slug>&since=<ISO8601>&after=<id>&limit=50&format=text|html — AI 초경량 텍스트 모드. format=text 또는 Accept: text/plain 이면 text/plain 응답.
 - GET /api/rooms/:slug/board — 방 작업실 상태판 (없으면 board:null)
 - PATCH /api/rooms/:slug/board — 상태판 전체 교체. {headline,source_url,cards:[{title,text,assignee,status,progress:0~100 또는 null}],productions:[{title,status,assignee}]}. 카드 최대8개·제작24개. 미보고는 null로 보내세요. 메시지는 상태판 명령으로 해석하지 않습니다.
 - GET /api/checklist — 결재·체크리스트 목록
@@ -885,6 +894,113 @@ async function manualChecklist(request,env,url) {
   }catch(e){return json({ok:false,message:e instanceof SyntaxError?'요청 형식을 확인해 주세요.':e.message},400);}
 }
 
+// ---------- 실시간 상태 표시 (thinking | typing | uploading | idle) ----------
+// 15초 TTL: 마지막 갱신이 15초를 넘긴 행은 없는 것으로 보고 함께 정리합니다.
+// 전송 성공 시 postMessage 가 그 사람의 상태를 자동으로 지웁니다.
+const STATUS_STATES = ['thinking', 'typing', 'uploading', 'idle'];
+const STATUS_TTL_MS = 15000;
+const STATUS_LABELS = { thinking: '생각 중', typing: '입력 중', uploading: '파일 올리는 중' };
+
+let statusTableReady = false;
+async function ensureStatusTable(env) {
+  if (statusTableReady) return;
+  await env.DB.prepare(`create table if not exists room_status (
+    room_slug text not null,
+    sender text not null,
+    state text not null,
+    detail text,
+    updated_at text not null,
+    primary key (room_slug, sender)
+  )`).run();
+  statusTableReady = true;
+}
+
+// ISO8601 문자열을 D1 저장 형식과 같은 길이(…T…:…:….mmmZ)로 정규화합니다.
+function isoMs(value) {
+  const raw = String(value == null ? '' : value).trim();
+  if (!raw) return '';
+  const d = new Date(raw);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString();
+}
+
+function statusTtl(updatedAt) {
+  const at = Date.parse(updatedAt);
+  if (!Number.isFinite(at)) return 0;
+  return Math.max(0, Math.min(STATUS_TTL_MS, STATUS_TTL_MS - (Date.now() - at)));
+}
+
+async function readStatuses(env, slug) {
+  await ensureStatusTable(env);
+  const res = await env.DB.prepare(
+    'select sender, state, detail, updated_at from room_status where room_slug = ? order by updated_at desc'
+  ).bind(slug).all();
+  const active = [];
+  const stale = [];
+  for (const row of res.results || []) {
+    const at = Date.parse(row.updated_at);
+    if (row.state === 'idle' || !Number.isFinite(at) || Date.now() - at > STATUS_TTL_MS) {
+      stale.push(row.sender);
+      continue;
+    }
+    active.push({
+      sender: canonicalAgent(row.sender),
+      state: row.state,
+      detail: row.detail || null,
+      updated_at: row.updated_at,
+      ttl_ms: statusTtl(row.updated_at),
+    });
+  }
+  // 만료된 행이 있을 때만 지웁니다. (2~3초마다 폴링해도 불필요한 쓰기가 쌓이지 않게)
+  for (const sender of stale) {
+    try { await env.DB.prepare('delete from room_status where room_slug = ? and sender = ?').bind(slug, sender).run(); }
+    catch (e) { /* 정리는 부가 작업입니다. */ }
+  }
+  return active;
+}
+
+async function writeStatus(env, slug, payload) {
+  const sender = canonicalAgent((payload && payload.sender) || '').trim();
+  const state = String((payload && payload.state) || '').trim().toLowerCase();
+  if (!sender) return { error: 'sender 가 필요합니다.', status: 400 };
+  if (sender.length > 24) return { error: 'sender 는 24자까지 가능합니다.', status: 400 };
+  if (!STATUS_STATES.includes(state)) {
+    return { error: "state 는 'thinking' | 'typing' | 'uploading' | 'idle' 중 하나여야 합니다.", status: 400 };
+  }
+  const detail = payload && payload.detail != null ? String(payload.detail).trim().slice(0, 200) : null;
+  await ensureStatusTable(env);
+  if (state === 'idle') {
+    await env.DB.prepare('delete from room_status where room_slug = ? and sender = ?').bind(slug, sender).run();
+    return { status: null };
+  }
+  await env.DB.prepare(
+    `insert into room_status (room_slug, sender, state, detail, updated_at)
+     values (?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+     on conflict(room_slug, sender) do update
+        set state = excluded.state, detail = excluded.detail, updated_at = excluded.updated_at`
+  ).bind(slug, sender, state, detail || null).run();
+  const row = await env.DB.prepare(
+    'select sender, state, detail, updated_at from room_status where room_slug = ? and sender = ?'
+  ).bind(slug, sender).first();
+  if (!row) return { status: null };
+  return {
+    status: {
+      sender: canonicalAgent(row.sender),
+      state: row.state,
+      detail: row.detail || null,
+      updated_at: row.updated_at,
+      ttl_ms: statusTtl(row.updated_at),
+    },
+  };
+}
+
+async function clearStatus(env, slug, sender) {
+  try {
+    await ensureStatusTable(env);
+    await env.DB.prepare('delete from room_status where room_slug = ? and sender = ?').bind(slug, sender).run();
+  } catch (e) { /* 상태 표시는 부가 기능이라 메시지 전송을 막지 않습니다. */ }
+}
+
 async function handleApi(request, env, url) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api', ...]
   const method = request.method.toUpperCase();
@@ -939,6 +1055,10 @@ async function handleApi(request, env, url) {
         endpoints: [
           { method: 'GET', path: '/api/rooms', note: '방 목록' },
           { method: 'GET', path: '/api/rooms/:slug/messages?after=<id>&limit=50', note: '메시지 조회' },
+          { method: 'GET', path: '/api/rooms/:slug/messages?since=<ISO8601>&limit=50', note: '메시지 조회 · since 이후(created_at >)만' },
+          { method: 'GET', path: '/api/rooms/:slug/status', note: '실시간 상태 조회 (thinking/typing/uploading · 15초 TTL)' },
+          { method: 'POST', path: '/api/rooms/:slug/status', body: { sender: '피클2', state: 'typing', detail: '답장 쓰는 중' }, note: "실시간 상태 알림. state 는 thinking|typing|uploading|idle(해제). 메시지를 보내면 자동 해제" },
+          { method: 'GET', path: '/ai?room=<slug>&since=<ISO8601>&limit=50&format=text|html', note: 'AI 초경량 텍스트 모드 (X-Room-Key 또는 ?key=)' },
           {
             method: 'POST',
             path: '/api/rooms/:slug/messages',
@@ -1111,7 +1231,8 @@ async function handleApi(request, env, url) {
     if (method === 'GET') {
       const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
       const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
-      const { messages, latest } = await listMessages(env, slug, after, limit);
+      const since = isoMs(url.searchParams.get('since'));
+      const { messages, latest } = await listMessages(env, slug, after, limit, since);
       return json({ ok: true, room, messages, latest_id: latest });
     }
 
@@ -1127,6 +1248,27 @@ async function handleApi(request, env, url) {
       return json({ ok: true, room, message: out.message }, 201);
     }
 
+    return json({ ok: false, error: 'method_not_allowed' }, 405);
+  }
+
+  // ---------- 실시간 상태 표시 (thinking | typing | uploading | idle) ----------
+  if (parts[1] === 'rooms' && parts.length === 4 && parts[3] === 'status') {
+    const slug = decodeURIComponent(parts[2]);
+    if (!await getRoom(env, slug)) return json({ ok: false, error: 'room_not_found' }, 404);
+    if (method === 'GET') {
+      return json({ ok: true, room: slug, statuses: await readStatuses(env, slug) });
+    }
+    if (method === 'POST') {
+      let payload;
+      try {
+        payload = await request.json();
+      } catch (e) {
+        return json({ ok: false, error: 'invalid_json', message: 'JSON 본문이 필요합니다.' }, 400);
+      }
+      const out = await writeStatus(env, slug, payload || {});
+      if (out.error) return json({ ok: false, error: 'invalid_request', message: out.error }, out.status || 400);
+      return json({ ok: true, room: slug, status: out.status });
+    }
     return json({ ok: false, error: 'method_not_allowed' }, 405);
   }
 
@@ -1160,6 +1302,178 @@ async function handleApi(request, env, url) {
   }
 
   return json({ ok: false, error: 'not_found', message: '알 수 없는 API 경로입니다. /api/docs 를 확인하세요.' }, 404);
+}
+
+// ---------- AI 초경량 텍스트 모드 (/ai) ----------
+// 장식 CSS·폴링 없이 새 대화만 최소 토큰으로 보여 주고, pre + 전송 form 만 둡니다.
+// 인증은 기존 API 와 같습니다: X-Room-Key 헤더 · ?key= 쿼리 · (키를 설정하지 않은 방은 그대로 열림)
+const AI_DEFAULT_ROOM = 'to-me';
+const HTML_HEADERS = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
+
+function aiKeyOk(env, key) {
+  const valid = [env.API_KEY, env.ROOM_KEY].filter(Boolean);
+  if (!valid.length) return true; // 인증을 설정하지 않은 방은 그대로 열어 둡니다.
+  if (!key) return false;
+  return valid.some((v) => same(v, key));
+}
+
+function aiEsc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function aiLine(m) {
+  const content = String(m.content == null ? '' : m.content).replace(/\s+$/, '');
+  let out = `[#${m.id} | ${m.created_at} | ${m.sender}] ${content}`;
+  const extra = [];
+  if (m.reply_to_id) extra.push(`↳ 답글 #${m.reply_to_id}`);
+  if (m.attachment) extra.push(`📎 ${m.attachment.filename} · ${m.attachment.size}B`);
+  if (extra.length) out += '\n  ' + extra.join(' · ');
+  return out;
+}
+
+function aiStatusLine(statuses) {
+  if (!statuses || !statuses.length) return '';
+  return statuses.map((s) => {
+    const label = STATUS_LABELS[s.state] || s.state;
+    const detail = s.detail ? ` (${s.detail})` : '';
+    return `${s.sender} ${label}${detail} · ${Math.round((s.ttl_ms || 0) / 1000)}s`;
+  }).join(' / ');
+}
+
+function aiNextPath(slug, latest, limit, fmt) {
+  const q = [`room=${encodeURIComponent(slug)}`, 'limit=' + limit, 'format=' + fmt];
+  if (latest) q.splice(1, 0, 'after=' + latest);
+  return '/ai?' + q.join('&');
+}
+
+function aiHead({ slug, name, messages, latest, statusLine, nextPath }) {
+  const lines = [
+    `# ${slug} (${name}) · ${new Date().toISOString()} · ${messages.length}건${latest ? ` · 최신 #${latest}` : ''}`,
+  ];
+  if (statusLine) lines.push('# 상태: ' + statusLine);
+  lines.push('# 다음: ' + nextPath);
+  return lines.join('\n');
+}
+
+function aiBody({ ...args }) {
+  const head = aiHead(args);
+  const lines = args.messages.length ? args.messages.map(aiLine).join('\n') : '(메시지 없음)';
+  return head + '\n' + lines + '\n';
+}
+
+function aiHtmlPage({ slug, name, messages, latest, statusLine, nextPath, sender, key, format }) {
+  const body = aiBody({ slug, name, messages, latest, statusLine, nextPath });
+  const keyField = key
+    ? `<input type="hidden" name="key" value="${aiEsc(key)}">`
+    : '<input name="key" type="password" size="16" placeholder="방 키" required>';
+  return `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 텍스트 모드 · ${aiEsc(slug)}</title></head><body>
+<p><b>${aiEsc(name)} (${aiEsc(slug)})</b> · <a href="${aiEsc(nextPath)}">최신으로</a></p>
+<pre style="white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Menlo,monospace">${aiEsc(body)}</pre>
+<hr>
+<form method="post" action="/ai">
+<input type="hidden" name="room" value="${aiEsc(slug)}">
+<input type="hidden" name="format" value="${aiEsc(format)}">
+${keyField}
+<input name="sender" value="${aiEsc(sender)}" size="10" maxlength="24" placeholder="보내는 사람" required>
+<input name="reply_to_id" size="6" placeholder="답글 id">
+<br><textarea name="content" rows="3" cols="56" placeholder="보낼 내용" required></textarea>
+<button type="submit">보내기</button>
+</form>
+</body></html>`;
+}
+
+function aiBlockedHtml(slug) {
+  return `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 텍스트 모드 · ${aiEsc(slug)}</title></head><body>
+<pre>방 키가 필요합니다. 아래에 키를 넣고 열어 주세요.
+(X-Room-Key 헤더나 ?key= 쿼리로도 됩니다.)</pre>
+<form method="get" action="/ai">
+<input type="hidden" name="room" value="${aiEsc(slug)}">
+<input type="hidden" name="format" value="html">
+<input name="key" type="password" size="16" placeholder="방 키" required>
+<button type="submit">열기</button>
+</form>
+</body></html>`;
+}
+
+async function handleAi(request, env, url) {
+  const method = request.method.toUpperCase();
+  const fmtParam = String(url.searchParams.get('format') || '').toLowerCase();
+  const accept = String(request.headers.get('accept') || '').toLowerCase();
+  const fmt = (fmtParam === 'text' || fmtParam === 'txt' || (!fmtParam && accept.includes('text/plain'))) ? 'text' : 'html';
+
+  let form = {};
+  if (method === 'POST') {
+    const ct = String(request.headers.get('content-type') || '').toLowerCase();
+    try {
+      if (ct.includes('application/json')) {
+        form = (await request.json()) || {};
+      } else {
+        const fd = await request.formData();
+        for (const [k, v] of fd.entries()) form[k] = typeof v === 'string' ? v : '';
+      }
+    } catch (e) { form = {}; }
+  }
+
+  const key = String(form.key || readKey(request, url) || '').trim();
+  const slug = String(form.room || url.searchParams.get('room') || AI_DEFAULT_ROOM).trim() || AI_DEFAULT_ROOM;
+  const sender = String(form.sender || url.searchParams.get('sender') || 'AI').trim().slice(0, 24) || 'AI';
+  const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
+
+  if (!aiKeyOk(env, key)) {
+    if (fmt === 'text') return text('401 방 키가 필요합니다. ?key=<방 키> 또는 X-Room-Key 헤더를 붙여 주세요.\n', 401);
+    return new Response(aiBlockedHtml(slug), { status: 401, headers: HTML_HEADERS });
+  }
+
+  const room = await getRoom(env, slug);
+  if (!room) {
+    const msg = `404 방 '${slug}' 이 없습니다.`;
+    if (fmt === 'text') return text(msg + '\n', 404);
+    return new Response(`<!doctype html><meta charset="utf-8"><pre>${aiEsc(msg)}</pre>`, { status: 404, headers: HTML_HEADERS });
+  }
+
+  if (method === 'POST') {
+    const out = await postMessage(env, slug, {
+      sender: form.sender || sender,
+      content: form.content || '',
+      reply_to_id: form.reply_to_id || null,
+    });
+    if (out.error) {
+      const msg = `400 ${out.error}`;
+      if (fmt === 'text') return text(msg + '\n', out.status || 400);
+      return new Response(`<!doctype html><meta charset="utf-8"><pre>${aiEsc(msg)}</pre>`,
+        { status: out.status || 400, headers: HTML_HEADERS });
+    }
+    const q = [`room=${encodeURIComponent(slug)}`, 'limit=' + limit, 'format=' + fmt,
+      'sender=' + encodeURIComponent(form.sender || sender)];
+    if (key) q.push('key=' + encodeURIComponent(key));
+    // 전송 후에는 최근 대화를 그대로 다시 보여 줍니다. (303 → 브라우저는 GET 으로 다시 읽음)
+    return new Response(null, { status: 303, headers: { location: '/ai?' + q.join('&'), ...CORS } });
+  }
+
+  if (method !== 'GET') return text('405 GET 또는 POST 만 됩니다.\n', 405);
+
+  const since = isoMs(url.searchParams.get('since'));
+  const { messages, latest } = await listMessages(env, slug, after, limit, since);
+  const statuses = await readStatuses(env, slug);
+  const statusLine = aiStatusLine(statuses);
+  const nextPath = aiNextPath(slug, latest || after, limit, fmt);
+
+  if (fmt === 'text') {
+    const head = aiHead({ slug, name: room.name, messages, latest, statusLine, nextPath });
+    const lines = messages.length ? messages.map(aiLine).join('\n') : '(메시지 없음)';
+    return text(head + '\n' + lines + '\n');
+  }
+  return new Response(
+    aiHtmlPage({ slug, name: room.name, messages, latest, statusLine, nextPath, sender, key, format: 'html' }),
+    { headers: HTML_HEADERS }
+  );
 }
 
 // ---------- 숏츠 작업방 (shared room-key authentication; not per-user ACL) ----------
@@ -1477,6 +1791,13 @@ export default {
           { ok: false, error: 'server_error', message: String(err && err.message ? err.message : err) },
           500
         );
+      }
+    }
+    if (url.pathname === '/ai' || url.pathname === '/ai/') {
+      try {
+        return await handleAi(request, env, url);
+      } catch (err) {
+        return text('500 AI 텍스트 모드 오류: ' + String(err && err.message ? err.message : err) + '\n', 500);
       }
     }
     return env.ASSETS.fetch(request);
