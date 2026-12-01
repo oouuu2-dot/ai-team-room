@@ -1,0 +1,729 @@
+/* 두두리 작업실 · 공통 미니 소통방(to-me) 위젯
+ * 파일: work/shared/mini-chat.js  (CSS 포함 · 파일 하나로 끝)
+ * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201a" defer></script> 한 줄.
+ *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1
+ *    (JSON 문자열 "abc" 와 맨 문자열 abc 둘 다 읽는다. 저장은 소통방 탭과 같은 JSON 문자열 형식)
+ *  - 화면을 열 때만 서버를 본다(닫혀 있으면 요청 0건). 상태는 3.5초, 대화는 10.5초 간격.
+ *  - 이 파일 스스로는 아무 글도 보내지 않는다. 사용자가 [보내기]를 누를 때만 POST 한다.
+ *  - 부모(작업실 허브)에 위젯이 있으면 iframe 안에서는 스스로 숨는다(postMessage hello/ack).
+ *  - 작업실 허브의 [data-mini-chat-hide] 요소(소통방 탭)가 .on 이면 플로팅 버튼을 숨긴다.
+ */
+(function () {
+  'use strict';
+  if (window.PortalMiniChat) return;
+
+  var VERSION = '20261201a';
+  var API = 'https://ai-team-room.oouuu2.workers.dev';
+  var ROOM = 'to-me';
+  var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1' };
+  var SENDERS = [
+    { name: '똑똑이', emoji: '👑' },
+    { name: '피클1', emoji: '🦉' },
+    { name: '피클2', emoji: '🦄' },
+    { name: '피클3', emoji: '🐥' },
+    { name: '피클4', emoji: '🐼' },
+    { name: '피클5', emoji: '🐯' },
+    { name: '뮤즈', emoji: '🌸' },
+    { name: '클로드', emoji: '🦊' },
+    { name: '숏츠.딸깍이', emoji: '🎬' },
+    { name: 'Gemini', emoji: '🐰' },
+    { name: '코덱스', emoji: '🦈' },
+    { name: '의장', emoji: '🤖' },
+    { name: '부이~', emoji: '🦊' }
+  ];
+  var FETCH_LIMIT = 60;   /* 한 번에 받아 두는 글 수 */
+  var SHOW_FIRST = 20;    /* 처음 보여줄 글 수 (최근 15~20건) */
+  var STATE_TXT = { thinking: ' 님이 생각 중이에요…', typing: ' 님이 입력 중이에요…', uploading: ' 님이 파일 올리는 중이에요…' };
+
+  var st = {
+    key: '', sender: '똑똑이', list: [], shown: SHOW_FIRST, reply: null,
+    open: false, hidden: false, busy: false, decided: true, ack: false,
+    tick: 0, timer: null, presAt: 0, presState: '', noteTimer: null, booted: false
+  };
+  var el = {};
+
+  /* ── localStorage: JSON 문자열 · 맨 문자열 둘 다 ── */
+  function lsRaw(k) {
+    try { var v = localStorage.getItem(k); return v == null ? '' : String(v); } catch (e) { return ''; }
+  }
+  function unwrap(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return '';
+    if (s.charAt(0) === '"') {
+      try { var p = JSON.parse(s); if (typeof p === 'string') return p.trim(); } catch (e) { }
+      return s.replace(/^"+|"+$/g, '').trim();
+    }
+    if (s.charAt(0) === '{' || s.charAt(0) === '[') {
+      try { var o = JSON.parse(s); if (o && typeof o === 'object') return ''; } catch (e) { }
+    }
+    return s;
+  }
+  function store(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(String(v))); } catch (e) { }
+  }
+  function readKey() { return unwrap(lsRaw(K.key)); }
+  function readSender() {
+    var n = unwrap(lsRaw(K.sender));
+    return known(n) ? n : '똑똑이';
+  }
+
+  /* ── 작은 도우미 ── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function known(n) {
+    for (var i = 0; i < SENDERS.length; i++) { if (SENDERS[i].name === n) return true; }
+    return false;
+  }
+  function info(n) {
+    for (var i = 0; i < SENDERS.length; i++) { if (SENDERS[i].name === n) return SENDERS[i]; }
+    return { name: n, emoji: '' };
+  }
+  function dateOf(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function hhmm(iso) {
+    var d = dateOf(iso);
+    if (!d) return '';
+    try {
+      return d.toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) { return ''; }
+  }
+  function ymd(iso) {
+    var d = dateOf(iso);
+    if (!d) return '';
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+      var o = {};
+      for (var i = 0; i < p.length; i++) { o[p[i].type] = p[i].value; }
+      if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) { }
+    try { return d.toISOString().slice(0, 10); } catch (e) { return ''; }
+  }
+  function dayLabel(iso) {
+    var d = dateOf(iso);
+    if (!d) return '';
+    try { return d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' }); }
+    catch (e) { return ymd(iso); }
+  }
+  function oneLine(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+  function isEmbedded() {
+    try { return window.top !== window.self; } catch (e) { return true; }
+  }
+  function hideZoneOn() {
+    try {
+      var n = document.querySelector('[data-mini-chat-hide]');
+      return !!(n && n.classList && n.classList.contains('on'));
+    } catch (e) { return false; }
+  }
+
+  /* ── 스타일 ── */
+  var CSS = [
+    '.pmc-fab{position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:46;',
+    'display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 13px;border:0;border-radius:999px;',
+    'background:linear-gradient(135deg,#FF7A59,#FF4A25);color:#fff;font:inherit;font-size:12.5px;font-weight:800;',
+    'letter-spacing:-.2px;box-shadow:0 10px 22px -10px rgba(255,74,37,.85),0 2px 6px rgba(0,0,0,.12);',
+    'cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '.pmc-fab:active{transform:scale(.96)}',
+    '.pmc-fab .pmc-ic{font-size:14px;line-height:1}',
+    '.pmc-fab[hidden]{display:none!important}',
+    '.pmc-win{position:fixed;right:8px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:47;',
+    'width:min(360px,calc(100vw - 16px));height:min(74dvh,520px);max-height:calc(100dvh - 84px);',
+    'display:flex;flex-direction:column;background:#FFFDFA;border:1px solid #E7E2D9;border-radius:16px;',
+    'box-shadow:0 24px 48px -18px rgba(27,30,36,.42),0 3px 10px rgba(27,30,36,.08);overflow:hidden;',
+    'font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;',
+    'color:#1B1E24;font-size:13px;line-height:1.4;-webkit-font-smoothing:antialiased}',
+    '.pmc-win *{box-sizing:border-box}',
+    '.pmc-win[hidden]{display:none!important}',
+    '.pmc-win [hidden]{display:none!important}',
+    '.pmc-hd{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 11px;background:#FFF6F1;border-bottom:1px solid #F1E4DB}',
+    '.pmc-hd .pmc-tt{display:flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px;letter-spacing:-.3px;min-width:0}',
+    '.pmc-hd .pmc-tt b{white-space:nowrap}',
+    '.pmc-hd .pmc-tt em{font-style:normal;font-size:9.5px;font-weight:800;color:#B0856F;background:#FBEADF;border-radius:999px;padding:1px 6px}',
+    '.pmc-hd .pmc-stt{margin-left:auto;font-size:10px;font-weight:700;color:#8B93A1;display:inline-flex;align-items:center;gap:4px;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px;min-width:0}',
+    '.pmc-hd .pmc-stt i{width:6px;height:6px;border-radius:50%;background:#C7CCD6;display:block;flex:0 0 auto}',
+    '.pmc-hd .pmc-stt.ok i{background:#0E9F6E}',
+    '.pmc-hd .pmc-stt.err i{background:#E5484D}',
+    '.pmc-hd button{width:26px;height:26px;border:1px solid #EFE6DC;background:#fff;border-radius:8px;font:inherit;font-size:12px;',
+    'font-weight:800;color:#6B7280;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;padding:0}',
+    '.pmc-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 6px;display:flex;flex-direction:column;',
+    'gap:6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
+    '.pmc-day{align-self:center;font-size:9.5px;font-weight:800;color:#9A8F86;background:#F4EEE8;border-radius:999px;padding:2px 8px;margin:3px 0 1px}',
+    '.pmc-more{align-self:center;border:1px solid #EFE6DC;background:#fff;border-radius:999px;font:inherit;font-size:10px;font-weight:800;',
+    'color:#7A6F66;padding:3px 10px;cursor:pointer;margin-bottom:2px}',
+    '.pmc-m{background:#fff;border:1px solid #EFEAE4;border-radius:11px;padding:6px 8px;max-width:100%;overflow-wrap:anywhere}',
+    '.pmc-m.me{background:#FFF4EE;border-color:#FBE0D3}',
+    '.pmc-mh{display:flex;align-items:center;gap:5px;font-size:10px;color:#9AA0AB;font-weight:700;margin-bottom:2px}',
+    '.pmc-mh b{font-size:11px;color:#3E4652;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.pmc-mh time{margin-left:auto;flex:0 0 auto}',
+    '.pmc-mh button{border:0;background:transparent;color:#C0B6AC;font-size:10px;font-weight:800;cursor:pointer;padding:0 2px;',
+    'flex:0 0 auto;line-height:1}',
+    '.pmc-mh button.on{color:#E8471F}',
+    '.pmc-q{border-left:2px solid #F2C9B6;background:#FDF5F0;border-radius:0 6px 6px 0;padding:2px 6px;margin:0 0 4px;',
+    'font-size:10px;color:#8A6A58;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.pmc-tx{white-space:pre-wrap;font-size:12.5px;color:#2B3038;line-height:1.42}',
+    '.pmc-att{margin-top:3px;font-size:10px;font-weight:800;color:#5B49C8;background:#F0EDFF;border-radius:6px;padding:2px 6px;',
+    'display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}',
+    '.pmc-empty{margin:auto;text-align:center;font-size:11.5px;color:#9A8F86;font-weight:700;line-height:1.6;padding:18px 10px}',
+    '.pmc-pres{flex:0 0 auto;padding:3px 11px 0;font-size:10px;font-weight:800;color:#B0856F}',
+    '.pmc-rep{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 9px;background:#FFF6F1;border-top:1px solid #F1E4DB;',
+    'font-size:10px;font-weight:800;color:#8A6A58}',
+    '.pmc-rep span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.pmc-rep button{margin-left:auto;border:1px solid #F2D3C3;background:#fff;border-radius:6px;font:inherit;font-size:10px;',
+    'font-weight:800;color:#B0552F;padding:1px 7px;cursor:pointer;flex:0 0 auto}',
+    '.pmc-form{flex:0 0 auto;border-top:1px solid #EFEAE4;background:#fff;padding:6px 8px 7px}',
+    '.pmc-in{display:block;width:100%;max-height:92px;min-height:34px;resize:none;border:1px solid #E7E2D9;border-radius:9px;',
+    'padding:7px 8px;font:inherit;font-size:12.5px;line-height:1.35;background:#fff;color:#1B1E24;outline:none}',
+    '.pmc-in:focus{border-color:#FFB59E;box-shadow:0 0 0 3px rgba(255,90,54,.10)}',
+    '.pmc-row{display:flex;align-items:center;gap:6px;margin-top:5px}',
+    '.pmc-sel{flex:1 1 auto;min-width:0;height:28px;border:1px solid #E7E2D9;border-radius:8px;background:#fff;font:inherit;',
+    'font-size:11px;font-weight:700;color:#3E4652;padding:0 4px}',
+    '.pmc-send{flex:0 0 auto;height:28px;padding:0 12px;border:0;border-radius:8px;background:#FF5A36;color:#fff;font:inherit;',
+    'font-size:11.5px;font-weight:800;cursor:pointer}',
+    '.pmc-send:disabled{opacity:.45;cursor:default}',
+    '.pmc-note{position:absolute;left:9px;right:9px;bottom:calc(50% - 12px);background:rgba(27,30,36,.9);color:#fff;',
+    'font-size:11px;font-weight:800;text-align:center;padding:6px 10px;border-radius:9px;opacity:0;transition:opacity .18s;',
+    'pointer-events:none}',
+    '.pmc-note.on{opacity:1}',
+    '.pmc-gate{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:center;gap:7px;',
+    'padding:16px 16px 18px;background:rgba(255,253,250,.97)}',
+    '.pmc-gate.on{display:flex}',
+    '.pmc-gate b{font-size:13px}',
+    '.pmc-gate p{font-size:11px;color:#8B93A1;font-weight:700;line-height:1.45;margin:0}',
+    '.pmc-gate input{height:34px;border:1px solid #E7E2D9;border-radius:9px;padding:0 9px;font:inherit;font-size:12.5px;width:100%;',
+    'outline:none;background:#fff;color:#1B1E24}',
+    '.pmc-gate input:focus{border-color:#FFB59E}',
+    '.pmc-gate .pmc-go{height:34px;border:0;border-radius:9px;background:#FF5A36;color:#fff;font:inherit;font-size:12px;',
+    'font-weight:800;cursor:pointer}',
+    '.pmc-gate .pmc-err{font-size:10px;font-weight:800;color:#E5484D;min-height:13px}'
+  ].join('\n');
+
+  function injectStyle() {
+    if (document.getElementById('pmcStyle')) return;
+    var s = document.createElement('style');
+    s.id = 'pmcStyle';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ── DOM ── */
+  function build() {
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'pmc-fab';
+    fab.id = 'pmcFab';
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'pmcWin');
+    fab.title = '소통방 미니창 열기';
+    fab.innerHTML = '<span class="pmc-ic" aria-hidden="true">💬</span><span class="pmc-lb">소통</span>';
+
+    var win = document.createElement('div');
+    win.className = 'pmc-win';
+    win.id = 'pmcWin';
+    win.setAttribute('role', 'dialog');
+    win.setAttribute('aria-label', '소통방 미니 메시지창');
+    win.hidden = true;
+    win.innerHTML =
+      '<div class="pmc-hd">' +
+        '<span class="pmc-tt"><b>💬 소통방</b><em>to-me</em></span>' +
+        '<span class="pmc-stt" id="pmcStt"><i></i><span class="tx">대기</span></span>' +
+        '<button type="button" data-act="reload" title="새로고침" aria-label="새로고침">↻</button>' +
+        '<button type="button" data-act="close" title="닫기" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="pmc-list" id="pmcList" aria-live="polite"></div>' +
+      '<div class="pmc-pres" id="pmcPres" hidden></div>' +
+      '<div class="pmc-rep" id="pmcRep" hidden><span id="pmcRepTx"></span><button type="button" data-act="unreply">취소</button></div>' +
+      '<div class="pmc-form">' +
+        '<textarea class="pmc-in" id="pmcIn" rows="1" placeholder="메시지 · Enter 전송" aria-label="메시지 입력"></textarea>' +
+        '<div class="pmc-row">' +
+          '<select class="pmc-sel" id="pmcSel" aria-label="보내는 사람"></select>' +
+          '<button type="button" class="pmc-send" data-act="send" id="pmcSend">보내기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pmc-gate" id="pmcGate">' +
+        '<b>🔑 방 키가 필요해요</b>' +
+        '<p>소통방 탭과 같은 키예요. 한 번 넣으면 이 브라우저에 저장돼요.</p>' +
+        '<input type="password" id="pmcKey" autocomplete="off" placeholder="방 키 붙여넣기" aria-label="방 키">' +
+        '<button type="button" class="pmc-go" id="pmcKeyGo">연결</button>' +
+        '<span class="pmc-err" id="pmcKeyErr"></span>' +
+      '</div>' +
+      '<div class="pmc-note" id="pmcNote"></div>';
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(fab);
+    frag.appendChild(win);
+    (document.body || document.documentElement).appendChild(frag);
+
+    el.fab = fab;
+    el.lb = fab.querySelector('.pmc-lb');
+    el.ic = fab.querySelector('.pmc-ic');
+    el.win = win;
+    el.stt = win.querySelector('#pmcStt');
+    el.sttTx = el.stt.querySelector('.tx');
+    el.list = win.querySelector('#pmcList');
+    el.pres = win.querySelector('#pmcPres');
+    el.rep = win.querySelector('#pmcRep');
+    el.repTx = win.querySelector('#pmcRepTx');
+    el.in = win.querySelector('#pmcIn');
+    el.sel = win.querySelector('#pmcSel');
+    el.send = win.querySelector('#pmcSend');
+    el.note = win.querySelector('#pmcNote');
+    el.gate = win.querySelector('#pmcGate');
+    el.key = win.querySelector('#pmcKey');
+    el.keyErr = win.querySelector('#pmcKeyErr');
+    el.keyGo = win.querySelector('#pmcKeyGo');
+
+    SENDERS.forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s.name;
+      o.textContent = s.emoji + ' ' + s.name;
+      el.sel.appendChild(o);
+    });
+    el.sel.value = st.sender;
+  }
+
+  /* ── 서버 ── */
+  function api(path, opt) {
+    opt = opt || {};
+    var headers = { 'X-Room-Key': st.key };
+    if (opt.body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {
+      method: opt.method || 'GET', headers: headers, body: opt.body, cache: 'no-store'
+    }).then(function (res) {
+      return res.json().catch(function () { return { ok: false }; }).then(function (d) {
+        if (!res.ok || !d || !d.ok) {
+          var e = new Error((d && d.message) || ('HTTP ' + res.status));
+          e.status = res.status;
+          throw e;
+        }
+        return d;
+      });
+    });
+  }
+
+  function setStat(kind, text) {
+    if (!el.stt) return;
+    el.stt.className = 'pmc-stt' + (kind ? ' ' + kind : '');
+    el.sttTx.textContent = text;
+  }
+  function note(msg) {
+    if (!el.note) return;
+    el.note.textContent = msg;
+    el.note.classList.add('on');
+    clearTimeout(st.noteTimer);
+    st.noteTimer = setTimeout(function () { el.note.classList.remove('on'); }, 2400);
+  }
+  function gate(msg) {
+    if (!el.gate) return;
+    el.gate.classList.add('on');
+    el.keyErr.textContent = msg || '';
+    if (!msg && el.key) {
+      setTimeout(function () { try { el.key.focus(); } catch (e) { } }, 60);
+    }
+  }
+  function ungate() {
+    if (!el.gate) return;
+    el.gate.classList.remove('on');
+    el.keyErr.textContent = '';
+    el.key.value = '';
+  }
+
+  /* ── 그리기 ── */
+  function attHtml(m) {
+    var a = m && m.attachment;
+    if (!a) return '';
+    var au = String(a.url || '');
+    if (au && au.indexOf('http') !== 0) au = API + au;
+    if (au) au += (au.indexOf('?') > -1 ? '&' : '?') + 'key=' + encodeURIComponent(st.key);
+    var name = String(a.filename || '첨부');
+    if (!au) return '<span class="pmc-att">📎 ' + esc(name) + '</span>';
+    return '<a class="pmc-att" href="' + esc(au) + '" target="_blank" rel="noopener" download="' + esc(name) + '">📎 ' + esc(name) + '</a>';
+  }
+  function msgHtml(m) {
+    var who = m.sender || '알 수 없음';
+    var emo = m.emoji || info(who).emoji || '';
+    var id = String(m.id == null ? '' : m.id);
+    var on = !!(st.reply && String(st.reply.id) === id);
+    var h = '<div class="pmc-m' + (who === st.sender ? ' me' : '') + '" data-mid="' + esc(id) + '">' +
+      '<div class="pmc-mh"><b>' + esc((emo ? emo + ' ' : '') + who) + '</b><time>' + esc(hhmm(m.created_at)) + '</time>' +
+      '<button type="button" data-act="reply" data-mid="' + esc(id) + '"' + (on ? ' class="on"' : '') +
+      ' title="이 글에 답글" aria-label="이 글에 답글">↩️</button></div>';
+    if (m.reply_to) {
+      h += '<div class="pmc-q">↩️ @' + esc(m.reply_to.sender || '?') + ' · ' + esc(oneLine(m.reply_to.content).slice(0, 40)) + '</div>';
+    }
+    var body = String(m.content == null ? '' : m.content);
+    if (body) h += '<div class="pmc-tx">' + esc(body) + '</div>';
+    h += attHtml(m);
+    return h + '</div>';
+  }
+  function render(forceBottom) {
+    if (!el.list) return;
+    var box = el.list;
+    var near = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
+    var all = st.list || [];
+    var start = Math.max(0, all.length - st.shown);
+    var part = all.slice(start);
+    var html = '';
+    if (start > 0) {
+      html += '<button type="button" class="pmc-more" data-act="more">⬆ 이전 글 ' + Math.min(st.shown, start) + '개 더 보기</button>';
+    }
+    var prevDay = '';
+    for (var i = 0; i < part.length; i++) {
+      var m = part[i] || {};
+      var day = ymd(m.created_at);
+      if (day && day !== prevDay) {
+        html += '<div class="pmc-day">' + esc(dayLabel(m.created_at)) + '</div>';
+        prevDay = day;
+      }
+      html += msgHtml(m);
+    }
+    if (!part.length) {
+      html = '<div class="pmc-empty">아직 보이는 글이 없어요.<br>아래에 첫 글을 남겨 보세요.</div>';
+    }
+    box.innerHTML = html;
+    if (forceBottom || near) box.scrollTop = box.scrollHeight;
+  }
+
+  /* ── 대화 불러오기 ── */
+  function load(forceBottom) {
+    if (!st.key) { setStat('', '🔑 방 키를 넣어 주세요'); gate(''); return Promise.resolve(); }
+    if (st.busy) return Promise.resolve();
+    st.busy = true;
+    return api('/api/rooms/' + ROOM + '/messages?limit=' + FETCH_LIMIT).then(function (d) {
+      st.busy = false;
+      st.list = (d && d.messages) || [];
+      if (st.shown < SHOW_FIRST) st.shown = SHOW_FIRST;
+      ungate();
+      setStat('ok', '연결됨 · ' + hhmm(new Date().toISOString()));
+      render(forceBottom);
+    }).catch(function (err) {
+      st.busy = false;
+      if (err && err.status === 401) {
+        st.key = '';
+        store(K.key, '');
+        setStat('err', '키가 맞지 않아요');
+        gate('키가 맞지 않아요. 다시 넣어 주세요.');
+        return;
+      }
+      setStat('err', '연결 끊김 · 다시 시도');
+    });
+  }
+
+  /* ── 실시간 상태(3.5초) ── */
+  function paintPresence(list) {
+    if (!el.pres) return;
+    var html = '';
+    for (var i = 0; i < (list || []).length; i++) {
+      var s = list[i] || {};
+      if (!s.sender || s.sender === st.sender || !STATE_TXT[s.state]) continue;
+      var inf = info(s.sender);
+      html += (html ? ' · ' : '') + esc((inf.emoji ? inf.emoji + ' ' : '') + s.sender) + esc(STATE_TXT[s.state]);
+    }
+    if (!html) { el.pres.textContent = ''; el.pres.hidden = true; return; }
+    el.pres.textContent = html;
+    el.pres.hidden = false;
+  }
+  function pollPresence() {
+    if (!st.key || !st.open) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    api('/api/rooms/' + ROOM + '/status')
+      .then(function (d) { paintPresence((d && d.statuses) || []); })
+      .catch(function () { paintPresence([]); });
+  }
+  function presence(state) {
+    if (!st.key || !st.sender || !st.open) return;
+    var now = Date.now();
+    if (state !== 'idle' && state === st.presState && now - st.presAt < 5000) return;
+    st.presState = state;
+    st.presAt = now;
+    api('/api/rooms/' + ROOM + '/status', {
+      method: 'POST', body: JSON.stringify({ sender: st.sender, state: state, detail: '' })
+    }).catch(function () { });
+  }
+
+  /* ── 답글 ── */
+  function findMsg(id) {
+    var n = String(id == null ? '' : id);
+    for (var i = st.list.length - 1; i >= 0; i--) {
+      if (String(st.list[i].id) === n) return st.list[i];
+    }
+    return null;
+  }
+  function setReply(m) {
+    if (!m) return;
+    st.reply = { id: m.id, sender: String(m.sender || ''), content: String(m.content || '') };
+    el.repTx.textContent = '↩️ @' + st.reply.sender + ' · ' + oneLine(st.reply.content).slice(0, 24);
+    el.rep.hidden = false;
+    render(false);
+    try { el.in.focus(); } catch (e) { }
+  }
+  function clearReply() {
+    if (!st.reply) return;
+    st.reply = null;
+    el.rep.hidden = true;
+    if (st.open) render(false);
+  }
+
+  /* ── 보내기 ── */
+  function autoGrow() {
+    if (!el.in) return;
+    el.in.style.height = 'auto';
+    el.in.style.height = Math.min(el.in.scrollHeight, 92) + 'px';
+  }
+  function send() {
+    var text = (el.in.value || '').trim();
+    if (!st.key) { gate('먼저 방 키를 넣어 주세요.'); return; }
+    if (!text) { try { el.in.focus(); } catch (e) { } return; }
+    var payload = { sender: st.sender, content: text };
+    if (st.reply) payload.reply_to_id = st.reply.id;
+    el.send.disabled = true;
+    api('/api/rooms/' + ROOM + '/messages', { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (d) {
+        el.in.value = '';
+        autoGrow();
+        presence('idle');
+        clearReply();
+        if (d && d.message) {
+          st.list = st.list.concat([d.message]);
+          if (st.shown < SHOW_FIRST) st.shown = SHOW_FIRST;
+          render(true);
+        }
+        note('💬 소통방에 남겼어요');
+        return load(true);
+      })
+      .catch(function (err) {
+        if (err && err.status === 401) {
+          st.key = '';
+          store(K.key, '');
+          gate('키가 만료됐어요. 다시 넣어 주세요.');
+          return;
+        }
+        note('전송 실패 · ' + ((err && err.message) || '다시 시도'));
+      })
+      .then(function () {
+        el.send.disabled = false;
+        try { el.in.focus(); } catch (e) { }
+      });
+  }
+
+  /* ── 열기/닫기 ── */
+  function startPoll() {
+    stopPoll();
+    st.tick = 0;
+    st.timer = setInterval(function () {
+      if (!st.open) return;
+      if (document.visibilityState && document.visibilityState !== 'visible') return;
+      st.tick++;
+      pollPresence();
+      if (st.tick % 3 === 0) load(false);
+    }, 3500);
+    pollPresence();
+  }
+  function stopPoll() {
+    if (st.timer) { clearInterval(st.timer); st.timer = null; }
+  }
+  function openWin() {
+    st.open = true;
+    st.key = readKey();
+    st.sender = readSender();
+    if (el.sel) el.sel.value = st.sender;
+    el.win.hidden = false;
+    paint();
+    if (st.key) { load(true); startPoll(); }
+    else { setStat('', '🔑 방 키를 넣어 주세요'); el.list.innerHTML = ''; gate(''); }
+  }
+  function closeWin() {
+    st.open = false;
+    stopPoll();
+    if (el.win) el.win.hidden = true;
+    paintPresence([]);
+    paint();
+  }
+  function paint() {
+    if (!el.fab) return;
+    var show = !st.hidden && st.decided;
+    el.fab.hidden = !show;
+    el.fab.setAttribute('aria-expanded', st.open ? 'true' : 'false');
+    el.fab.title = st.open ? '소통방 미니창 닫기' : '소통방 미니창 열기';
+    el.lb.textContent = st.open ? '닫기' : '소통';
+    el.ic.textContent = st.open ? '✕' : '💬';
+  }
+  function setHidden(h) {
+    st.hidden = !!h;
+    st.decided = true;
+    if (st.hidden && st.open) closeWin();
+    paint();
+  }
+
+  /* ── 이벤트 ── */
+  function bind() {
+    el.fab.addEventListener('click', function () {
+      if (st.open) closeWin(); else openWin();
+    });
+    el.win.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'close') { closeWin(); return; }
+      if (act === 'reload') { if (!st.key) { gate(''); return; } load(!st.open ? false : true); return; }
+      if (act === 'send') { send(); return; }
+      if (act === 'reply') {
+        var m = findMsg(b.getAttribute('data-mid'));
+        if (m) setReply(m);
+        return;
+      }
+      if (act === 'unreply') { clearReply(); return; }
+      if (act === 'more') {
+        st.shown += SHOW_FIRST;
+        render(false);
+        return;
+      }
+    });
+    el.sel.addEventListener('change', function () {
+      st.sender = el.sel.value;
+      store(K.sender, st.sender);
+      if (st.open) render(false);
+    });
+    el.in.addEventListener('input', function () {
+      autoGrow();
+      presence(String(el.in.value || '').trim() ? 'typing' : 'idle');
+    });
+    el.in.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        send();
+      }
+    });
+    el.key.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); saveKey(); }
+    });
+    el.keyGo.addEventListener('click', saveKey);
+
+    document.addEventListener('keydown', function (e) {
+      if (!st.open) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { closeWin(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && st.open && st.key) load(false);
+    });
+    window.addEventListener('storage', function (e) {
+      if (!e || (e.key !== K.key && e.key !== K.sender)) return;
+      st.key = readKey();
+      st.sender = readSender();
+      if (el.sel) el.sel.value = st.sender;
+      if (!st.open) return;
+      if (st.key) load(false); else { setStat('', '🔑 방 키를 넣어 주세요'); gate(''); }
+    });
+    window.addEventListener('message', function (e) {
+      var d = e && e.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'portal-mini-chat:hello') {
+        if (isEmbedded()) return;              /* 맨 위 문서만 ack 한다 */
+        try { e.source.postMessage({ type: 'portal-mini-chat:ack' }, '*'); } catch (err) { }
+        return;
+      }
+      if (d.type === 'portal-mini-chat:ack' && isEmbedded() && e.source === window.parent) {
+        st.ack = true;
+        st.hidden = true;      /* 부모(작업실 허브) 위젯이 있으니 내 버튼은 숨긴다 */
+        st.decided = true;
+        if (st.open) closeWin();
+        paint();
+      }
+    });
+    window.addEventListener('hashchange', function () {
+      var h = hideZoneOn();
+      if (h !== st.hidden) { st.hidden = h; if (h && st.open) closeWin(); paint(); }
+    });
+  }
+
+  function saveKey() {
+    var v = (el.key.value || '').trim();
+    if (!v) { el.keyErr.textContent = '키를 입력해 주세요.'; return; }
+    el.keyErr.textContent = '확인 중…';
+    var before = st.key;
+    st.key = v;
+    api('/api/rooms').then(function () {
+      store(K.key, v);
+      el.key.value = '';
+      ungate();
+      setStat('', '불러오는 중…');
+      startPoll();
+      return load(true);
+    }).catch(function (err) {
+      st.key = before;
+      el.keyErr.textContent = (err && err.status === 401) ? '키가 맞지 않아요.' : '연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
+    });
+  }
+
+  /* ── 숨김 구역(소통방 탭) 감시 ── */
+  function watchHideZone() {
+    var node = document.querySelector('[data-mini-chat-hide]');
+    if (!node || !window.MutationObserver) return;
+    try {
+      new MutationObserver(function () {
+        var h = hideZoneOn();
+        if (h !== st.hidden) { st.hidden = h; if (h && st.open) closeWin(); paint(); }
+      }).observe(node, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) { }
+  }
+
+  /* ── 시작 ── */
+  function hello() {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'portal-mini-chat:hello', v: VERSION }, '*');
+      }
+    } catch (e) { }
+  }
+  function boot() {
+    if (st.booted) return;
+    st.booted = true;
+    try {
+      st.key = readKey();
+      st.sender = readSender();
+      injectStyle();
+      build();
+      bind();
+      st.hidden = hideZoneOn();
+      if (isEmbedded()) {
+        st.decided = false;          /* 부모 위젯이 있으면 숨는다: ack 오면 확정 */
+        hello();
+        setTimeout(hello, 1200);
+        setTimeout(function () {
+          if (!st.ack) { st.decided = true; paint(); }
+        }, 900);
+      }
+      watchHideZone();
+      paint();
+    } catch (e) { }
+  }
+
+  /* 바깥에서 쓰는 손잡이(작업실 허브가 필요하면 사용) */
+  window.PortalMiniChat = {
+    version: VERSION,
+    open: openWin,
+    close: closeWin,
+    setHidden: setHidden,
+    isOpen: function () { return st.open; },
+    state: function () {
+      return {
+        version: VERSION, open: st.open, hidden: st.hidden, decided: st.decided,
+        embedded: isEmbedded(), hasKey: !!st.key, sender: st.sender,
+        count: st.list.length, shown: st.shown, reply: st.reply ? st.reply.id : null
+      };
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

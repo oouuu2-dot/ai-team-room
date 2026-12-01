@@ -451,15 +451,15 @@ button{font-family:inherit;color:inherit}
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
-    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261201d" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261201e" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261201c" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./store-room/index.html?embed=1&v=20261201e" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
-    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261201b" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261201e" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
   </section>
   <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
@@ -469,7 +469,7 @@ button{font-family:inherit;color:inherit}
       <a class="a" href="../index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="../index.html?embed=1&v=20261201d" title="드레쓰 &amp; 스레드 분석방"></iframe>
+      <iframe data-src="../index.html?embed=1&v=20261201e" title="드레쓰 &amp; 스레드 분석방"></iframe>
       <div class="pload"><div><div class="spin"></div>드레쓰 &amp; 스레드 분석방을 불러오는 중…</div></div>
     </div>
   </section>
@@ -487,7 +487,7 @@ button{font-family:inherit;color:inherit}
       </div>
     </div>
   </section>
-  <section class="pane chat" data-room="chat" aria-label="소통방 · 가자상노!!방">
+  <section class="pane chat" data-room="chat" data-mini-chat-hide aria-label="소통방 · 가자상노!!방">
     <div class="ctop">
       <span class="st"><i class="dot" id="cDot"></i><span class="tx" id="cStat">🔑 방 키를 넣어 주세요</span></span>
       <span class="btns">
@@ -1713,5 +1713,7 @@ button{font-family:inherit;color:inherit}
   if(chKey){ chLoad(true); }
 })();
 </script>
+<!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
+<script src="shared/mini-chat.js?v=20261201a" defer></script>
 </body>
 </html>
