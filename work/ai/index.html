@@ -69,10 +69,20 @@
       elContent = document.getElementById('content'), elSendErr = document.getElementById('sendErr'),
       elMeta = document.getElementById('meta'), elH = document.getElementById('h');
 
+  /* 작업실(work/index.html)과 localStorage 값을 같이 씁니다. 그쪽은 JSON 문자열로 저장하므로
+     읽을 때 JSON 을 먼저 풀고, 예전의 생 문자열 값도 그대로 읽습니다. */
   function ls(k, v){
     try{
-      if(v === undefined) return localStorage.getItem(k);
-      if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+      if(v === undefined){
+        var raw = localStorage.getItem(k);
+        if(raw == null) return null;
+        try{
+          var p = JSON.parse(raw);
+          return typeof p === 'string' ? p : (p == null ? null : String(p));
+        }catch(e){ return raw; }
+      }
+      if(v === null){ localStorage.removeItem(k); return null; }
+      localStorage.setItem(k, JSON.stringify(String(v)));
     }catch(e){}
     return null;
   }
