@@ -74,6 +74,23 @@ button{font-family:inherit;color:inherit}
 .pnav button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -14px rgba(255,90,54,1)}
 .pnav button.on .nb{display:inline-block;background:rgba(255,255,255,.22);color:#fff}
 
+/* ── 작업표시줄 채널 바로가기 (하하 · 지비 · 유닉) ── */
+.pchips{
+  order:1;flex:0 0 auto;display:flex;align-items:center;gap:4px;
+  min-width:0;margin:0 2px;
+}
+.pchips .cap{flex:0 0 auto;font-size:12px;line-height:1;opacity:.9}
+.pchip{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:26px;padding:0 8px;border:1px solid #FFD8CC;background:#FFF8F5;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.3px;color:#B4472A;white-space:nowrap;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
+}
+.pchip:hover{background:var(--brand-soft);border-color:#FFC9BB;color:var(--brand-d)}
+.pchip:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 16px -12px rgba(255,90,54,1)}
+.pchip .d{display:none;width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+
 /* ── 임베드 방 상단 보조 바 ── */
 .pane.eb.on{display:flex;flex-direction:column}
 .ebar{
@@ -403,15 +420,27 @@ button{font-family:inherit;color:inherit}
 @media(min-width:560px){
   .pbrand .psub{display:block}
   .pnav .nb{display:inline-block}
+  .pchip{height:28px;padding:0 10px;font-size:11px;gap:5px}
+  .pchip .d{display:block}
 }
 @media(min-width:860px){
   .pbar{padding:9px 16px;gap:12px}
   .plogo{width:28px;height:28px;border-radius:9px;font-size:15px}
   .pbrand b{font-size:13.5px}
   .pmemo{height:32px;padding:0 12px;font-size:11.5px}
-  .pnav{order:2;flex:0 1 auto;margin:0 0 0 6px;padding:0}
+  .pmemo{order:2;margin-left:auto}
+  .pnav{order:3;flex:1 1 100%;margin:0;padding:0}
   .pnav button{height:36px;padding:0 12px;font-size:12px;gap:6px}
+  .pchips{margin:0 4px}
+  .pchip{height:30px;padding:0 12px;font-size:11.5px}
+}
+@media(min-width:1360px){
+  .pnav{order:2;flex:0 1 auto;margin:0 0 0 6px;padding:0}
   .pmemo{order:3;margin-left:0}
+}
+@media(max-width:359px){
+  .pchips .cap{display:none}
+  .pchip{padding:0 7px;font-size:10px}
 }
 @media(min-width:860px){
   .ctop{padding-left:max(16px,calc((100% - 860px)/2));padding-right:max(16px,calc((100% - 860px)/2))}
@@ -431,6 +460,13 @@ button{font-family:inherit;color:inherit}
       <b>두두리 작업실</b>
       <span class="psub">여섯 방을 한 화면에서</span>
     </div>
+  </div>
+
+  <div class="pchips" id="pchips" role="group" aria-label="채널 바로가기 — 하하 · 지비 · 유닉 릴스·카드뉴스">
+    <span class="cap emoji" aria-hidden="true">🎬</span>
+    <button type="button" class="pchip" data-ch="haha" aria-pressed="false" title="하하 @hahah.zip — 릴스·카드뉴스방에서 바로 보기"><span class="d" aria-hidden="true"></span>하하</button>
+    <button type="button" class="pchip" data-ch="zibi" aria-pressed="false" title="지비 @zivizizi — 릴스·카드뉴스방에서 바로 보기"><span class="d" aria-hidden="true"></span>지비</button>
+    <button type="button" class="pchip" data-ch="unic" aria-pressed="false" title="유닉 @unic.130 — 릴스·카드뉴스방에서 바로 보기"><span class="d" aria-hidden="true"></span>유닉</button>
   </div>
 
   <nav class="pnav" id="pnav" aria-label="작업방">
@@ -469,7 +505,7 @@ button{font-family:inherit;color:inherit}
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
-    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261201e" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261201f" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
   </section>
   <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
@@ -701,6 +737,7 @@ button{font-family:inherit;color:inherit}
       try{ history.replaceState(null, '', '#' + r); }catch(e){ location.hash = r; }
     }
     paintMemoState();
+    if(r !== 'reels') paintChips(null);
     if(opt.focus){
       var b = $('#pnav button[data-room="' + r + '"]');
       if(b && b.focus) b.focus({preventScroll:true});
@@ -721,6 +758,55 @@ button{font-family:inherit;color:inherit}
     var h = (location.hash || '').replace('#','');
     if(h === 'sns') h = 'deploy';
     if(ORDER.indexOf(h) >= 0 && h !== current) setRoom(h, {hash:false});
+  });
+
+  /* ── 작업표시줄 채널 바로가기: 하하 · 지비 · 유닉 → 릴스·카드뉴스방 각 채널 위치 ── */
+  var CH = {
+    haha:{label:'하하', handle:'@hahah.zip'},
+    zibi:{label:'지비', handle:'@zivizizi'},
+    unic:{label:'유닉', handle:'@unic.130'}
+  };
+  var chPending = null, chToken = 0, chSeq = 0;
+
+  function paintChips(k){
+    $$('#pchips .pchip').forEach(function(b){
+      var on = !!k && b.getAttribute('data-ch') === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function sendChannel(k, token){
+    var f = frames.reels;
+    if(!f) return false;
+    if(!f.getAttribute('src')) ensureLoaded('reels');
+    try{
+      if(f.contentWindow) f.contentWindow.postMessage({type:'portal:gotoChannel', channel:k, token:token}, '*');
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function gotoChannel(k){
+    if(!CH[k]) return;
+    var wasReady = paneOf('reels').classList.contains('ready');
+    setRoom('reels');
+    ensureLoaded('reels');
+    chPending = k;
+    chToken = ++chSeq;
+    paintChips(k);
+    sendChannel(k, chToken);
+    [400, 1100, 2200].forEach(function(ms){
+      setTimeout(function(){ if(chPending === k) sendChannel(k, chToken); }, ms);
+    });
+    setTimeout(function(){ if(chToken === chSeq && chPending === k) chPending = null; }, 4000);
+    /* 방이 이미 열려 있으면 방 안에서 채널 안내 토스트가 돼요 — 여기서는 꺼 둠 */
+    if(!wasReady) toast('🎬 ' + CH[k].label + ' ' + CH[k].handle + ' — 릴스·카드뉴스방 여는 중…');
+  }
+
+  $('#pchips').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-ch]');
+    if(!b) return;
+    gotoChannel(b.getAttribute('data-ch'));
   });
 
   /* ── 넘어온 대기 목록(릴스·카드뉴스방 → 한방배포) ── */
@@ -780,6 +866,7 @@ button{font-family:inherit;color:inherit}
       try{
         f.contentWindow.postMessage({type:'portal:hello', room:r}, '*');
       }catch(e){}
+      if(r === 'reels' && chPending){ sendChannel(chPending, chToken); }
     });
   });
 

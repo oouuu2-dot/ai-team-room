@@ -430,6 +430,32 @@ button{font-family:inherit}
 .lnk:hover{border-color:#FFC9B9;color:var(--brand-d);background:var(--brand-soft)}
 .hknote{font-size:9px;color:var(--ink3);line-height:1.5;margin-top:6px}
 
+/* ── 채널 바로가기 (하하 · 지비 · 유닉) ── */
+.chbar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 7px;margin-bottom:8px;
+  position:sticky;top:0;z-index:20;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 24px -24px rgba(20,20,25,.55)}
+.chbar::-webkit-scrollbar{display:none}
+.chbar .cap{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--ink3);white-space:nowrap;letter-spacing:-.2px;padding-right:2px}
+.chb{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 4px;
+  border:1px solid var(--line);background:#FCFBF8;border-radius:999px;cursor:pointer;
+  font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap;letter-spacing:-.2px}
+.chb:hover{border-color:#FFC9B9;background:var(--brand-soft);color:var(--brand-d)}
+.chb i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-style:normal;font-size:8.5px;font-weight:900;color:#fff;background:#C9C3B7;letter-spacing:0}
+.chb[data-ch="haha"] i{background:#FF5A36}
+.chb[data-ch="zibi"] i{background:#2B6CF0}
+.chb[data-ch="unic"] i{background:#7A5AF0}
+.chb em{font-style:normal;font-size:9px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.chb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chb.on i{box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+.chb.on em{color:rgba(255,255,255,.72)}
+@media(max-width:640px){ .chbar .cap{display:none} .chb em{display:none} }
+.ac.jump{border-color:var(--brand);background:#FFFBF9;box-shadow:0 0 0 3px rgba(255,90,54,.14)}
+.ac.jump .anote{color:var(--brand-d)}
+@keyframes chpulse{0%{box-shadow:0 0 0 6px rgba(255,90,54,.20)}100%{box-shadow:0 0 0 3px rgba(255,90,54,.14)}}
+.ac.jump{animation:chpulse .9s ease-out 2}
+
 /* ── 뷰/토스트 ── */
 .view{display:none}
 .view.on{display:block}
@@ -654,6 +680,13 @@ html.embed .wrap{padding-top:12px}
   <!-- ══════════ 릴스 ══════════ -->
   <div class="view on" id="viewReels">
 
+    <div class="chbar" id="chBar" role="group" aria-label="채널 바로가기 — 하하 · 지비 · 유닉">
+      <span class="cap"><span class="emoji">🎬</span> 채널 바로가기</span>
+      <button type="button" class="chb" data-ch="haha" aria-pressed="false" title="하하 @hahah.zip 계정 위치로"><i aria-hidden="true">하</i><span class="nm">하하</span><em>@hahah.zip</em></button>
+      <button type="button" class="chb" data-ch="zibi" aria-pressed="false" title="지비 @zivizizi 계정 위치로"><i aria-hidden="true">지</i><span class="nm">지비</span><em>@zivizizi</em></button>
+      <button type="button" class="chb" data-ch="unic" aria-pressed="false" title="유닉 @unic.130 계정 위치로"><i aria-hidden="true">유</i><span class="nm">유닉</span><em>@unic.130</em></button>
+    </div>
+
     <section class="tiles">
       <div class="tile ok">
         <div class="k">잘 된 10건 중 가장 낮은 안착률 <em>실측</em></div>
@@ -749,7 +782,7 @@ html.embed .wrap{padding-top:12px}
           </div>
         </section>
 
-        <section class="card step">
+        <section class="card step" id="chStep" style="scroll-margin-top:46px">
           <div class="step-head">
             <div class="step-no">3</div>
             <div>
@@ -1199,7 +1232,8 @@ html.embed .wrap{padding-top:12px}
 
   /* ══════════ 탭 ══════════ */
   var curView = 'reels';
-  function navTo(view){
+  function navTo(view, opt){
+    opt = opt || {};
     curView = view;
     $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view' + view.charAt(0).toUpperCase() + view.slice(1)); });
     var active = null;
@@ -1209,7 +1243,7 @@ html.embed .wrap{padding-top:12px}
       if(on) active = b;
     });
     if(active){ $('#nav').scrollLeft = Math.max(0, active.offsetLeft - 48); }
-    window.scrollTo({top:0, behavior:'smooth'});
+    if(opt.top !== false) window.scrollTo({top:0, behavior:'smooth'});
   }
   $('#nav').addEventListener('click', function(e){
     var b = e.target.closest('button[data-view]');
@@ -1574,9 +1608,9 @@ html.embed .wrap{padding-top:12px}
 
   /* ── 3. 계정 · 넘기기 ── */
   var ACCTS = [
-    {k:'haha', n:'하하', h:'@hahah.zip', st:['계정 추가 전','wait'], note:'팔로워 570명 · 11/30 릴스 2편 Drive 업로드(발행 전)'},
-    {k:'zibi', n:'지비', h:'@zivizizi', st:['계정 추가 전','wait'], note:'팔로워 711명 · 한방배포에 아직 안 넣었어요'},
-    {k:'unic', n:'유닉', h:'@unic.130', st:['계정 추가 전','wait'], note:'11/28~12/04 신규 7편 · 11.30 불꽃 1편 업로드(발행 전)'}
+    {k:'haha', n:'하하', h:'@hahah.zip', anchor:'hahah', st:['계정 추가 전','wait'], note:'팔로워 570명 · 11/30 릴스 2편 Drive 업로드(발행 전)'},
+    {k:'zibi', n:'지비', h:'@zivizizi', anchor:'zivizizi', st:['계정 추가 전','wait'], note:'팔로워 711명 · 한방배포에 아직 안 넣었어요'},
+    {k:'unic', n:'유닉', h:'@unic.130', anchor:'unic', st:['계정 추가 전','wait'], note:'11/28~12/04 신규 7편 · 11.30 불꽃 1편 업로드(발행 전)'}
   ];
   var PICKS = [
     {id:'h1', a:'haha', name:'도로에서 도끼 든 운전자', meta:'0:16 · 완성본 4편 중 하나', st:['완성','fin']},
@@ -1591,7 +1625,7 @@ html.embed .wrap{padding-top:12px}
 
   function renderAccts(){
     $('#acctGrid').innerHTML = ACCTS.map(function(a){
-      return '<div class="ac"><div class="aico">' + a.n.charAt(0) + '</div>' +
+      return '<div class="ac" id="' + ea(a.anchor || a.k) + '" data-ch="' + ea(a.k) + '"><div class="aico">' + a.n.charAt(0) + '</div>' +
         '<div class="ai"><div class="an">' + a.n + ' <span>' + a.h + '</span></div>' +
         '<div class="ast"><span class="as ' + a.st[1] + '">' + a.st[0] + '</span></div>' +
         '<div class="anote">' + a.note + '</div></div></div>';
@@ -1624,6 +1658,8 @@ html.embed .wrap{padding-top:12px}
     $$('#acctFilter .qchip').forEach(function(c){ c.classList.remove('on'); });
     b.classList.add('on');
     acctFilter = b.getAttribute('data-a');
+    chKey = acctFilter === 'all' ? null : acctFilter;
+    paintChBar();
     renderPicks();
   });
   $('#pickList').addEventListener('click', function(e){
@@ -2401,6 +2437,67 @@ html.embed .wrap{padding-top:12px}
     renderViews();
   }
 
+  /* ══════════ 채널 바로가기 (하하 · 지비 · 유닉) ══════════ */
+  var CH = {
+    haha:{name:'하하', h:'@hahah.zip', anchor:'hahah'},
+    zibi:{name:'지비', h:'@zivizizi', anchor:'zivizizi'},
+    unic:{name:'유닉', h:'@unic.130', anchor:'unic'}
+  };
+  var CH_ALIAS = {hahah:'haha', haha:'haha', zivizizi:'zibi', zibi:'zibi', unic:'unic'};
+  var chKey = null, chTimer = null, chLastToken = null;
+
+  function paintChBar(){
+    $$('#chBar .chb').forEach(function(b){
+      var on = !!chKey && b.getAttribute('data-ch') === chKey;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function focusChannel(key, opt){
+    opt = opt || {};
+    if(!CH[key]) return;
+    navTo('reels', {top:false});
+    chKey = key;
+    acctFilter = key;
+    syncChips();
+    renderPicks();
+    paintChBar();
+    var step = $('#chStep');
+    var card = $('#acctGrid .ac[data-ch="' + key + '"]');
+    $$('#acctGrid .ac').forEach(function(c){ c.classList.remove('jump'); });
+    if(card){
+      void card.offsetWidth;
+      card.classList.add('jump');
+      clearTimeout(chTimer);
+      chTimer = setTimeout(function(){ card.classList.remove('jump'); }, 3800);
+    }
+    if(step && step.scrollIntoView){
+      try{ step.scrollIntoView({block:'start', behavior:'smooth'}); }
+      catch(e){ step.scrollIntoView(); }
+    }
+    if(opt.noHash !== true){
+      try{ history.replaceState(null, '', '#' + CH[key].anchor); }catch(e){}
+    }
+    try{ sSave(); }catch(e){}
+    if(!opt.silent) toast('🎬 ' + CH[key].name + ' ' + CH[key].h + ' — 이 채널 것만 보고 있어요');
+  }
+
+  $('#chBar').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-ch]');
+    if(!b) return;
+    focusChannel(b.getAttribute('data-ch'));
+  });
+
+  /* 통합 작업실 상단 바로가기 → 이 방으로 들어오기 */
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || typeof d !== 'object' || d.type !== 'portal:gotoChannel') return;
+    if(d.token != null && chLastToken != null && d.token === chLastToken) return;
+    chLastToken = d.token;
+    focusChannel(String(d.channel || ''), {});
+  });
+
   /* ══════════ 시작 ══════════ */
   sLoad();
   syncChips();
@@ -2417,9 +2514,11 @@ html.embed .wrap{padding-top:12px}
   renderGen();
   renderBoard();
 
-  var hash = (location.hash || '').replace('#','');
+  var hash = (location.hash || '').replace('#','').toLowerCase();
   if(hash === 'cardnews' || hash === 'reels' || hash === 'board') navTo(hash);
+  else if(CH_ALIAS[hash]){ focusChannel(CH_ALIAS[hash], {silent:true, noHash:true}); }
   else if(curView !== 'reels') navTo(curView);
+  else paintChBar();
   sReady = true;
   sSave();
 })();
