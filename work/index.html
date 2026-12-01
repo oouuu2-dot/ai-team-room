@@ -237,6 +237,14 @@ button{font-family:inherit;color:inherit}
 .cempty{flex:1 1 auto;display:grid;place-items:center;text-align:center;color:var(--ink3);
   font-size:11.5px;font-weight:700;line-height:1.8;padding:24px 12px}
 
+.cstatus{flex:0 0 auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  padding:5px 10px;background:#FFF7F4;border-top:1px solid #FFE1D6;
+  font-size:10.5px;font-weight:800;color:#B42318;line-height:1.35}
+.cstatus[hidden]{display:none}
+.cstatus .ps{display:inline-flex;align-items:center;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstatus .ps+.ps:before{content:'·';margin:0 4px;color:#C9A79B}
+
 .cform{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   background:#fff;border-top:1px solid var(--line)}
 .crepbar{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 5px 4px 9px;
@@ -485,6 +493,7 @@ button{font-family:inherit;color:inherit}
       <span class="btns">
         <button type="button" id="cKeyBtn" title="방 키 바꾸기">🔑 키</button>
         <button type="button" id="cReload" title="새로고침">↻</button>
+        <a href="./ai/" target="_blank" rel="noopener" title="AI 텍스트 모드 (초경량)">⌨️ AI</a>
         <a href="https://ai-team-room.oouuu2.workers.dev/" target="_blank" rel="noopener">↗ 새 창</a>
       </span>
     </div>
@@ -500,6 +509,7 @@ button{font-family:inherit;color:inherit}
     <div class="cmsgs" id="cMsgs" aria-live="polite">
       <div class="cempty"><div>💬<br>방 키를 넣으면 대화가 열려요.</div></div>
     </div>
+    <div class="cstatus" id="chStatusBar" hidden aria-live="polite"></div>
     <div class="cform">
       <div class="crepbar" id="cReply" hidden>
         <span class="tx" id="cReplyTx"></span>
@@ -848,7 +858,7 @@ button{font-family:inherit;color:inherit}
       elCReply = $('#cReply'), elCReplyTx = $('#cReplyTx'), elCReplyCancel = $('#cReplyCancel'),
       elCReadBar = $('#cReadBar'), elCReadGo = $('#cReadGo'), elCReadN = $('#cReadN'),
       elCQ = $('#cQuote'), elCQBody = $('#cqBody'), elCQClose = $('#cqClose'), elCQMask = $('#cqMask'),
-      elCQDone = $('#cqDone');
+      elCQDone = $('#cqDone'), elCPresence = $('#chStatusBar');
 
   /* 15개씩 끊어 보기 · '오늘·핵심만' 필터 · 4줄 넘으면 접기 */
   var CH_LOAD_LIMIT = 200;    // 한 번에 받아 두는 메시지 수
@@ -936,6 +946,39 @@ button{font-family:inherit;color:inherit}
   }
   function chNearBottom(){
     return elCMsgs.scrollHeight - elCMsgs.scrollTop - elCMsgs.clientHeight < 90;
+  }
+  /* ── 실시간 상태 표시 (thinking | typing | uploading · 서버 15초 TTL) ── */
+  var CH_STATE_TXT = { thinking:'님이 생각 중이에요…', typing:'님이 입력 중이에요…', uploading:'님이 파일 올리는 중이에요…' };
+  var chPresState = '', chPresAt = 0;
+  function chPaintPresence(list){
+    if(!elCPresence) return;
+    var html = '', mine = elCSender.value;
+    for(var i = 0; i < (list || []).length; i++){
+      var s = list[i] || {};
+      if(!s.sender || s.sender === mine || !CH_STATE_TXT[s.state]) continue;
+      var info = chInfo(s.sender);
+      html += '<span class="ps">' + escHtml((info.emoji ? info.emoji + ' ' : '') + s.sender) +
+        escHtml(CH_STATE_TXT[s.state]) + '</span>';
+    }
+    if(!html){ elCPresence.innerHTML = ''; elCPresence.hidden = true; return; }
+    elCPresence.innerHTML = html;
+    elCPresence.hidden = false;
+  }
+  function chPollPresence(){
+    if(!chKey || current !== 'chat') return;
+    if(document.visibilityState && document.visibilityState !== 'visible') return;
+    chApi('/api/rooms/' + CHAT_ROOM + '/status')
+      .then(function(d){ chPaintPresence(d.statuses || []); })
+      .catch(function(){ chPaintPresence([]); });   /* 404·미지원이면 조용히 숨김 */
+  }
+  function chPresence(state, detail){
+    if(!chKey || !elCSender.value) return;
+    var now = Date.now();
+    if(state !== 'idle' && state === chPresState && now - chPresAt < 5000) return;  /* 5초 스로틀 */
+    chPresState = state; chPresAt = now;
+    chApi('/api/rooms/' + CHAT_ROOM + '/status', {
+      method:'POST', body: JSON.stringify({sender: elCSender.value, state: state, detail: detail || ''})
+    }).catch(function(){});
   }
   /* ── 오늘·핵심 필터 ── */
   function chYMD(iso){
@@ -1042,6 +1085,7 @@ button{font-family:inherit;color:inherit}
   function chAddFiles(list){
     if(!list || !list.length) return;
     if(!chKey){ chShowGate('먼저 방 키를 넣어 주세요.'); return; }
+    chPresence('uploading', '파일 준비 중');
     var files = Array.prototype.slice.call(list);
     files.forEach(function(f){
       if(chFiles.length >= CH_ATT_MAX){ toast('첨부는 한 번에 ' + CH_ATT_MAX + '개까지예요'); return; }
@@ -1467,6 +1511,7 @@ button{font-family:inherit;color:inherit}
         elCInput.style.height = 'auto';
         chFiles = [];
         chTray();
+        chPresence('idle');
         if(rid != null) chClearReply();
         toast('💬 첨부 ' + sent + '개 올렸어요' + (failed ? ' · ' + (failed.message || '일부 실패') : ''));
         elCMsgs.scrollTop = elCMsgs.scrollHeight;
@@ -1495,6 +1540,7 @@ button{font-family:inherit;color:inherit}
     }).then(function(d){
       elCInput.value = '';
       elCInput.style.height = 'auto';
+      chPresence('idle');
       if(rid != null) chClearReply();
       if(d.message){
         chList = chList.concat([d.message]);
@@ -1573,6 +1619,7 @@ button{font-family:inherit;color:inherit}
     chClearReply();
     chRender(false);
     chStatus('', '🔑 방 키를 넣어 주세요');
+    chPaintPresence([]);
     elCKeyErr.textContent = '저장된 키를 지웠어요.';
   });
   elCKey.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); chSaveKey(); } });
@@ -1586,7 +1633,7 @@ button{font-family:inherit;color:inherit}
     var b = e.target && e.target.closest ? e.target.closest('button[data-att]') : null;
     if(!b) return;
     var i = parseInt(b.getAttribute('data-att'), 10);
-    if(i >= 0 && i < chFiles.length){ chFiles.splice(i, 1); chTray(); }
+    if(i >= 0 && i < chFiles.length){ chFiles.splice(i, 1); chTray(); if(!chFiles.length) chPresence('idle'); }
   });
   elCInput.addEventListener('paste', function(e){
     var dt = e.clipboardData;
@@ -1627,6 +1674,7 @@ button{font-family:inherit;color:inherit}
   elCInput.addEventListener('input', function(){
     elCInput.style.height = 'auto';
     elCInput.style.height = Math.min(elCInput.scrollHeight, 110) + 'px';
+    chPresence(String(elCInput.value || '').trim() ? 'typing' : 'idle');
   });
   elCInput.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && chReply){ e.preventDefault(); chClearReply(); return; }
@@ -1644,12 +1692,14 @@ button{font-family:inherit;color:inherit}
     if(document.visibilityState !== 'visible') return;
     chLoad(true);
   }, 9000);
+  /* 실시간 상태(생각 중·입력 중·파일 올리는 중) — 소통방 탭이 보일 때만 3초 간격 */
+  setInterval(chPollPresence, 3000);
 
   /* 소통방 탭으로 들어올 때 바로 불러오기 */
   var setRoomBase = setRoom;
   setRoom = function(r, opt){
     setRoomBase(r, opt);
-    if(r === 'chat') chLoad(true);
+    if(r === 'chat'){ chLoad(true); chPollPresence(); }
   };
 
   /* ── 시작 ── */
