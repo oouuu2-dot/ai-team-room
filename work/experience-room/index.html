@@ -111,7 +111,9 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .fmeta .sp{margin-left:auto;color:var(--brand-d)}
 
 /* ── 캠페인 카드 ── */
-.list{display:flex;flex-direction:column;gap:6px}
+.list{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:780px){.list{grid-template-columns:1fr 1fr}}
+@media(min-width:1180px){#listSites{grid-template-columns:1fr 1fr 1fr}}
 .camp{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;
   padding:10px 11px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:border-color .14s,background .14s,box-shadow .14s}
@@ -196,9 +198,10 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
   padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);
   border-top:1px solid var(--line);box-shadow:0 -10px 26px -22px rgba(20,20,25,.7);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bkin{display:flex;align-items:center;gap:7px;width:100%;max-width:1080px;margin:0 auto;min-width:0}
 .bkcount{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap;line-height:1.15}
 @media(max-width:420px){.bkcount{display:none}}
-.bkcount b{display:block;font-size:17px;font-weight:900;color:var(--brand-d);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.bkcount b{font-size:15px;font-weight:900;color:var(--brand-d);font-variant-numeric:tabular-nums;letter-spacing:-.3px;margin-right:2px}
 .bkcount.zero b{color:var(--ink3)}
 .bkclear{flex:0 0 auto;height:30px;padding:0 9px;border:1px solid var(--line);background:#fff;border-radius:999px;
   font-size:10.5px;font-weight:800;color:var(--ink3);cursor:pointer;white-space:nowrap}
@@ -210,9 +213,8 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 #bkSend:active{transform:translateY(1px)}
 #bkSend:disabled{background:#E4DFD5;color:#9AA0AB;box-shadow:none;cursor:default}
 /* 미니 소통방 플로팅 버튼(오른쪽 아래 46px) 자리 비워 둠 — 겹치지 않게 */
-.basket{padding-right:58px}
-@media(min-width:600px){.basket{padding-right:58px}}
-@media(min-width:900px){.basket{justify-content:flex-end}.bkcount,.bkclear{margin-left:auto}#bkSend{flex:0 0 auto;min-width:240px}}
+@media(max-width:899px){.bkin{padding-right:46px}}
+@media(min-width:900px){#bkSend{flex:0 0 auto;min-width:280px}.bkcount{margin-right:4px}}
 
 /* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);
@@ -354,9 +356,11 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 
 <!-- 하단 고정 바구니 -->
 <div class="basket" role="region" aria-label="신청 바구니">
-  <div class="bkcount zero" id="bkCount"><b>0</b>건 체크</div>
-  <button type="button" class="bkclear" id="bkClear">비우기</button>
-  <button type="button" id="bkSend" disabled>피클에게 신청 요청</button>
+  <div class="bkin">
+    <div class="bkcount zero" id="bkCount"><b>0</b>건 체크</div>
+    <button type="button" class="bkclear" id="bkClear">비우기</button>
+    <button type="button" id="bkSend" disabled>피클에게 신청 요청</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
