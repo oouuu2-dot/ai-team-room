@@ -76,6 +76,7 @@
      서버(room_read_state)가 기준, localStorage 는 캐시. 열 때·약 30초마다·탭 복귀 때 서버 값을 받아 온다. */
   var markBusy = false;
   var markAnnounce = '';
+  var markSyncedAt = '';
   function pendingMark() { return unwrap(lsRaw(K.pending)); }
   function postMark(id) {
     var n = Number(id);
@@ -84,6 +85,7 @@
       .then(function (d) {
         store(K.pending, '');
         var got = String(d && d.last_read_message_id != null ? d.last_read_message_id : n);
+        if (d && d.updated_at) markSyncedAt = String(d.updated_at);
         if (got !== st.readTo) { st.readTo = got; store(K.readTo, got); if (st.open) render(false); }
         paintMark();
         if (markAnnounce && got === String(markAnnounce)) { note('☁️ PC·모바일 함께 저장했어요'); markAnnounce = ''; }
@@ -106,6 +108,7 @@
       if (!isFinite(sid) || sid < 0) sid = 0;
       if (pend && isFinite(Number(pend)) && Number(pend) > sid) { postMark(Number(pend)); return; }
       if (pend) store(K.pending, '');
+      if (d && d.updated_at) markSyncedAt = String(d.updated_at);
       if (sid > 0) {
         if (String(sid) !== String(st.readTo)) {
           st.readTo = String(sid);
@@ -117,6 +120,7 @@
       } else if (st.readTo && Number(st.readTo) > 0) {
         postMark(st.readTo);
       }
+      paintMark();
     }).catch(function () { markBusy = false; });
   }
   function readSender() {
@@ -466,6 +470,7 @@
     var m = findMsg(id), meta = '';
     if (m) meta = (m.sender ? m.sender + ' · ' : '') + hhmm(m.created_at);
     else if (isFinite(Number(id))) meta = '#' + id;
+    if (markSyncedAt && hhmm(markSyncedAt)) meta += ' · ☁ ' + hhmm(markSyncedAt);
     el.jumpMeta.textContent = meta;
   }
   function render(forceBottom) {

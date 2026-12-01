@@ -1316,7 +1316,7 @@ button{font-family:inherit;color:inherit}
   /* ── 📌 읽은 위치 서버 저장 (PC ↔ 모바일) ──
      서버(room_read_state)가 기준이고 localStorage 는 첫 화면·끊겼을 때 쓰는 캐시다.
      화면을 열 때·30초마다·탭으로 돌아올 때 서버 값을 받아 오고, 서버가 비어 있으면 지금 값을 올린다. */
-  var chReadSyncBusy = false, chReadPulledAt = 0;
+  var chReadSyncBusy = false, chReadPulledAt = 0, chReadSyncedAt = '';
   function chReadPending(){ var v = read(CK.pending, ''); return v == null ? '' : String(v); }
   function chReadPost(id, announce){
     var n = Number(id);
@@ -1325,8 +1325,10 @@ button{font-family:inherit;color:inherit}
       .then(function(d){
         write(CK.pending, '');
         var got = d && d.last_read_message_id != null ? String(d.last_read_message_id) : String(n);
+        if(d && d.updated_at) chReadSyncedAt = String(d.updated_at);
         chApplyReadTo(got);
         write(CK.readTo, got);
+        chReadJumpUpdate();
         if(announce) toast('☁️ PC·모바일 함께 저장했어요');
         return got;
       })
@@ -1348,12 +1350,14 @@ button{font-family:inherit;color:inherit}
       /* 아직 못 올린 값이 서버보다 뒤면 그 값을 다시 올린다 */
       if(pend && isFinite(Number(pend)) && Number(pend) > sid){ chReadPost(Number(pend)); return; }
       if(pend) write(CK.pending, '');
+      if(d && d.updated_at) chReadSyncedAt = String(d.updated_at);
       if(sid > 0){
         write(CK.readTo, String(sid));
         if(String(sid) !== String(chReadTo)) chApplyReadTo(String(sid));
       } else if(chReadTo && Number(chReadTo) > 0){
         chReadPost(chReadTo);    /* 서버에 아직 없으면 지금 값을 올려 둔다 */
       }
+      chReadJumpUpdate();
     }).catch(function(){ chReadSyncBusy = false; });
   }
   function chGoUnread(){
@@ -1391,6 +1395,8 @@ button{font-family:inherit;color:inherit}
     } else if(isFinite(Number(id))){
       meta = '#' + id;
     }
+    /* ☁ 서버에 저장된 시각(KST) — PC·모바일이 같은 값을 보고 있다는 표시 */
+    if(chReadSyncedAt && chTime(chReadSyncedAt)) meta += ' · ☁ ' + chTime(chReadSyncedAt);
     elCReadJumpMeta.textContent = meta;
   }
   /* 목록에 있는 글을 화면에 띄운다: 필터에 가렸거나 15개 제한 밖이면 펼치고/전체로 바꾸고 이동+하이라이트 */
