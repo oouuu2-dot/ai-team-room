@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="data:,">
-<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 드레쓰분석 · 카톡압축 · 소통방</title>
+<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 체험단 · 드레쓰분석 · 카톡압축 · 소통방</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -458,7 +458,7 @@ button{font-family:inherit;color:inherit}
     <span class="plogo emoji">🛠️</span>
     <div class="tx">
       <b>두두리 작업실</b>
-      <span class="psub">여섯 방을 한 화면에서</span>
+      <span class="psub">일곱 방을 한 화면에서</span>
     </div>
   </div>
 
@@ -478,6 +478,9 @@ button{font-family:inherit;color:inherit}
     </button>
     <button type="button" data-room="reels">
       <span class="ic emoji">🎬</span><span class="lb">릴스·카드뉴스</span><span class="nb">931+</span>
+    </button>
+    <button type="button" data-room="exp">
+      <span class="ic emoji">🎁</span><span class="lb">체험단</span><span class="nb">42</span>
     </button>
     <button type="button" data-room="dreath">
       <span class="ic emoji">🧵</span><span class="lb">드레쓰 분석</span><span class="nb">8.0만</span>
@@ -507,6 +510,17 @@ button{font-family:inherit;color:inherit}
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
     <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261201f" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
+  </section>
+  <section class="pane eb" data-room="exp" aria-label="체험단 모음 · 체크 신청">
+    <div class="ebar">
+      <span class="t"><span class="emoji">🎁</span> 체험단 · 체크 신청</span>
+      <span class="n">무신사 모집 349 · 오늘 마감 29 · 사이트 30곳</span>
+      <a class="a" href="./experience-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
+    </div>
+    <div class="ebox">
+      <iframe data-src="./experience-room/index.html?embed=1&v=20261201a" title="체험단 모음 · 체크 신청"></iframe>
+      <div class="pload"><div><div class="spin"></div>체험단 모음 · 체크 신청을 불러오는 중…</div></div>
+    </div>
   </section>
   <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
     <div class="ebar">
@@ -631,11 +645,12 @@ button{font-family:inherit;color:inherit}
     deploy:{label:'한방배포', short:'한방배포', title:'한방배포'},
     store:{label:'애플파이 스토어방', short:'스토어방', title:'애플파이 스토어방'},
     reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'},
+    exp:{label:'체험단 · 체크 신청', short:'체험단', title:'체험단 모음 · 체크 신청'},
     dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
     kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
   };
-  var ORDER = ['deploy','store','reels','dreath','kakao','chat'];
+  var ORDER = ['deploy','store','reels','exp','dreath','kakao','chat'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',

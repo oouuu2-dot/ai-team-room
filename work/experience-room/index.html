@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F3EE">
+<meta name="robots" content="noindex, nofollow">
+<title>🎁 체험단 모음 · 체크 신청 · 두두리 작업실</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EE; --card:#fff; --ink:#1B1E24; --ink2:#545C6A; --ink3:#8B93A1;
+  --line:#E7E2D9; --line2:#F1EEE8;
+  --brand:#FF5A36; --brand-d:#E8471F; --brand-soft:#FFF1EC;
+  --ok:#0E9F6E; --ok-bg:#E7F7F0; --ok-line:#C4E9D8;
+  --warn:#D98400; --warn-bg:#FFF4E0; --warn-line:#F6DDAD;
+  --off:#9AA0AB; --off-bg:#F3F1EC;
+  --r:16px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:104px;
+}
+button{font-family:inherit;color:inherit}
+a{color:var(--brand-d)}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 12px 10px;min-width:0}
+@media(min-width:600px){.wrap{padding:18px 20px 16px}}
+html.embed header.top{display:none}
+html.embed .wrap{padding-top:12px}
+
+/* ── 머리 ── */
+header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);box-shadow:0 8px 16px -9px rgba(255,90,54,.95)}
+.brand{min-width:0;flex:1 1 auto}
+.brand h1{font-size:16px;font-weight:800;letter-spacing:-.45px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:11px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-chip{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+/* ── 탭 ── */
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:10px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:12px;font-weight:800;color:var(--ink3);
+  padding:9px 10px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;letter-spacing:-.25px}
+.tabs button .n{font-size:9.5px;font-weight:800;background:#F1EEE8;color:#8B93A1;border-radius:5px;padding:1px 5px}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs button.on .n{background:rgba(255,255,255,.18);color:#fff}
+.view{display:none}
+.view.on{display:block}
+
+/* ── 공통 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;
+  box-shadow:0 1px 2px rgba(20,20,25,.03),0 14px 30px -28px rgba(20,20,25,.4)}
+.card + .card{margin-top:9px}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;border-radius:999px;padding:1px 7px;
+  white-space:nowrap;letter-spacing:-.2px;border:1px solid transparent;line-height:1.6}
+.bdg.k{background:var(--ok-bg);color:#0A7A54;border-color:var(--ok-line)}
+.bdg.w{background:var(--warn-bg);color:#8A5A00;border-color:var(--warn-line)}
+.bdg.g{background:#F3F1EC;color:#6B7280;border-color:#E3DFD6}
+.bdg.b{background:var(--brand-soft);color:var(--brand-d);border-color:#FFD3C6}
+.sec{display:flex;align-items:baseline;gap:7px;margin:16px 2px 8px;min-width:0}
+.sec h2{font-size:14.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.sec .sub{font-size:11px;color:var(--ink3);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec .right{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:var(--ink3);font-weight:800;white-space:nowrap}
+.notes{font-size:10.5px;color:#98A0AC;line-height:1.6;margin-top:12px;padding:0 2px}
+.notes b{color:var(--ink2)}
+.notes a{color:var(--brand-d);font-weight:700}
+
+/* ── 브리핑 요약 ── */
+.brief{border:1px solid var(--line);background:linear-gradient(180deg,#FFFDFB,#fff 62%);border-radius:var(--r);padding:12px 13px}
+.brief .bh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.brief .bh b{font-size:13px;font-weight:800;letter-spacing:-.3px}
+.brief .bh .t{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpi{background:#fff;border:1px solid var(--line2);border-radius:11px;padding:7px 8px;min-width:0}
+.kpi em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;font-size:17px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.25}
+.kpi span{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.hot b{color:var(--brand-d)}
+.chrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chrow .c{font-size:10px;font-weight:800;color:var(--ink2);background:#F7F5F0;border:1px solid var(--line2);
+  border-radius:999px;padding:3px 8px;white-space:nowrap}
+.chrow .c i{font-style:normal;color:var(--ink3);font-weight:700}
+
+/* ── 안내 배너 ── */
+.rule{display:flex;gap:7px;align-items:flex-start;margin-top:9px;padding:10px 11px;border-radius:13px;
+  background:#FFF7F3;border:1px solid #FFD9CC;font-size:11.5px;line-height:1.55;color:#8A3B22;font-weight:700}
+.rule .ic{flex:0 0 auto;font-size:13px;line-height:1.3}
+.rule b{color:#B42318;font-weight:900}
+
+/* ── 필터 ── */
+.filters{position:sticky;top:0;z-index:8;background:rgba(245,243,238,.94);backdrop-filter:blur(8px);
+  margin:0 -12px;padding:8px 12px 7px;border-bottom:1px solid rgba(231,226,217,.7)}
+@media(min-width:600px){.filters{margin:0;padding:8px 0 7px;border-bottom:0;background:transparent;backdrop-filter:none}}
+.fchips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap;letter-spacing:-.2px}
+.fchip:hover{border-color:#DCD5C9}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 16px -12px rgba(255,90,54,1)}
+.fchip .n{margin-left:4px;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
+.fmeta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:10.5px;font-weight:800;color:var(--ink3)}
+.fmeta .sq{width:4px;height:4px;border-radius:50%;background:var(--brand);flex:0 0 auto}
+.fmeta .sp{margin-left:auto;color:var(--brand-d)}
+
+/* ── 캠페인 카드 ── */
+.list{display:flex;flex-direction:column;gap:6px}
+.camp{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:10px 11px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .14s,background .14s,box-shadow .14s}
+.camp:hover{border-color:#DCD5C9}
+.camp.on{border-color:#FFC1AE;background:#FFFBF9;box-shadow:0 8px 18px -18px rgba(255,90,54,.9)}
+.camp input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:7px;
+  border:1.6px solid #CFC8BC;background:#fff;cursor:pointer;position:relative}
+.camp input:checked{background:var(--brand);border-color:var(--brand)}
+.camp input:checked::after{content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.camp input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cmain{min-width:0;flex:1 1 auto}
+.cmh{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px}
+.cmh .site{font-size:10px;font-weight:800;color:var(--ink3);background:#F5F3EE;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.cmh .ratio{font-size:10px;font-weight:900;color:#8A5A00;background:var(--warn-bg);border-radius:5px;padding:1px 6px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmh .ratio.easy{color:#0A7A54;background:var(--ok-bg)}
+.ctitle{font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.cmeta{margin-top:2px;font-size:10.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cmeta b{color:var(--brand-d);font-weight:800}
+.cmeta .sep{margin:0 3px;opacity:.6}
+.go{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;align-self:center;height:27px;padding:0 9px;
+  border:1px solid var(--line);background:#fff;border-radius:999px;font-size:10.5px;font-weight:800;
+  color:var(--brand-d);text-decoration:none;white-space:nowrap}
+.go:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.go.off{color:var(--ink3);border-style:dashed;cursor:help}
+
+/* ── 사이트 줄 ── */
+.site-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:8px 10px;min-width:0;cursor:pointer;transition:border-color .14s,background .14s}
+.site-row:hover{border-color:#DCD5C9}
+.site-row.on{border-color:#FFC1AE;background:#FFFBF9}
+.site-row input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:18px;height:18px;border-radius:6px;
+  border:1.6px solid #CFC8BC;background:#fff;cursor:pointer;position:relative}
+.site-row input:checked{background:var(--brand);border-color:var(--brand)}
+.site-row input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4.5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.srname{flex:0 1 auto;font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srtags{flex:0 1 auto;display:flex;gap:3px;min-width:0;overflow:hidden}
+.srtags .t{font-size:9px;font-weight:800;color:var(--ink3);background:#F5F3EE;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.site-row .go{margin-left:auto;height:25px;padding:0 8px;font-size:10px}
+.site-note{font-size:10px;color:var(--ink3);font-weight:700;margin-top:2px}
+
+/* ── 그룹 헤더 / 더보기 ── */
+.ghead{display:flex;align-items:center;gap:6px;margin:14px 2px 7px;min-width:0}
+.ghead .gl{font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+.ghead .gd{font-size:10.5px;color:var(--ink3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ghead .gn{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;color:var(--ink3);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.more{width:100%;margin-top:7px;height:36px;border:1px dashed #D8D2C6;background:#FCFBF8;border-radius:12px;
+  font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer}
+.more:hover{background:#fff;border-color:#C9C1B2}
+.more b{color:var(--brand-d);font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+
+/* ── 사이트 탭 카드 ── */
+.sgrid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:620px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.sgrid{grid-template-columns:1fr 1fr 1fr}}
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0;
+  display:flex;flex-direction:column;gap:6px}
+.scard.on{border-color:#FFC1AE;background:#FFFBF9}
+.sch{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.sch b{font-size:13px;font-weight:800;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere}
+.sch .snum{flex:0 0 auto;font-size:9px;font-weight:800;color:#fff;background:var(--ink);border-radius:5px;padding:1px 5px;
+  font-variant-numeric:tabular-nums}
+.surl{font-size:10px;font-weight:700;color:var(--ink3);overflow-wrap:anywhere;line-height:1.4}
+.sdesc{font-size:10.5px;color:var(--ink2);line-height:1.5}
+.sfoot{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:3px;flex-wrap:wrap}
+.sfoot .go{margin-left:auto}
+.sfoot .pick{display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 9px;border:1px solid var(--line);
+  background:#fff;border-radius:999px;font-size:10px;font-weight:800;color:var(--ink2);cursor:pointer}
+.sfoot .pick.on{border-color:#FFC1AE;background:var(--brand-soft);color:var(--brand-d)}
+.sfoot .pick input{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:4px;
+  border:1.5px solid #CFC8BC;background:#fff;position:relative;cursor:pointer}
+.sfoot .pick input:checked{background:var(--brand);border-color:var(--brand)}
+.sfoot .pick input:checked::after{content:"";position:absolute;left:3.4px;top:.8px;width:3.6px;height:7px;
+  border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(40deg)}
+
+/* ── 하단 고정 바 ── */
+.basket{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:7px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);box-shadow:0 -10px 26px -22px rgba(20,20,25,.7);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bkcount{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap;line-height:1.15}
+@media(max-width:420px){.bkcount{display:none}}
+.bkcount b{display:block;font-size:17px;font-weight:900;color:var(--brand-d);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.bkcount.zero b{color:var(--ink3)}
+.bkclear{flex:0 0 auto;height:30px;padding:0 9px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:10.5px;font-weight:800;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.bkclear:hover{border-color:#DCD5C9;color:var(--ink2)}
+#bkSend{flex:1 1 auto;min-width:0;height:44px;padding:0 12px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#FF7A59,#FF4A25);color:#fff;font-size:13px;font-weight:900;letter-spacing:-.3px;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 10px 18px -12px rgba(255,74,37,.95)}
+#bkSend:active{transform:translateY(1px)}
+#bkSend:disabled{background:#E4DFD5;color:#9AA0AB;box-shadow:none;cursor:default}
+/* 미니 소통방 플로팅 버튼(오른쪽 아래 46px) 자리 비워 둠 — 겹치지 않게 */
+.basket{padding-right:58px}
+@media(min-width:600px){.basket{padding-right:58px}}
+@media(min-width:900px){.basket{justify-content:flex-end}.bkcount,.bkclear{margin-left:auto}#bkSend{flex:0 0 auto;min-width:240px}}
+
+/* ── 토스트 ── */
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);
+  z-index:60;max-width:calc(100% - 28px);padding:9px 14px;border-radius:999px;background:#1B1E24;color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:-.2px;opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;text-align:center;line-height:1.4}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#B42318}
+
+/* ── 방 키 시트 ── */
+.sheet{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(27,30,36,.42);padding:16px}
+.sheet.on{display:flex}
+.sheet .box{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:15px 15px 13px;
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.sheet h3{font-size:14px;font-weight:800;letter-spacing:-.3px;margin-bottom:3px}
+.sheet p{font-size:11px;color:var(--ink3);line-height:1.6;margin-bottom:9px}
+.sheet input{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#FCFBF8;
+  padding:0 11px;font:inherit;font-size:13px;color:var(--ink);outline:none}
+.sheet input:focus{border-color:#FFC1AE;background:#fff;box-shadow:0 0 0 3px rgba(255,90,54,.09)}
+.sheet .foot{display:flex;gap:6px;margin-top:10px}
+.sheet .foot button{flex:1 1 auto;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer}
+.sheet .foot button.primary{flex:1.4 1 auto;background:var(--brand);border-color:var(--brand);color:#fff}
+.sheet .err{font-size:10.5px;font-weight:800;color:#B42318;margin-top:6px;min-height:0}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
+
+<div class="wrap">
+  <header class="top">
+    <span class="logo emoji">🎁</span>
+    <div class="brand">
+      <h1>체험단 · 체크 신청</h1>
+      <p>체크한 것만 피클이 신청해요 · 12/01 오전 브리핑 기준</p>
+    </div>
+    <span class="date-chip">12/01 (화)</span>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="체험단 화면">
+    <button type="button" class="on" data-tab="camp" aria-selected="true">🎁 오늘의 체험단 · 체크 신청</button>
+    <button type="button" data-tab="sites" aria-selected="false">🌐 체험단 사이트 <span class="n" id="tabSiteN">30</span>곳</button>
+  </nav>
+
+  <!-- ① 오늘의 체험단 -->
+  <section class="view on" id="vCamp" aria-label="오늘의 체험단 · 체크 신청">
+    <div class="brief">
+      <div class="bh">
+        <span class="emoji">📢</span><b>2026-12-01(화) 오전 브리핑</b>
+        <span class="t">수집 07:2x~07:5x</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><em>무신사 모집중</em><b>349</b><span>건</span></div>
+        <div class="kpi hot"><em>오늘(12/01) 마감</em><b>29</b><span>건</span></div>
+        <div class="kpi"><em>오늘 새로 열림</em><b>13</b><span>건</span></div>
+      </div>
+      <div class="chrow">
+        <span class="c">아모레몰 <i>모집 0건</i></span>
+        <span class="c">오늘의집 <i>초대제</i></span>
+        <span class="c">카톡 선물하기 <i>앱 전용</i></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <span class="ic emoji">✅</span>
+      <span><b>체크한 캠페인만</b> 피클에게 신청을 요청해요. 체크 안 한 캠페인은 절대 자동 신청하지 않아요. 신청서의 주소·연락처는 처음 한 번 똑똑이님이 확인해요.</span>
+    </div>
+
+    <div class="filters">
+      <div class="fchips" id="fchips" role="group" aria-label="필터">
+        <button type="button" class="fchip on" data-f="all">전체 <span class="n" id="fAllN"></span></button>
+        <button type="button" class="fchip" data-f="ship">배송</button>
+        <button type="button" class="fchip" data-f="visit">방문(대구)</button>
+        <button type="button" class="fchip" data-f="insta">인스타</button>
+        <button type="button" class="fchip" data-f="blog">블로그</button>
+        <button type="button" class="fchip" data-f="shop">쇼핑앱</button>
+      </div>
+      <div class="fmeta">
+        <span class="sq"></span><span id="fState">전체 72건</span>
+        <span class="sp" id="fOrder">경쟁률 낮은 순</span>
+      </div>
+    </div>
+
+    <div class="ghead">
+      <span class="emoji">⏰</span><span class="gl">오늘(12/01) 마감 — 지금 지원</span>
+      <span class="gn">29건</span>
+    </div>
+    <div class="ghead" style="margin-top:2px"><span class="gd">경쟁률 낮은 순 5건 · 대부분 300~2,000:1이라 문이 넓은 쪽부터</span></div>
+    <div class="list" id="listCloseTop"></div>
+    <button type="button" class="more" id="moreClose">오늘 마감 <b>29</b>건 전체 보기 ▾</button>
+    <div class="list hidden" id="listCloseRest" style="margin-top:6px"></div>
+
+    <div class="ghead">
+      <span class="emoji">🆕</span><span class="gl">오늘 새로 열린 — 지금이 가장 유리</span>
+      <span class="gn">13건</span>
+    </div>
+    <div class="ghead" style="margin-top:2px"><span class="gd">모집 12/01~12/07 · 지원자가 빨리 늘어서 앞당겨 누르는 게 유리</span></div>
+    <div class="list" id="listNewTop"></div>
+    <button type="button" class="more" id="moreNew">신규 <b>13</b>건 전체 보기 ▾</button>
+    <div class="list hidden" id="listNewRest" style="margin-top:6px"></div>
+
+    <div class="ghead">
+      <span class="emoji">🌐</span><span class="gl">체험단 사이트에서 신청</span>
+      <span class="gn">30곳</span>
+    </div>
+    <div class="ghead" style="margin-top:2px"><span class="gd">체크하면 “이 사이트에서 신청해줘”로 피클에게 전달돼요</span></div>
+    <div class="list" id="listSites"></div>
+    <button type="button" class="more" id="moreSites">사이트 30곳 설명·링크 카드로 보기 →</button>
+
+    <p class="notes">
+      <b>근거</b> · 노션 <a href="https://app.notion.com/p/2026-12-01-428e6e18da8681bfabcac6a0688fc526" target="_blank" rel="noopener">[체험단 브리핑] 2026-12-01 오전</a> ·
+      <a href="https://app.notion.com/p/12-1-429e6e18da86812a9c49ce00f0fbee75" target="_blank" rel="noopener">[분석] 체험단 사이트 모음 + 체크 신청 설계</a><br>
+      지원자 수는 07:2x~07:5x 조회 시점 값이라 계속 늘어나요. 11/30 피클1 집계(12/01 마감 45건)와 오늘 공식 목록(29건)이 달라요 — 모집 완료분이 목록에서 빠진 것으로 추정(원인 미확인).<br>
+      사이트 6곳(강남맛집·서울오빠·오마이블로그·유앤준·리뷰윙·가보자체험단·블로그원정대·체리플·클라우드리뷰)은 주소가 지금 열리지 않아 <b>주소 확인 필요</b>로 표시했어요.
+    </p>
+  </section>
+
+  <!-- ② 사이트 30곳 -->
+  <section class="view" id="vSites" aria-label="체험단 사이트 30곳 모음">
+    <div class="card">
+      <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
+        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 30곳</b>
+        <span class="bdg g">노션 설계안 A~F</span>
+        <span class="bdg w">주소 확인 필요 9곳</span>
+      </div>
+      <p style="font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.6">
+        A 대형·종합 8 · B 경쟁 낮음 12 · C 지역·방문 3 · D 배송·구매평 2 · E 쇼핑앱 4 · F 모아보기 1.
+        카드의 <b style="color:var(--ink2)">☐ 담기</b>를 누르면 아래 신청 바구니에 쌓여요.
+      </p>
+    </div>
+    <div id="siteGroups"></div>
+    <p class="notes">
+      <b>주소는 2026-12-01에 직접 열어 확인</b>했어요. 열리지 않는 곳은 링크 대신 <b>🔍 검색</b>으로 바꿔 뒀어요.
+      ‘대구 가능’ 여부는 사이트마다 공고에 적혀 있어서, 체크하면 피클이 신청 전에 지역 조건부터 확인해요.
+    </p>
+  </section>
+</div>
+
+<!-- 하단 고정 바구니 -->
+<div class="basket" role="region" aria-label="신청 바구니">
+  <div class="bkcount zero" id="bkCount"><b>0</b>건 체크</div>
+  <button type="button" class="bkclear" id="bkClear">비우기</button>
+  <button type="button" id="bkSend" disabled>피클에게 신청 요청</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="keySheet" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+  <div class="box">
+    <h3 id="keyTitle">🔑 소통방 키가 필요해요</h3>
+    <p>작업실 소통방 탭에서 쓰는 방 키와 같아요. 이 기기에만 저장되고, 신청 요청을 보낼 때만 써요.</p>
+    <input type="password" id="keyInput" placeholder="방 키 붙여넣기" autocomplete="off" spellcheck="false">
+    <div class="err" id="keyErr"></div>
+    <div class="foot">
+      <button type="button" id="keyCancel">닫기</button>
+      <button type="button" class="primary" id="keySave">저장하고 보내기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var API = 'https://ai-team-room.oouuu2.workers.dev';
+  var ROOM = 'to-me';
+  var KKEY = 'portal.chat.key.v1';
+  var KSENDER = 'portal.chat.sender.v1';
+  var KCHECK = 'portal.exp.checks.v1';
+  var KSENT = 'portal.exp.sent.v1';
+
+  /* ─────────────────────────── 데이터 ─────────────────────────── */
+  var CAT = { A:'대형·종합', B:'경쟁 낮음', C:'지역·방문', D:'배송·구매평', E:'쇼핑앱', F:'모아보기' };
+
+  /* 무신사 캠페인 — 2026-12-01 오전 브리핑 실측 (지원자 수는 07:2x~07:5x 조회값) */
+  var MUSINSA = [
+    /* 오늘 마감 29건 (경쟁률 낮은 순) */
+    {id:'m49552', g:'close', brand:'1989스탠다드', title:'캣 치즈 맨투맨', n:20, a:6570, r:328.5},
+    {id:'m49551', g:'close', brand:'1989스탠다드', title:'크로스 89 후드', n:20, a:7634, r:381.7},
+    {id:'m49947', g:'close', brand:'아씬', title:'안티트러블카밍크림', n:10, a:3959, r:395.9},
+    {id:'m49980', g:'close', brand:'텍스', title:'커브드 배기 벌룬 데님 블랙', n:10, a:4216, r:421.6},
+    {id:'m50034', g:'close', brand:'에이지오디', title:'루즈 스트레이트 데님 로우 인디고', n:10, a:4807, r:480.7},
+    {id:'m49713', g:'close', brand:'애즈유아', title:'레터링 로고 볼 캡 그레이', n:5, a:3070, r:614.0},
+    {id:'m49553', g:'close', brand:'1989스탠다드', title:'컨트리 후드 집업', n:10, a:6522, r:652.2},
+    {id:'m49748', g:'close', brand:'곤니치와봉쥬르', title:'애니멀 니트 핑크', n:5, a:3349, r:669.8},
+    {id:'m50035', g:'close', brand:'에이지오디', title:'벨트 루프 리벳 스웨트 팬츠 블랙', n:10, a:6715, r:671.5},
+    {id:'m50036', g:'close', brand:'에이지오디', title:'벨트 루프 리벳 스웨트 팬츠 그레이', n:10, a:7170, r:717.0},
+    {id:'m49550', g:'close', brand:'1989스탠다드', title:'하트 캣 후드', n:10, a:7273, r:727.3},
+    {id:'m50444', g:'close', brand:'블루썬플라워', title:'바이오 플란넬 체크 셔츠', n:5, a:3718, r:743.6},
+    {id:'m50454', g:'close', brand:'몽돌', title:'헨리 브이넥 골지 니트 탑', n:10, a:7993, r:799.3},
+    {id:'m50032', g:'close', brand:'에이지오디', title:'워시드 캔버스 필드 자켓 블랙', n:10, a:8252, r:825.2},
+    {id:'m49582', g:'close', brand:'미치코런던', title:'코시노 울 머플러 비니', n:5, a:4161, r:832.2},
+    {id:'m50364', g:'close', brand:'텍스', title:'커브드 배기 벌룬 데님 중청', n:5, a:4200, r:840.0},
+    {id:'m49704', g:'close', brand:'락케이크', title:'샹들리에 오프숄더 스웻셔츠', n:5, a:4412, r:882.4},
+    {id:'m50408', g:'close', brand:'일리고', title:'129 아플리케 스터드 볼 캡 카모', n:5, a:4480, r:896.0},
+    {id:'m49809', g:'close', brand:'유니버스 가먼트', title:'헤리티지 로고 크롭 맨투맨', n:5, a:4982, r:996.4},
+    {id:'m50319', g:'close', brand:'후드후드', title:'에일리언 컷오프 맨투맨', n:5, a:5158, r:1031.6},
+    {id:'m49706', g:'close', brand:'락케이크', title:'빈티지 페인티드 조거', n:5, a:5691, r:1138.2},
+    {id:'m49434', g:'close', brand:'언더오프', title:'소프트 터치 크롭 브이넥 니트', n:5, a:5741, r:1148.2},
+    {id:'m49810', g:'close', brand:'유니버스 가먼트', title:'스크립트 로고 크롭 후드티', n:5, a:6031, r:1206.2},
+    {id:'m49764', g:'close', brand:'트루릴리젼', title:'월드투어 롱슬리브', n:5, a:6264, r:1252.8},
+    {id:'m50436', g:'close', brand:'스켈리웩', title:'폴라플리스 라인 트레이닝 팬츠', n:5, a:6850, r:1370.0},
+    {id:'m49856', g:'close', brand:'탄산마그네슘', title:'부캉 상어 롱슬리브', n:5, a:7089, r:1417.8},
+    {id:'m50537', g:'close', brand:'오드타입', title:'스너그 블러 틴트', n:5, a:7624, r:1524.8},
+    {id:'m49781', g:'close', brand:'유희', title:'퍼 후드 집업 점퍼 2컬러', n:5, a:8615, r:1723.0},
+    {id:'m49430', g:'close', brand:'후브스', title:'투톤 라이더 패딩 자켓', n:5, a:9790, r:1958.0},
+    /* 오늘 새로 열린 13건 (모집 12/01~12/07) */
+    {id:'m50791', g:'new', brand:'콜릿', title:'도톰 겨울 니트 아가일 노르딕 양말', n:20, a:571, r:28.6},
+    {id:'m50815', g:'new', brand:'아데시', title:'블랙 펄 피디알엔 네오 세럼', n:20, a:605, r:30.2},
+    {id:'m50820', g:'new', brand:'르포스', title:'웜테크 타이츠 남성 기모 레깅스 2팩', n:15, a:548, r:36.5},
+    {id:'m50818', g:'new', brand:'르포스', title:'올모션 270 남성 드로즈 5팩', n:20, a:735, r:36.8},
+    {id:'m50816', g:'new', brand:'엘티피버', title:'베스트셀러 디스커버리 샘플 2종', n:20, a:754, r:37.7},
+    {id:'m50819', g:'new', brand:'르포스', title:'액티브히트 남성 발열 내의 상하세트', n:15, a:654, r:43.6},
+    {id:'m50812', g:'new', brand:'메르시밴드', title:'아크 메탈 안경', n:5, a:589, r:117.8},
+    {id:'m50790', g:'new', brand:'이스케이프프롬', title:'버튼 포인트 레그워머', n:5, a:687, r:137.4},
+    {id:'m50811', g:'new', brand:'메르시밴드', title:'모드 뿔테안경', n:5, a:865, r:173.0},
+    {id:'m50822', g:'new', brand:'효지', title:'스트레이트 워머 카치온 팬츠', n:5, a:873, r:174.6},
+    {id:'m50821', g:'new', brand:'효지', title:'세미 커브드 워머 카치온 팬츠', n:5, a:877, r:175.4},
+    {id:'m50823', g:'new', brand:'효지', title:'워셔블 카라 레이어드 브이넥 크롭 니트', n:5, a:952, r:190.4},
+    {id:'m50817', g:'new', brand:'와이케이', title:'하트 크로스 배색 퍼 후드 집업', n:5, a:1257, r:251.4}
+  ];
+
+  /* 체험단 사이트 30곳 — 노션 설계안 A~F + 2026-12-01 주소 생존 확인 */
+  var SITES = [
+    {n:'레뷰', c:'A', u:'https://www.revu.net/', d:'블로그·인스타·유튜브, 방문·배송 모두', t:['blog','insta','visit','ship']},
+    {n:'리뷰노트', c:'A', u:'https://www.reviewnote.co.kr/', d:'블로그·인스타, 방문·배송 모두', t:['blog','insta','visit','ship']},
+    {n:'강남맛집', c:'A', u:'', d:'맛집 방문 위주 · 작은 블로그도 선정 잘 됨', t:['blog','insta','visit']},
+    {n:'디너의여왕', c:'A', u:'https://dinnerqueen.net/', d:'푸드 전문 · 경쟁 높음', t:['blog','insta','visit']},
+    {n:'택배의여왕', c:'A', u:'https://tqueens.net/', d:'배송 상품 전용', t:['blog','ship']},
+    {n:'뷰티의여왕', c:'A', u:'https://bqueens.net/', d:'뷰티 전문', t:['blog','insta']},
+    {n:'서울오빠', c:'A', u:'', d:'블로그·인스타·유튜브 · 포인트 적립', t:['blog','insta']},
+    {n:'슈퍼멤버스', c:'A', u:'https://www.supermembers.co.kr/', d:'블로그 지수 따라 할인 · 당일 예약', t:['blog']},
+    {n:'링블', c:'B', u:'https://ringble.co.kr/', d:'블로그·인스타, 방문·배송', t:['blog','insta','visit','ship']},
+    {n:'미블', c:'B', u:'https://www.mrblog.net/', d:'블로그 체험단', t:['blog','ship']},
+    {n:'리뷰플레이스', c:'B', u:'https://reviewplace.co.kr/', d:'블로그 체험단', t:['blog','ship']},
+    {n:'포블로그', c:'B', u:'https://4blog.net/', d:'블로그 체험단', t:['blog']},
+    {n:'놀러와체험단', c:'B', u:'https://cometoplay.kr/', d:'방문형 체험단', t:['blog','visit']},
+    {n:'오마이블로그', c:'B', u:'', d:'블로그 체험단', t:['blog']},
+    {n:'티블', c:'B', u:'https://tble.kr/', d:'블로그·인스타', t:['blog','insta']},
+    {n:'모블', c:'B', u:'https://modublog.co.kr/', d:'블로그·인스타·숏폼', t:['blog','insta']},
+    {n:'유앤준', c:'B', u:'', d:'블로그·인스타·유튜브', t:['blog','insta']},
+    {n:'리뷰윙', c:'B', u:'', d:'캠페인 적지만 선정 확률 높음', t:['blog']},
+    {n:'가보자체험단', c:'B', u:'', d:'방문형 체험단', t:['visit','blog']},
+    {n:'블로그원정대', c:'B', u:'', d:'구매평 체험단 있음', t:['blog','ship']},
+    {n:'핫블', c:'C', u:'https://hotble.co.kr/', d:'GPS 기반 · 당일 예약 · 맛집', t:['visit']},
+    {n:'스토리앤미디어', c:'C', u:'https://storyn.kr/', d:'맛집 방문', t:['visit']},
+    {n:'체리플', c:'C', u:'', d:'서울 외 지역 체험단 (대구 확인용)', t:['visit']},
+    {n:'구구다스', c:'D', u:'https://99das.com/', d:'구매형·구매평 · 인스타·블로그', t:['ship','blog','insta']},
+    {n:'클라우드리뷰', c:'D', u:'', d:'배송형 위주 · 주소 원문에 없음', t:['ship']},
+    {n:'지그재그 체험단', c:'E', u:'https://zigzag.kr/experience', d:'앱·웹 체험단', t:['shop','insta']},
+    {n:'무신사 체험단', c:'E', u:'https://www.musinsa.com/preuser/main', d:'모집중 349건 · 매일 아침 브리핑 대상', t:['shop','ship']},
+    {n:'아모레몰 뷰티체험단', c:'E', u:'https://www.amoremall.com/kr/ko/display/event?tab=experience', d:'오늘 모집 0건 (마지막 11/19~11/23)', t:['shop']},
+    {n:'오늘의집 오감리뷰', c:'E', u:'https://ohou.se/advices/10606', d:'공개 응모 없음 — 초대제', t:['shop']},
+    {n:'모아스픽', c:'F', u:'https://www.moaspick.com/', d:'여러 체험단 사이트 캠페인을 한곳에 모아 보여줌', t:['shop','blog','insta']}
+  ];
+
+  /* ─────────────────────────── 저장 ─────────────────────────── */
+  function lsGet(k, fb){
+    try{ var v = localStorage.getItem(k); if(v == null) return fb; return JSON.parse(v); }catch(e){ return fb; }
+  }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function rawKey(){
+    try{ var v = localStorage.getItem(KKEY); if(v == null) return '';
+      var s = String(v).trim();
+      if(s.charAt(0) === '"'){ try{ var p = JSON.parse(s); if(typeof p === 'string') return p.trim(); }catch(e){} }
+      if(s.charAt(0) === '{' || s.charAt(0) === '[') return '';
+      return s;
+    }catch(e){ return ''; }
+  }
+  function sender(){
+    var s = '';
+    try{ s = String(localStorage.getItem(KSENDER) || '').replace(/^"|"$/g,'').trim(); }catch(e){}
+    return s || '똑똑이';
+  }
+
+  var checked = lsGet(KCHECK, []);
+  if(!Array.isArray(checked)) checked = [];
+  var sent = lsGet(KSENT, {});
+  if(!sent || typeof sent !== 'object') sent = {};
+
+  /* 전체 항목 색인 */
+  var ITEMS = {};
+  function itemOf(id){ return ITEMS[id]; }
+  MUSINSA.forEach(function(m){
+    ITEMS[m.id] = {id:m.id, kind:'musinsa', site:'무신사', title:m.brand + ' ' + m.title, brand:m.brand,
+      url:'https://www.musinsa.com/preuser/events/' + m.id.replace('m',''), tags:['shop','ship'],
+      meta:'모집 ' + m.n + '명 · 지원 ' + m.a.toLocaleString('ko-KR') + '명',
+      ratio:m.r, group:m.g};
+  });
+  SITES.forEach(function(s, i){
+    var id = 's' + (i + 1);
+    ITEMS[id] = {id:id, kind:'site', site:s.n, title:s.n + ' 체험단', url:s.u, tags:s.t, cat:s.c, desc:s.d, num:i + 1};
+  });
+
+  function isOn(id){ return checked.indexOf(id) >= 0; }
+  function setOn(id, on){
+    var i = checked.indexOf(id);
+    if(on && i < 0) checked.push(id);
+    if(!on && i >= 0) checked.splice(i, 1);
+    lsSet(KCHECK, checked);
+    syncItem(id);
+    paintBasket();
+  }
+  function syncItem(id){
+    $$('[data-id="' + id + '"]').forEach(function(el){
+      var on = isOn(id);
+      el.classList.toggle('on', on);
+      var box = el.querySelector('input[type=checkbox]');
+      if(box && box.checked !== on) box.checked = on;
+    });
+  }
+  function clearAll(){ checked = []; lsSet(KCHECK, checked); paintAll(); }
+
+  /* ─────────────────────────── 필터 ─────────────────────────── */
+  var filter = 'all';
+
+  function matchTags(tags){
+    if(filter === 'all') return true;
+    return (tags || []).indexOf(filter) >= 0;
+  }
+  function visibleItems(){
+    return Object.keys(ITEMS).filter(function(id){ return matchTags(ITEMS[id].tags); });
+  }
+
+  /* ─────────────────────────── 렌더 ─────────────────────────── */
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+  function campCard(m){
+    var d = el('div', 'camp');
+    d.setAttribute('data-id', m.id);
+    var box = document.createElement('input');
+    box.type = 'checkbox'; box.setAttribute('aria-label', m.brand + ' ' + m.title + ' 선택');
+    d.appendChild(box);
+    var main = el('div', 'cmain');
+    var h = el('div', 'cmh');
+    h.appendChild(el('span', 'site', '무신사'));
+    h.appendChild(el('span', 'ratio' + (m.r < 100 ? ' easy' : ''), m.r.toFixed(1) + ':1'));
+    h.appendChild(el('span', 'bdg b', '쇼핑앱'));
+    h.appendChild(el('span', 'bdg g', '배송'));
+    main.appendChild(h);
+    main.appendChild(el('div', 'ctitle', m.brand + ' ' + m.title));
+    var meta = el('div', 'cmeta');
+    meta.appendChild(document.createTextNode('모집 ' + m.n + '명 · 지원 ' + m.a.toLocaleString('ko-KR') + '명 · '));
+    var b = el('b', null, m.g === 'close' ? '오늘 마감' : '12/01~12/07 모집');
+    meta.appendChild(b);
+    main.appendChild(meta);
+    d.appendChild(main);
+    var a = document.createElement('a');
+    a.className = 'go'; a.href = ITEMS[m.id].url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '지원 ↗';
+    d.appendChild(a);
+    return d;
+  }
+  function siteRow(s, i){
+    var id = 's' + (i + 1);
+    var d = el('div', 'site-row');
+    d.setAttribute('data-id', id);
+    var box = document.createElement('input');
+    box.type = 'checkbox'; box.setAttribute('aria-label', s.n + ' 선택');
+    d.appendChild(box);
+    var nm = el('div', null);
+    nm.style.minWidth = '0';
+    nm.appendChild(el('div', 'srname', s.n));
+    nm.appendChild(el('div', 'site-note', CAT[s.c]));
+    d.appendChild(nm);
+    var tags = el('div', 'srtags');
+    ['visit','ship','insta','blog','shop'].forEach(function(t){
+      if(s.t.indexOf(t) >= 0) tags.appendChild(el('span', 't', t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱'));
+    });
+    d.appendChild(tags);
+    if(s.u){
+      var a = document.createElement('a');
+      a.className = 'go'; a.href = s.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '열기 ↗';
+      d.appendChild(a);
+    }else{
+      var g = document.createElement('a');
+      g.className = 'go off'; g.href = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(s.n + ' 체험단');
+      g.target = '_blank'; g.rel = 'noopener'; g.textContent = '🔍 검색';
+      g.title = '주소가 지금 열리지 않아요 — 검색으로 확인';
+      d.appendChild(g);
+    }
+    return d;
+  }
+  function siteCard(s, i){
+    var id = 's' + (i + 1);
+    var d = el('div', 'scard');
+    d.setAttribute('data-id', id);
+    var h = el('div', 'sch');
+    h.appendChild(el('span', 'snum', String(i + 1)));
+    h.appendChild(el('b', null, s.n));
+    d.appendChild(h);
+    d.appendChild(el('div', 'surl', s.u ? s.u.replace(/^https?:\/\//,'').replace(/\/$/,'') : '주소 확인 필요'));
+    d.appendChild(el('div', 'sdesc', s.d));
+    var f = el('div', 'sfoot');
+    if(!s.u) f.appendChild(el('span', 'bdg w', '⚠️ 주소 확인'));
+    var tags = el('div', 'srtags');
+    ['visit','ship','insta','blog','shop'].forEach(function(t){
+      if(s.t.indexOf(t) >= 0) tags.appendChild(el('span', 't', t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱'));
+    });
+    f.appendChild(tags);
+    var pick = el('span', 'pick');
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    pick.appendChild(box);
+    pick.appendChild(document.createTextNode('담기'));
+    f.appendChild(pick);
+    var a = document.createElement('a');
+    a.className = 'go';
+    if(s.u){ a.href = s.u; a.textContent = '열기 ↗'; }
+    else{ a.href = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(s.n + ' 체험단'); a.textContent = '🔍 검색'; a.className = 'go off'; }
+    a.target = '_blank'; a.rel = 'noopener';
+    f.appendChild(a);
+    d.appendChild(f);
+    return d;
+  }
+
+  function fill(node, arr, renderer){
+    node.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    arr.forEach(function(x, i){ frag.appendChild(renderer(x, i)); });
+    node.appendChild(frag);
+  }
+
+  function closeList(){ return MUSINSA.filter(function(m){ return m.g === 'close'; }); }
+  function newList(){ return MUSINSA.filter(function(m){ return m.g === 'new'; }); }
+
+  var lastClose = 0, lastNew = 0;
+  function paintLists(){
+    var cl = closeList().filter(function(m){ return matchTags(ITEMS[m.id].tags); });
+    var nw = newList().filter(function(m){ return matchTags(ITEMS[m.id].tags); });
+    fill($('#listCloseTop'), cl.slice(0, 5), campCard);
+    fill($('#listCloseRest'), cl.slice(5), campCard);
+    fill($('#listNewTop'), nw.slice(0, 5), campCard);
+    fill($('#listNewRest'), nw.slice(5), campCard);
+
+    var sites = SITES.map(function(s, i){ return {s:s, i:i}; }).filter(function(o){ return matchTags(o.s.t); });
+    fill($('#listSites'), sites, function(o){ return siteRow(o.s, o.i); });
+
+    $('#moreClose').classList.toggle('hidden', cl.length <= 5);
+    $('#moreNew').classList.toggle('hidden', nw.length <= 5);
+    if(cl.length > 5) $('#moreClose').innerHTML = '오늘 마감 <b>' + cl.length + '</b>건 전체 보기 ▾';
+    if(nw.length > 5) $('#moreNew').innerHTML = '신규 <b>' + nw.length + '</b>건 전체 보기 ▾';
+
+    lastClose = cl.length; lastNew = nw.length;
+    paintSiteGroups();
+    paintFilterMeta();
+    syncAllBoxes();
+  }
+
+  function paintSiteGroups(){
+    var host = $('#siteGroups');
+    host.innerHTML = '';
+    ['A','B','C','D','E','F'].forEach(function(c){
+      var group = SITES.map(function(s, i){ return {s:s, i:i}; }).filter(function(o){ return o.s.c === c && matchTags(o.s.t); });
+      if(!group.length) return;
+      var head = el('div', 'ghead');
+      head.appendChild(el('span', 'gl', c + '. ' + CAT[c]));
+      head.appendChild(el('span', 'gn', group.length + '곳'));
+      host.appendChild(head);
+      var grid = el('div', 'sgrid');
+      group.forEach(function(o){ grid.appendChild(siteCard(o.s, o.i)); });
+      host.appendChild(grid);
+    });
+    var total = SITES.filter(function(s){ return matchTags(s.t); }).length;
+    $('#tabSiteN').textContent = String(total);
+  }
+
+  var fLabel = {all:'전체', ship:'배송', visit:'방문(대구)', insta:'인스타', blog:'블로그', shop:'쇼핑앱'};
+  function paintFilterMeta(){
+    var vis = visibleItems();
+    var musinsaN = vis.filter(function(id){ return ITEMS[id].kind === 'musinsa'; }).length;
+    var siteN = vis.filter(function(id){ return ITEMS[id].kind === 'site'; }).length;
+    $('#fState').textContent = fLabel[filter] + ' ' + (musinsaN + siteN) + '건 · 캠페인 ' + musinsaN + ' · 사이트 ' + siteN;
+    var onN = checked.filter(function(id){ return ITEMS[id] && matchTags(ITEMS[id].tags); }).length;
+    $('#fAllN').textContent = String(Object.keys(ITEMS).length);
+    $('#fOrder').textContent = onN ? onN + '건 체크됨' : (filter === 'all' ? '경쟁률 낮은 순' : '');
+  }
+  function syncAllBoxes(){
+    Object.keys(ITEMS).forEach(function(id){ syncItem(id); });
+  }
+
+  function paintBasket(){
+    var n = checked.length;
+    var c = $('#bkCount');
+    c.className = 'bkcount' + (n ? '' : ' zero');
+    c.innerHTML = '<b>' + n + '</b>건 체크';
+    var b = $('#bkSend');
+    b.disabled = n === 0;
+    b.textContent = n ? '체크한 ' + n + '건 · 피클에게 신청 요청' : '체크한 캠페인이 없어요';
+    $('#bkClear').style.visibility = n ? 'visible' : 'hidden';
+    paintFilterMeta();
+  }
+  function paintAll(){ paintLists(); paintBasket(); }
+
+  /* 클릭 처리 */
+  document.addEventListener('click', function(e){
+    var row = e.target.closest('[data-id]');
+    if(row){
+      var id = row.getAttribute('data-id');
+      if(!ITEMS[id]) return;
+      if(e.target.closest('a')) return;
+      if(e.target.tagName === 'INPUT'){
+        setOn(id, e.target.checked);
+        return;
+      }
+      setOn(id, !isOn(id));
+      return;
+    }
+    var fbtn = e.target.closest('.fchip');
+    if(fbtn){
+      filter = fbtn.getAttribute('data-f');
+      $$('.fchip').forEach(function(x){ x.classList.toggle('on', x === fbtn); });
+      paintLists();
+      return;
+    }
+    var tab = e.target.closest('.tabs button');
+    if(tab){
+      var t = tab.getAttribute('data-tab');
+      $$('.tabs button').forEach(function(x){ x.classList.toggle('on', x === tab); x.setAttribute('aria-selected', x === tab ? 'true' : 'false'); });
+      $('#vCamp').classList.toggle('on', t === 'camp');
+      $('#vSites').classList.toggle('on', t === 'sites');
+      return;
+    }
+    var more = e.target.closest('.more');
+    if(more){
+      if(more.id === 'moreSites'){
+        $$('.tabs button')[1].click();
+        window.scrollTo(0, 0);
+        return;
+      }
+      var target = more.id === 'moreClose' ? $('#listCloseRest') : $('#listNewRest');
+      var open = target.classList.toggle('hidden') === false;
+      more.innerHTML = open ? '접기 ▴' : (more.id === 'moreClose'
+        ? '오늘 마감 <b>' + lastClose + '</b>건 전체 보기 ▾'
+        : '신규 <b>' + lastNew + '</b>건 전체 보기 ▾');
+      syncAllBoxes();
+      return;
+    }
+    if(e.target.closest('#bkClear')){ clearAll(); toast('체크를 모두 비웠어요'); return; }
+    if(e.target.closest('#bkSend')){ requestSend(); return; }
+  });
+
+  /* ─────────────────────────── 전송 ─────────────────────────── */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg, isErr){
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.className = 'toast' + (isErr ? ' err' : ''); }, 3200);
+  }
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function nowText(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function buildMessage(){
+    var lines = checked.map(function(id, i){
+      var it = ITEMS[id];
+      if(!it) return null;
+      var tail = '';
+      if(it.kind === 'musinsa'){
+        tail = (it.group === 'close' ? ' · 오늘 마감' : ' · 12/01~12/07 모집') + ' · ' + it.ratio.toFixed(1) + ':1';
+      }else{
+        tail = ' · ' + CAT[it.c];
+      }
+      return (i + 1) + ') [' + it.site + '] ' + (it.kind === 'musinsa' ? it.title : it.site + ' 체험단') + tail +
+        '\n   ' + (it.url || '(주소 확인 필요 — 검색으로 찾아야 해요)');
+    }).filter(Boolean);
+    return '[체험단 신청 요청] ' + nowText() + '\n' +
+      '아래 ' + lines.length + '건만 신청해 주세요. 체크 안 한 캠페인은 신청하지 마세요.\n\n' +
+      lines.join('\n') +
+      '\n\n신청 결과(선정/미선정)는 이 방에 남겨 주세요. 리뷰 마감일이 생기면 알려 주세요.';
+  }
+
+  var pendingSend = false;
+  function requestSend(){
+    if(!checked.length){ toast('먼저 캠페인을 체크해 주세요'); return; }
+    if(!rawKey()){ openSheet(); return; }
+    sendNow();
+  }
+  function sendNow(){
+    var msg = buildMessage();
+    var key = rawKey();
+    var btn = $('#bkSend');
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = '보내는 중…';
+    fetch(API + '/api/rooms/' + ROOM + '/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Room-Key': key },
+      body: JSON.stringify({ sender: sender(), content: msg }),
+      cache: 'no-store'
+    }).then(function(res){
+      return res.json().catch(function(){ return {ok:false}; }).then(function(d){
+        if(!res.ok || !d || !d.ok){
+          var e = new Error((d && d.message) || ('HTTP ' + res.status));
+          e.status = res.status;
+          throw e;
+        }
+        return d;
+      });
+    }).then(function(){
+      var at = nowText().slice(11);
+      checked.forEach(function(id){ sent[id] = at; });
+      lsSet(KSENT, sent);
+      markSentBadges();
+      btn.textContent = '보냈어요 ✓ 소통방 확인';
+      toast('💬 소통방에 신청 요청 ' + checked.length + '건을 남겼어요');
+      setTimeout(function(){ btn.disabled = false; paintBasket(); }, 2600);
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = old;
+      if(err && err.status === 401){
+        try{ localStorage.removeItem(KKEY); }catch(e){}
+        openSheet('방 키가 만료됐어요. 다시 넣어 주세요.');
+        return;
+      }
+      toast('전송 실패 · ' + ((err && err.message) || '잠시 뒤 다시') , true);
+    });
+  }
+
+  function markSentBadges(){
+    Object.keys(ITEMS).forEach(function(id){
+      var t = sent[id];
+      if(!t) return;
+      $$('[data-id="' + id + '"]').forEach(function(row){
+        if(row.querySelector('.sentbdg')) return;
+        var b = el('span', 'bdg k sentbdg', '🕒 ' + t + ' 요청');
+        var h = row.querySelector('.cmh') || row.querySelector('.sch') ||
+                (row.querySelector('.srname') ? row.querySelector('.srname').parentNode : row);
+        h.appendChild(b);
+      });
+    });
+  }
+
+  /* ── 방 키 시트 ── */
+  function openSheet(msg){
+    $('#keyErr').textContent = msg || '';
+    $('#keyInput').value = '';
+    $('#keySheet').classList.add('on');
+    setTimeout(function(){ try{ $('#keyInput').focus(); }catch(e){} }, 60);
+  }
+  function closeSheet(){ $('#keySheet').classList.remove('on'); }
+  $('#keyCancel').addEventListener('click', closeSheet);
+  $('#keySheet').addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
+  $('#keySave').addEventListener('click', function(){
+    var v = ($('#keyInput').value || '').trim();
+    if(!v){ $('#keyErr').textContent = '키를 넣어 주세요.'; return; }
+    try{ localStorage.setItem(KKEY, JSON.stringify(v)); }catch(e){}
+    closeSheet();
+    sendNow();
+  });
+  $('#keyInput').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('#keySave').click(); } });
+
+  /* ── 시작 ── */
+  paintAll();
+  markSentBadges();
+  if(/[?&]tab=sites/.test(location.search)){ $$('.tabs button')[1].click(); }
+})();
+</script>
+<script src="../shared/mini-chat.js?v=20261201d" defer></script>
+</body>
+</html>
