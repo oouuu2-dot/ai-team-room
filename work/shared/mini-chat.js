@@ -1,8 +1,10 @@
 /* 두두리 작업실 · 공통 미니 소통방(to-me) 위젯
  * 파일: work/shared/mini-chat.js  (CSS 포함 · 파일 하나로 끝)
- * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201a" defer></script> 한 줄.
- *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1
+ * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201c" defer></script> 한 줄.
+ *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1 / portal.chat.readTo.v1
  *    (JSON 문자열 "abc" 와 맨 문자열 abc 둘 다 읽는다. 저장은 소통방 탭과 같은 JSON 문자열 형식)
+ *  - 📌 여기까지 읽음: 글마다 📌 버튼 → 저장 + 구분선(── 📌 여기까지 읽음 ──). 상단 바의 [📌 읽은 곳으로 이동]으로 즉시 점프.
+ *    읽은 곳이 지금 20건 밖이면 그 지점을 서버에서 더 받아 와 스크롤 + 2초 하이라이트.
  *  - 화면을 열 때만 서버를 본다(닫혀 있으면 요청 0건). 상태는 3.5초, 대화는 10.5초 간격.
  *  - 이 파일 스스로는 아무 글도 보내지 않는다. 사용자가 [보내기]를 누를 때만 POST 한다.
  *  - 부모(작업실 허브)에 위젯이 있으면 iframe 안에서는 스스로 숨는다(postMessage hello/ack).
@@ -12,10 +14,10 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261201b';
+  var VERSION = '20261201c';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
-  var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1' };
+  var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1' };
   var SENDERS = [
     { name: '똑똑이', emoji: '👑' },
     { name: '피클1', emoji: '🦉' },
@@ -36,7 +38,7 @@
   var STATE_TXT = { thinking: ' 님이 생각 중이에요…', typing: ' 님이 입력 중이에요…', uploading: ' 님이 파일 올리는 중이에요…' };
 
   var st = {
-    key: '', sender: '똑똑이', list: [], shown: SHOW_FIRST, reply: null,
+    key: '', sender: '똑똑이', list: [], shown: SHOW_FIRST, reply: null, readTo: '',
     open: false, hidden: false, busy: false, decided: true, ack: false,
     tick: 0, timer: null, presAt: 0, presState: '', noteTimer: null, booted: false
   };
@@ -62,6 +64,12 @@
     try { localStorage.setItem(k, JSON.stringify(String(v))); } catch (e) { }
   }
   function readKey() { return unwrap(lsRaw(K.key)); }
+  function readMark() { return unwrap(lsRaw(K.readTo)); }
+  function storeMark(id) {
+    st.readTo = String(id == null ? '' : id);
+    store(K.readTo, st.readTo);
+    try { window.dispatchEvent(new CustomEvent('portal-readto', { detail: { id: st.readTo } })); } catch (e) { }
+  }
   function readSender() {
     var n = unwrap(lsRaw(K.sender));
     return known(n) ? n : '똑똑이';
@@ -153,6 +161,16 @@
     '.pmc-hd .pmc-stt.err i{background:#E5484D}',
     '.pmc-hd button{width:26px;height:26px;border:1px solid #EFE6DC;background:#fff;border-radius:8px;font:inherit;font-size:12px;',
     'font-weight:800;color:#6B7280;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;padding:0}',
+    '.pmc-hd button:hover{border-color:#FFC9BB;color:#B0552F}',
+    '.pmc-jbar{flex:0 0 auto;padding:4px 8px 5px;background:#FFF9F6;border-bottom:1px dashed #FBE0D3}',
+    '.pmc-jbar[hidden]{display:none!important}',
+    '.pmc-jbar button{display:flex;align-items:center;gap:5px;width:100%;min-height:26px;padding:2px 10px;border:1px solid #FFB59E;',
+    'border-radius:999px;background:#fff;color:#B42318;font:inherit;font-size:11px;font-weight:900;letter-spacing:-.2px;',
+    'cursor:pointer;line-height:1.3;text-align:left}',
+    '.pmc-jbar button:active{background:#FFE9E0}',
+    '.pmc-jbar .pmc-jl{flex:0 0 auto;white-space:nowrap}',
+    '.pmc-jbar .pmc-jm{flex:1 1 auto;min-width:0;text-align:right;font-size:9.5px;font-weight:700;color:#B0856F;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.pmc-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 6px;display:flex;flex-direction:column;',
     'gap:6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
     '.pmc-day{align-self:center;font-size:9.5px;font-weight:800;color:#9A8F86;background:#F4EEE8;border-radius:999px;padding:2px 8px;margin:3px 0 1px}',
@@ -166,6 +184,15 @@
     '.pmc-mh button{border:0;background:transparent;color:#C0B6AC;font-size:10px;font-weight:800;cursor:pointer;padding:0 2px;',
     'flex:0 0 auto;line-height:1}',
     '.pmc-mh button.on{color:#E8471F}',
+    '.pmc-mh .pmc-pin{font-size:10px;opacity:.55}',
+    '.pmc-mh .pmc-pin.on{opacity:1;color:#E8471F}',
+    '.pmc-read{display:flex;align-items:center;gap:5px;margin:0 0 1px}',
+    '.pmc-read:before,.pmc-read:after{content:"";flex:1 1 auto;height:0;border-top:1px dashed #FFB59E}',
+    '.pmc-read span{flex:0 0 auto;font-size:9px;font-weight:900;color:#B42318;letter-spacing:-.2px;white-space:nowrap}',
+    '.pmc-m.pmc-hl{animation:pmcHl 2s ease-out}',
+    '@keyframes pmcHl{0%{background:#FFE2C4;border-color:#FB923C;box-shadow:0 0 0 3px rgba(251,146,60,.28)}',
+    '60%{background:#FFF4E6;border-color:#FDBA74;box-shadow:0 0 0 3px rgba(251,146,60,.14)}',
+    '100%{background:#fff;border-color:#EFEAE4;box-shadow:none}}',
     '.pmc-q{border-left:2px solid #F2C9B6;background:#FDF5F0;border-radius:0 6px 6px 0;padding:2px 6px;margin:0 0 4px;',
     'font-size:10px;color:#8A6A58;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.pmc-tx{white-space:pre-wrap;font-size:12.5px;color:#2B3038;line-height:1.42}',
@@ -191,6 +218,7 @@
     '.pmc-note{position:absolute;left:9px;right:9px;top:44px;background:rgba(27,30,36,.9);color:#fff;',
     'font-size:11px;font-weight:800;text-align:center;padding:6px 10px;border-radius:9px;opacity:0;transition:opacity .18s;',
     'pointer-events:none}',
+    '.pmc-win.pmc-hasmark .pmc-note{top:74px}',
     '.pmc-note.on{opacity:1}',
     '.pmc-gate{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:center;gap:7px;',
     'padding:16px 16px 18px;background:rgba(255,253,250,.97)}',
@@ -237,6 +265,11 @@
         '<button type="button" data-act="reload" title="새로고침" aria-label="새로고침">↻</button>' +
         '<button type="button" data-act="close" title="닫기" aria-label="닫기">✕</button>' +
       '</div>' +
+      '<div class="pmc-jbar" id="pmcJbar" hidden>' +
+        '<button type="button" data-act="jump" id="pmcJump" title="저장된 읽음 위치로 바로 이동">' +
+          '<span class="pmc-jl">📌 읽은 곳으로 이동</span><span class="pmc-jm" id="pmcJumpMeta"></span>' +
+        '</button>' +
+      '</div>' +
       '<div class="pmc-list" id="pmcList" aria-live="polite"></div>' +
       '<div class="pmc-pres" id="pmcPres" hidden></div>' +
       '<div class="pmc-rep" id="pmcRep" hidden><span id="pmcRepTx"></span><button type="button" data-act="unreply">취소</button></div>' +
@@ -267,6 +300,9 @@
     el.win = win;
     el.stt = win.querySelector('#pmcStt');
     el.sttTx = el.stt.querySelector('.tx');
+    el.jbar = win.querySelector('#pmcJbar');
+    el.jump = win.querySelector('#pmcJump');
+    el.jumpMeta = win.querySelector('#pmcJumpMeta');
     el.list = win.querySelector('#pmcList');
     el.pres = win.querySelector('#pmcPres');
     el.rep = win.querySelector('#pmcRep');
@@ -352,7 +388,9 @@
     var id = String(m.id == null ? '' : m.id);
     var on = !!(st.reply && String(st.reply.id) === id);
     var h = '<div class="pmc-m' + (who === st.sender ? ' me' : '') + '" data-mid="' + esc(id) + '">' +
-      '<div class="pmc-mh"><b>' + esc((emo ? emo + ' ' : '') + who) + '</b><time>' + esc(hhmm(m.created_at)) + '</time>' +
+      '<div class="pmc-mh"><b>' + esc((emo ? emo + ' ' : '') + who) + '</b><time>' +esc(hhmm(m.created_at)) + '</time>' +
+      '<button type="button" class="pmc-pin' + (st.readTo && st.readTo === id ? ' on' : '') + '" data-act="readto" data-mid="' + esc(id) + '"' +
+      ' title="여기까지 읽음으로 표시" aria-label="여기까지 읽음으로 표시">📌</button>' +
       '<button type="button" data-act="reply" data-mid="' + esc(id) + '"' + (on ? ' class="on"' : '') +
       ' title="이 글에 답글" aria-label="이 글에 답글">↩️</button></div>';
     if (m.reply_to) {
@@ -361,7 +399,25 @@
     var body = String(m.content == null ? '' : m.content);
     if (body) h += '<div class="pmc-tx">' + esc(body) + '</div>';
     h += attHtml(m);
-    return h + '</div>';
+    h += '</div>';
+    if (st.readTo && st.readTo === id) h += '<div class="pmc-read" data-readline><span>── 📌 여기까지 읽음 ──</span></div>';
+    return h;
+  }
+  /* 읽음 마크 바(상단) 갱신: 마크가 있으면 항상 보인다 */
+  function paintMark() {
+    if (!el.jbar) return;
+    var id = String(st.readTo || '');
+    el.jbar.hidden = !id;
+    if (el.win) el.win.classList.toggle('pmc-hasmark', !!id);
+    if (!id) {
+      if (el.jumpMeta) el.jumpMeta.textContent = '';
+      return;
+    }
+    if (!el.jumpMeta) return;
+    var m = findMsg(id), meta = '';
+    if (m) meta = (m.sender ? m.sender + ' · ' : '') + hhmm(m.created_at);
+    else if (isFinite(Number(id))) meta = '#' + id;
+    el.jumpMeta.textContent = meta;
   }
   function render(forceBottom) {
     if (!el.list) return;
@@ -388,6 +444,7 @@
       html = '<div class="pmc-empty">아직 보이는 글이 없어요.<br>아래에 첫 글을 남겨 보세요.</div>';
     }
     box.innerHTML = html;
+    paintMark();
     if (forceBottom || near) box.scrollTop = box.scrollHeight;
   }
 
@@ -455,6 +512,86 @@
       if (String(st.list[i].id) === n) return st.list[i];
     }
     return null;
+  }
+  function indexOfId(id) {
+    var n = String(id == null ? '' : id);
+    for (var i = 0; i < st.list.length; i++) { if (String(st.list[i].id) === n) return i; }
+    return -1;
+  }
+  /* 화면(#pmcList)에 그려진 글 노드 */
+  function nodeOf(id) {
+    if (!el.list) return null;
+    var n = String(id == null ? '' : id);
+    var ns = el.list.querySelectorAll('.pmc-m[data-mid]');
+    for (var i = 0; i < ns.length; i++) { if (ns[i].getAttribute('data-mid') === n) return ns[i]; }
+    return null;
+  }
+  /* 부드럽게 이동 + 2초 하이라이트 (너무 멀면 애니메이션 없이 바로) */
+  function flash(node) {
+    if (!node) return;
+    var olds = el.list.querySelectorAll('.pmc-hl');
+    for (var i = 0; i < olds.length; i++) olds[i].classList.remove('pmc-hl');
+    var smooth = true;
+    try {
+      var nb = node.getBoundingClientRect(), lb = el.list.getBoundingClientRect();
+      smooth = Math.abs((nb.top + nb.bottom) / 2 - (lb.top + lb.bottom) / 2) < el.list.clientHeight * 2.5;
+    } catch (e) { }
+    try { node.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' }); }
+    catch (e) { try { node.scrollIntoView(); } catch (e2) { } }
+    try { void node.offsetWidth; } catch (e) { }
+    node.classList.add('pmc-hl');
+    setTimeout(function () { try { node.classList.remove('pmc-hl'); } catch (e) { } }, 2000);
+  }
+  /* 지금 그려진 20건 밖이면 펼쳐서 이동 */
+  function revealAndJump(id) {
+    var node = nodeOf(id);
+    if (node) { flash(node); return true; }
+    var idx = indexOfId(id);
+    if (idx < 0) return false;
+    var need = st.list.length - idx + 1;
+    if (st.shown < need) st.shown = Math.min(st.list.length, need);
+    render(false);
+    node = nodeOf(id);
+    if (node) { flash(node); return true; }
+    return false;
+  }
+  var jumpBusy = false;
+  /* 📌 읽은 곳으로 이동 */
+  function jumpRead() {
+    var id = String(st.readTo || readMark() || '');
+    if (!id) { note('저장된 읽음 위치가 없어요'); return; }
+    st.readTo = id;
+    paintMark();
+    if (revealAndJump(id)) return;
+    var n = Number(id);
+    if (!isFinite(n) || n <= 0) { note('읽은 곳 글을 찾을 수 없어요'); return; }
+    var oldest = null, v;
+    for (var i = 0; i < st.list.length; i++) { v = Number(st.list[i].id); if (isFinite(v) && (oldest == null || v < oldest)) oldest = v; }
+    if (oldest != null && n >= oldest) { note('읽은 곳 글이 삭제됐거나 찾을 수 없어요'); return; }
+    if (jumpBusy) return;
+    jumpBusy = true;
+    note('📌 읽은 곳을 불러오는 중…');
+    api('/api/rooms/' + ROOM + '/messages?after=' + (n - 1) + '&limit=' + FETCH_LIMIT).then(function (d) {
+      jumpBusy = false;
+      var got = (d && d.messages) || [];
+      if (!got.length) { note('읽은 곳 글을 불러오지 못했어요'); return; }
+      var seen = {}, arr = [];
+      st.list.concat(got).forEach(function (x) {
+        var k = String(x.id == null ? '' : x.id);
+        if (!k || seen[k]) return;
+        seen[k] = 1; arr.push(x);
+      });
+      arr.sort(function (a, b) {
+        var av = Number(a.id), bv = Number(b.id);
+        if (isFinite(av) && isFinite(bv)) return av - bv;
+        return String(a.id) < String(b.id) ? -1 : 1;
+      });
+      st.list = arr;
+      if (!revealAndJump(id)) note('이전 글은 불러왔지만 화면에 띄우지 못했어요');
+    }).catch(function (err) {
+      jumpBusy = false;
+      note((err && err.status === 401) ? '방 키가 맞지 않아요' : '이전 글을 불러오지 못했어요');
+    });
   }
   function setReply(m) {
     if (!m) return;
@@ -533,8 +670,10 @@
     st.open = true;
     st.key = readKey();
     st.sender = readSender();
+    st.readTo = readMark();
     if (el.sel) el.sel.value = st.sender;
     el.win.hidden = false;
+    paintMark();
     paint();
     if (st.key) { load(true); startPoll(); }
     else { setStat('', '🔑 방 키를 넣어 주세요'); el.list.innerHTML = ''; gate(''); }
@@ -579,6 +718,16 @@
         if (m) setReply(m);
         return;
       }
+      if (act === 'readto') {
+        var rid = String(b.getAttribute('data-mid') || '');
+        if (!rid) return;
+        if (st.readTo === rid) { note('이미 여기까지 읽음으로 표시돼 있어요'); return; }
+        storeMark(rid);
+        note('📌 여기까지 읽음으로 표시했어요');
+        render(false);
+        return;
+      }
+      if (act === 'jump') { jumpRead(); return; }
       if (act === 'unreply') { clearReply(); return; }
       if (act === 'more') {
         st.shown += SHOW_FIRST;
@@ -614,7 +763,15 @@
       if (document.visibilityState === 'visible' && st.open && st.key) load(false);
     });
     window.addEventListener('storage', function (e) {
-      if (!e || (e.key !== K.key && e.key !== K.sender)) return;
+      if (!e || (e.key !== K.key && e.key !== K.sender && e.key !== K.readTo)) return;
+      if (e.key === K.readTo) {
+        var mid = e.newValue;
+        try { mid = JSON.parse(mid); } catch (err) { }
+        st.readTo = unwrap(mid == null ? '' : String(mid));
+        paintMark();
+        if (st.open) render(false);
+        return;
+      }
       st.key = readKey();
       st.sender = readSender();
       if (el.sel) el.sel.value = st.sender;
@@ -640,6 +797,15 @@
     window.addEventListener('hashchange', function () {
       var h = hideZoneOn();
       if (h !== st.hidden) { st.hidden = h; if (h && st.open) closeWin(); paint(); }
+    });
+    /* 소통방 탭(같은 문서)에서 📌를 찍어도 미니창이 같이 따라간다 */
+    window.addEventListener('portal-readto', function (e) {
+      var d = e && e.detail;
+      var id = String(d && d.id != null ? d.id : '');
+      if (st.readTo === id) return;
+      st.readTo = id;
+      paintMark();
+      if (st.open) render(false);
     });
   }
 
@@ -688,6 +854,7 @@
     try {
       st.key = readKey();
       st.sender = readSender();
+      st.readTo = readMark();
       injectStyle();
       build();
       bind();
@@ -716,7 +883,8 @@
       return {
         version: VERSION, open: st.open, hidden: st.hidden, decided: st.decided,
         embedded: isEmbedded(), hasKey: !!st.key, sender: st.sender,
-        count: st.list.length, shown: st.shown, reply: st.reply ? st.reply.id : null
+        count: st.list.length, shown: st.shown, reply: st.reply ? st.reply.id : null,
+        readTo: st.readTo || null, markBar: !!(el.jbar && !el.jbar.hidden)
       };
     }
   };
