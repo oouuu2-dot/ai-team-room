@@ -1,9 +1,10 @@
 /* 두두리 작업실 · 공통 미니 소통방(to-me) 위젯
  * 파일: work/shared/mini-chat.js  (CSS 포함 · 파일 하나로 끝)
- * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261201d" defer></script> 한 줄.
+ * 붙이는 법: 페이지에 <script src="…/shared/mini-chat.js?v=20261202a" defer></script> 한 줄.
  *  - 소통방 탭과 같은 localStorage 키를 그대로 쓴다: portal.chat.key.v1 / portal.chat.sender.v1 / portal.chat.readTo.v1
  *    (JSON 문자열 "abc" 와 맨 문자열 abc 둘 다 읽는다. 저장은 소통방 탭과 같은 JSON 문자열 형식)
- *  - 📌 여기까지 읽음: 글마다 📌 버튼 → 저장 + 구분선(── 📌 여기까지 읽음 ──). 상단 바의 [📌 읽은 곳으로 이동]으로 즉시 점프.
+ *  - 📌 여기까지 읽음: 글마다 📌 버튼 → 서버(`/api/rooms/to-me/read`)와 localStorage 에 같이 저장 + 구분선(── 📌 여기까지 읽음 ──).
+ *    상단 바의 [📌 읽은 곳으로 이동]으로 즉시 점프. PC·모바일이 같은 읽은 위치를 본다(서버가 기준).
  *    읽은 곳이 지금 20건 밖이면 그 지점을 서버에서 더 받아 와 스크롤 + 2초 하이라이트.
  *  - 화면을 열 때만 서버를 본다(닫혀 있으면 요청 0건). 상태는 3.5초, 대화는 10.5초 간격.
  *  - 이 파일 스스로는 아무 글도 보내지 않는다. 사용자가 [보내기]를 누를 때만 POST 한다.
@@ -14,10 +15,10 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261201d';
+  var VERSION = '20261202a';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
-  var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1' };
+  var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
   var SENDERS = [
     { name: '똑똑이', emoji: '👑' },
     { name: '피클1', emoji: '🦉' },
@@ -69,6 +70,54 @@
     st.readTo = String(id == null ? '' : id);
     store(K.readTo, st.readTo);
     try { window.dispatchEvent(new CustomEvent('portal-readto', { detail: { id: st.readTo } })); } catch (e) { }
+  }
+
+  /* ── 📌 읽은 위치 서버 저장 (PC ↔ 모바일) ──
+     서버(room_read_state)가 기준, localStorage 는 캐시. 열 때·약 30초마다·탭 복귀 때 서버 값을 받아 온다. */
+  var markBusy = false;
+  var markAnnounce = '';
+  function pendingMark() { return unwrap(lsRaw(K.pending)); }
+  function postMark(id) {
+    var n = Number(id);
+    if (!st.key || !isFinite(n) || n <= 0) return Promise.resolve(null);
+    return api('/api/rooms/' + ROOM + '/read', { method: 'POST', body: JSON.stringify({ message_id: n }) })
+      .then(function (d) {
+        store(K.pending, '');
+        var got = String(d && d.last_read_message_id != null ? d.last_read_message_id : n);
+        if (got !== st.readTo) { st.readTo = got; store(K.readTo, got); if (st.open) render(false); }
+        paintMark();
+        if (markAnnounce && got === String(markAnnounce)) { note('☁️ PC·모바일 함께 저장했어요'); markAnnounce = ''; }
+        return got;
+      })
+      .catch(function (err) {
+        if (err && err.status === 400) { store(K.pending, ''); return null; }   /* 방에 없는 글 → 재시도 안 함 */
+        store(K.pending, String(n));
+        if (err && err.status !== 401) note('📌 이 기기에만 저장했어요 · 연결되면 서버로 올릴게요');
+        return null;
+      });
+  }
+  function pullMark() {
+    if (!st.key || !st.open || markBusy) return Promise.resolve();
+    markBusy = true;
+    var pend = pendingMark();
+    return api('/api/rooms/' + ROOM + '/read').then(function (d) {
+      markBusy = false;
+      var sid = Number(d && d.last_read_message_id != null ? d.last_read_message_id : 0);
+      if (!isFinite(sid) || sid < 0) sid = 0;
+      if (pend && isFinite(Number(pend)) && Number(pend) > sid) { postMark(Number(pend)); return; }
+      if (pend) store(K.pending, '');
+      if (sid > 0) {
+        if (String(sid) !== String(st.readTo)) {
+          st.readTo = String(sid);
+          store(K.readTo, st.readTo);
+          try { window.dispatchEvent(new CustomEvent('portal-readto', { detail: { id: st.readTo } })); } catch (e) { }
+          paintMark();
+          if (st.open) render(false);
+        }
+      } else if (st.readTo && Number(st.readTo) > 0) {
+        postMark(st.readTo);
+      }
+    }).catch(function () { markBusy = false; });
   }
   function readSender() {
     var n = unwrap(lsRaw(K.sender));
@@ -661,6 +710,7 @@
       st.tick++;
       pollPresence();
       if (st.tick % 3 === 0) load(false);
+      if (st.tick % 9 === 0) pullMark();
     }, 3500);
     pollPresence();
   }
@@ -676,7 +726,7 @@
     el.win.hidden = false;
     paintMark();
     paint();
-    if (st.key) { load(true); startPoll(); }
+    if (st.key) { load(true); startPoll(); pullMark(); }
     else { setStat('', '🔑 방 키를 넣어 주세요'); el.list.innerHTML = ''; gate(''); }
   }
   function closeWin() {
@@ -726,6 +776,8 @@
         storeMark(rid);
         note('📌 여기까지 읽음으로 표시했어요');
         render(false);
+        markAnnounce = rid;
+        postMark(rid);
         return;
       }
       if (act === 'jump') { jumpRead(); return; }
@@ -761,7 +813,7 @@
       if (e.key === 'Escape' || e.key === 'Esc') { closeWin(); }
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && st.open && st.key) load(false);
+      if (document.visibilityState === 'visible' && st.open && st.key) { load(false); pullMark(); }
     });
     window.addEventListener('storage', function (e) {
       if (!e || (e.key !== K.key && e.key !== K.sender && e.key !== K.readTo)) return;
