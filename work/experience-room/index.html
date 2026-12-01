@@ -125,6 +125,14 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .camp input:checked::after{content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;
   border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
 .camp input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* 상품 썸네일 (무신사 대표 이미지) */
+.cthumb{flex:0 0 auto;align-self:center;width:56px;height:56px;border-radius:11px;overflow:hidden;position:relative;
+  background:#F2EFE8;border:1px solid var(--line2);display:grid;place-items:center;line-height:1;color:#C6BFB2;font-size:17px}
+.cthumb img{display:block;width:100%;height:100%;object-fit:cover;background:#F2EFE8}
+.cthumb .ph-i{display:none}
+.cthumb.ph img{display:none}
+.cthumb.ph .ph-i{display:block}
+@media(min-width:600px){.cthumb{width:68px;height:68px;border-radius:12px;font-size:20px}}
 .cmain{min-width:0;flex:1 1 auto}
 .cmh{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px}
 .cmh .site{font-size:10px;font-weight:800;color:var(--ink3);background:#F5F3EE;border-radius:5px;padding:1px 6px;white-space:nowrap}
@@ -329,7 +337,8 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
       <b>근거</b> · 노션 <a href="https://app.notion.com/p/2026-12-01-428e6e18da8681bfabcac6a0688fc526" target="_blank" rel="noopener">[체험단 브리핑] 2026-12-01 오전</a> ·
       <a href="https://app.notion.com/p/12-1-429e6e18da86812a9c49ce00f0fbee75" target="_blank" rel="noopener">[분석] 체험단 사이트 모음 + 체크 신청 설계</a><br>
       지원자 수는 07:2x~07:5x 조회 시점 값이라 계속 늘어나요. 11/30 피클1 집계(12/01 마감 45건)와 오늘 공식 목록(29건)이 달라요 — 모집 완료분이 목록에서 빠진 것으로 추정(원인 미확인).<br>
-      사이트 9곳(강남맛집·서울오빠·오마이블로그·유앤준·리뷰윙·가보자체험단·블로그원정대·체리플·클라우드리뷰)은 주소가 지금 열리지 않아 <b>주소 확인 필요</b>로 표시했어요.
+      사이트 9곳(강남맛집·서울오빠·오마이블로그·유앤준·리뷰윙·가보자체험단·블로그원정대·체리플·클라우드리뷰)은 주소가 지금 열리지 않아 <b>주소 확인 필요</b>로 표시했어요.<br>
+      썸네일은 각 캠페인 상세의 무신사 대표 상품 이미지를 그대로 불러와요(이미지가 잠깐 안 뜨면 🎁로 표시).
     </p>
   </section>
 
@@ -441,6 +450,34 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     {id:'m50823', g:'new', brand:'효지', title:'워셔블 카라 레이어드 브이넥 크롭 니트', n:5, a:952, r:190.4},
     {id:'m50817', g:'new', brand:'와이케이', title:'하트 크로스 배색 퍼 후드 집업', n:5, a:1257, r:251.4}
   ];
+
+  /* 무신사 체험단 대표 상품 썸네일 — 2026-12-01 21:5x 각 캠페인 상세(eventId) mainImage 실측
+     https://image.msscdn.net/thumbnails/community/preuser/images/{파일}?w=200&h=200 로 200×200 리사이즈 */
+  var THUMB_BASE = 'https://image.msscdn.net/thumbnails/community/preuser/images/';
+  var THUMBS = {
+    m49552:'e535b655-d71a-11f1-9dbc-b13afa5d34cd.jpg', m49551:'bd18b3af-d71a-11f1-8338-91f7ba2350b8.jpg',
+    m49947:'0ea4ea40-dc02-11f1-946f-39e52000fa97.jpg', m49980:'c38a447c-dca1-11f1-946f-5342ed7e851d.png',
+    m50034:'164b7c21-dcd0-11f1-8e8c-0b3d07315387.jpg', m49713:'f8679d29-d827-11f1-946f-f90958ed815a.jpg',
+    m49553:'0d8efec0-d71b-11f1-8338-8be048738003.jpg', m49748:'7881bca4-d8be-11f1-946f-395051a9328f.jpg',
+    m50035:'32fb6332-dcd0-11f1-8e8c-f7064c0431a6.jpg', m50036:'4a77cee3-dcd0-11f1-8e8c-ef8f1dc58928.jpg',
+    m49550:'94b2c09e-d71a-11f1-8338-35d818824675.jpg', m50444:'0f48e903-e3dd-11f1-a103-eff102743cf1.png',
+    m50454:'39291c5f-e3e4-11f1-8db6-e98e3f7537cb.jpg', m50032:'c42c894f-dccf-11f1-946f-19157da4f0bf.jpg',
+    m49582:'debebdcd-d74a-11f1-9dbc-9be6a07a94f8.jpg', m50364:'479bf304-e266-11f1-a103-454268772ee7.png',
+    m49704:'8eb83379-d822-11f1-946f-4dd94b58fc8a.jpg', m50408:'94f985b7-e32d-11f1-8db6-090f33394208.png',
+    m49809:'a825a1cb-d8fd-11f1-946f-55068344be6e.jpg', m50319:'68da02ae-e1a4-11f1-a103-71a2209668fd.jpg',
+    m49706:'2eee9afb-d823-11f1-946f-9d5f6c140fbd.jpg', m49434:'2ae20257-d421-11f1-8338-37b1ef186f90.jpg',
+    m49810:'308aedbb-d8fe-11f1-8e8c-27f7ac435884.jpg', m49764:'401f5e69-d8d4-11f1-946f-5f36263a9da1.jpg',
+    m50436:'e3bb5d29-e3c7-11f1-8db6-df3b701bf98a.jpg', m49856:'fc1f9b5f-d98a-11f1-8e8c-6772ef1622a6.jpg',
+    m50537:'e967b809-e4b8-11f1-8ed5-c9a3809b2565.jpg', m49781:'ff592e78-d8de-11f1-946f-9d9cc64dcdc0.jpg',
+    m49430:'5decef3f-d410-11f1-8338-ff9637df221e.png',
+    m50791:'a90b6d27-ea1f-11f1-9de7-bb61a86eba5a.jpg', m50815:'ae335782-ea41-11f1-9de7-9fcf83dc91d3.jpg',
+    m50820:'155ea500-ea60-11f1-9de7-a34c99e44a49.png', m50818:'202f1dd6-ea5e-11f1-9de7-11e78cb4d946.png',
+    m50816:'83fdb814-ea42-11f1-9de7-730e9cdcded5.png', m50819:'74198c9a-ea5f-11f1-9de7-a3768e91a6bc.png',
+    m50812:'51650d60-ea31-11f1-9de7-81b7ae2f927a.jpg', m50790:'04d43d63-ea1f-11f1-9913-77c486499b2e.jpg',
+    m50811:'2b6459fa-ea31-11f1-9913-f10e0e0153cf.jpg', m50822:'7f37f617-ea6b-11f1-9de7-5f7645e6e40d.jpg',
+    m50821:'c872688e-ea6a-11f1-9913-7b50b7e51dd0.jpg', m50823:'74d1a59f-ea6c-11f1-9913-afd66c147c70.png',
+    m50817:'7a030541-ea44-11f1-9913-5993c3c0cd46.jpg'
+  };
 
   /* 체험단 사이트 30곳 — 노션 설계안 A~F + 2026-12-01 주소 생존 확인 */
   var SITES = [
@@ -560,6 +597,19 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     var box = document.createElement('input');
     box.type = 'checkbox'; box.setAttribute('aria-label', m.brand + ' ' + m.title + ' 선택');
     d.appendChild(box);
+    var src = THUMBS[m.id] ? THUMB_BASE + THUMBS[m.id] + '?w=200&h=200' : '';
+    var th = el('div', 'cthumb' + (src ? '' : ' ph'));
+    th.title = m.brand + ' ' + m.title;
+    th.appendChild(el('span', 'ph-i', '🎁'));
+    if(src){
+      var im = document.createElement('img');
+      im.src = src; im.alt = ''; im.width = 56; im.height = 56;
+      im.loading = 'lazy'; im.decoding = 'async';
+      im.addEventListener('error', function(){ th.classList.add('ph'); });
+      im.addEventListener('load', function(){ th.classList.remove('ph'); });
+      th.appendChild(im);
+    }
+    d.appendChild(th);
     var main = el('div', 'cmain');
     var h = el('div', 'cmh');
     h.appendChild(el('span', 'site', '무신사'));
