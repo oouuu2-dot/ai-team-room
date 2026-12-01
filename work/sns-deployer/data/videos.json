@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T08:40:00+09:00",
+  "updated_at": "2026-12-01T20:45:00+09:00",
   "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다.",
   "items": [
     {
@@ -9,8 +9,39 @@
       "title": "숏츠 완성본 (KR 30.9초 · JP 33.7초)",
       "title_jp": "ストーブ ショート完成版",
       "published_at": "2026-12-01",
-      "state": "완성본 준비 · 나레이션 선택 대기",
-      "posts": []
+      "state": "한방배포 1차 — 인스타 한·일 공개 게시 · 틱톡 비공개 / 유튜브·네이버 클립 로그인 대기",
+      "posts": [
+        {
+          "channel": "ig-kr",
+          "state": "공개 게시 · 첫 댓글 등록",
+          "url": "https://www.instagram.com/reel/DgZ4ZzvtlGd/"
+        },
+        {
+          "channel": "ig-jp",
+          "state": "게시 · 첫 댓글 등록",
+          "url": "https://www.instagram.com/p/DgZ5GjTp5R7/"
+        },
+        {
+          "channel": "tiktok-kr",
+          "state": "비공개 업로드(나만 보기)",
+          "url": "https://www.tiktok.com/@a6060102/video/7714298312131710229"
+        },
+        {
+          "channel": "yt-kr",
+          "state": "미완료 — 구글 로그인 필요",
+          "url": ""
+        },
+        {
+          "channel": "yt-jp",
+          "state": "미완료 — 구글 로그인 필요",
+          "url": ""
+        },
+        {
+          "channel": "naver-clip",
+          "state": "미완료 — 네이버 로그인 필요",
+          "url": ""
+        }
+      ]
     },
     {
       "id": "unic-1130",
