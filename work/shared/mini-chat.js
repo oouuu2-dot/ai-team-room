@@ -188,7 +188,7 @@
     '.pmc-send{flex:0 0 auto;height:28px;padding:0 12px;border:0;border-radius:8px;background:#FF5A36;color:#fff;font:inherit;',
     'font-size:11.5px;font-weight:800;cursor:pointer}',
     '.pmc-send:disabled{opacity:.45;cursor:default}',
-    '.pmc-note{position:absolute;left:9px;right:9px;bottom:calc(50% - 12px);background:rgba(27,30,36,.9);color:#fff;',
+    '.pmc-note{position:absolute;left:9px;right:9px;top:44px;background:rgba(27,30,36,.9);color:#fff;',
     'font-size:11px;font-weight:800;text-align:center;padding:6px 10px;border-radius:9px;opacity:0;transition:opacity .18s;',
     'pointer-events:none}',
     '.pmc-note.on{opacity:1}',
