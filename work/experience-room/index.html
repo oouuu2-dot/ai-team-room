@@ -452,6 +452,11 @@ body.pm-open{overflow:hidden}
   var KAPPLIED = 'portal.exp.applied.v1';   /* 신청완료(중복 제외) 기록 */
   var DATA_JSON = './data/musinsa-open.json'; /* 없으면 무시 (단일 파일 배포용) */
   var OTHER_JSON = './data/others-open.json';  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 */
+  var OTHER_AT = '';                          /* 그 수집분의 수집 시각 */
+  function collectAt(){
+    var a = SNAPSHOT.updated || '';
+    return (OTHER_AT && OTHER_AT > a) ? OTHER_AT : a;
+  }
 
   /* 사이트 표시 정보 — s 값이 없는 옛 데이터는 무신사(m) */
   var SITE = {
@@ -796,8 +801,8 @@ body.pm-open{overflow:hidden}
     $('#segSoonN').textContent = fmt(soonAll.length);
     $('#segAllN').textContent = fmt(free.length);
     $('#segDoneN').textContent = fmt(Object.keys(applied).length);
-    $('#srcTime').textContent = SNAPSHOT.updated + ' 수집';
-    $('#noteTime').textContent = SNAPSHOT.updated;
+    $('#srcTime').textContent = collectAt() + ' 수집';
+    $('#noteTime').textContent = collectAt();
     $('#todayChip').textContent = wd(TODAY_S) + ' 기준';
     paintSiteLine(all);
     paintSiteFilter(all);
@@ -1301,6 +1306,7 @@ body.pm-open{overflow:hidden}
       .then(function(d){
         if(!d || !Array.isArray(d.items) || !d.items.length) return;
         OTHER = d.items;
+        if(d.updated) OTHER_AT = d.updated;
         reloadItems(); render();
       })
       .catch(function(){});

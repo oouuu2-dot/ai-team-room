@@ -193,6 +193,10 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
         <button type="button" data-q="収納 便利グッズ">収納(일본)</button>
       </div>
       <p class="kstate" id="qState">키워드를 넣고 검색하면 결과가 바로 재생돼요.</p>
+      <div class="sbar" style="margin-top:8px">
+        <input type="text" id="urlIn" placeholder="유튜브 링크 붙여넣기 (watch·youtu.be·shorts)" autocomplete="off" spellcheck="false" inputmode="url">
+        <button type="button" id="urlPlay">재생</button>
+      </div>
     </div>
 
     <div class="pbox">
@@ -208,8 +212,9 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     <div id="resBox"></div>
 
     <p class="notes">
-      <b>API 키 있음</b> · 키워드 검색 결과(제목·채널·조회수)를 목록으로 보여주고, 누르면 이 화면에서 재생합니다.<br>
-      <b>API 키 없음</b> · 유튜브가 검색 결과를 페이지에 직접 못 넣게 막아서, 재생기는 ‘검색 결과 재생목록’으로 띄우고 목록은 유튜브에서 열어요.
+      <b>API 키 있음</b> · 키워드 검색 결과(제목·채널·업로드일)를 목록으로 보여주고, 누르면 이 화면에서 재생합니다.<br>
+      <b>API 키 없음</b> · 유튜브가 검색 결과를 다른 페이지에 넣는 걸 막아서, 검색은 <b>유튜브 새 창</b>으로 열고
+      이 화면 재생은 <b>링크 붙여넣기·최근 영상 클릭</b>으로 합니다.
     </p>
   </section>
 
@@ -405,17 +410,15 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
   }
 
   function playSearch(q){
-    var wrap = $('#pFrameWrap');
-    wrap.innerHTML = '';
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube.com/embed?listType=search&list=' + encodeURIComponent(q) + '&rel=0';
-    f.title = q + ' 검색 결과 재생';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    wrap.appendChild(f);
-    $('#pCap').hidden = false;
-    $('#pTitle').textContent = '검색 결과 재생 · ' + q;
-    $('#pLink').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    /* 유튜브는 검색 결과 임베드를 막아서(2020 폐지) 새 창으로 넘긴다 */
+    window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank', 'noopener');
+  }
+
+  function idFromUrl(s){
+    s = String(s || '').trim();
+    if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
   }
 
   /* ── 검색 ── */
@@ -437,33 +440,23 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
   function searchKeyless(q){
     results = [];
     $('#resBox').innerHTML = '';
-    playSearch(q);
     var box = el('div', 'res');
-    var r = el('div', 'r');
-    r.style.cursor = 'default';
-    var th = el('div', 'th');
-    var im = document.createElement('img');
-    im.src = 'https://i.ytimg.com/vi/' + (current && current.id ? current.id : '') + '/mqdefault.jpg';
-    im.alt = ''; im.style.opacity = '.15';
-    th.appendChild(im);
-    r.appendChild(th);
-    var bd = el('div', 'bd');
-    bd.appendChild(el('div', 't', '검색 결과 재생 중 · ' + q));
-    bd.appendChild(el('div', 'm', '목록으로 보려면 아래 버튼으로 유튜브에서 열어 주세요. API 키를 넣으면 이 화면에 목록이 떠요.'));
-    r.appendChild(bd);
-    box.appendChild(r);
     var a = document.createElement('a');
     a.className = 'r'; a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
     a.target = '_blank'; a.rel = 'noopener'; a.style.cursor = 'pointer';
-    var th2 = el('div', 'th'); th2.appendChild(el('div', null, ''));
-    a.appendChild(th2);
-    var bd2 = el('div', 'bd');
-    bd2.appendChild(el('div', 't', '유튜브에서 ‘' + q + '’ 검색 결과 열기 ↗'));
-    bd2.appendChild(el('div', 'm', 'youtube.com/results'));
-    a.appendChild(bd2);
+    var th = el('div', 'th');
+    var im = document.createElement('img');
+    im.src = 'https://i.ytimg.com/vi/' + (channels[0] && channels[0].recent[0] ? channels[0].recent[0].id : '') + '/mqdefault.jpg';
+    im.alt = ''; im.style.opacity = '.25';
+    th.appendChild(im);
+    a.appendChild(th);
+    var bd = el('div', 'bd');
+    bd.appendChild(el('div', 't', '유튜브에서 ‘' + q + '’ 검색 결과 열기 ↗'));
+    bd.appendChild(el('div', 'm', 'youtube.com/results · 키를 넣으면 이 화면에 목록이 떠요'));
+    a.appendChild(bd);
     box.appendChild(a);
     $('#resBox').appendChild(box);
-    $('#qState').textContent = '키 없이 재생 중 — 검색 결과 재생목록으로 틀었어요.';
+    $('#qState').textContent = '키 없이 검색 — 유튜브 새 창에서 결과를 열었어요. 이 화면 재생은 링크 붙여넣기로 해요.';
   }
 
   function searchApi(q){
@@ -615,6 +608,14 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     var qb = e.target.closest('#qBtn');
     if(qb){ doSearch(); return; }
 
+    if(e.target.closest('#urlPlay')){
+      var id = idFromUrl($('#urlIn').value);
+      if(!id){ toast('유튜브 링크가 아니에요', true); return; }
+      play(id, '링크로 연 영상');
+      toast('▶️ 바로 재생');
+      return;
+    }
+
     var chip = e.target.closest('#quick button');
     if(chip){ $('#q').value = chip.getAttribute('data-q'); doSearch(); return; }
 
@@ -649,13 +650,21 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 
   $('#keyIn').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); saveKey(this.value); } });
   $('#q').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(); } });
+  $('#urlIn').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var id = idFromUrl(this.value);
+      if(!id){ toast('유튜브 링크가 아니에요', true); return; }
+      play(id, '링크로 연 영상');
+    }
+  });
 
   function doSearch(){
     var q = ($('#q').value || '').trim();
     if(!q){ toast('키워드를 넣어 주세요', true); return; }
     setTab('search');
     if(key) searchApi(q);
-    else searchKeyless(q);
+    else { searchKeyless(q); playSearch(q); }
   }
 
   /* ── 시작 ── */
