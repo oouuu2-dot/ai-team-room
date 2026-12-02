@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA — 콘솔 에러·폭 검사 (임시)</title>
+<style>
+body{font-family:system-ui,monospace;font-size:13px;padding:12px;line-height:1.6;background:#fff}
+pre{white-space:pre-wrap;word-break:break-all}
+.ok{color:#0A7A54;font-weight:700}.bad{color:#C0392B;font-weight:700}
+</style>
+</head>
+<body>
+<h3>QA (임시) — 오버플로 · 콘솔 에러 검사</h3>
+<pre id="out">검사 중…</pre>
+<script>
+(function(){
+  var HOOK = '<script>window.__errs=[];' +
+    'window.addEventListener("error",function(e){window.__errs.push("error: "+(e.message||"")+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||"")+" "+(e.colno||""));});' +
+    'window.addEventListener("unhandledrejection",function(e){window.__errs.push("promise: "+((e.reason&&e.reason.message)||e.reason));});' +
+    '<\/script>';
+  var TARGETS = [
+    ['/ai-team-room/work/experience-room/', 390],
+    ['/ai-team-room/work/experience-room/', 1280],
+    ['/ai-team-room/work/youtube-room/', 390],
+    ['/ai-team-room/work/youtube-room/', 1280],
+    ['/ai-team-room/work/', 390],
+    ['/ai-team-room/work/', 1280]
+  ];
+  var out = document.getElementById('out');
+  var lines = [];
+
+  function one(t){
+    var base = location.origin + t[0];
+    return fetch(base + '?qa=' + Date.now(), { cache:'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(html){
+        var doc = html.replace('<head>', '<head><base href="' + base + '">' + HOOK);
+        var f = document.createElement('iframe');
+        f.style.cssText = 'position:fixed;left:-9999px;top:0;width:' + t[1] + 'px;height:900px;border:0';
+        f.srcdoc = doc;
+        document.body.appendChild(f);
+        return new Promise(function(res){
+          setTimeout(function(){
+            var errs = [];
+            try{ errs = (f.contentWindow.__errs || []).slice(0, 8); }catch(e){ errs = ['cannot-read']; }
+            var info = { w: t[1] };
+            try{
+              var d = f.contentDocument;
+              info.scrollW = d.documentElement.scrollWidth;
+              info.clientW = d.documentElement.clientWidth;
+              info.overflowX = info.scrollW - info.clientW;
+              info.rows = d.querySelectorAll('.row, .vid, .card').length;
+            }catch(e){ info.err = String(e); }
+            try{ f.remove(); }catch(e){}
+            lines.push(t[0] + ' @' + t[1] + ' → ' + JSON.stringify({ overflowX: info.overflowX, scrollW: info.scrollW, clientW: info.clientW, nodes: info.rows }) +
+              ' errors=' + (errs.length ? JSON.stringify(errs) : '[]'));
+            out.innerHTML = lines.join('\n');
+            res();
+          }, 7000);
+        });
+      })
+      .catch(function(e){
+        lines.push(t[0] + ' @' + t[1] + ' → FETCH FAIL ' + e);
+        out.innerHTML = lines.join('\n');
+      });
+  }
+
+  TARGETS.reduce(function(p, t){ return p.then(function(){ return one(t); }); }, Promise.resolve())
+    .then(function(){ lines.push('DONE'); out.innerHTML = lines.join('\n'); });
+})();
+</script>
+</body>
+</html>
