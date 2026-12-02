@@ -298,6 +298,7 @@ body.pm-open{overflow:hidden}
 .sbadge.s-rp{background:#E8F5F0;color:#0A7A54;border-color:#BFE6D6}
 .sbadge.s-rn{background:#EAF1FE;color:#1D4ED8;border-color:#C7D8FB}
 .sbadge.s-tq{background:#FBEFE7;color:#A9521F;border-color:#F0D6C2}
+.sbadge.s-rv{background:#FFF0E4;color:#C2410C;border-color:#F5CBAB}
 .sfilter{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 0 3px;margin:0 0 6px}
 .sfilter::-webkit-scrollbar{display:none}
 .sfilter button{flex:0 0 auto;height:29px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;
@@ -322,7 +323,7 @@ body.pm-open{overflow:hidden}
     <span class="logo emoji">🎁</span>
     <div class="brand-h">
       <h1>체험단 · 3일 이내 마감</h1>
-      <p>무신사 · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 신청한 건은 자동으로 빼요</p>
+      <p>무신사 · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰 · 신청한 건은 자동으로 빼요</p>
     </div>
     <span class="date-chip" id="todayChip">—</span>
   </header>
@@ -379,7 +380,7 @@ body.pm-open{overflow:hidden}
       <b>데이터</b> · <b id="noteTime">—</b> 기준으로 무신사 체험단(preuser)과 리뷰플레이스·리뷰노트·택배의여왕에서 직접 긁어온 마감 임박 캠페인이에요.
       사이트마다 모집 기간이 달라서 3일 이내 마감만 담았고, 리뷰플레이스는 3일 이내 건이 많아 <b>위 사이트 칩</b>으로 좁혀 보세요.
       마감일(D-day)은 접속한 날짜로 다시 계산되니, 내일 열면 오늘 마감 건은 자동으로 빠져요.<br>
-      <b>사이트</b> · 레뷰는 로그인해야 목록이 보여 이번 수집에서 빠졌어요. 리뷰노트는 마감 임박 정렬이 따로 없어서 ‘당일’ 캠페인 4건만 잡혔어요(기본 목록 최단 마감 12/12).<br>
+      <b>사이트</b> · 무신사(preuser) · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰(revu.net) 다섯 곳을 직접 확인했어요. 레뷰는 로그인 후 제품 캠페인 최신 목록에서 모집중·마감 3일 이내만 담았어요.<br>
       <b>중복 제외</b> · <code>신청완료</code>를 누르면 이 기기(<code>localStorage</code>)에 저장돼 목록에서 숨겨요. 실제 무신사 응모 기록과는 별개라, 응모한 건은 직접 한 번 표시해 주세요.<br>
       <b>경쟁률</b> = 신청자 ÷ 모집 인원. 신청자 수는 조회 시점 값이라 계속 늘어나요.
     </p>
@@ -452,10 +453,14 @@ body.pm-open{overflow:hidden}
   var KAPPLIED = 'portal.exp.applied.v1';   /* 신청완료(중복 제외) 기록 */
   var DATA_JSON = './data/musinsa-open.json'; /* 없으면 무시 (단일 파일 배포용) */
   var OTHER_JSON = './data/others-open.json';  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 */
+  var REVU_JSON = './data/revu-open.json';     /* 레뷰(revu.net) 로그인 수집분 */
   var OTHER_AT = '';                          /* 그 수집분의 수집 시각 */
+  var REVU_AT = '';
   function collectAt(){
     var a = SNAPSHOT.updated || '';
-    return (OTHER_AT && OTHER_AT > a) ? OTHER_AT : a;
+    if(OTHER_AT && OTHER_AT > a) a = OTHER_AT;
+    if(REVU_AT && REVU_AT > a) a = REVU_AT;
+    return a;
   }
 
   /* 사이트 표시 정보 — s 값이 없는 옛 데이터는 무신사(m) */
@@ -464,7 +469,7 @@ body.pm-open{overflow:hidden}
     rp:{ n:'리뷰플레이스', cls:'s-rp' },
     rn:{ n:'리뷰노트', cls:'s-rn' },
     tq:{ n:'택배의여왕', cls:'s-tq' },
-    rv:{ n:'레뷰', cls:'s-m' }
+    rv:{ n:'레뷰', cls:'s-rv' }
   };
   var SITE_ORDER = ['m','rp','rn','tq','rv'];
   function siteOf(it){ var s = (it && it.s) || 'm'; return SITE[s] ? s : 'm'; }
@@ -731,6 +736,10 @@ body.pm-open{overflow:hidden}
     } else {
       meta.appendChild(el('span', null, '인원 정보 미표시'));
     }
+    if(it.mt){
+      meta.appendChild(el('i', null, '·'));
+      meta.appendChild(el('span', null, '🎬 ' + it.mt));
+    }
     body.appendChild(meta);
 
     var acts = el('div', 'racts');
@@ -757,7 +766,7 @@ body.pm-open{overflow:hidden}
     var parts = [];
     SITE_ORDER.forEach(function(s){
       var n = soon.filter(function(it){ return siteOf(it) === s; }).length;
-      if(s === 'rv' && !n){ parts.push('<b>' + SITE[s].n + '</b> 잠김'); return; }
+      if(s === 'rv' && !n){ parts.push('<b>' + SITE[s].n + '</b> 0'); return; }
       parts.push('<b>' + SITE[s].n + '</b> ' + fmt(n));
     });
     var line = '3일 이내 사이트별 · ' + parts.join(' · ');
@@ -1032,6 +1041,7 @@ body.pm-open{overflow:hidden}
     h += '<div class="pm-chips">';
     h += '<span class="pm-chip ' + ddChipClass(d) + '">' + esc(ddText(d)) + ' · ' + esc(it.e) + '</span>';
     h += '<span class="pm-chip">' + esc(siteName(it)) + '</span>';
+    if(it.mt) h += '<span class="pm-chip">🎬 ' + esc(it.mt) + '</span>';
     if(applied) h += '<span class="pm-chip ok">🧾 신청완료 · 목록에서 숨김</span>';
     else if(on) h += '<span class="pm-chip ok">☑ 체크됨</span>';
     h += '</div>';
@@ -1206,9 +1216,7 @@ body.pm-open{overflow:hidden}
     }
     var sfb = e.target.closest('[data-site]');
     if(sfb){
-      var sk = sfb.getAttribute('data-site');
-      if(sk === 'rv' && !sitesHas('rv')){ toast('레뷰는 로그인해야 목록이 보여요'); return; }
-      siteFilter = sk;
+      siteFilter = sfb.getAttribute('data-site');
       visible = VISIBLE;
       render();
       return;
@@ -1298,18 +1306,33 @@ body.pm-open{overflow:hidden}
       .catch(function(){});
   }
 
-  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 (별도 JSON) */
+  /* 리뷰플레이스·리뷰노트·택배의여왕 + 레뷰 수집분 (별도 JSON) */
   function loadOthers(){
     if(!window.fetch) return;
+    var othersLoaded = false, revuLoaded = false;
+    function merge(){ reloadItems(); render(); }
     fetch(OTHER_JSON, { cache:'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
-        if(!d || !Array.isArray(d.items) || !d.items.length) return;
-        OTHER = d.items;
-        if(d.updated) OTHER_AT = d.updated;
-        reloadItems(); render();
+        othersLoaded = true;
+        if(d && Array.isArray(d.items) && d.items.length){
+          OTHER = d.items.slice();
+          if(d.updated) OTHER_AT = d.updated;
+        }
+        if(revuLoaded) merge();
       })
-      .catch(function(){});
+      .catch(function(){ othersLoaded = true; if(revuLoaded) merge(); });
+    fetch(REVU_JSON, { cache:'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        revuLoaded = true;
+        if(d && Array.isArray(d.items) && d.items.length){
+          OTHER = OTHER.concat(d.items);
+          if(d.updated) REVU_AT = d.updated;
+        }
+        if(othersLoaded) merge();
+      })
+      .catch(function(){ revuLoaded = true; if(othersLoaded) merge(); });
   }
 
   boot();

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F2E7">
+<meta name="robots" content="noindex, nofollow">
+<title>📸 인스타 · 계정 5 · 릴스 조회수 · 두두리 작업실</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F2E7; --card:#fff; --ink:#241F1A; --ink2:#5B5147; --ink3:#958A7C;
+  --line:#EADFCE; --line2:#F4EBDE;
+  --brand:#E8471F; --brand-d:#B93312; --brand-soft:#FFF0E8;
+  --ig1:#F9CE34; --ig2:#EE2A7B; --ig3:#6228D7;
+  --ok:#0E7A54; --ok-bg:#E9F6EF;
+  --r:16px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans CJK KR","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:26px;
+}
+button{font-family:inherit;color:inherit}
+a{color:var(--brand-d);text-decoration:none}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
+.wrap{max-width:880px;margin:0 auto;padding:14px 12px 10px;min-width:0}
+@media(min-width:600px){.wrap{padding:18px 20px 14px}}
+html.embed header.top{display:none}
+html.embed .wrap{padding-top:10px}
+
+/* 머리 */
+header.top{display:flex;align-items:center;gap:9px;margin-bottom:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--ig1),var(--ig2) 55%,var(--ig3));box-shadow:0 8px 16px -9px rgba(238,42,123,.9)}
+.brand-h{min-width:0;flex:1 1 auto}
+.brand-h h1{font-size:16px;font-weight:800;letter-spacing:-.45px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-h p{font-size:11px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid #F2C9B7;
+  padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+/* 요약 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;min-width:0}
+.card.sum{background:linear-gradient(180deg,#FFFFFF,#FFF9F2);border-color:#F3D6C4;box-shadow:0 14px 28px -30px rgba(232,71,31,.9)}
+.sum .sh{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.sum .sh b{font-size:13.5px;font-weight:900;letter-spacing:-.35px}
+.sum .sh .t{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.num{background:#fff;border:1px solid var(--line2);border-radius:11px;padding:7px 9px;min-width:0}
+.num em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num b{display:block;font-size:17px;font-weight:900;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.2}
+.num span{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num.hot b{color:var(--brand)}
+
+/* 계정 필터 */
+.filters{position:sticky;top:0;z-index:8;background:rgba(248,242,231,.96);backdrop-filter:blur(8px);
+  margin:0 -12px 9px;padding:9px 12px 8px;border-bottom:1px solid rgba(234,223,206,.85)}
+@media(min-width:600px){.filters{margin:0 0 9px;padding:9px 0 8px;border-bottom:0}}
+.segs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.segs::-webkit-scrollbar{display:none}
+.seg{flex:0 0 auto;height:32px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.seg.on{background:#2B2119;border-color:#2B2119;color:#fff}
+.seg .n{font-size:9.5px;font-weight:800;padding:0 5px;border-radius:5px;background:#F5EDE1;color:#8D8072;font-variant-numeric:tabular-nums}
+.seg.on .n{background:rgba(255,255,255,.18);color:#fff}
+
+/* 계정 카드 */
+.acc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:11px;min-width:0}
+.acc-h{display:flex;align-items:center;gap:9px;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(135deg,var(--ig1),var(--ig2) 55%,var(--ig3));color:#fff;font-weight:900}
+.av.warm{background:linear-gradient(135deg,#FFB86B,#E8471F)}
+.nm{min-width:0;flex:1 1 auto}
+.nm b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{display:block;font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{flex:0 0 auto;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:11px;font-weight:800;color:var(--brand-d);display:inline-flex;align-items:center;gap:3px}
+.bio{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.55;font-weight:600;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.st{background:#FFFBF5;border:1px solid var(--line2);border-radius:10px;padding:6px 7px;min-width:0}
+.st em{display:block;font-style:normal;font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 릴스 그리드 */
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
+@media(min-width:600px){.vids{grid-template-columns:repeat(4,1fr);gap:8px}}
+.vid{border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#fff;text-align:left;padding:0;
+  display:flex;flex-direction:column;min-width:0;cursor:pointer}
+.vid:hover{border-color:#F0B49B}
+.vid .th{position:relative;width:100%;aspect-ratio:4/5;background:#F1E7D8;overflow:hidden}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .th .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:#B9A990}
+.vid .th .vv{position:absolute;left:4px;bottom:4px;font-size:9.5px;font-weight:900;color:#fff;
+  background:rgba(0,0,0,.62);border-radius:5px;padding:2px 5px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:2px}
+.vid .th .pin{position:absolute;right:4px;top:4px;font-size:9px;font-weight:800;color:#fff;background:rgba(232,71,31,.92);
+  border-radius:5px;padding:1px 5px}
+.vid .tt{font-size:10.5px;font-weight:800;line-height:1.35;color:var(--ink2);padding:6px 6px 2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .dt{font-size:9.5px;font-weight:700;color:var(--ink3);padding:0 6px 6px;font-variant-numeric:tabular-nums}
+
+/* 비교 막대 */
+.bars{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.bar{display:flex;align-items:center;gap:7px;min-width:0;font-size:10.5px;font-weight:800;color:var(--ink2)}
+.bar .lb{width:74px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{flex:1 1 auto;height:8px;border-radius:6px;background:#F3E9DB;overflow:hidden;min-width:0}
+.bar .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#FFB96B,#E8471F)}
+.bar .vl{width:58px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.notes{font-size:10.5px;color:var(--ink3);line-height:1.7;margin:12px 2px 0}
+.notes b{color:var(--ink2)}
+.empty{padding:26px 10px;text-align:center;color:var(--ink3);font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('embed');}</script>
+
+<div class="wrap">
+  <header class="top">
+    <span class="logo emoji">📸</span>
+    <div class="brand-h">
+      <h1>인스타 · 계정 5</h1>
+      <p>실링홈 한·일 · 하하 · 지비 · 유닉 · 릴스 조회수까지</p>
+    </div>
+    <span class="live-chip" id="liveChip">실측</span>
+  </header>
+
+  <div class="card sum">
+    <div class="sh">
+      <span class="emoji">📈</span><b>계정별 릴스 조회수</b>
+      <span class="t" id="snapAt">—</span>
+    </div>
+    <div class="nums">
+      <div class="num"><em>모은 릴스</em><b id="kReels">—</b><span>편 · 계정 5</span></div>
+      <div class="num"><em>조회수 합계</em><b id="kSum">—</b><span>회 · 표시된 편</span></div>
+      <div class="num hot"><em>최고 조회</em><b id="kMax">—</b><span id="kMaxWho">회</span></div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="filters">
+    <div class="segs" id="seg" role="group" aria-label="계정 필터"></div>
+  </div>
+
+  <div id="accs"></div>
+
+  <p class="notes">
+    <b>어디서 봤나</b> · 인스타그램 웹에 로그인한 세션에서 계정 프로필과 <b>릴스 탭</b>을 직접 열어, 릴스마다 표시되는 <b>조회수(▶)</b>를 그대로 옮겼어요. 날짜는 게시 시각이에요.<br>
+    <b>늘어나는 숫자</b> · 조회수는 확인한 시점 값이라 지금은 더 늘었을 수 있어요. 새로고침해도 자동으로 안 바뀌니, 다시 볼 때 피클에게 “인스타 탭 갱신”이라고 하면 다시 재요.<br>
+    <b>자동 연동</b> · 지금은 실측 스냅샷이에요. 실링홈 한국 계정만 메타 공식 API(자동 게시)가 붙어 있고, 나머지 4계정·조회수 자동 수집은 아직 연동 전이에요. Buffer 무료 3채널 연결은 예약 발행용이라 조회수 API는 따로 필요해요.<br>
+    <b>보이는 것만</b> · 비공개·삭제된 릴스나 썸네일이 안 받아진 편은 숫자를 지어내지 않고 비워 뒀어요.
+  </p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var DATA = null, filter = 'all';
+
+  function el(tag, cls, txt){ var n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n; }
+  function fmt(n){ return n==null ? '—' : Number(n).toLocaleString('ko-KR'); }
+  function fmtShort(n){
+    if(n==null) return '—';
+    if(n>=100000000) return (n/100000000).toFixed(1).replace(/\.0$/,'')+'억';
+    if(n>=10000) return (n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'만';
+    if(n>=1000) return (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'천';
+    return String(n);
+  }
+  function dday(e){
+    if(!e) return '';
+    var t=new Date(); t.setHours(0,0,0,0);
+    var p=e.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]);
+    var dd=Math.round((d-t)/86400000);
+    return dd;
+  }
+
+  function render(){
+    if(!DATA) return;
+    var accs = DATA.accounts.filter(function(a){ return filter==='all' || a.id===filter; });
+    var allReels = [];
+    DATA.accounts.forEach(function(a){ a.reels.forEach(function(r){ allReels.push({a:a, r:r}); }); });
+
+    /* 요약 */
+    var shown = [];
+    accs.forEach(function(a){ a.reels.forEach(function(r){ shown.push({a:a, r:r}); }); });
+    var sum = shown.reduce(function(s,x){ return s + (x.r.v||0); }, 0);
+    var max = shown.reduce(function(m,x){ return (x.r.v||0)>m.v ? {v:x.r.v||0, a:x.a, r:x.r} : m; }, {v:0});
+    $('#kReels').textContent = fmt(shown.length);
+    $('#kSum').textContent = fmtShort(sum);
+    $('#kMax').textContent = fmtShort(max.v);
+    $('#kMaxWho').textContent = max.a ? ('회 · ' + max.a.name) : '회';
+    $('#snapAt').textContent = (DATA.updated||'').slice(5) + ' 기준';
+
+    /* 계정별 합계 막대 */
+    var per = DATA.accounts.map(function(a){
+      return { a:a, s:a.reels.reduce(function(t,r){ return t+(r.v||0); },0) };
+    }).filter(function(x){ return x.s>0; }).sort(function(x,y){ return y.s-x.s; });
+    var top = per.length ? per[0].s : 1;
+    var host = $('#bars'); host.innerHTML='';
+    per.forEach(function(x){
+      var b = el('div','bar');
+      b.appendChild(el('span','lb', x.a.name));
+      var tr = el('div','tr'); var i = el('i');
+      i.style.width = Math.max(4, Math.round(x.s/top*100)) + '%';
+      tr.appendChild(i); b.appendChild(tr);
+      b.appendChild(el('span','vl', fmtShort(x.s)));
+      host.appendChild(b);
+    });
+
+    /* 필터 */
+    var segHost = $('#seg'); segHost.innerHTML='';
+    var opt = [{id:'all', label:'전체', n:DATA.accounts.length}].concat(DATA.accounts.map(function(a){ return {id:a.id, label:a.name, n:a.reels.length}; }));
+    opt.forEach(function(o){
+      var btn = el('button','seg'+(filter===o.id?' on':''), null);
+      btn.type='button'; btn.setAttribute('data-acc', o.id);
+      btn.appendChild(document.createTextNode(o.label));
+      btn.appendChild(el('span','n', String(o.n)));
+      segHost.appendChild(btn);
+    });
+
+    /* 계정 카드 */
+    var box = $('#accs'); box.innerHTML='';
+    if(!accs.length){ box.appendChild(el('div','empty','해당 계정 자료가 없어요.')); return; }
+    accs.forEach(function(a){
+      var sorted = a.reels.slice().sort(function(x,y){
+        if(x.pin!==y.pin) return x.pin? -1: 1;
+        return x.d < y.d ? 1 : -1;
+      });
+      var sumA = a.reels.reduce(function(t,r){ return t+(r.v||0); },0);
+      var best = a.reels.reduce(function(m,r){ return (r.v||0)>m ? r.v : m; }, 0);
+
+      var card = el('section','acc');
+      card.setAttribute('aria-label', a.name + ' 릴스');
+
+      var h = el('div','acc-h');
+      var av = el('span','av' + (a.id.indexOf('silring')===0 || a.id.indexOf('silling')===0 ? ' warm':''));
+      av.appendChild(document.createTextNode(a.flag || '📸'));
+      h.appendChild(av);
+      var nm = el('div','nm');
+      nm.appendChild(el('b', null, a.name));
+      nm.appendChild(el('span', null, a.handle + ' · ' + a.role));
+      h.appendChild(nm);
+      var go = document.createElement('a');
+      go.className='go'; go.href=a.url; go.target='_blank'; go.rel='noopener';
+      go.textContent='인스타 ↗';
+      h.appendChild(go);
+      card.appendChild(h);
+
+      if(a.bio) card.appendChild(el('p','bio', a.bio));
+
+      var stats = el('div','stats');
+      [['팔로워', fmt(a.followers)], ['게시물', fmt(a.posts)], ['릴스 합계', fmtShort(sumA)], ['최고', fmtShort(best)]].forEach(function(x){
+        var s = el('div','st');
+        s.appendChild(el('em', null, x[0]));
+        s.appendChild(el('b', null, x[1]));
+        stats.appendChild(s);
+      });
+      card.appendChild(stats);
+
+      var g = el('div','vids');
+      sorted.forEach(function(r){
+        var link = document.createElement('a');
+        link.className='vid'; link.href=r.u; link.target='_blank'; link.rel='noopener';
+        link.setAttribute('aria-label', r.t + ' · 조회수 ' + fmt(r.v));
+
+        var th = el('div','th');
+        if(r.img){
+          var im = document.createElement('img');
+          im.src = r.img; im.alt=''; im.loading='lazy'; im.decoding='async';
+          im.addEventListener('error', function(){ this.style.display='none'; th.appendChild(el('span','ph emoji','🎬')); });
+          th.appendChild(im);
+        } else {
+          th.appendChild(el('span','ph emoji','🎬'));
+        }
+        if(r.v != null){
+          var vv = el('span','vv');
+          vv.appendChild(document.createTextNode('▶ ' + fmtShort(r.v)));
+          th.appendChild(vv);
+        }
+        if(r.pin){ th.appendChild(el('span','pin','고정')); }
+        link.appendChild(th);
+        link.appendChild(el('div','tt', r.t));
+        link.appendChild(el('div','dt', (r.d||'').slice(5).replace('-','/') + ' · ' + fmt(r.v) + '회'));
+        g.appendChild(link);
+      });
+      card.appendChild(g);
+      box.appendChild(card);
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-acc]');
+    if(!b) return;
+    filter = b.getAttribute('data-acc');
+    render();
+  });
+
+  fetch('./data.json', { cache:'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if(!d || !d.accounts) throw 0; DATA = d; render(); })
+    .catch(function(){
+      $('#accs').innerHTML = '<div class="empty">인스타 자료(data.json)를 못 불러왔어요.<br>잠시 뒤 새로고침해 주세요.</div>';
+      $('#liveChip').textContent = '자료 없음';
+    });
+})();
+</script>
+</body>
+</html>

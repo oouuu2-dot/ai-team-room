@@ -442,7 +442,7 @@ button{font-family:inherit;color:inherit}
     <span class="plogo emoji">🛠️</span>
     <div class="tx">
       <b>두두리 작업실</b>
-      <span class="psub">여덟 방을 한 화면에서</span>
+      <span class="psub">아홉 방을 한 화면에서</span>
     </div>
   </div>
 
@@ -461,6 +461,9 @@ button{font-family:inherit;color:inherit}
     </button>
     <button type="button" data-room="youtube">
       <span class="ic emoji">📺</span><span class="lb">유튜브</span><span class="nb">2채널</span>
+    </button>
+    <button type="button" data-room="insta">
+      <span class="ic emoji">📸</span><span class="lb">인스타</span><span class="nb">5계정</span>
     </button>
     <button type="button" data-room="dreath">
       <span class="ic emoji">🧵</span><span class="lb">드레쓰 분석</span><span class="nb">5.2만</span>
@@ -494,11 +497,11 @@ button{font-family:inherit;color:inherit}
   <section class="pane eb" data-room="exp" aria-label="체험단 모음 · 체크 신청">
     <div class="ebar">
       <span class="t"><span class="emoji">🎁</span> 체험단 · 체크 신청</span>
-      <span class="n">4사이트 591건 · 오늘 마감 260 · 사이트 30곳</span>
+      <span class="n">5사이트 637건 · 레뷰 46건 추가 · 사이트 30곳</span>
       <a class="a" href="./experience-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="./experience-room/index.html?embed=1&v=20261202g" title="체험단 모음 · 체크 신청"></iframe>
+      <iframe data-src="./experience-room/index.html?embed=1&v=20261203a" title="체험단 모음 · 체크 신청"></iframe>
       <div class="pload"><div><div class="spin"></div>체험단 모음 · 체크 신청을 불러오는 중…</div></div>
     </div>
   </section>
@@ -511,6 +514,17 @@ button{font-family:inherit;color:inherit}
     <div class="ebox">
       <iframe data-src="./youtube-room/index.html?embed=1&v=20261202a" title="유튜브 채널·검색"></iframe>
       <div class="pload"><div><div class="spin"></div>유튜브 채널·검색을 불러오는 중…</div></div>
+    </div>
+  </section>
+  <section class="pane eb" data-room="insta" aria-label="인스타 · 릴스 조회수">
+    <div class="ebar">
+      <span class="t"><span class="emoji">📸</span> 인스타 · 릴스 조회수</span>
+      <span class="n">5계정 · 릴스 57편 · 실측 조회수</span>
+      <a class="a" href="./instagram-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
+    </div>
+    <div class="ebox">
+      <iframe data-src="./instagram-room/index.html?embed=1&v=20261203a" title="인스타 · 릴스 조회수"></iframe>
+      <div class="pload"><div><div class="spin"></div>인스타 계정·릴스 조회수를 불러오는 중…</div></div>
     </div>
   </section>
   <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
@@ -638,11 +652,12 @@ button{font-family:inherit;color:inherit}
     reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'},
     exp:{label:'체험단 · 체크 신청', short:'체험단', title:'체험단 모음 · 체크 신청'},
     youtube:{label:'유튜브 채널·검색', short:'유튜브', title:'유튜브 채널·검색'},
+    insta:{label:'인스타 · 릴스 조회수', short:'인스타', title:'인스타 · 릴스 조회수'},
     dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
     kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
   };
-  var ORDER = ['deploy','store','reels','exp','youtube','dreath','kakao','chat'];
+  var ORDER = ['deploy','store','reels','exp','youtube','insta','dreath','kakao','chat'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',
