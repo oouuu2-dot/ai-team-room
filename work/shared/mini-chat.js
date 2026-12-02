@@ -15,7 +15,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261202e';
+  var VERSION = '20261202f';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
@@ -521,11 +521,24 @@
       var node = spot.id ? nodeOf(spot.id) : null;
       if (node) {
         var off = node.getBoundingClientRect().top - box.getBoundingClientRect().top;
-        box.scrollTop = box.scrollTop + (off - spot.off);
+        if (Math.abs(off - spot.off) > 0.5) box.scrollTop = box.scrollTop + (off - spot.off);
         return;
       }
     } catch (e) { }
     try { box.scrollTop = spot.top; } catch (e) { }
+  }
+  /* 다시 그린 뒤 사진(첨부)이 늦게 로드되면 위쪽 높이가 바뀌어 자리가 밀린다 → 로드될 때 한 번 더 맞춘다 */
+  function watchImgs(spot) {
+    if (!el.list || !spot) return;
+    var imgs = el.list.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      (function (im) {
+        if (!im || im.complete) return;
+        function fix() { if (!st.stick) keepSpot(spot); }
+        im.addEventListener('load', fix);
+        im.addEventListener('error', fix);
+      })(imgs[i]);
+    }
   }
   /* 위를 읽는 동안 새 글이 쌓이면 목록 끝에 붙는 '맨 아래로' 알약 */
   function paintNew() {
@@ -569,7 +582,7 @@
     box.innerHTML = html;
     paintMark();
     if (stick) { st.stick = true; st.newN = 0; box.scrollTop = box.scrollHeight; }
-    else keepSpot(spot);
+    else { keepSpot(spot); watchImgs(spot); }
     paintNew();
   }
 

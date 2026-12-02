@@ -1025,11 +1025,24 @@ button{font-family:inherit;color:inherit}
       var node = spot.id ? chMsgNode(spot.id) : null;
       if(node){
         var off = node.getBoundingClientRect().top - elCMsgs.getBoundingClientRect().top;
-        elCMsgs.scrollTop = elCMsgs.scrollTop + (off - spot.off);
+        if(Math.abs(off - spot.off) > 0.5) elCMsgs.scrollTop = elCMsgs.scrollTop + (off - spot.off);
         return;
       }
     }catch(e){}
     try{ elCMsgs.scrollTop = spot.top; }catch(e){}
+  }
+  /* 다시 그린 뒤 사진(첨부)이 늦게 로드되면 위쪽 높이가 바뀌어 자리가 밀린다 → 로드될 때 한 번 더 맞춘다 */
+  function chWatchImgs(spot){
+    if(!spot) return;
+    var imgs = elCMsgs.querySelectorAll('img');
+    for(var i = 0; i < imgs.length; i++){
+      (function(im){
+        if(!im || im.complete) return;
+        function fix(){ if(!chStick) chKeepSpot(spot); }
+        im.addEventListener('load', fix);
+        im.addEventListener('error', fix);
+      })(imgs[i]);
+    }
   }
   /* 위를 읽는 동안 새 글이 쌓이면 목록 끝에 붙는 '맨 아래로' 알약 */
   function chNewBar(){
@@ -1682,7 +1695,7 @@ button{font-family:inherit;color:inherit}
       }
     });
     elCMsgs.innerHTML = html;
-    if(stick) chBottom(false); else { chKeepSpot(spot); chNewBar(); }
+    if(stick) chBottom(false); else { chKeepSpot(spot); chWatchImgs(spot); chNewBar(); }
     chReadBarUpdate();
   }
   /* 목록 합치기: 폴링이 200건 창 밖으로 밀어낸 옛 글(📌 읽은 곳 등)을 잃지 않게 한다. 새 응답이 우선. */
@@ -2027,6 +2040,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261202e" defer></script>
+<script src="shared/mini-chat.js?v=20261202f" defer></script>
 </body>
 </html>
