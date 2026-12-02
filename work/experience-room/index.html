@@ -288,6 +288,28 @@ body.pm-open{overflow:hidden}
 .pm-frame .fb b{font-size:12.5px;color:var(--ink2)}
 .notes{font-size:10.5px;color:#98A0AC;line-height:1.65;margin-top:14px;padding:0 2px}
 .notes b{color:var(--ink2)}
+
+/* ── 사이트 배지 / 필터 / 더 보기 ── */
+.siteline{margin-top:7px;font-size:10px;font-weight:700;color:var(--ink3);line-height:1.55}
+.siteline b{color:var(--ink2);font-weight:900}
+.sbadge{flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 5px;line-height:1.7;letter-spacing:-.2px;
+  white-space:nowrap;border:1px solid transparent;background:#F1F4EE;color:#5A6270}
+.sbadge.s-m{background:#EEF0F3;color:#111827;border-color:#D8DDE4}
+.sbadge.s-rp{background:#E8F5F0;color:#0A7A54;border-color:#BFE6D6}
+.sbadge.s-rn{background:#EAF1FE;color:#1D4ED8;border-color:#C7D8FB}
+.sbadge.s-tq{background:#FBEFE7;color:#A9521F;border-color:#F0D6C2}
+.sfilter{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 0 3px;margin:0 0 6px}
+.sfilter::-webkit-scrollbar{display:none}
+.sfilter button{flex:0 0 auto;height:29px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.sfilter button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sfilter button .n{margin-left:4px;font-size:9.5px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.sfilter button.on .n{color:rgba(255,255,255,.78)}
+.sfilter button.lock{color:#9AA1AC;background:#F7F8F5;border-style:dashed}
+.morebtn{display:block;width:100%;margin:11px 0 2px;height:44px;border:1.5px dashed var(--green);background:#fff;
+  border-radius:12px;font-size:12.5px;font-weight:900;color:var(--brand-d);cursor:pointer}
+.morebtn b{font-variant-numeric:tabular-nums}
+.morebtn:active{background:var(--brand-soft)}
 .notes a{color:var(--brand-d);font-weight:700}
 .hidden{display:none!important}
 </style>
@@ -300,7 +322,7 @@ body.pm-open{overflow:hidden}
     <span class="logo emoji">🎁</span>
     <div class="brand-h">
       <h1>체험단 · 3일 이내 마감</h1>
-      <p>무신사 체험단 연동 · 신청한 건은 자동으로 빼요</p>
+      <p>무신사 · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 신청한 건은 자동으로 빼요</p>
     </div>
     <span class="date-chip" id="todayChip">—</span>
   </header>
@@ -318,10 +340,11 @@ body.pm-open{overflow:hidden}
         <span class="t" id="srcTime">—</span>
       </div>
       <div class="nums">
-        <div class="num"><em>무신사 모집중</em><b id="kTotal">0</b><span>건</span></div>
         <div class="num hot"><em>3일 이내 마감</em><b id="kSoon">0</b><span>건 · 지금 지원</span></div>
+        <div class="num"><em>오늘 마감</em><b id="kToday">0</b><span>건 · 제일 급해요</span></div>
         <div class="num ok"><em>신청완료 제외</em><b id="kDone">0</b><span>건 · 중복 안 봐요</span></div>
       </div>
+      <div class="siteline" id="siteLine">—</div>
     </div>
 
     <div class="rule">
@@ -330,6 +353,7 @@ body.pm-open{overflow:hidden}
     </div>
 
     <div class="filters">
+      <div class="sfilter" id="siteFilter" role="group" aria-label="사이트 필터"></div>
       <div class="segs" role="group" aria-label="기간 필터">
         <button type="button" class="seg on" data-range="3">⏰ 3일 이내 마감 <span class="n" id="segSoonN">0</span></button>
         <button type="button" class="seg" data-range="all">전체 기간 보기 <span class="n" id="segAllN">0</span></button>
@@ -352,8 +376,10 @@ body.pm-open{overflow:hidden}
     </div>
 
     <p class="notes">
-      <b>데이터</b> · 무신사 체험단(preuser) 모집중 목록에서 <b id="noteTime">—</b> 기준으로 받아온 마감 임박 캠페인이에요.
+      <b>데이터</b> · <b id="noteTime">—</b> 기준으로 무신사 체험단(preuser)과 리뷰플레이스·리뷰노트·택배의여왕에서 직접 긁어온 마감 임박 캠페인이에요.
+      사이트마다 모집 기간이 달라서 3일 이내 마감만 담았고, 리뷰플레이스는 3일 이내 건이 많아 <b>위 사이트 칩</b>으로 좁혀 보세요.
       마감일(D-day)은 접속한 날짜로 다시 계산되니, 내일 열면 오늘 마감 건은 자동으로 빠져요.<br>
+      <b>사이트</b> · 레뷰는 로그인해야 목록이 보여 이번 수집에서 빠졌어요. 리뷰노트는 마감 임박 정렬이 따로 없어서 ‘당일’ 캠페인 4건만 잡혔어요(기본 목록 최단 마감 12/12).<br>
       <b>중복 제외</b> · <code>신청완료</code>를 누르면 이 기기(<code>localStorage</code>)에 저장돼 목록에서 숨겨요. 실제 무신사 응모 기록과는 별개라, 응모한 건은 직접 한 번 표시해 주세요.<br>
       <b>경쟁률</b> = 신청자 ÷ 모집 인원. 신청자 수는 조회 시점 값이라 계속 늘어나요.
     </p>
@@ -425,6 +451,28 @@ body.pm-open{overflow:hidden}
   var KSENT = 'portal.exp.sent.v1';
   var KAPPLIED = 'portal.exp.applied.v1';   /* 신청완료(중복 제외) 기록 */
   var DATA_JSON = './data/musinsa-open.json'; /* 없으면 무시 (단일 파일 배포용) */
+  var OTHER_JSON = './data/others-open.json';  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 */
+
+  /* 사이트 표시 정보 — s 값이 없는 옛 데이터는 무신사(m) */
+  var SITE = {
+    m:{ n:'무신사', cls:'s-m' },
+    rp:{ n:'리뷰플레이스', cls:'s-rp' },
+    rn:{ n:'리뷰노트', cls:'s-rn' },
+    tq:{ n:'택배의여왕', cls:'s-tq' },
+    rv:{ n:'레뷰', cls:'s-m' }
+  };
+  var SITE_ORDER = ['m','rp','rn','tq','rv'];
+  function siteOf(it){ var s = (it && it.s) || 'm'; return SITE[s] ? s : 'm'; }
+  function siteName(it){ return SITE[siteOf(it)].n; }
+  function thumbSrc(it, w){
+    if(!it || !it.img) return '';
+    if(/^https?:/i.test(it.img)) return it.img;
+    return THUMB_BASE + it.img + '?w=' + (w || 200) + '&h=' + (w || 200);
+  }
+  function detailUrl(it){
+    if(it && it.u) return it.u;
+    return EVENT_URL + String(it.id).replace(/^m/,'');
+  }
 
   /* ───────── 무신사 체험단 모집중 — 2026-12-02 11:5x 수집 (preuser 목록 실측) ─────────
      e = 모집 마감일(endDate) · n = 모집 인원 · a = 신청자 수
@@ -589,8 +637,12 @@ body.pm-open{overflow:hidden}
   var range = '3';        /* '3' | 'all' */
   var sortMode = 'due';   /* 'due' | 'ratio' */
   var showApplied = false;
+  var siteFilter = 'all'; /* 'all' | 'm' | 'rp' | 'rn' | 'tq' */
+  var VISIBLE = 60;       /* 한 번에 보여줄 행 수 (더 보기로 늘어남) */
+  var visible = VISIBLE;
 
   var ITEMS = {};
+  var OTHER = [];
   function loadItems(list){
     ITEMS = {};
     (list || []).forEach(function(it){
@@ -598,7 +650,8 @@ body.pm-open{overflow:hidden}
       ITEMS[it.id] = it;
     });
   }
-  loadItems(SNAPSHOT.items);
+  function reloadItems(){ loadItems((SNAPSHOT.items || []).concat(OTHER)); }
+  reloadItems();
 
   function isApplied(id){
     var it = ITEMS[id];
@@ -609,6 +662,7 @@ body.pm-open{overflow:hidden}
 
   function baseList(){
     return Object.keys(ITEMS).map(function(id){ return ITEMS[id]; }).filter(function(it){
+      if(siteFilter !== 'all' && siteOf(it) !== siteFilter) return false;
       return !isApplied(it.id);
     });
   }
@@ -617,8 +671,7 @@ body.pm-open{overflow:hidden}
     var d = dday(it.e);
     return d >= 0 && d <= 3;
   }
-  function ratioOf(it){ return it.n ? it.a / it.n : 0; }
-  function sorted(list){
+  function ratioOf(it){ return it.n ? it.a / it.n : 0; }  function sorted(list){
     return list.slice().sort(function(x,y){
       if(sortMode === 'ratio') return ratioOf(x) - ratioOf(y);
       var dx = dday(x.e), dy = dday(y.e);
@@ -638,14 +691,14 @@ body.pm-open{overflow:hidden}
     var box = document.createElement('input');
     box.type = 'checkbox'; box.className = 'chk';
     box.checked = isOn(it.id);
-    box.setAttribute('aria-label', it.b + ' ' + it.p + ' 선택');
+    box.setAttribute('aria-label', siteName(it) + ' ' + it.b + ' ' + it.p + ' 선택');
     row.appendChild(box);
 
     var th = el('div', 'thumb' + (it.img ? '' : ' ph'));
     th.appendChild(el('span', 'ph-i', '🎁'));
     if(it.img){
       var im = document.createElement('img');
-      im.src = THUMB_BASE + it.img + '?w=200&h=200';
+      im.src = thumbSrc(it, 200);
       im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 200; im.height = 200;
       im.addEventListener('error', function(){ th.classList.add('ph'); });
       th.appendChild(im);
@@ -654,6 +707,7 @@ body.pm-open{overflow:hidden}
 
     var body = el('div', 'rbody');
     var l1 = el('div', 'rline');
+    l1.appendChild(el('span', 'sbadge ' + SITE[siteOf(it)].cls, SITE[siteOf(it)].n));
     l1.appendChild(el('span', 'rbrand', it.b));
     var d = dday(it.e);
     l1.appendChild(el('span', 'dd' + (ddClass(d) ? ' ' + ddClass(d) : ''), ddText(d)));
@@ -661,13 +715,17 @@ body.pm-open{overflow:hidden}
     body.appendChild(el('div', 'rprod', it.p));
 
     var meta = el('div', 'rmeta');
-    meta.appendChild(el('span', null, fmt(it.n) + '명 모집'));
-    meta.appendChild(el('i', null, '·'));
-    meta.appendChild(el('span', null, fmt(it.a) + '명 신청'));
-    meta.appendChild(el('i', null, '·'));
-    var rt = el('span', null, '경쟁률 ');
-    rt.appendChild(el('b', ratioOf(it) < 100 ? 'ez' : '', ratioOf(it).toFixed(1) + ':1'));
-    meta.appendChild(rt);
+    if(it.n != null && it.a != null){
+      meta.appendChild(el('span', null, fmt(it.n) + '명 모집'));
+      meta.appendChild(el('i', null, '·'));
+      meta.appendChild(el('span', null, fmt(it.a) + '명 신청'));
+      meta.appendChild(el('i', null, '·'));
+      var rt = el('span', null, '경쟁률 ');
+      rt.appendChild(el('b', ratioOf(it) < 100 ? 'ez' : '', ratioOf(it).toFixed(1) + ':1'));
+      meta.appendChild(rt);
+    } else {
+      meta.appendChild(el('span', null, '인원 정보 미표시'));
+    }
     body.appendChild(meta);
 
     var acts = el('div', 'racts');
@@ -675,13 +733,13 @@ body.pm-open{overflow:hidden}
     a.type = 'button';
     a.className = 'detail'; a.setAttribute('data-act', 'detail');
     a.setAttribute('aria-haspopup', 'dialog');
-    a.setAttribute('aria-label', it.b + ' ' + it.p + ' 제품 상세 보기 (작업실 안 팝업)');
+    a.setAttribute('aria-label', siteName(it) + ' ' + it.b + ' ' + it.p + ' 제품 상세 보기 (작업실 안 팝업)');
     a.textContent = '상세';
     acts.appendChild(a);
     var done = el('button', 'done', '신청완료');
     done.type = 'button';
     done.setAttribute('data-act', 'done');
-    done.setAttribute('aria-label', it.b + ' ' + it.p + ' 신청완료 처리 (목록에서 제외)');
+    done.setAttribute('aria-label', siteName(it) + ' ' + it.b + ' ' + it.p + ' 신청완료 처리 (목록에서 제외)');
     acts.appendChild(done);
     body.appendChild(acts);
     row.appendChild(body);
@@ -689,15 +747,51 @@ body.pm-open{overflow:hidden}
     return row;
   }
 
+  function paintSiteLine(all){
+    var soon = all.filter(function(it){ var d = dday(it.e); return d >= 0 && d <= 3; });
+    var parts = [];
+    SITE_ORDER.forEach(function(s){
+      var n = soon.filter(function(it){ return siteOf(it) === s; }).length;
+      if(s === 'rv' && !n){ parts.push('<b>' + SITE[s].n + '</b> 잠김'); return; }
+      parts.push('<b>' + SITE[s].n + '</b> ' + fmt(n));
+    });
+    var line = '3일 이내 사이트별 · ' + parts.join(' · ');
+    if(SNAPSHOT.totalOpen) line += ' (무신사는 모집중 ' + fmt(SNAPSHOT.totalOpen) + '건 중)';
+    $('#siteLine').innerHTML = line;
+  }
+
+  function paintSiteFilter(all){
+    var host = $('#siteFilter');
+    host.innerHTML = '';
+    var pool = all.filter(function(it){ return !isApplied(it.id); }).filter(function(it){
+      return range === 'all' ? true : (function(){ var d = dday(it.e); return d >= 0 && d <= 3; })();
+    });
+    function chip(key, label, n, cls){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-site', key);
+      b.className = (siteFilter === key ? 'on' : '') + (cls ? ' ' + cls : '');
+      b.innerHTML = label + (n != null ? ' <span class="n">' + n + '</span>' : '');
+      host.appendChild(b);
+    }
+    chip('all', '전체', fmt(pool.length));
+    SITE_ORDER.forEach(function(s){
+      var n = pool.filter(function(it){ return siteOf(it) === s; }).length;
+      if(s === 'rv' && !n) chip(s, SITE[s].n, null, 'lock');
+      else chip(s, SITE[s].n, fmt(n));
+    });
+  }
+
   function render(){
     var host = $('#rows');
     host.innerHTML = '';
+    var all = Object.keys(ITEMS).map(function(id){ return ITEMS[id]; });
     var free = baseList();
     var soonAll = free.filter(function(it){ var d = dday(it.e); return d >= 0 && d <= 3; });
     var list = sorted(free.filter(inRange));
 
-    $('#kTotal').textContent = fmt(SNAPSHOT.totalOpen || Object.keys(ITEMS).length);
     $('#kSoon').textContent = fmt(soonAll.length);
+    $('#kToday').textContent = fmt(soonAll.filter(function(it){ return dday(it.e) === 0; }).length);
     $('#kDone').textContent = fmt(Object.keys(applied).length);
     $('#segSoonN').textContent = fmt(soonAll.length);
     $('#segAllN').textContent = fmt(free.length);
@@ -705,19 +799,23 @@ body.pm-open{overflow:hidden}
     $('#srcTime').textContent = SNAPSHOT.updated + ' 수집';
     $('#noteTime').textContent = SNAPSHOT.updated;
     $('#todayChip').textContent = wd(TODAY_S) + ' 기준';
+    paintSiteLine(all);
+    paintSiteFilter(all);
 
     var segA = $('#segApplied');
     segA.classList.toggle('has', Object.keys(applied).length > 0);
     $$('.seg[data-range]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-range') === range); });
     $('#sortBtn').textContent = sortMode === 'due' ? '마감 임박순 (D-day → 경쟁률)' : '경쟁률 낮은 순';
-    $('#fState').textContent = (range === '3' ? '3일 이내 마감 ' : '전체 기간 ') + list.length + '건' +
+    $('#fState').textContent = (siteFilter === 'all' ? '' : SITE[siteFilter].n + ' · ') +
+      (range === '3' ? '3일 이내 마감 ' : '전체 기간 ') + list.length + '건' +
+      (list.length > visible ? ' 중 ' + visible + '건 표시' : '') +
       (Object.keys(applied).length ? ' · 신청완료 ' + Object.keys(applied).length + '건 숨김' : '');
 
     if(!list.length){
       var e = $('#emptyBox');
       e.classList.remove('hidden');
       e.innerHTML = range === '3'
-        ? '<b>3일 이내 마감이 지금은 없어요</b>“전체 기간 보기”로 바꾸면 마감이 남은 캠페인을 볼 수 있어요.'
+        ? '<b>3일 이내 마감이 지금은 없어요</b>“전체 기간 보기”나 다른 사이트 칩으로 바꾸면 마감이 남은 캠페인을 볼 수 있어요.'
         : '<b>표시할 캠페인이 없어요</b>수집분을 모두 신청완료로 정리했어요. 위 “신청완료 보기”에서 되돌릴 수 있어요.';
     } else {
       $('#emptyBox').classList.add('hidden');
@@ -732,21 +830,36 @@ body.pm-open{overflow:hidden}
         groups[d].push(it);
       });
       order.sort(function(a,b){ return a-b; });
+      var budget = visible;
       order.forEach(function(d){
+        var rows = groups[d];
+        var show = Math.min(rows.length, budget);
+        if(show <= 0) return;
         var head = el('div', 'dayhead');
-        head.appendChild(el('span', 'd', d < 0 ? wd(groups[d][0].e) + ' 마감 지남' : wd(groups[d][0].e) + ' 마감'));
+        head.appendChild(el('span', 'd', d < 0 ? wd(rows[0].e) + ' 마감 지남' : wd(rows[0].e) + ' 마감'));
         var tag = el('span', 'ddtag' + (d === 1 ? ' d1' : d > 1 ? ' rest' : '') + (d < 0 ? ' rest' : ''), ddText(d));
         head.appendChild(tag);
-        head.appendChild(el('span', 'cnt', groups[d].length + '건'));
+        head.appendChild(el('span', 'cnt', rows.length + '건' + (show < rows.length ? ' · ' + show + '건 표시' : '')));
         host.appendChild(head);
         var wrap = el('div', 'rows');
-        groups[d].forEach(function(it){ wrap.appendChild(rowNode(it)); });
+        for(var i = 0; i < show; i++){ wrap.appendChild(rowNode(rows[i])); }
         host.appendChild(wrap);
+        budget -= show;
       });
     } else {
       var wrap2 = el('div', 'rows');
-      list.forEach(function(it){ wrap2.appendChild(rowNode(it)); });
+      list.slice(0, visible).forEach(function(it){ wrap2.appendChild(rowNode(it)); });
       host.appendChild(wrap2);
+    }
+
+    if(list.length > visible){
+      var rest = list.length - visible;
+      var mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'morebtn';
+      mb.setAttribute('data-act', 'more');
+      mb.innerHTML = '더 보기 <b>' + Math.min(VISIBLE, rest) + '건</b> · 남은 ' + fmt(rest) + '건';
+      host.appendChild(mb);
     }
 
     renderApplied();
@@ -900,7 +1013,7 @@ body.pm-open{overflow:hidden}
     pmMedia.innerHTML = pmCloseBtn();
     if(it.img){
       var im = document.createElement('img');
-      im.src = THUMB_BASE + it.img + '?w=600&h=600';
+      im.src = thumbSrc(it, 600);
       im.alt = it.b + ' ' + it.p;
       im.decoding = 'async';
       pmMedia.appendChild(im);
@@ -913,19 +1026,20 @@ body.pm-open{overflow:hidden}
     h += '<h3 class="pm-title" id="pmTitle">' + esc(it.p) + '</h3>';
     h += '<div class="pm-chips">';
     h += '<span class="pm-chip ' + ddChipClass(d) + '">' + esc(ddText(d)) + ' · ' + esc(it.e) + '</span>';
-    h += '<span class="pm-chip">무신사 체험단</span>';
+    h += '<span class="pm-chip">' + esc(siteName(it)) + '</span>';
     if(applied) h += '<span class="pm-chip ok">🧾 신청완료 · 목록에서 숨김</span>';
     else if(on) h += '<span class="pm-chip ok">☑ 체크됨</span>';
     h += '</div>';
     h += '<div class="pm-grid">';
-    h += '<div class="pm-cell"><em>모집 인원</em><b>' + fmt(it.n) + '명</b></div>';
-    h += '<div class="pm-cell"><em>신청자 수</em><b>' + fmt(it.a) + '명</b></div>';
-    h += '<div class="pm-cell"><em>경쟁률</em><b>' + (rt < 100 ? '' : '') + rt.toFixed(1) + ':1</b></div>';
+    h += '<div class="pm-cell"><em>모집 인원</em><b>' + (it.n != null ? fmt(it.n) + '명' : '—') + '</b></div>';
+    h += '<div class="pm-cell"><em>신청자 수</em><b>' + (it.a != null ? fmt(it.a) + '명' : '—') + '</b></div>';
+    h += '<div class="pm-cell"><em>경쟁률</em><b>' + (it.n && it.a != null ? rt.toFixed(1) + ':1' : '—') + '</b></div>';
     h += '<div class="pm-cell"><em>모집 마감</em><b>' + esc(it.e.slice(5).replace('-','/')) + '</b></div>';
     h += '</div>';
-    h += '<p class="pm-note">' + esc(SNAPSHOT.updated) + ' 수집 값이라 신청자 수는 지금 더 늘었을 수 있어요. 발표·배송·리뷰 일정은 원문에서 확인해 주세요.</p>';
+    if(it.d) h += '<p class="pm-note" style="color:#545C6A;font-size:11.5px;font-weight:700">제공내역 · ' + esc(it.d) + '</p>';
+    h += '<p class="pm-note">' + esc(siteName(it)) + ' 수집 값이라 신청자 수는 지금 더 늘었을 수 있어요. 발표·배송·리뷰 일정은 원문에서 확인해 주세요.</p>';
     h += '<div class="pm-acts">';
-    h += '<a class="go" href="' + EVENT_URL + String(id).replace(/^m/,'') + '" target="_blank" rel="noopener">무신사에서 열기 ↗</a>';
+    h += '<a class="go" href="' + esc(detailUrl(it)) + '" target="_blank" rel="noopener">' + esc(siteName(it)) + '에서 열기 ↗</a>';
     if(!applied){
       h += '<button type="button" data-pm="check" class="' + (on ? 'on' : '') + '">' + (on ? '☑ 체크 해제' : '☑ 체크') + '</button>';
     }
@@ -1010,9 +1124,8 @@ body.pm-open{overflow:hidden}
     var lines = checked.map(function(id, i){
       var it = ITEMS[id]; if(!it) return null;
       var d = dday(it.e);
-      return (i + 1) + ') [' + it.b + '] ' + it.p + ' · ' + ddText(d) + ' · ' +
-        it.n + '명 모집 / ' + fmt(it.a) + '명 신청 (' + ratioOf(it).toFixed(1) + ':1)\n   ' +
-        EVENT_URL + String(it.id).replace(/^m/,'');
+      var cnt = (it.n != null && it.a != null) ? it.n + '명 모집 / ' + fmt(it.a) + '명 신청 (' + ratioOf(it).toFixed(1) + ':1)' : '인원 미표시';
+      return (i + 1) + ') [' + siteName(it) + '] [' + it.b + '] ' + it.p + ' · ' + ddText(d) + ' · ' + cnt + '\n   ' + detailUrl(it);
     }).filter(Boolean);
     return '[체험단 신청 요청] ' + nowText() + '\n' +
       '3일 이내 마감 중 아래 ' + lines.length + '건만 신청해 주세요. 체크 안 한 캠페인은 신청하지 마세요.\n\n' +
@@ -1082,11 +1195,27 @@ body.pm-open{overflow:hidden}
         return;
       }
       range = seg.getAttribute('data-range');
+      visible = VISIBLE;
+      render();
+      return;
+    }
+    var sfb = e.target.closest('[data-site]');
+    if(sfb){
+      var sk = sfb.getAttribute('data-site');
+      if(sk === 'rv' && !sitesHas('rv')){ toast('레뷰는 로그인해야 목록이 보여요'); return; }
+      siteFilter = sk;
+      visible = VISIBLE;
+      render();
+      return;
+    }
+    if(e.target.closest('[data-act="more"]')){
+      visible += VISIBLE;
       render();
       return;
     }
     if(e.target.closest('#sortBtn')){
       sortMode = sortMode === 'due' ? 'ratio' : 'due';
+      visible = VISIBLE;
       render();
       return;
     }
@@ -1146,6 +1275,9 @@ body.pm-open{overflow:hidden}
   });
 
   /* ───────── 시작 ───────── */
+  function sitesHas(k){
+    return Object.keys(ITEMS).some(function(id){ return siteOf(ITEMS[id]) === k; });
+  }
   function boot(){ render(); paintSites(); }
 
   /* 같은 폴더에 최신 수집 JSON이 있으면 덮어쓰기 (없으면 내장 스냅샷 그대로) */
@@ -1156,13 +1288,27 @@ body.pm-open{overflow:hidden}
       .then(function(d){
         if(!d || !Array.isArray(d.items) || !d.items.length) return;
         if(d.updated && SNAPSHOT.updated && d.updated <= SNAPSHOT.updated) return;
-        SNAPSHOT = d; loadItems(d.items); render();
+        SNAPSHOT = d; reloadItems(); render();
+      })
+      .catch(function(){});
+  }
+
+  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 (별도 JSON) */
+  function loadOthers(){
+    if(!window.fetch) return;
+    fetch(OTHER_JSON, { cache:'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !Array.isArray(d.items) || !d.items.length) return;
+        OTHER = d.items;
+        reloadItems(); render();
       })
       .catch(function(){});
   }
 
   boot();
   tryFresh();
+  loadOthers();
   if(/[?&]tab=sites/.test(location.search)){ $$('.tabs button')[1].click(); }
 })();
 </script>
