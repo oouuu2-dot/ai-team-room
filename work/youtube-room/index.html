@@ -192,7 +192,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
         <button type="button" data-q="살림템">살림템</button>
         <button type="button" data-q="収納 便利グッズ">収納(일본)</button>
       </div>
-      <p class="kstate" id="qState">키워드를 넣고 검색하면 결과가 바로 재생돼요.</p>
+      <p class="kstate" id="qState">키를 넣으면 검색 결과가 여기 목록으로 떠요. 키 없이도 최근 영상·링크 붙여넣기로 바로 재생돼요.</p>
       <div class="sbar" style="margin-top:8px">
         <input type="text" id="urlIn" placeholder="유튜브 링크 붙여넣기 (watch·youtu.be·shorts)" autocomplete="off" spellcheck="false" inputmode="url">
         <button type="button" id="urlPlay">재생</button>
@@ -409,11 +409,6 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     try{ wrap.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
   }
 
-  function playSearch(q){
-    /* 유튜브는 검색 결과 임베드를 막아서(2020 폐지) 새 창으로 넘긴다 */
-    window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank', 'noopener');
-  }
-
   function idFromUrl(s){
     s = String(s || '').trim();
     if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
@@ -456,7 +451,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     a.appendChild(bd);
     box.appendChild(a);
     $('#resBox').appendChild(box);
-    $('#qState').textContent = '키 없이 검색 — 유튜브 새 창에서 결과를 열었어요. 이 화면 재생은 링크 붙여넣기로 해요.';
+    $('#qState').textContent = '키 없이 검색 — 아래 카드를 누르면 유튜브 새 창에서 결과가 열려요(팝업이 막혔을 수 있어요).';
   }
 
   function searchApi(q){
@@ -664,7 +659,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     if(!q){ toast('키워드를 넣어 주세요', true); return; }
     setTab('search');
     if(key) searchApi(q);
-    else { searchKeyless(q); playSearch(q); }
+    else searchKeyless(q);
   }
 
   /* ── 시작 ── */
