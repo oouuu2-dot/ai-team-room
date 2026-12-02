@@ -15,7 +15,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261202c';
+  var VERSION = '20261202d';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
