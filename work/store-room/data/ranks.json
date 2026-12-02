@@ -1,0 +1,49 @@
+{
+  "_readme": "피클2가 매일 09:00 순위 추적에서 이 파일만 갱신하면 스토어방에 바로 반영됩니다. 값이 없는 항목은 null(미측정)로 두고 추측값을 넣지 마세요.",
+  "updated": "2026-12-02 13:07",
+  "dailyFrom": "2026-12-03 09:00",
+  "source": {
+    "weekly": "2026-11-23~29 판매자센터 주간 방문수·노출 순위 (11/30 10:33 공유본)",
+    "daily09": "매일 09:00 네이버 쇼핑 PC·비로그인 유기 순위 · 광고 제외 (피클2 자동 추적)",
+    "latest": "2026-12-02 13:07 피클2 즉시 점검 (직전 11/23 대비)"
+  },
+  "items": {
+    "5276274879": {
+      "weeklyRank": "31위",
+      "weeklyClicks": "277",
+      "d29": "14",
+      "daily09Rank": null,
+      "daily09At": null,
+      "latest": [
+        { "kw": "아기목도리", "rank": "20위", "prev": "32위", "at": "2026-12-02 13:07" }
+      ]
+    },
+    "7114021445": {
+      "weeklyRank": "4위",
+      "weeklyClicks": "275",
+      "d29": "34",
+      "daily09Rank": null,
+      "daily09At": null,
+      "latest": [
+        { "kw": "신생아신발", "rank": "3위", "prev": "2위", "at": "2026-12-02 13:07" },
+        { "kw": "아기보행기화", "rank": "4위", "prev": "1위", "at": "2026-12-02 13:07" }
+      ]
+    },
+    "13833012203": { "weeklyRank": "10위", "weeklyClicks": "42", "d29": "5", "daily09Rank": null, "latest": [] },
+    "13840052825": { "weeklyRank": "12위", "weeklyClicks": "37", "d29": "1", "daily09Rank": null, "latest": [] },
+    "13840052830": { "weeklyRank": "244위", "weeklyClicks": "6", "d29": "0", "daily09Rank": null, "latest": [] },
+    "13840052821": { "weeklyRank": "606위", "weeklyClicks": "3", "d29": "0", "daily09Rank": null, "latest": [] },
+    "13896721571": { "weeklyRank": "626위", "weeklyClicks": "3", "d29": "1", "daily09Rank": null, "latest": [], "gone": true },
+    "13893293991": { "weeklyRank": "1014위", "weeklyClicks": "2", "d29": "0", "daily09Rank": null, "latest": [] },
+    "13862100175": { "weeklyRank": null, "weeklyClicks": "0", "d29": "0", "daily09Rank": null, "latest": [] },
+    "13893293997": { "weeklyRank": null, "weeklyClicks": "0", "d29": "0", "daily09Rank": null, "latest": [] },
+    "13896638643": { "weeklyRank": null, "weeklyClicks": "0", "d29": "0", "daily09Rank": null, "latest": [] },
+    "11117342418": { "weeklyRank": null, "weeklyClicks": "0", "d29": "0", "daily09Rank": null, "latest": [] }
+  },
+  "keywords": {
+    "아기목도리": { "latestRank": "20위", "prev": "32위", "at": "2026-12-02 13:07" },
+    "유아목도리": { "latestRank": "41위", "prev": "48위", "at": "2026-12-02 13:07" },
+    "신생아신발": { "latestRank": "3위", "prev": "2위", "at": "2026-12-02 13:07" },
+    "아기보행기화": { "latestRank": "4위", "prev": "1위", "at": "2026-12-02 13:07" }
+  }
+}

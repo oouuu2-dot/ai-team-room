@@ -141,7 +141,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .rmeta b{color:var(--ink);font-weight:800}
 .rmeta b.ez{color:var(--brand-d)}
 .racts{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
-.detail{align-self:flex-start;font-size:11px;font-weight:800;color:var(--brand-d);text-decoration:underline;text-underline-offset:2px;letter-spacing:-.2px;padding:3px 2px}
+.detail{align-self:flex-start;font-size:11px;font-weight:800;color:var(--brand-d);text-decoration:underline;text-underline-offset:2px;letter-spacing:-.2px;padding:3px 2px;background:none;border:0;cursor:pointer}
 .done{height:27px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:10.5px;font-weight:800;
   color:var(--ink2);cursor:pointer;white-space:nowrap}
 .done:hover{border-color:var(--green-2);color:var(--brand-d);background:var(--brand-soft)}
@@ -242,6 +242,50 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .sheet .foot button{flex:1 1 auto;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer}
 .sheet .foot button.primary{flex:1.4 1 auto;background:var(--green-2);border-color:var(--green-2);color:#fff}
 .sheet .err{font-size:10.5px;font-weight:800;color:#B42318;margin-top:6px;min-height:0}
+/* ── 작업실 안 제품 상세 팝업(모달) ── */
+.pmask{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:12px;
+  background:rgba(20,24,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pmask.on{display:flex}
+.pm{position:relative;width:100%;max-width:760px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:18px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.6);display:flex;flex-direction:column;min-width:0;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.pm{flex-direction:row;max-height:calc(100dvh - 40px)}}
+.pm-media{position:relative;flex:0 0 auto;width:100%;aspect-ratio:1/1;background:#F1F4EE;display:grid;place-items:center;overflow:hidden;border-radius:18px 18px 0 0}
+@media(min-width:760px){.pm-media{width:46%;max-width:330px;aspect-ratio:auto;min-height:100%;border-radius:18px 0 0 18px}}
+.pm-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-media .ph{font-size:46px;color:#C6D0C6}
+.pm-x{position:absolute;right:9px;top:9px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.94);
+  font-size:15px;font-weight:800;color:#2F3742;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);line-height:1}
+.pm-body{flex:1 1 auto;min-width:0;padding:15px 15px 13px;display:flex;flex-direction:column;gap:7px}
+.pm-brand{font-size:12px;font-weight:900;color:var(--brand-d);letter-spacing:-.2px}
+.pm-title{font-size:15.5px;font-weight:800;line-height:1.42;letter-spacing:-.45px;color:var(--ink);margin:0}
+.pm-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pm-chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#F4F6F2;color:#505963;border:1px solid var(--line2);white-space:nowrap}
+.pm-chip.hot{background:var(--hot-soft);color:var(--hot);border-color:#FFD3C6}
+.pm-chip.d1{background:var(--warn-bg);color:var(--warn);border-color:#F3DFB6}
+.pm-chip.ok{background:var(--brand-soft);color:var(--brand-d);border-color:#C4E9D8}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:3px}
+.pm-cell{background:#FAFCF9;border:1px solid var(--line2);border-radius:10px;padding:7px 9px;min-width:0}
+.pm-cell em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-cell b{display:block;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px;color:var(--ink)}
+.pm-note{font-size:10.5px;color:#98A0AC;line-height:1.6;margin:2px 0 0}
+.pm-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
+.pm-acts .go{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#2E9E5B,#0E9F6E);color:#fff;font-size:12.5px;font-weight:900;text-decoration:none;letter-spacing:-.2px;
+  box-shadow:0 10px 18px -12px rgba(14,159,110,.95)}
+.pm-acts button{flex:0 0 auto;height:44px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.pm-acts button.on{border-color:var(--green-2);background:var(--brand-soft);color:var(--brand-d)}
+body.pm-open{overflow:hidden}
+/* 사이트 미리보기 */
+.pm-frame{position:relative;margin-top:4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#F7F9F5;min-height:180px}
+.pm-frame iframe{display:block;width:100%;height:52vh;min-height:180px;border:0;background:#fff}
+@media(min-width:760px){.pm-frame iframe{height:56vh}}
+.pm-frame .fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:16px;text-align:center;background:#FBFDFB;font-size:11.5px;font-weight:700;color:var(--ink3);line-height:1.6}
+.pm-frame .fb[hidden]{display:none}
+.pm.site{flex-direction:column}
+.pm.site .pm-media{display:none}
+.pm-frame .fb b{font-size:12.5px;color:var(--ink2)}
 .notes{font-size:10.5px;color:#98A0AC;line-height:1.65;margin-top:14px;padding:0 2px}
 .notes b{color:var(--ink2)}
 .notes a{color:var(--brand-d);font-weight:700}
@@ -356,6 +400,14 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
       <button type="button" id="keyCancel">닫기</button>
       <button type="button" class="primary" id="keySave">저장하고 보내기</button>
     </div>
+  </div>
+</div>
+
+<div class="pmask" id="pmAsk" aria-hidden="true">
+  <div class="pm" id="pmBox" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="pm-x" id="pmX" type="button" data-pm="close" aria-label="닫기">✕</button>
+    <div class="pm-media" id="pmMedia"></div>
+    <div class="pm-body" id="pmBody"></div>
   </div>
 </div>
 
@@ -577,6 +629,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 
   /* ───────── 렌더 ───────── */
   function el(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
 
   function rowNode(it){
@@ -618,9 +671,12 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     body.appendChild(meta);
 
     var acts = el('div', 'racts');
-    var a = document.createElement('a');
-    a.className = 'detail'; a.href = EVENT_URL + String(it.id).replace(/^m/,''); a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = '상세 ↗';
+    var a = document.createElement('button');
+    a.type = 'button';
+    a.className = 'detail'; a.setAttribute('data-act', 'detail');
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-label', it.b + ' ' + it.p + ' 제품 상세 보기 (작업실 안 팝업)');
+    a.textContent = '상세';
     acts.appendChild(a);
     var done = el('button', 'done', '신청완료');
     done.type = 'button';
@@ -787,11 +843,13 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     nm.appendChild(el('div', 'site-note', s.c + ' · ' + CAT[s.c]));
     d.appendChild(nm);
     d.appendChild(tagChips(s, true));
-    var a = document.createElement('a');
+    var a = document.createElement('button');
+    a.type = 'button';
     a.className = 'go';
-    if(s.u){ a.href = s.u; a.textContent = '열기 ↗'; }
-    else { a.href = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(s.n + ' 체험단'); a.textContent = '🔍 검색'; }
-    a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-act', 'site');
+    a.setAttribute('data-i', String(i));
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.textContent = s.u ? '열기' : '검색';
     d.appendChild(a);
     return d;
   }
@@ -811,6 +869,134 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     });
     $('#tabSiteN').textContent = String(SITES.length);
   }
+
+  /* ───────── 작업실 안 제품 상세 팝업 ───────── */
+  var pmAsk = $('#pmAsk'), pmMedia = $('#pmMedia'), pmBody = $('#pmBody');
+  var pmState = { kind:'', id:'', i:-1 };
+
+  function openPm(){
+    pmAsk.classList.add('on');
+    pmAsk.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pm-open');
+    setTimeout(function(){ var x = pmAsk.querySelector('.pm-x'); if(x){ try{ x.focus(); }catch(e){} } }, 40);
+  }
+  function closePm(){
+    pmAsk.classList.remove('on');
+    pmAsk.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pm-open');
+    pmState = { kind:'', id:'', i:-1 };
+    pmMedia.innerHTML = '';
+    pmBody.innerHTML = '';
+  }
+  function pmCloseBtn(){ return ''; }
+  function ddChipClass(d){ return d === 0 ? 'hot' : d === 1 ? 'd1' : 'ok'; }
+
+  function openDetail(id){
+    var it = ITEMS[id];
+    if(!it) return;
+    pmState = { kind:'detail', id:id, i:-1 };
+    $('#pmBox').classList.remove('site');
+    var d = dday(it.e), rt = ratioOf(it);
+    pmMedia.innerHTML = pmCloseBtn();
+    if(it.img){
+      var im = document.createElement('img');
+      im.src = THUMB_BASE + it.img + '?w=600&h=600';
+      im.alt = it.b + ' ' + it.p;
+      im.decoding = 'async';
+      pmMedia.appendChild(im);
+    } else {
+      pmMedia.appendChild(el('span', 'ph emoji', '🎁'));
+    }
+    var applied = isApplied(id), on = isOn(id);
+    var h = '';
+    h += '<div class="pm-brand">' + esc(it.b) + '</div>';
+    h += '<h3 class="pm-title" id="pmTitle">' + esc(it.p) + '</h3>';
+    h += '<div class="pm-chips">';
+    h += '<span class="pm-chip ' + ddChipClass(d) + '">' + esc(ddText(d)) + ' · ' + esc(it.e) + '</span>';
+    h += '<span class="pm-chip">무신사 체험단</span>';
+    if(applied) h += '<span class="pm-chip ok">🧾 신청완료 · 목록에서 숨김</span>';
+    else if(on) h += '<span class="pm-chip ok">☑ 체크됨</span>';
+    h += '</div>';
+    h += '<div class="pm-grid">';
+    h += '<div class="pm-cell"><em>모집 인원</em><b>' + fmt(it.n) + '명</b></div>';
+    h += '<div class="pm-cell"><em>신청자 수</em><b>' + fmt(it.a) + '명</b></div>';
+    h += '<div class="pm-cell"><em>경쟁률</em><b>' + (rt < 100 ? '' : '') + rt.toFixed(1) + ':1</b></div>';
+    h += '<div class="pm-cell"><em>모집 마감</em><b>' + esc(it.e.slice(5).replace('-','/')) + '</b></div>';
+    h += '</div>';
+    h += '<p class="pm-note">' + esc(SNAPSHOT.updated) + ' 수집 값이라 신청자 수는 지금 더 늘었을 수 있어요. 발표·배송·리뷰 일정은 원문에서 확인해 주세요.</p>';
+    h += '<div class="pm-acts">';
+    h += '<a class="go" href="' + EVENT_URL + String(id).replace(/^m/,'') + '" target="_blank" rel="noopener">무신사에서 열기 ↗</a>';
+    if(!applied){
+      h += '<button type="button" data-pm="check" class="' + (on ? 'on' : '') + '">' + (on ? '☑ 체크 해제' : '☑ 체크') + '</button>';
+    }
+    h += '<button type="button" data-pm="done">' + (applied ? '↩️ 목록에 복원' : '🧾 신청완료') + '</button>';
+    h += '</div>';
+    pmBody.innerHTML = h;
+    openPm();
+  }
+
+  function openSite(i){
+    var s = SITES[i];
+    if(!s) return;
+    pmState = { kind:'site', id:'', i:i };
+    $('#pmBox').classList.add('site');
+    pmMedia.innerHTML = pmCloseBtn() + '<span class="ph emoji">🌐</span>';
+    var h = '';
+    h += '<div class="pm-brand">' + esc(CAT[s.c]) + '</div>';
+    h += '<h3 class="pm-title" id="pmTitle">' + esc(s.n) + '</h3>';
+    h += '<div class="pm-chips"><span class="pm-chip">' + esc(s.c) + ' · ' + esc(CAT[s.c]) + '</span>';
+    (s.t || []).forEach(function(t){ h += '<span class="pm-chip">' + esc(tagLabel(t)) + '</span>'; });
+    h += '</div>';
+    h += '<p class="pm-note" style="color:#545C6A;font-size:11.5px">' + esc(s.d || '') + '</p>';
+    if(s.u){
+      if(s.nf){
+        h += '<div class="pm-frame"><div class="fb"><b>이 사이트는 작업실 안에 바로 띄울 수 없어요</b>보안 설정(X-Frame-Options)이 다른 곳에서 여는 걸 막고 있어요. 아래 버튼으로 열어 주세요.</div></div>';
+      } else {
+        h += '<div class="pm-frame"><iframe src="' + esc(s.u) + '" title="' + esc(s.n) + ' 미리보기" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>';
+        h += '<div class="fb" hidden><b>미리보기를 불러오지 못했어요</b>사이트가 막아 둔 경우 새 창으로 열어 주세요.</div></div>';
+      }
+      h += '<p class="pm-note">미리보기는 사이트 화면 그대로예요. 로그인이 필요한 기능은 새 창에서 해 주세요.</p>';
+    } else {
+      h += '<div class="pm-frame"><div class="fb"><b>주소가 확인되지 않은 곳이에요</b>2026-12-01에 직접 열어 봤을 때 페이지가 뜨지 않아 링크 대신 검색으로 바꿨어요.</div></div>';
+    }
+    h += '<div class="pm-acts">';
+    if(s.u) h += '<a class="go" href="' + esc(s.u) + '" target="_blank" rel="noopener">새 창에서 열기 ↗</a>';
+    h += '<a class="go" style="background:#fff;color:#0A7A54;border:1px solid var(--green);box-shadow:none" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(s.n + ' 체험단') + '" target="_blank" rel="noopener">🔍 검색</a>';
+    h += '</div>';
+    pmBody.innerHTML = h;
+    openPm();
+    var ifr = pmBody.querySelector('.pm-frame iframe');
+    if(ifr){
+      var fb = pmBody.querySelector('.pm-frame .fb');
+      var done = false;
+      ifr.addEventListener('load', function(){ done = true; });
+      setTimeout(function(){ if(!done && fb) fb.hidden = false; }, 6000);
+    }
+  }
+
+  /* 모달 안 동작 */
+  pmAsk.addEventListener('click', function(e){
+    if(e.target === pmAsk){ closePm(); return; }
+    var act = e.target.closest('[data-pm]');
+    if(!act) return;
+    var k = act.getAttribute('data-pm');
+    if(k === 'close'){ closePm(); return; }
+    if(pmState.kind !== 'detail') return;
+    var id = pmState.id;
+    if(k === 'check'){ setOn(id, !isOn(id)); closePm(); return; }
+    if(k === 'done'){
+      if(isApplied(id)){ restore(id); closePm(); return; }
+      markApplied([id]); closePm(); return;
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && pmAsk.classList.contains('on')) closePm();
+  });
+
+  /* 사이트 미리보기가 막힌 곳은 미리 알려 줘요 (2026-12-02 헤더 확인) */
+  ['무신사 체험단','아모레몰 뷰티체험단','오늘의집 오감리뷰','모아스픽','리뷰노트','포블로그','티블','구구다스'].forEach(function(n){
+    SITES.forEach(function(s){ if(s.n === n) s.nf = 1; });
+  });
 
   /* ───────── 전송 ───────── */
   var toastEl = $('#toast'), toastTimer = null;
@@ -911,6 +1097,15 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
     }
     var rb = e.target.closest('[data-restore]');
     if(rb){ restore(rb.getAttribute('data-restore')); return; }
+
+    var det = e.target.closest('[data-act="detail"]');
+    if(det){
+      var row0 = det.closest('.row');
+      if(row0) openDetail(row0.getAttribute('data-id'));
+      return;
+    }
+    var siteBtn = e.target.closest('[data-act="site"]');
+    if(siteBtn){ openSite(parseInt(siteBtn.getAttribute('data-i'), 10)); return; }
 
     var doneBtn = e.target.closest('.done');
     if(doneBtn){
