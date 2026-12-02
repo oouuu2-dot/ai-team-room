@@ -1306,33 +1306,22 @@ body.pm-open{overflow:hidden}
       .catch(function(){});
   }
 
-  /* 리뷰플레이스·리뷰노트·택배의여왕 + 레뷰 수집분 (별도 JSON) */
+  /* 리뷰플레이스·리뷰노트·택배의여왕 + 레뷰 수집분 (별도 JSON 두 개를 함께 불러 합침) */
   function loadOthers(){
     if(!window.fetch) return;
-    var othersLoaded = false, revuLoaded = false;
-    function merge(){ reloadItems(); render(); }
-    fetch(OTHER_JSON, { cache:'no-store' })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        othersLoaded = true;
-        if(d && Array.isArray(d.items) && d.items.length){
-          OTHER = d.items.slice();
-          if(d.updated) OTHER_AT = d.updated;
-        }
-        if(revuLoaded) merge();
-      })
-      .catch(function(){ othersLoaded = true; if(revuLoaded) merge(); });
-    fetch(REVU_JSON, { cache:'no-store' })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        revuLoaded = true;
-        if(d && Array.isArray(d.items) && d.items.length){
-          OTHER = OTHER.concat(d.items);
-          if(d.updated) REVU_AT = d.updated;
-        }
-        if(othersLoaded) merge();
-      })
-      .catch(function(){ revuLoaded = true; if(othersLoaded) merge(); });
+    function get(u){
+      return fetch(u, { cache:'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .catch(function(){ return null; });
+    }
+    Promise.all([get(OTHER_JSON), get(REVU_JSON)]).then(function(res){
+      var list = [], a = res[0], b = res[1];
+      if(a && Array.isArray(a.items)){ list = list.concat(a.items); if(a.updated) OTHER_AT = a.updated; }
+      if(b && Array.isArray(b.items)){ list = list.concat(b.items); if(b.updated) REVU_AT = b.updated; }
+      if(!list.length) return;
+      OTHER = list;
+      reloadItems(); render();
+    });
   }
 
   boot();
