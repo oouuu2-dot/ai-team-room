@@ -15,7 +15,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261202d';
+  var VERSION = '20261202e';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
@@ -232,7 +232,7 @@
     '.pmc-jbar .pmc-jm{flex:1 1 auto;min-width:0;text-align:right;font-size:9.5px;font-weight:700;color:#B0856F;',
     'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.pmc-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 6px;display:flex;flex-direction:column;',
-    'gap:6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
+    'gap:6px;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch}',
     '.pmc-day{align-self:center;font-size:9.5px;font-weight:800;color:#9A8F86;background:#F4EEE8;border-radius:999px;padding:2px 8px;margin:3px 0 1px}',
     '.pmc-more{align-self:center;border:1px solid #EFE6DC;background:#fff;border-radius:999px;font:inherit;font-size:10px;font-weight:800;',
     'color:#7A6F66;padding:3px 10px;cursor:pointer;margin-bottom:2px}',

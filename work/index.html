@@ -170,6 +170,7 @@ button{font-family:inherit;color:inherit}
 .cmsgs{
   flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  overflow-anchor:none;   /* 브라우저 자동 스크롤 보정 끔 — 우리가 보던 자리를 직접 지킨다 */
   padding:10px 10px 14px;display:flex;flex-direction:column;gap:9px;
 }
 .cday{display:flex;align-items:center;justify-content:center;margin:2px 0 3px}
@@ -2026,6 +2027,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261202d" defer></script>
+<script src="shared/mini-chat.js?v=20261202e" defer></script>
 </body>
 </html>
