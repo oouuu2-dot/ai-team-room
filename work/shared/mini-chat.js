@@ -907,6 +907,7 @@
       if (act === 'bot') { bottomNow(true); return; }
       if (act === 'unreply') { clearReply(); return; }
       if (act === 'more') {
+        st.stick = false;      /* 옛 글을 더 보는 중 → 보던 자리 유지 */
         st.shown += SHOW_FIRST;
         render(false);
         return;
