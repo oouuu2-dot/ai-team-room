@@ -477,15 +477,15 @@ button{font-family:inherit;color:inherit}
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
-    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202c" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202d" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261202e" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./store-room/index.html?embed=1&v=20261202f" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
-    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202c" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202d" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
   </section>
   <section class="pane eb" data-room="exp" aria-label="체험단 모음 · 체크 신청">
@@ -495,7 +495,7 @@ button{font-family:inherit;color:inherit}
       <a class="a" href="./experience-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="./experience-room/index.html?embed=1&v=20261202e" title="체험단 모음 · 체크 신청"></iframe>
+      <iframe data-src="./experience-room/index.html?embed=1&v=20261202f" title="체험단 모음 · 체크 신청"></iframe>
       <div class="pload"><div><div class="spin"></div>체험단 모음 · 체크 신청을 불러오는 중…</div></div>
     </div>
   </section>
@@ -962,6 +962,12 @@ button{font-family:inherit;color:inherit}
   function chStatus(kind, text){
     elCDot.className = 'dot' + (kind ? ' ' + kind : '');
     elCStat.textContent = text;
+  }
+  /* 서버가 500을 돌려주면 사유를 같이 보여 준다(방 키·네트워크 문제와 구분). */
+  function chErrText(err){
+    var msg = String((err && err.message) || '');
+    if(err && err.status >= 500) return '서버 오류' + (msg ? ' · ' + msg.slice(0, 70) : '') + ' · 잠시 뒤 다시 시도할게요';
+    return '연결 끊김 · 다시 시도할게요';
   }
   function chShowGate(msg){
     var was = elCGate.classList.contains('on');
@@ -1758,7 +1764,7 @@ button{font-family:inherit;color:inherit}
         chShowGate('키가 맞지 않아요. 다시 넣어 주세요.');
         return;
       }
-      chStatus('err', '연결 끊김 · 다시 시도할게요');
+      chStatus('err', chErrText(err));
     });
   }
   function chSaveKey(){
@@ -2040,6 +2046,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261202f" defer></script>
+<script src="shared/mini-chat.js?v=20261202g" defer></script>
 </body>
 </html>

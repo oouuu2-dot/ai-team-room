@@ -611,6 +611,11 @@
     if (arr.length > KEEP_MAX) arr = arr.slice(arr.length - KEEP_MAX);
     return arr;
   }
+  function errText(err) {
+    var msg = String((err && err.message) || '');
+    if (err && err.status >= 500) return '서버 오류' + (msg ? ' · ' + msg.slice(0, 60) : '') + ' · 잠시 뒤 다시 시도';
+    return '연결 끊김 · 다시 시도';
+  }
   function load(forceBottom) {
     if (!st.key) { setStat('', '🔑 방 키를 넣어 주세요'); gate(''); return Promise.resolve(); }
     if (st.busy) return Promise.resolve();
@@ -645,7 +650,7 @@
         gate('키가 맞지 않아요. 다시 넣어 주세요.');
         return;
       }
-      setStat('err', '연결 끊김 · 다시 시도');
+      setStat('err', errText(err));
     });
   }
 
