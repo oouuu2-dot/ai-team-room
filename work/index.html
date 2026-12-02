@@ -147,6 +147,13 @@ button{font-family:inherit;color:inherit}
 .cmorebar button{height:26px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:999px;
   font-size:10.5px;font-weight:800;color:var(--brand-d);cursor:pointer;white-space:nowrap}
 .cmorebar button:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+/* 위를 읽는 동안 새 글이 쌓이면 목록 끝에 붙는 '맨 아래로' 알약 (누를 때만 하단 추적 재개) */
+.cnewbar{position:sticky;bottom:2px;align-self:center;flex:0 0 auto;z-index:2;
+  height:28px;padding:0 13px;border:1px solid #FFB59E;border-radius:999px;
+  background:linear-gradient(135deg,#FFF4EF,#FFE9E2);color:#B42318;white-space:nowrap;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.45);font-size:11px;font-weight:900;letter-spacing:-.2px;cursor:pointer}
+.cnewbar[hidden]{display:none}
+.cnewbar b{font-variant-numeric:tabular-nums}
 .cm .ctx.fold{max-height:calc(1.55em * 4 + 16px);overflow:hidden;position:relative}
 .cm .ctx.fold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;
   background:linear-gradient(rgba(255,255,255,0),#fff)}
@@ -469,15 +476,15 @@ button{font-family:inherit;color:inherit}
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
-    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202b" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202c" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261202b" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./store-room/index.html?embed=1&v=20261202c" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
-    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202b" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
+    <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202c" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>릴스·카드뉴스방을 불러오는 중…</div></div>
   </section>
   <section class="pane eb" data-room="exp" aria-label="체험단 모음 · 체크 신청">
@@ -912,6 +919,11 @@ button{font-family:inherit;color:inherit}
   var chKey = read(CK.key, '');
   if(typeof chKey !== 'string') chKey = '';
   var chList = [], chBusy = false, chLastAt = '', chSig = '';
+  /* 스크롤 고정: 사용자가 맨 아래를 보고 있을 때만 새 글을 따라간다.
+     위를 읽는 중(📌 읽은 곳으로 이동 포함)에는 폴링·새 글이 와도 보던 자리를 지킨다. */
+  var chStick = true, chNewN = 0;
+  var CH_STICK_GAP = 90;      /* 맨 아래에서 이만큼 안쪽이면 '따라가는 중'으로 본다 */
+  var CH_KEEP_MAX = 400;      /* 합쳐 둘 메시지 상한(폴링마다 옛 글을 잃지 않게) */
   var chReply = null;   /* {id, sender} — 지금 답글 중인 원본 메시지 */
   var chReadTo = read(CK.readTo, '');   /* 📌 여기까지 읽음 기준선(메시지 id) */
   if(chReadTo == null || typeof chReadTo === 'object') chReadTo = '';
@@ -981,7 +993,57 @@ button{font-family:inherit;color:inherit}
       });
   }
   function chNearBottom(){
-    return elCMsgs.scrollHeight - elCMsgs.scrollTop - elCMsgs.clientHeight < 90;
+    return elCMsgs.scrollHeight - elCMsgs.scrollTop - elCMsgs.clientHeight < CH_STICK_GAP;
+  }
+  /* ── 스크롤 고정 도우미 ──
+     chRender 가 innerHTML 로 목록을 다시 그리면 scrollTop 이 0 으로 돌아가 화면이 튄다.
+     → 그리기 전에 보던 자리(맨 위에 걸친 글 + 그 글의 위쪽 오프셋)를 잡아 두고 그리기 뒤에 되돌린다. */
+  function chBottom(smooth){
+    chStick = true; chNewN = 0;
+    try{
+      if(smooth && elCMsgs.scrollTo) elCMsgs.scrollTo({top: elCMsgs.scrollHeight, behavior:'smooth'});
+      else elCMsgs.scrollTop = elCMsgs.scrollHeight;
+    }catch(e){ try{ elCMsgs.scrollTop = elCMsgs.scrollHeight; }catch(e2){} }
+    chNewBar();
+  }
+  function chGrabSpot(){
+    var spot = {top: elCMsgs.scrollTop, id:'', off:0};
+    try{
+      var bt = elCMsgs.getBoundingClientRect().top;
+      var ns = elCMsgs.querySelectorAll('.cm[data-mid]');
+      for(var i = 0; i < ns.length; i++){
+        var r = ns[i].getBoundingClientRect();
+        if(r.bottom > bt + 1){ spot.id = ns[i].getAttribute('data-mid') || ''; spot.off = r.top - bt; break; }
+      }
+    }catch(e){}
+    return spot;
+  }
+  function chKeepSpot(spot){
+    if(!spot) return;
+    try{
+      var node = spot.id ? chMsgNode(spot.id) : null;
+      if(node){
+        var off = node.getBoundingClientRect().top - elCMsgs.getBoundingClientRect().top;
+        elCMsgs.scrollTop = elCMsgs.scrollTop + (off - spot.off);
+        return;
+      }
+    }catch(e){}
+    try{ elCMsgs.scrollTop = spot.top; }catch(e){}
+  }
+  /* 위를 읽는 동안 새 글이 쌓이면 목록 끝에 붙는 '맨 아래로' 알약 */
+  function chNewBar(){
+    if(!elCMsgs) return;
+    var b = elCMsgs.querySelector('#cNewBar');
+    var show = !chStick && chNewN > 0;
+    if(!b){
+      if(!show) return;
+      b = document.createElement('button');
+      b.type = 'button'; b.id = 'cNewBar'; b.className = 'cnewbar';
+      b.setAttribute('data-act', 'bot');
+      elCMsgs.appendChild(b);
+    }
+    b.hidden = !show;
+    if(show) b.innerHTML = '⬇️ 새 글 <b>' + chNewN + '</b>개 · 맨 아래로';
   }
   /* ── 실시간 상태 표시 (thinking | typing | uploading · 서버 15초 TTL) ── */
   var CH_STATE_TXT = { thinking:' 님이 생각 중이에요…', typing:' 님이 입력 중이에요…', uploading:' 님이 파일 올리는 중이에요…' };
@@ -1306,9 +1368,7 @@ button{font-family:inherit;color:inherit}
     chReadTo = id;
     write(CK.readTo, id);
     chReadMute = '';
-    var keep = elCMsgs.scrollTop;
-    chRender(false);
-    try{ elCMsgs.scrollTop = keep; }catch(e){}
+    chRender(false);   /* 보던 자리 유지 (구분선이 생겨도 튀지 않게) */
     try{ window.dispatchEvent(new CustomEvent('portal-readto', { detail: { id: id } })); }catch(e){}
     toast('📌 여기까지 읽음으로 표시했어요');
     chReadPost(id, true);
@@ -1368,6 +1428,7 @@ button{font-family:inherit;color:inherit}
   function chGoUnread(){
     var u = chUnread();
     if(!u.n || u.first == null){ chReadBarUpdate(); return; }
+    chStick = false;   /* 이어 읽는 자리를 지킨다 */
     var all = chFiltered(), target = String(u.first), idx = -1, baseIdx = -1, i;
     for(i = 0; i < all.length; i++){
       var mid = String(all[i].id);
@@ -1408,6 +1469,7 @@ button{font-family:inherit;color:inherit}
   function chRevealMsg(id, notify){
     id = String(id == null ? '' : id);
     if(!id) return false;
+    chStick = false;
     var node = chMsgNode(id);
     if(node){ chScrollHl(node); chReadJumpUpdate(); return true; }
     if(!chFindMsg(id)) return false;
@@ -1440,6 +1502,7 @@ button{font-family:inherit;color:inherit}
     var id = String(chReadTo || '');
     if(!id){ toast('저장된 읽음 위치가 없어요'); return; }
     if(!chKey){ chShowGate(''); toast('방 키를 먼저 넣어 주세요'); return; }
+    chStick = false;   /* 이동한 자리를 지킨다: 다시 그려도 맨 아래로 가지 않게 */
     if(chMsgNode(id)){ chScrollHl(chMsgNode(id)); return; }
     if(chFindMsg(id)){ chRevealMsg(id, true); return; }
     var n = Number(id);
@@ -1523,10 +1586,9 @@ button{font-family:inherit;color:inherit}
     chRender(true);
   }
   function chMore(){
-    var before = elCMsgs.scrollHeight, top = elCMsgs.scrollTop;
     chShown += CH_PAGE_MORE;
-    chRender(false);
-    elCMsgs.scrollTop = top + (elCMsgs.scrollHeight - before);
+    chStick = false;
+    chRender(false);   /* 보던 자리는 chKeepSpot 이 잡아 준다 */
   }
   function chSigOf(){
     var parts = [chFilter, chShown, String(chReadTo || ''), Object.keys(chExpanded).join(',')];
@@ -1537,17 +1599,20 @@ button{font-family:inherit;color:inherit}
     return parts.join('|');
   }
   function chRender(stick){
-    if(typeof stick !== 'boolean') stick = chNearBottom();
+    if(typeof stick !== 'boolean') stick = chStick;
     chFilterBar();
     var sig = chSigOf();
     if(sig === chSig){
-      if(stick) elCMsgs.scrollTop = elCMsgs.scrollHeight;
+      if(stick) chBottom(false);
+      else chNewBar();
       chReadBarUpdate();
       return;
     }
     chSig = sig;
+    var spot = chGrabSpot();   /* 다시 그리기 전 보던 자리 */
     if(!chList.length){
       elCMsgs.innerHTML = '<div class="cempty"><div>💬<br>아직 메시지가 없어요.<br>완료 보고나 OK 확인을 남겨 보세요.</div></div>';
+      if(stick) chBottom(false); else { chKeepSpot(spot); chNewBar(); }
       chReadBarUpdate();
       return;
     }
@@ -1560,6 +1625,7 @@ button{font-family:inherit;color:inherit}
         : '<div class="cguide"><div>🕊️ <b>오늘·핵심 글이 아직 없어요.</b><br>' +
           '오늘 올라온 글이나 <b>@똑똑이·대표님·결정·승인·완료</b>가 들어간 글,<br>똑똑이 님이 쓴 글만 골라 보는 중이에요.</div>' +
           '<button type="button" data-act="all">전체 보기 (' + chList.length + '개)</button></div>';
+      if(stick) chBottom(false); else { chKeepSpot(spot); chNewBar(); }
       return;
     }
     var shown = Math.min(Math.max(chShown, CH_PAGE_FIRST), all.length);
@@ -1615,8 +1681,32 @@ button{font-family:inherit;color:inherit}
       }
     });
     elCMsgs.innerHTML = html;
-    if(stick) elCMsgs.scrollTop = elCMsgs.scrollHeight;
+    if(stick) chBottom(false); else { chKeepSpot(spot); chNewBar(); }
     chReadBarUpdate();
+  }
+  /* 목록 합치기: 폴링이 200건 창 밖으로 밀어낸 옛 글(📌 읽은 곳 등)을 잃지 않게 한다. 새 응답이 우선. */
+  function chMerge(oldArr, got){
+    oldArr = oldArr || []; got = got || [];
+    if(!oldArr.length) return got;
+    if(!got.length) return oldArr;
+    var map = {}, order = [], i, k;
+    function put(x){
+      k = String(x && x.id != null ? x.id : '');
+      if(!k) return;
+      if(!map[k]) order.push(k);
+      map[k] = x;
+    }
+    for(i = 0; i < oldArr.length; i++) put(oldArr[i]);
+    for(i = 0; i < got.length; i++) put(got[i]);
+    var arr = [];
+    for(i = 0; i < order.length; i++) arr.push(map[order[i]]);
+    arr.sort(function(a, b){
+      var av = Number(a.id), bv = Number(b.id);
+      if(isFinite(av) && isFinite(bv)) return av - bv;
+      return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+    });
+    if(arr.length > CH_KEEP_MAX) arr = arr.slice(arr.length - CH_KEEP_MAX);
+    return arr;
   }
   function chLoad(silent){
     if(!chKey){
@@ -1627,13 +1717,20 @@ button{font-family:inherit;color:inherit}
     if(chBusy) return Promise.resolve();
     chBusy = true;
     if(!silent) chStatus('', '불러오는 중…');
-    var stick = chNearBottom();
+    var stick = chStick;
     var prevN = chList.length ? chFiltered().length : 0;
+    var prevNewest = chList.length ? String(chList[chList.length - 1].id) : '';
     return chApi('/api/rooms/' + CHAT_ROOM + '/messages?limit=' + CH_LOAD_LIMIT).then(function(d){
       chBusy = false;
-      chList = d.messages || [];
+      chList = chMerge(chList, d.messages || []);
       var grow = chFiltered().length - prevN;
       if(prevN > 0 && grow > 0 && !stick) chShown += grow;
+      if(!stick && prevNewest){
+        var idx = -1, i;
+        for(i = chList.length - 1; i >= 0; i--){ if(String(chList[i].id) === prevNewest){ idx = i; break; } }
+        var fresh = idx >= 0 ? (chList.length - idx - 1) : (grow > 0 ? grow : 1);
+        if(fresh > 0) chNewN += fresh;
+      }
       chLastAt = new Date().toISOString();
       chHideGate();
       chStatus('ok', '연결됨 · ' + chTime(chLastAt));
@@ -1758,6 +1855,7 @@ button{font-family:inherit;color:inherit}
     if(!b) return;
     var act = b.getAttribute('data-act');
     if(act === 'more'){ chMore(); return; }
+    if(act === 'bot'){ chBottom(true); return; }
     if(act === 'all'){ chSetFilter('all'); return; }
     if(act === 'readto'){ chMarkRead(b.getAttribute('data-mid') || ''); return; }
     if(act === 'reply'){
@@ -1775,6 +1873,13 @@ button{font-family:inherit;color:inherit}
       b.textContent = chExpanded[mid] ? '접기' : '더보기';
     }
   });
+  /* 사용자가 직접 스크롤할 때만 '맨 아래 따라가기'를 켜고 끈다. 위로 올리면 고정, 끝까지 내리면 재개 */
+  elCMsgs.addEventListener('scroll', function(){
+    var near = chNearBottom();
+    if(near){ chStick = true; chNewN = 0; }
+    else if(chStick){ chStick = false; }
+    chNewBar();
+  }, {passive:true});
   /* 인용 박스 키보드(Enter/Space) */
   elCMsgs.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
@@ -1800,9 +1905,7 @@ button{font-family:inherit;color:inherit}
     if(String(chReadTo) === id) return;
     chReadTo = id;
     chReadMute = '';
-    var keep = elCMsgs.scrollTop;
-    chRender(false);
-    try{ elCMsgs.scrollTop = keep; }catch(e){}
+    chRender(false);   /* 보던 자리 유지 */
     if(notify === false) return;
     try{ window.dispatchEvent(new CustomEvent('portal-readto', { detail: { id: id } })); }catch(e){}
   }
@@ -1923,6 +2026,6 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <!-- 공통 미니 소통방 위젯 (소통방 탭과 같은 방 키·발신자를 씀) -->
-<script src="shared/mini-chat.js?v=20261202b" defer></script>
+<script src="shared/mini-chat.js?v=20261202c" defer></script>
 </body>
 </html>

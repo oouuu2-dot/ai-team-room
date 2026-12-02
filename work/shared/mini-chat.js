@@ -15,7 +15,7 @@
   'use strict';
   if (window.PortalMiniChat) return;
 
-  var VERSION = '20261202b';
+  var VERSION = '20261202c';
   var API = 'https://ai-team-room.oouuu2.workers.dev';
   var ROOM = 'to-me';
   var K = { key: 'portal.chat.key.v1', sender: 'portal.chat.sender.v1', readTo: 'portal.chat.readTo.v1', pending: 'portal.chat.readPending.v1' };
@@ -36,11 +36,14 @@
   ];
   var FETCH_LIMIT = 60;   /* 한 번에 받아 두는 글 수 */
   var SHOW_FIRST = 20;    /* 처음 보여줄 글 수 (최근 15~20건) */
+  var STICK_GAP = 80;     /* 맨 아래에서 이만큼 안쪽이면 '따라가는 중' */
+  var KEEP_MAX = 300;     /* 합쳐 둘 상한(폴링마다 옛 글을 잃지 않게) */
   var STATE_TXT = { thinking: ' 님이 생각 중이에요…', typing: ' 님이 입력 중이에요…', uploading: ' 님이 파일 올리는 중이에요…' };
 
   var st = {
     key: '', sender: '똑똑이', list: [], shown: SHOW_FIRST, reply: null, readTo: '',
     open: false, hidden: false, busy: false, decided: true, ack: false,
+    stick: true, newN: 0,      /* stick=맨 아래 따라가기 · newN=따라가지 않는 동안 새로 온 글 수 */
     tick: 0, timer: null, presAt: 0, presState: '', noteTimer: null, booted: false
   };
   var el = {};
@@ -233,6 +236,10 @@
     '.pmc-day{align-self:center;font-size:9.5px;font-weight:800;color:#9A8F86;background:#F4EEE8;border-radius:999px;padding:2px 8px;margin:3px 0 1px}',
     '.pmc-more{align-self:center;border:1px solid #EFE6DC;background:#fff;border-radius:999px;font:inherit;font-size:10px;font-weight:800;',
     'color:#7A6F66;padding:3px 10px;cursor:pointer;margin-bottom:2px}',
+    '.pmc-new{position:sticky;bottom:1px;align-self:center;flex:0 0 auto;z-index:2;height:26px;padding:0 11px;',
+    'border:1px solid #FFB59E;border-radius:999px;background:linear-gradient(135deg,#FFF4EF,#FFE9E2);color:#B42318;',
+    'font:inherit;font-size:10.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;',
+    'box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}',
     '.pmc-m{background:#fff;border:1px solid #EFEAE4;border-radius:11px;padding:6px 8px;max-width:100%;overflow-wrap:anywhere}',
     '.pmc-m.me{background:#FFF4EE;border-color:#FBE0D3}',
     '.pmc-mh{display:flex;align-items:center;gap:5px;font-size:10px;color:#9AA0AB;font-weight:700;margin-bottom:2px}',
@@ -477,10 +484,68 @@
     if (markSyncedAt && hhmm(markSyncedAt)) meta += ' · ☁ ' + hhmm(markSyncedAt);
     el.jumpMeta.textContent = meta;
   }
+  /* ── 스크롤 고정 도우미 ──
+     render 가 innerHTML 로 목록을 다시 그리면 scrollTop 이 0 으로 돌아가 화면이 튄다.
+     → 그리기 전에 보던 자리(맨 위에 걸쳐 있는 글 + 그 글의 위쪽 오프셋)를 잡아 두고 그린 뒤에 되돌린다. */
+  function nearBottom() {
+    var box = el.list;
+    if (!box) return true;
+    return box.scrollHeight - box.scrollTop - box.clientHeight < STICK_GAP;
+  }
+  function bottomNow(smooth) {
+    var box = el.list;
+    st.stick = true; st.newN = 0;
+    if (!box) return;
+    try {
+      if (smooth && box.scrollTo) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+      else box.scrollTop = box.scrollHeight;
+    } catch (e) { try { box.scrollTop = box.scrollHeight; } catch (e2) { } }
+    paintNew();
+  }
+  function grabSpot() {
+    var box = el.list, spot = { top: box ? box.scrollTop : 0, id: '', off: 0 };
+    try {
+      var bt = box.getBoundingClientRect().top;
+      var ns = box.querySelectorAll('.pmc-m[data-mid]');
+      for (var i = 0; i < ns.length; i++) {
+        var r = ns[i].getBoundingClientRect();
+        if (r.bottom > bt + 1) { spot.id = ns[i].getAttribute('data-mid') || ''; spot.off = r.top - bt; break; }
+      }
+    } catch (e) { }
+    return spot;
+  }
+  function keepSpot(spot) {
+    var box = el.list;
+    if (!box || !spot) return;
+    try {
+      var node = spot.id ? nodeOf(spot.id) : null;
+      if (node) {
+        var off = node.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        box.scrollTop = box.scrollTop + (off - spot.off);
+        return;
+      }
+    } catch (e) { }
+    try { box.scrollTop = spot.top; } catch (e) { }
+  }
+  /* 위를 읽는 동안 새 글이 쌓이면 목록 끝에 붙는 '맨 아래로' 알약 */
+  function paintNew() {
+    if (!el.list) return;
+    var b = el.list.querySelector('.pmc-new');
+    var show = !st.stick && st.newN > 0;
+    if (!b) {
+      if (!show) return;
+      b = document.createElement('button');
+      b.type = 'button'; b.className = 'pmc-new'; b.setAttribute('data-act', 'bot');
+      el.list.appendChild(b);
+    }
+    b.hidden = !show;
+    b.textContent = '⬇️ 새 글 ' + st.newN + '개 · 맨 아래로';
+  }
   function render(forceBottom) {
     if (!el.list) return;
     var box = el.list;
-    var near = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
+    var stick = (forceBottom === true) || st.stick;
+    var spot = stick ? null : grabSpot();
     var all = st.list || [];
     var start = Math.max(0, all.length - st.shown);
     var part = all.slice(start);
@@ -503,18 +568,58 @@
     }
     box.innerHTML = html;
     paintMark();
-    if (forceBottom || near) box.scrollTop = box.scrollHeight;
+    if (stick) { st.stick = true; st.newN = 0; box.scrollTop = box.scrollHeight; }
+    else keepSpot(spot);
+    paintNew();
   }
 
   /* ── 대화 불러오기 ── */
+  /* 목록 합치기: 폴링이 60건 창 밖으로 밀어낸 옛 글(📌 읽은 곳 등)을 잃지 않게 한다. 새 응답이 우선. */
+  function merge(oldArr, got) {
+    oldArr = oldArr || []; got = got || [];
+    if (!oldArr.length) return got;
+    if (!got.length) return oldArr;
+    var map = {}, order = [], i, k;
+    function put(x) {
+      k = String(x && x.id != null ? x.id : '');
+      if (!k) return;
+      if (!map[k]) order.push(k);
+      map[k] = x;
+    }
+    for (i = 0; i < oldArr.length; i++) put(oldArr[i]);
+    for (i = 0; i < got.length; i++) put(got[i]);
+    var arr = [];
+    for (i = 0; i < order.length; i++) arr.push(map[order[i]]);
+    arr.sort(function (a, b) {
+      var av = Number(a.id), bv = Number(b.id);
+      if (isFinite(av) && isFinite(bv)) return av - bv;
+      return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+    });
+    if (arr.length > KEEP_MAX) arr = arr.slice(arr.length - KEEP_MAX);
+    return arr;
+  }
   function load(forceBottom) {
     if (!st.key) { setStat('', '🔑 방 키를 넣어 주세요'); gate(''); return Promise.resolve(); }
     if (st.busy) return Promise.resolve();
     st.busy = true;
+    var stick = (forceBottom === true) || st.stick;
+    var prevLen = st.list.length;
+    var prevNewest = prevLen ? String(st.list[prevLen - 1].id) : '';
     return api('/api/rooms/' + ROOM + '/messages?limit=' + FETCH_LIMIT).then(function (d) {
       st.busy = false;
-      st.list = (d && d.messages) || [];
+      st.list = merge(st.list, (d && d.messages) || []);
+      if (!stick) {
+        var grow = st.list.length - prevLen;
+        if (grow > 0) st.shown += grow;      /* 보던 옛 글이 창 밖으로 밀리지 않게 */
+        if (prevNewest) {
+          var idx = -1, i;
+          for (i = st.list.length - 1; i >= 0; i--) { if (String(st.list[i].id) === prevNewest) { idx = i; break; } }
+          var fresh = idx >= 0 ? (st.list.length - idx - 1) : 1;
+          if (fresh > 0) st.newN += fresh;
+        }
+      }
       if (st.shown < SHOW_FIRST) st.shown = SHOW_FIRST;
+      if (st.shown > st.list.length) st.shown = st.list.length;
       ungate();
       setStat('ok', '연결됨 · ' + hhmm(new Date().toISOString()));
       render(forceBottom);
@@ -620,6 +725,7 @@
     if (!id) { note('저장된 읽음 위치가 없어요'); return; }
     if (!st.key) { gate('먼저 방 키를 넣어 주세요.'); return; }
     st.readTo = id;
+    st.stick = false;   /* 이동한 자리를 지킨다 */
     paintMark();
     if (revealAndJump(id)) return;
     var n = Number(id);
@@ -731,6 +837,7 @@
     st.key = readKey();
     st.sender = readSender();
     st.readTo = readMark();
+    st.stick = true; st.newN = 0;
     if (el.sel) el.sel.value = st.sender;
     el.win.hidden = false;
     paintMark();
@@ -766,6 +873,13 @@
     el.fab.addEventListener('click', function () {
       if (st.open) closeWin(); else openWin();
     });
+    /* 사용자가 직접 스크롤할 때만 '맨 아래 따라가기'를 켜고 끈다 */
+    el.list.addEventListener('scroll', function () {
+      var near = nearBottom();
+      if (near) { st.stick = true; st.newN = 0; }
+      else if (st.stick) { st.stick = false; }
+      paintNew();
+    }, { passive: true });
     el.win.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
       if (!b) return;
@@ -790,6 +904,7 @@
         return;
       }
       if (act === 'jump') { jumpRead(); return; }
+      if (act === 'bot') { bottomNow(true); return; }
       if (act === 'unreply') { clearReply(); return; }
       if (act === 'more') {
         st.shown += SHOW_FIRST;
@@ -946,7 +1061,8 @@
         version: VERSION, open: st.open, hidden: st.hidden, decided: st.decided,
         embedded: isEmbedded(), hasKey: !!st.key, sender: st.sender,
         count: st.list.length, shown: st.shown, reply: st.reply ? st.reply.id : null,
-        readTo: st.readTo || null, markBar: !!(el.jbar && !el.jbar.hidden)
+        readTo: st.readTo || null, markBar: !!(el.jbar && !el.jbar.hidden),
+        stick: st.stick, newN: st.newN
       };
     }
   };
