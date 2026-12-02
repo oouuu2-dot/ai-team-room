@@ -1372,9 +1372,9 @@
   function openAcct(acct){
     var rows = RESV_ITEMS.filter(function(it){ return it.a === acct; });
     var withBody = rows.filter(function(it){ return !!it.body; }).length;
-    rdTitle.textContent = acct + ' 예약 ' + rows.length + '건';
+    rdTitle.textContent = acct + ' 예약 기록 ' + rows.length + '건';
     rdSub.textContent = withBody
-      ? '12/04~12/10 본문 ' + withBody + '건 · 날짜별로 묶었어요'
+      ? '12/04~12/10 본문 ' + withBody + '건 · 지난 발행분 포함 · 날짜별로 묶었어요'
       : '날짜별로 묶어서 보여 줘요 · 계정을 누르면 이 화면이 열려요';
     if(!rows.length){
       rdBody.innerHTML = '<div class="rd-empty">이 계정은 적어 둔 예약 시각이 없어요.</div>';
