@@ -18,7 +18,7 @@ LAST_MODEL = ""
 # Quotas are per model per day, so a model whose day is spent is skipped for the rest
 # of the run and another flash model may answer instead.
 QUOTA_EXHAUSTED_MODELS = set()
-SPARE_FLASH_LIMIT = int(os.environ.get("GEMINI_SPARE_FLASH_MODELS", "2"))
+SPARE_FLASH_LIMIT = int(os.environ.get("GEMINI_SPARE_FLASH_MODELS", "3"))
 AVAILABLE_MODELS = set()
 STATE_PATH = Path(os.environ.get("GEMINI_STATE_PATH", ".gemini-state.json"))
 INITIAL_AFTER = int(os.environ.get("GEMINI_INITIAL_AFTER", "1400"))
