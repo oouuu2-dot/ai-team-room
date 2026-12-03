@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>드레쓰 &amp; 스레드 분석방 · 7계정 대시보드</title>
-<meta name="description" content="스레드 7계정 페르소나·예약 캘린더·상품 반응·7일 성과 대시보드 (예약 2026-12-03 11:40 실측)">
+<meta name="description" content="스레드 7계정 페르소나·예약 캘린더·상품 반응·7일 성과 대시보드 (인사이트·예약 2026-12-04 08:43 실측)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F8F2E7">
@@ -436,7 +436,7 @@
     <div class="avatar" aria-hidden="true">🧵</div>
     <div class="brand">
       <h1>드레쓰 &amp; 스레드 분석방</h1>
-      <p>7계정 · 예약 91건 · 7일 6,162회(apple 제외) · 30일 42,091회</p>
+      <p>7계정 · 예약 98건 · 7일 14,390회 · 30일 120,925회</p>
     </div>
     <div class="h-actions">
       <a class="pill solid" href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 ↗</a>
@@ -453,64 +453,61 @@
 
 <main>
 
-  <!-- ════ 최상단: @apple_2rang 복구 완료 ════ -->
-  <section class="alertcard ok" aria-labelledby="appleAlert">
+  <!-- ════ 최상단: 12/04 오늘 현황 ════ -->
+  <section class="alertcard ok" aria-labelledby="dayAlert">
     <div class="ac-h">
-      <span class="ac-ico" aria-hidden="true">✅</span>
-      <h2 id="appleAlert">@apple_2rang 재연동 완료 — 12/04~10 쿠파스 교체 7건 재예약 (84 → 91건)</h2>
-      <span class="b b-ok">복구 완료</span>
+      <span class="ac-ico" aria-hidden="true">🟢</span>
+      <h2 id="dayAlert">@apple_2rang 연동 정상 — 7일 10,151회 집계 재개 · 오늘 14건 중 2건 발행</h2>
+      <span class="b b-ok">정상</span>
     </div>
     <ul>
-      <li><b>12/03 11:40</b> Threads 토큰 <b>재연결 완료</b> — 12/02 20:11 만료(<code>TOKEN_EXPIRED</code>)로 0건이던 예약이 살아났어요</li>
-      <li><b>12/04~12/10 쿠파스 교체 7건</b>을 원래 슬롯(저녁 하루 1건)에 <b>2단(본문 + 쿠팡 파트너스 고지·링크)</b>으로 <b>재예약 완료</b> · 자동 임시저장 전환 안내 타래(3번째)는 <b>삭제</b> · 본문·쿠팡 링크·배치키 교체 누락 <b>0건</b></li>
-      <li>전체 예약 <b>91건</b>으로 복구 — 12/04~10 매일 13건(6계정 12 + @apple_2rang 저녁 1). 다만 <b>12/11부터는 그대로 공백</b>이에요</li>
-      <li>남은 것: 12/04~10 <b>아침 08:30 7건</b>은 아직 임시저장(쿠팡 링크 없는 천원템 글) · 12/02 20:10 「입술 각질·립에센스」 1건은 실패 기록으로 남아 있어요(본문·링크 보존)</li>
+      <li><b>12/04 08:43</b> 7계정 연동 <b>전부 정상</b>(<code>isExpired: false</code>) — @apple_2rang 7일 <b>10,151회</b>·30일 <b>79,867회</b>가 다시 집계됐어요</li>
+      <li><b>12/03 발행 결과: 정상 1건 · 실패 0건</b> — @nadoongdoo 09:24 이불 빨래 <b>66회</b>·좋아요 2·답글 3 (12/03 예약이 원래 1건뿐이었음)</li>
+      <li><b>오늘(12/04) 14건 중 2건 완료</b>(08:01 @gracemama0 · 08:16 @nan10102222) → <b>12건 남음</b>. 12/02 실패한 「립에센스」는 <b>12/11 18:30 재예약</b>돼 있어 재발행하지 않아도 돼요</li>
+      <li><b>예약 총 98건</b> — 오늘 남은 12 + 12/05~10 각 14 + 12/11·12 @apple_2rang 각 1. <b>12/13부터는 0건</b></li>
     </ul>
-    <div class="ac-7"><b>재예약한 7건 (원래 슬롯)</b> — 12/04 18:45 단열필름 · 12/05 19:00 발등부기 양말 · 12/06 18:30 계량컵 · 12/07 18:30 우산 롱지퍼백 · 12/08 18:30 손목 토시 · 12/09 18:30 스테인리스 옷걸이 · 12/10 18:30 수세미. 본문·링크·배치키는 <b>예약현황 탭의 「쿠파스 교체 7건」</b>과 <b>날짜를 누르면 열리는 상세</b>에서 <b>예약 완료</b>로 확인할 수 있어요.</div>
+    <div class="ac-7"><b>이번 주 할 일</b> — <b>12/13~17 예약 배치</b>(6계정 84건 + apple 14건)를 새로 만들고, 7일 좋아요 14·답글 6이 붙은 포맷을 <b>@nadoongdoo·@unic.130</b> 쪽으로 몰아 확인하는 것.</div>
   </section>
 
   <!-- ══════════ 첫 화면: 예약 캘린더(날짜 누르면 상세) ══════════ -->
-  <div class="sec"><h2>예약 캘린더</h2><span class="cnt">12/04~12/10 · 91건</span><span class="sub">드레쓰 보관함 · 12/03 11:40 수집</span></div>
+  <div class="sec"><h2>예약 캘린더</h2><span class="cnt">12/04~12/12 · 98건</span><span class="sub">드레쓰 보관함 · 12/04 08:43 수집</span></div>
 
   <section class="card homecard" aria-labelledby="homeCalT">
-    <div class="hc-h"><h2 id="homeCalT">이번 달 남은 예약</h2><span class="cnt">7계정</span><span class="sub">12/04~10 매일 13건 · @apple_2rang 7건 복구 · 12/11부터 공백</span></div>
-    <div class="cal" aria-label="11월 30일부터 12월 12일까지 날짜별 남은 예약 건수">
+    <div class="hc-h"><h2 id="homeCalT">이번 달 남은 예약</h2><span class="cnt">7계정</span><span class="sub">오늘 남은 12건 · 12/05~10 매일 14건 · 12/13부터 공백</span></div>
+    <div class="cal" aria-label="11월 30일부터 12월 13일까지 날짜별 남은 예약 건수">
       <div class="wd sun">일</div><div class="wd">월</div><div class="wd">화</div><div class="wd">수</div><div class="wd">목</div><div class="wd">금</div><div class="wd">토</div>
       <div class="cd off" aria-hidden="true"></div>
       <div class="cd zero" data-date="2026-11-30" role="button" tabindex="0" aria-label="11월 30일 월요일, 남은 예약 0건"><span class="dn">11/30</span><span class="dc">0</span><span class="dl">월</span></div>
       <div class="cd zero" data-date="2026-12-01" role="button" tabindex="0" aria-label="12월 1일 화요일, 남은 예약 0건, 4건 발행 완료"><span class="dn">12/01</span><span class="dc">0</span><span class="dl">화</span></div>
       <div class="cd zero" data-date="2026-12-02" role="button" tabindex="0" aria-label="12월 2일 수요일, 남은 예약 0건, 2건 발행 완료 · 1건 실패"><span class="dn">12/02</span><span class="dc">0</span><span class="dl">수</span></div>
-      <div class="cd today" data-date="2026-12-03" role="button" tabindex="0" aria-label="12월 3일 목요일, 오늘, 남은 예약 0건, 09:24 1건은 발행 시각 지남"><span class="dn">12/03</span><span class="dc">0</span><span class="dl">오늘</span></div>
-      <div class="cd full" data-date="2026-12-04" role="button" tabindex="0" aria-label="12월 4일 금요일, 남은 예약 13건"><span class="dn">12/04</span><span class="dc">13</span><span class="dl">금</span></div>
-      <div class="cd full" data-date="2026-12-05" role="button" tabindex="0" aria-label="12월 5일 토요일, 남은 예약 13건"><span class="dn">12/05</span><span class="dc">13</span><span class="dl">토</span></div>
-      <div class="cd full" data-date="2026-12-06" role="button" tabindex="0" aria-label="12월 6일 일요일, 남은 예약 13건"><span class="dn">12/06</span><span class="dc">13</span><span class="dl">일</span></div>
-      <div class="cd full" data-date="2026-12-07" role="button" tabindex="0" aria-label="12월 7일 월요일, 남은 예약 13건"><span class="dn">12/07</span><span class="dc">13</span><span class="dl">월</span></div>
-      <div class="cd full" data-date="2026-12-08" role="button" tabindex="0" aria-label="12월 8일 화요일, 남은 예약 13건"><span class="dn">12/08</span><span class="dc">13</span><span class="dl">화</span></div>
-      <div class="cd full" data-date="2026-12-09" role="button" tabindex="0" aria-label="12월 9일 수요일, 남은 예약 13건"><span class="dn">12/09</span><span class="dc">13</span><span class="dl">수</span></div>
-      <div class="cd full" data-date="2026-12-10" role="button" tabindex="0" aria-label="12월 10일 목요일, 남은 예약 13건"><span class="dn">12/10</span><span class="dc">13</span><span class="dl">목</span></div>
-      <div class="cd zero" data-date="2026-12-11" role="button" tabindex="0" aria-label="12월 11일 금요일, 남은 예약 0건"><span class="dn">12/11</span><span class="dc">0</span><span class="dl">금</span></div>
-      <div class="cd zero" data-date="2026-12-12" role="button" tabindex="0" aria-label="12월 12일 토요일, 남은 예약 0건"><span class="dn">12/12</span><span class="dc">0</span><span class="dl">토</span></div>
+      <div class="cd zero" data-date="2026-12-03" role="button" tabindex="0" aria-label="12월 3일 목요일, 남은 예약 0건, 1건 발행 완료 · 실패 0건"><span class="dn">12/03</span><span class="dc">0</span><span class="dl">목</span></div>
+      <div class="cd today" data-date="2026-12-04" role="button" tabindex="0" aria-label="12월 4일 금요일, 오늘, 남은 예약 12건, 2건 발행 완료"><span class="dn">12/04</span><span class="dc">12</span><span class="dl">오늘</span></div>
+      <div class="cd full" data-date="2026-12-05" role="button" tabindex="0" aria-label="12월 5일 토요일, 남은 예약 14건"><span class="dn">12/05</span><span class="dc">14</span><span class="dl">토</span></div>
+      <div class="cd full" data-date="2026-12-06" role="button" tabindex="0" aria-label="12월 6일 일요일, 남은 예약 14건"><span class="dn">12/06</span><span class="dc">14</span><span class="dl">일</span></div>
+      <div class="cd full" data-date="2026-12-07" role="button" tabindex="0" aria-label="12월 7일 월요일, 남은 예약 14건"><span class="dn">12/07</span><span class="dc">14</span><span class="dl">월</span></div>
+      <div class="cd full" data-date="2026-12-08" role="button" tabindex="0" aria-label="12월 8일 화요일, 남은 예약 14건"><span class="dn">12/08</span><span class="dc">14</span><span class="dl">화</span></div>
+      <div class="cd full" data-date="2026-12-09" role="button" tabindex="0" aria-label="12월 9일 수요일, 남은 예약 14건"><span class="dn">12/09</span><span class="dc">14</span><span class="dl">수</span></div>
+      <div class="cd full" data-date="2026-12-10" role="button" tabindex="0" aria-label="12월 10일 목요일, 남은 예약 14건"><span class="dn">12/10</span><span class="dc">14</span><span class="dl">목</span></div>
+      <div class="cd full" data-date="2026-12-11" role="button" tabindex="0" aria-label="12월 11일 금요일, 남은 예약 1건, @apple_2rang 립에센스 재예약"><span class="dn">12/11</span><span class="dc">1</span><span class="dl">금</span></div>
+      <div class="cd full" data-date="2026-12-12" role="button" tabindex="0" aria-label="12월 12일 토요일, 남은 예약 1건, @apple_2rang 크리스마스 선물 재예약"><span class="dn">12/12</span><span class="dc">1</span><span class="dl">토</span></div>
+      <div class="cd zero" data-date="2026-12-13" role="button" tabindex="0" aria-label="12월 13일 일요일, 남은 예약 0건"><span class="dn">12/13</span><span class="dc">0</span><span class="dl">일</span></div>
     </div>
-    <p class="cal-leg">숫자 = 그날 남은 예약 건수 · <b>날짜를 누르면</b> 그날 예약이 열려요 · <b>0</b> = 남은 예약 없음(이미 발행된 날 포함) · 7계정 모두 <b>12/10</b>이 마지막 예약이고 <b>12/11</b>부터는 비어 있어요. <b>@apple_2rang</b>은 12/03 11:40 재연동을 마치고 12/04~10 쿠파스 교체 7건을 다시 예약했어요(저녁 하루 1건).</p>
+    <p class="cal-leg">숫자 = 그날 남은 예약 건수 · <b>날짜를 누르면</b> 그날 예약이 열려요 · <b>0</b> = 남은 예약 없음(이미 발행된 날 포함) · 오늘 <b>12/04</b>는 14건 중 2건이 이미 나가 <b>12건</b>이 남았고, <b>12/10</b>까지 매일 14건이에요. <b>12/11·12</b>는 <b>@apple_2rang</b> 재예약 1건씩뿐이고 <b>12/13부터는 완전히 비어 있어요</b>.</p>
 
   </section>
 
-  <div class="sec"><h2>어제 (12/02) 발행 · 라이브</h2><span class="cnt">2건 · 209회</span><span class="sub">게시글 관리 · 12/03 08:35 수집</span></div>
+  <div class="sec"><h2>어제 (12/03) 발행 · 라이브</h2><span class="cnt">1건 · 66회</span><span class="sub">게시글 관리 · 12/04 08:43 수집</span></div>
 
   <section class="card">
     <div class="prow">
-      <div class="ph"><b>@nan10102222</b><span class="b b-ok">정상 발행</span><span class="v">08:53</span></div>
-      <div class="tt">라면 양은냄비·철수세미 · <b>144회</b> / 좋아요 0 · 답글 1 — 7일 3위 성적</div>
+      <div class="ph"><b>@nadoongdoo</b><span class="b b-ok">정상 발행</span><span class="v">09:24</span></div>
+      <div class="tt">이불 빨래한 날은 방 반이 없어짐 · 건조대 펴면 지나갈 자리 — <b>66회</b> / 좋아요 2 · 답글 3</div>
     </div>
     <div class="prow">
-      <div class="ph"><b>@gracemama0</b><span class="b b-ok">정상 발행</span><span class="v">19:32</span></div>
-      <div class="tt">수건에서 쉰내 · <b>65회</b> / 좋아요 0 · 답글 1 — 계정 7일 2위(1위 109회)</div>
+      <div class="ph"><b>실패</b><span class="b b-ok">0건</span><span class="v">—</span></div>
+      <div class="tt">12/03에 새로 실패한 건 없어요(실패 카운터 6건은 12/02 이전 건 그대로) — 12/03 예약이 원래 <b>1건뿐</b>이었습니다</div>
     </div>
-    <div class="prow">
-      <div class="ph"><b>@apple_2rang</b><span class="b b-danger">발행 실패</span><span class="v">20:10</span></div>
-      <div class="tt">입술 각질·립에센스 · <b>Threads 계정 인증 만료</b> — 20:11 실패 처리. 본문·링크(link.coupang.com/a/iVyVbfS83U)는 실패 레코드에 남아 있어 재발행 가능</div>
-    </div>
-    <p class="note">12/02 예약은 3건(12/01 5 → 12/02 3)이었고 그중 1건이 <b>@apple_2rang 토큰 만료</b>로 실패했어요. 성공 2건 모두 <b>좋아요 0</b> — 반응 없는 통과입니다. nan 라면 글 144회는 7일 3위 성적이지만 좋아요·저장 전환은 없었어요.</p>
+    <p class="note">12/02에 apple 토큰이 만료되면서 12/03 08:56 「크리스마스 선물」이 초안으로 돌아가, 12/03에는 <b>nadoongdoo 1건</b>만 남아 있었어요(그 글은 <b>12/12 18:30</b>로 재예약). 최근 5일 발행은 11/30 6건 → 12/01 5건 → 12/02 2건 → <b>12/03 1건</b> → 12/04 14건(예약)으로, 오늘부터 다시 정상 가동입니다.</p>
   </section>
 
   <details class="fold homefold">
@@ -519,62 +516,59 @@
 
   <div class="kpis">
     <div class="kpi accent">
-      <div class="k">7일 총 조회 · 54건 <span class="muted">(apple 제외)</span></div>
-      <div class="v">6,162<small>회</small></div>
-      <div class="n" style="margin-top:-2px">직전 6계정 14,895 → <b>−58.6%</b> · @apple_2rang은 집계 불가</div>
+      <div class="k">7일 총 조회 · 52건 <span class="muted">(7계정)</span></div>
+      <div class="v">14,390<small>회</small></div>
+      <div class="n" style="margin-top:-2px">직전 7계정 85,798 → <b>−83%</b> · 비교 구간에 apple 71,262회가 빠진 영향</div>
       <div class="vz-row">
         <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
           <circle cx="22" cy="22" r="17" fill="none" stroke="var(--bar)" stroke-width="5"></circle>
           <circle cx="22" cy="22" r="17" fill="none" stroke="#B2661D" stroke-width="5" stroke-linecap="round"
-            stroke-dasharray="32.6 74.2" transform="rotate(-90 22 22)"></circle>
+            stroke-dasharray="52.3 74.2" transform="rotate(-90 22 22)"></circle>
         </svg>
-        <div class="n"><b style="font-size:13px;color:var(--text)">30.5%</b> @nan10102222<br>상위 3계정이 76.6%</div>
+        <div class="n"><b style="font-size:13px;color:var(--text)">70.5%</b> @apple_2rang<br>나머지 6계정 4,239회</div>
       </div>
-      <div class="n" style="margin-top:3px">좋아요 7 · 답글 2 · 리포스트 1 · 클릭 4 · 팔로워 129(+3)</div>
+      <div class="n" style="margin-top:3px">좋아요 14 · 답글 6 · 리포스트 1 · 클릭 13 · 팔로워 603(+1)</div>
     </div>
 
     <div class="kpi">
-      <div class="k">예약 대기 · 12/04~12/10</div>
-      <div class="v">91<small>건</small></div>
+      <div class="k">예약 대기 · 12/04~12/12</div>
+      <div class="v">98<small>건</small></div>
       <div class="viz">
         <div class="spark" aria-hidden="true">
-          <i class="z" style="height:3%"></i><i class="z" style="height:3%"></i><i class="z" style="height:3%"></i>
+          <i class="hi" style="height:86%"></i><i class="hi" style="height:100%"></i><i class="hi" style="height:100%"></i>
           <i class="hi" style="height:100%"></i><i class="hi" style="height:100%"></i><i class="hi" style="height:100%"></i>
-          <i class="hi" style="height:100%"></i><i class="hi" style="height:100%"></i><i class="hi" style="height:100%"></i>
-          <i class="hi" style="height:100%"></i>
+          <i class="hi" style="height:100%"></i><i style="height:7%"></i><i style="height:7%"></i><i class="z" style="height:3%"></i>
         </div>
-        <div class="spark-x"><span>12/03</span><span>12/06</span><span>12/10</span></div>
+        <div class="spark-x"><span>12/04</span><span>12/08</span><span>12/13</span></div>
       </div>
-      <div class="n" style="margin-top:3px">12/04~10 매일 13건 = <b>91건</b>(6계정 84 + apple 7) · 12/11부터 공백 · <b>@apple_2rang 7건 복구</b></div>
+      <div class="n" style="margin-top:3px">오늘 남은 12 + 12/05~10 매일 14 = 96 · 12/11·12 apple 각 1 · <b>12/13부터 공백</b></div>
     </div>
 
     <div class="kpi warn">
-      <div class="k">12/02 발행 · 2건 + 실패 1</div>
-      <div class="v">209<small>회</small></div>
+      <div class="k">12/03 발행 · 1건</div>
+      <div class="v">66<small>회</small></div>
       <div class="viz" style="display:flex;flex-direction:column;gap:3px">
-        <div class="mrow"><b>@nan10102222</b><span class="hbar"><i style="width:100%"></i></span><span class="n">144</span></div>
-        <div class="mrow"><b>@gracemama0</b><span class="hbar"><i style="width:45%"></i></span><span class="n">65</span></div>
-        <div class="mrow"><b>@apple_2rang</b><span class="hbar"><i style="width:0%"></i></span><span class="n">실패</span></div>
+        <div class="mrow"><b>@nadoongdoo</b><span class="hbar"><i style="width:100%"></i></span><span class="n">66</span></div>
       </div>
-      <div class="n" style="margin-top:3px">성공 2건 모두 좋아요 <b>0</b> · apple 20:10 「입술 각질」 인증 만료로 실패</div>
+      <div class="n" style="margin-top:3px">좋아요 2 · 답글 3 — 반응은 7계정 중 상위 · 12/03 실패 <b>0건</b></div>
     </div>
 
     <div class="kpi good">
       <div class="k">쿠팡 수익 · 7일</div>
-      <div class="v">7,314<small>원</small></div>
-      <div class="viz"><span class="delta">30일 81,263원 · +89%</span></div>
-      <div class="n" style="margin-top:3px">7일 57클릭 · 8주문 · 전환 14.0% · 전기 대비 −60% <span class="muted">(반영 12/1)</span></div>
+      <div class="v">6,193<small>원</small></div>
+      <div class="viz"><span class="delta">30일 79,819원 · +89%</span></div>
+      <div class="n" style="margin-top:3px">7일 52클릭 · 7주문 · 취소 0 · 전환 13.5% · 전기 대비 −64% <span class="muted">(반영 12/2)</span></div>
     </div>
   </div>
 
   <div class="todo">
-    <div class="th">오늘 손댈 것<span>예약 1 · 초안 1 · 반응 1</span></div>
+    <div class="th">오늘 손댈 것<span>예약 1 · 반응 2</span></div>
     <ol>
-      <li><em>1</em><div><b>12/11부터 예약 0건</b> — 12/10까지 91건 뒤가 완전히 비어 있음 <span class="muted">(7계정 × 하루 2건 = 주 98건 기준으로 다음 주 배치 필요)</span></div></li>
-      <li><em>2</em><div><b>@apple_2rang 아침 슬롯 초안 7건</b> — 12/04~10 08:30 7건은 아직 임시저장 <span class="muted">(쿠팡 링크 없는 천원템 글 · 필요하면 같은 방식으로 재예약)</span></div></li>
-      <li><em>3</em><div><b>좋아요·답글 전환 약화</b> — 6계정 7일 좋아요 7 · 답글 2 · 리포스트 1, 12/02 성공 2건도 좋아요 0 <span class="muted">(조회 대비 반응률 0.11%)</span></div></li>
+      <li><em>1</em><div><b>12/13부터 예약 0건</b> — 12/11·12는 apple 2건뿐이라 <b>12/13~17 배치(6계정 84 + apple 14)</b>가 다음 작업 <span class="muted">(12/10까지 98건을 쓰면 그대로 빔)</span></div></li>
+      <li><em>2</em><div><b>반응 전환 약화</b> — 7일 좋아요 14 · 답글 6 · 리포스트 1 (조회 14,390 대비 반응률 0.14%) <span class="muted">(좋아요는 apple 5·nadoongdoo 5가 대부분, gracemama0·silring 0)</span></div></li>
+      <li><em>3</em><div><b>@silring.h 7일 117회</b> — 글당 7회로 노출이 사실상 막힘 <span class="muted">(@unic.130만 +43%, oouuua1 −13% 선방 — 짧은 후기+수치+질문 포맷 유지)</span></div></li>
     </ol>
-    <div style="margin-top:6px;font-size:11px;line-height:1.5;color:var(--muted)"><span class="b b-ok">완료</span> 12/03 11:40 <b>@apple_2rang</b> Threads 재연동 · 12/04~10 쿠파스 교체 7건 재예약 완료(84 → 91건, 임시저장 안내 타래 삭제) · 12/03 09:24 <b>@nadoongdoo</b> 이불 빨래 본문 교체</div>
+    <div style="margin-top:6px;font-size:11px;line-height:1.5;color:var(--muted)"><span class="b b-ok">완료</span> 12/03 11:40 <b>@apple_2rang</b> 재연동 → <b>12/04 08:43 집계 재개 확인</b>(7계정 isExpired 전부 false) · 12/02 립에센스 실패분 <b>12/11 18:30 재예약</b> · 12/03 09:24 <b>@nadoongdoo</b> 이불 빨래 정상 발행(66회)</div>
   </div>
 
     </div>
@@ -582,7 +576,7 @@
 
   <!-- ══════════ 페르소나 ══════════ -->
   <section class="panel on" id="p-persona" role="tabpanel" aria-labelledby="tab-persona">
-    <div class="sec"><h2>계정 7개</h2><span class="cnt">지표 12/03 08:35 · 프로필 11/29</span></div>
+    <div class="sec"><h2>계정 7개</h2><span class="cnt">지표 12/04 08:43 · 프로필 11/29</span></div>
 
     <div class="step2">
       <b>오른쪽날개 2단 운영</b>
@@ -594,278 +588,214 @@
       <button class="chip on" type="button" data-filter="all">전체 7</button>
       <button class="chip" type="button" data-filter="todo">조치 7</button>
       <button class="chip" type="button" data-filter="risk">주의 3</button>
-      <button class="chip" type="button" data-filter="ok">성장 2</button>
+      <button class="chip" type="button" data-filter="ok">성장 3</button>
       <span class="count" id="count">7개 표시</span>
     </div>
 
     <div class="grid-acct" id="acctGrid">
 
-      <article class="acct" data-status="todo risk" data-key="@apple_2rang 천원대 해결 언니 천원으로 해결 링크 클릭 소재 고정 반복 미디어 교체 마트 카트 100원 재연동 완료 토큰 만료 복구">
+      <article class="acct" data-status="todo ok" data-key="@apple_2rang 천원대 해결 언니 천원으로 해결 연동 정상 집계 재개 재예약 12/11 12/12">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-main">메인 · 목표 1만</span></div>
             <div class="h">@apple_2rang</div>
-            <div class="p">천원대 해결 언니 · 팔로워 475 (직전) · <b>지표 다음 수집</b></div>
+            <div class="p">천원대 해결 언니 · 팔로워 474 (<b>−2</b>)</div>
           </div>
-          <div class="bset"><span class="b b-ok">재연동 완료</span><span class="b b-ok">예약 7건</span></div>
+          <div class="bset"><span class="b b-ok">연동 정상</span><span class="b b-info">7일 70.5%</span></div>
         </div>
         <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
-        <div class="goal" data-followers="475" data-goal="10000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:0%"></i></span><span class="pct">—</span></div>
+        <div class="goal" data-followers="474" data-goal="10000"></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:70.5%"></i></span><span class="pct">70.5%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>수집 전</b></div><div><em>7일 글</em><b>—</b></div><div><em>좋아요</em><b>—</b></div><div><em>링크 클릭</em><b>—</b></div>
+          <div><em>7일 조회</em><b>10,151</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>5</b></div><div><em>링크 클릭</em><b>9</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>12/04~10 저녁 쿠파스 7건 발행 확인 · 아침 슬롯 초안 7건 재예약 여부 판단</div>
+        <div class="next"><b>다음 액션</b>12/04 18:45 단열필름 발행 확인 · 12/13~17 배치(하루 2건) 만들기</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>𝒌𝒊 → <b>애플이 | 천원으로 해결</b></dd>
-              <dt>소개글</dt><dd>없음 · 정비 대기</dd>
-              <dt>링크</dt><dd>없음</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>직전 7일 12글 · <b>45,362회</b> — 7계정 합계의 87.8% · 팔로워 475명(전체의 78.6%)</li>
-              <li>직전 7일 상위: 마트 카트 9,385(11/25) · 코인 키링 5,547(11/30) · 입술 각질 1,442(11/26)</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li><b>12/02 20:11 토큰 만료(TOKEN_EXPIRED)</b> → <b>12/03 11:40 재연동 완료</b> · 만료 구간에 12/02 20:10 「입술 각질·립에센스」 1건만 발행 실패(실패 레코드에 본문·링크 보존)</li>
-              <li>12/04~10 <b>쿠파스 교체 7건은 재예약 완료</b>(저녁 1건/일 · 2단) — 12/03 08:56 1건 + 12/04~10 <b>아침 7건</b>은 아직 임시저장</li>
-              <li>재예약 때 3번째 타래(자동 임시저장 전환 안내문)를 지우고 본문·쿠팡 고지·링크 2단으로 복구 — 교체 누락 0건</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>𝒌𝒊 → <b>애플이 | 천원으로 해결</b></dd><dt>소개글</dt><dd>없음 · 정비 대기</dd><dt>링크</dt><dd>없음</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>7일 <b>10,151회</b>(7계정 70.5%) · 30일 <b>79,867회</b>(<span class="inc">+721%</span>) — 토큰 만료 전후로도 30일은 7계정의 66%</li><li>7일 최고 글 — 크리스마스 선물 100원 <b>5,558회</b>(11/30 09:36) · 보온 텀블러 284 · 캔들워머 122 · 무선 거치대 97</li><li>좋아요 5 · 답글 1 · 리포스트 1 · 링크 클릭 9 — 7계정 반응 대부분이 이 계정</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>7일 <span class="dec">−86%</span>(71,262 → 10,151) · 팔로워 474(<b>−2</b>) — 비교 구간에 71,262회가 빠진 영향이 큼</li><li>12/02 20:11~12/03 11:40 토큰 만료 구간에 12/03 발행 <b>0건</b> — 그 몫은 12/04부터 2건/일로 회복</li><li>아침 08:30 슬롯이 09:30 훅 형식(7건 중 1번)으로 바뀜 — 쿠파스 저녁 7건은 그대로 예약 완료</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo risk" data-key="@nan10102222 반박 불가 가성비 실험러 난 가성비 실험 기록 시그니처 소개글 링크 재택 사무실 전자책 홍보">
+      <article class="acct" data-status="todo risk" data-key="@nan10102222 반박 불가 가성비 실험러 전자책 홍보 대형 글 이탈">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@nan10102222</div>
             <div class="p">반박 불가 가성비 실험러 · 팔로워 56 (+1)</div>
           </div>
-          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−81%</span></div>
+          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−91%</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="56" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:30.5%"></i></span><span class="pct">30.5%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:6.0%"></i></span><span class="pct">6.0%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>1,878</b></div><div><em>7일 글</em><b>11</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>0</b></div>
+          <div><em>7일 조회</em><b>857</b></div><div><em>7일 글</em><b>9</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>0</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>시그니처 문장 복구 · 소개글 교체 · 전자책 홍보 글 유지/정리 판단</div>
+        <div class="next"><b>다음 액션</b>7일 최고가 145회(12/02 라면) — 신규 글 도달 회복이 먼저 · 전자책 홍보 글 정리 판단</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>nan10102222 → <b>난 | 가성비 실험 기록</b></dd>
-              <dt>소개글</dt><dd>“쿠친자…💫” — 의미 불명, 교체</dd>
-              <dt>링크</dt><dd>없음</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>6계정 중 7일 조회 1위(1,878회 · 30.5%) · 평균 넘은 글 3건</li>
-              <li>12/02 라면 양은냄비 144회가 7일 3위 — 신규 글 도달은 아직 낮지만 소재는 살아 있음</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li>7일 조회 <span class="dec">−81%</span>(10,074 → 1,878) — 직전 주 대형 글(11/25 외풍 필름 848)이 구간에서 빠진 영향</li>
-              <li>‘반박 불가 아님?’ · ‘손 ✋’ 시그니처가 사라져 평범한 후기체</li>
-              <li>11/30 15:01 전자문서·전자책 홍보 글이 오늘도 게시 상태 — 계정 리스크 검토 대상</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>nan10102222 → <b>난 | 가성비 실험 기록</b></dd><dt>소개글</dt><dd>“쿠친자…💫” — 의미 불명, 교체</dd><dt>링크</dt><dd>없음</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>30일 <b>13,210회</b>(<span class="inc">+82%</span>) · 팔로워 56(<b>+56</b>) — 30일 좋아요 81은 apple 다음</li><li>평균 넘은 글 4/9(44%) — 7계정 중 비중이 가장 높음</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>7일 <span class="dec">−91%</span>(9,842 → 857) — 직전 주 10,074회를 만든 대형 글이 구간에서 빠짐</li><li>이번 7일 최고가 12/02 라면 145회 — 신규 글 도달 자체가 낮음</li><li>11/30 피클 전자문서·전자책 홍보 글이 7일 인기글에 아직 남아 있음(50회) — 계정 리스크 검토 대상</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo risk" data-key="@nadoongdoo 자취 집밥 생활 꿀템 반려 폐기 12/03 교체 완료 방석">
+      <article class="acct" data-status="todo ok" data-key="@nadoongdoo 자취 집밥 생활 꿀템 답글 좋아요 반응 1위">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@nadoongdoo</div>
             <div class="p">자취·집밥·생활 꿀템 · 팔로워 59 (0)</div>
           </div>
-          <div class="bset"><span class="b b-ok">교체 완료</span><span class="b dec">−35%</span></div>
+          <div class="bset"><span class="b b-ok">12/03 발행 66회</span><span class="b dec">−44%</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="59" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:26.1%"></i></span><span class="pct">26.1%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:8.3%"></i></span><span class="pct">8.3%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>1,609</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>3</b></div><div><em>링크 클릭</em><b>0</b></div>
+          <div><em>7일 조회</em><b>1,190</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>5</b></div><div><em>답글</em><b>4</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>09:24 예약은 자취·이불 빨래로 교체 완료 → 소개글을 자취 문구로 교체</div>
+        <div class="next"><b>다음 액션</b>답글 4·좋아요 5로 7계정 반응 1위 — 같은 포맷(짧은 후기+질문) 주 2회 고정</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>먹고 쓰고 자는거 좋아함 <span class="b b-mute">유지</span></dd>
-              <dt>소개글</dt><dd>“👇꿀템 정리 링크👇” → 자취 문구로 교체</dd>
-              <dt>링크</dt><dd>있음(리틀리)</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>6계정 7일 조회 2위(1,609회 · 26.1%) · 고양이 방석 585회가 계정 조회의 36%</li>
-              <li>7일 좋아요 3 · 답글 1 — 6계정 중 좋아요 1위</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li><span class="dec">−35%</span>(2,490 → 1,609) · 평균 넘은 글 3/7(43%)</li>
-              <li>반려동물 콘텐츠 0건인데 집사 페르소나 표기 → 11/29 폐기 확정</li>
-              <li>12/03 09:24 예약이 반려동물 산책·발 관리 소재였음 → 12/01 자취·이불 빨래 본문으로 교체 완료(이미지 0장 · 타래 1단 · 쿠팡 링크 삭제)</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>먹고 쓰고 자는거 좋아함 <span class="b b-mute">유지</span></dd><dt>소개글</dt><dd>“👇꿀템 정리 링크👇” → 자취 문구로 교체</dd><dt>링크</dt><dd>있음(리틀리)</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>7일 <b>답글 4</b> — 7계정 최다 · 좋아요 5는 apple과 공동 1위</li><li>고양이 무전력 방석 585 · 하루 9시간 서서 일하는 사람 181 · 고양이 물그릇 172</li><li>12/03 이불 빨래 <b>66회</b>·좋아요 2·답글 3 — 교체 후 첫 발행이 계정 4위</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>7일 <span class="dec">−44%</span>(2,138 → 1,190) · 평균 넘은 글 3/7(43%)</li><li>반려동물 콘텐츠는 계속 0건 — 11/29 폐기 확정 유지</li><li>30일 <span class="inc">+28%</span>(11,263 → 14,371)로 6계정 중 유일한 30일 상승</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo ok" data-key="@unic.130 생활 속 과학 한 줄 유닉 이거싸 오픈채팅 링크 재지정 정전기 결로 가습기">
+      <article class="acct" data-status="todo ok" data-key="@unic.130 생활 속 과학 한 줄 유일 상승 정전기 가습기 문풍지">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@unic.130</div>
             <div class="p">생활 속 과학 한 줄 · 팔로워 8 (+1)</div>
           </div>
-          <div class="bset"><span class="b inc">+77% 성장</span><span class="b b-ok">평균 초과 67%</span></div>
+          <div class="bset"><span class="b inc">+43% 성장</span><span class="b b-ok">유일 상승</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="8" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:20.0%"></i></span><span class="pct">20.0%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:7.9%"></i></span><span class="pct">7.9%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>1,232</b></div><div><em>7일 글</em><b>9</b></div><div><em>좋아요</em><b>2</b></div><div><em>링크 클릭</em><b>1</b></div>
+          <div><em>7일 조회</em><b>1,137</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>2</b></div><div><em>링크 클릭</em><b>1</b></div>
         </div>
         <div class="next"><b>다음 액션</b>‘왜 그런지 아세요?’ 1줄 유지 · 프로필 링크를 상품·블로그로 재지정</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>이거싸 → <b>유닉 | 생활 속 과학 한 줄</b></dd>
-              <dt>소개글</dt><dd>“매일쇼핑…^^” → 과학 문구로 교체</dd>
-              <dt>링크</dt><dd>카카오 오픈채팅 → <b>재지정 필요</b></dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>7일 조회 <span class="inc">+77%</span>(698 → 1,232) — 6계정 중 상승 2곳 중 하나</li>
-              <li>평균 넘은 글 6/9(67%) — 7계정 최고 · 파우더 251 · 정전기 158 · 가습기 130</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li>계획한 ‘과학·감성’ 문장이 0줄 — 사실상 핫딜 계정</li>
-              <li>이름·소개글·링크가 전부 ‘할인 공유 계정’ 신호</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>이거싸 → <b>유닉 | 생활 속 과학 한 줄</b></dd><dt>소개글</dt><dd>“매일쇼핑…^^” → 과학 문구로 교체</dd><dt>링크</dt><dd>카카오 오픈채팅 → <b>재지정 필요</b></dd></dl>
+            <ul class="good" style="margin-top:6px"><li>7일 <span class="inc">+43%</span>(794 → 1,137) — 6계정 중 유일한 두 자릿수 상승</li><li>파우더 브러시 251 · 정전기 스프레이 158 · 가습기 물 132 · 문풍지 124 · 옷장 곰팡이 116</li><li>30일 5,338회 · 팔로워 8(+3)</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>평균 넘은 글 2/7(29%) — 직전 67%에서 하락 · 좋아요 2</li><li>계획한 ‘과학·감성’ 문장은 여전히 0줄 — 사실상 핫딜 계정</li><li>이름·소개글·링크가 전부 ‘할인 공유 계정’ 신호</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo ok" data-key="@oouuua1 오우 홈트 일상 요가 매트 실명 변경 완료 소개글">
+      <article class="acct" data-status="todo" data-key="@oouuua1 오우 홈트 일상 요가 매트 블록 실명 변경 완료">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@oouuua1</div>
             <div class="p">홈트·일상 · 팔로워 1 (0)</div>
           </div>
-          <div class="bset"><span class="b inc">+41% 성장</span><span class="b b-info">이름 변경 완료</span></div>
+          <div class="bset"><span class="b dec">−13%</span><span class="b b-info">낙폭 최소</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="1" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:15.4%"></i></span><span class="pct">15.4%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:4.7%"></i></span><span class="pct">4.7%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>951</b></div><div><em>7일 글</em><b>9</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>2</b></div>
+          <div><em>7일 조회</em><b>674</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>2</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>짧은 후기+수치+질문 포맷을 다른 계정에 이식 실험 · @apple_2rang 중복 회피</div>
+        <div class="next"><b>다음 액션</b>짧은 후기+수치+질문 포맷 유지 · @apple_2rang 중복 회피</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd><b>오우 | 홈트·일상</b> <span class="b b-ok">실명 노출 해소</span></dd>
-              <dt>소개글</dt><dd>비움 유지(확정)</dd>
-              <dt>링크</dt><dd>링크칸 있음 · URL 미확인</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>7일 조회 <span class="inc">+41%</span>(674 → 951) · 평균 넘은 글 5/9(56%)</li>
-              <li>리포스트 1 · 링크 클릭 2 — 6계정 중 리포스트 유일</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li>홈트·요리 잡탕 — 소재 3종 고정 전</li>
-              <li>프로필 링크 실제 URL 미확인</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd><b>오우 | 홈트·일상</b> <span class="b b-ok">실명 노출 해소</span></dd><dt>소개글</dt><dd>비움 유지(확정)</dd><dt>링크</dt><dd>링크칸 있음 · URL 미확인</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>7일 <span class="dec">−13%</span>(779 → 674) — 6계정 중 낙폭이 가장 작음</li><li>링크 클릭 2 — 6계정 중 2위 · 평균 넘은 글 3/7(43%)</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>30일 <span class="dec">−90%</span>(45,304 → 4,430) — 직전 30일에 4.5만 회가 몰린 역기저</li><li>홈트·요리 잡탕 — 소재 3종 고정 전</li><li>프로필 링크 실제 URL 미확인</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo risk" data-key="@gracemama0 그레이스맘 등원 전쟁 엄마 육아 프로필 사진 소개글 링크 맞팔">
+      <article class="acct" data-status="todo risk" data-key="@gracemama0 그레이스맘 등원 전쟁 엄마 육아 노출 막힘">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@gracemama0</div>
             <div class="p">등원 전쟁 엄마 · 팔로워 1 (0)</div>
           </div>
-          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">30일 −79%</span></div>
+          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">7일 −50%</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="1" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:4.5%"></i></span><span class="pct">4.5%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:1.8%"></i></span><span class="pct">1.8%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>275</b></div><div><em>7일 글</em><b>10</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>0</b></div>
+          <div><em>7일 조회</em><b>264</b></div><div><em>7일 글</em><b>8</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>0</b></div>
         </div>
-        <div class="next"><b>다음 액션</b>프로필 4종 정비 → 발행 시간대·타래 구성 재설계 → 맞팔 첫 글 1회</div>
+        <div class="next"><b>다음 액션</b>발행 시간대·타래 구성 재설계 → 프로필 4종 정비 → 맞팔 첫 글 1회</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>일상 → <b>그레이스맘 | 등원 전쟁 기록</b></dd>
-              <dt>소개글</dt><dd>없음 · 기본 프로필 사진</dd>
-              <dt>링크</dt><dd>없음</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>육아 소재로 일관, 1인칭 불편 훅(“흡착 식판 몇 살까지 씀?”)은 살아 있음</li>
-              <li>12/01 보일러 109회 · 12/02 수건 65회 — 최근 이틀이 계정 상위</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li>7일 275회(<span class="dec">−44%</span>) · 평균 넘은 글 2/10(20%) · <b>30일 −79%</b>(8,484 → 1,799)</li>
-              <li>소재는 살아 있고 <b>도달</b>이 막힌 상태 — 첫 줄 훅보다 발행 시간대·타래 구성 재설계가 먼저</li>
-              <li>이름·소개글·사진·링크가 전부 비어 ‘누구 계정’인지 신호 0</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>일상 → <b>그레이스맘 | 등원 전쟁 기록</b></dd><dt>소개글</dt><dd>없음 · 기본 프로필 사진</dd><dt>링크</dt><dd>없음</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>30일 상위가 <b>세계사를 바꾼 그날 268 · 마트 카트 266</b> — 정보형이 통함</li><li>12/04 08:01 장갑 훅 발행 완료 — 오늘 첫 글</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>7일 264회(<span class="dec">−50%</span>, 524) · <b>30일 −79%</b>(8,495 → 1,803)</li><li>좋아요 0 · 링크 클릭 0 — 7일 반응이 전혀 없음</li><li>이름·소개글·사진·링크가 전부 비어 ‘누구 계정’인지 신호 0</li></ul>
           </div>
         </details>
       </article>
 
-      <article class="acct" data-status="todo" data-key="@silring.h 실링 살림 5분 줄이기 정수기 정리함 리메이크 수납 욕실">
+      <article class="acct" data-status="todo risk" data-key="@silring.h 실링 살림 5분 줄이기 수납 욕실 노출 막힘">
         <div class="acct-h">
           <div>
             <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@silring.h</div>
             <div class="p">살림 5분 줄이는 누나 · 팔로워 4 (+1)</div>
           </div>
-          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−54%</span></div>
+          <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−75%</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
         <div class="goal" data-followers="4" data-goal="2000"></div>
-        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:3.5%"></i></span><span class="pct">3.5%</span></div>
+        <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:0.8%"></i></span><span class="pct">0.8%</span></div>
         <div class="stats">
-          <div><em>7일 조회</em><b>217</b></div><div><em>7일 글</em><b>8</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>1</b></div>
+          <div><em>7일 조회</em><b>117</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>0</b></div><div><em>답글</em><b>1</b></div>
         </div>
         <div class="next"><b>다음 액션</b>정수기 글을 3줄·질문형으로 리메이크해 재발행 · 프로필 정비</div>
         <details class="fold acct-fold">
           <summary>프로필 · 잘된 점 / 아쉬운 점</summary>
           <div class="fold-body">
-            <dl class="kv">
-              <dt>표시이름</dt><dd>실링 → <b>실링 | 살림 5분 줄이기</b></dd>
-              <dt>소개글</dt><dd>없음</dd>
-              <dt>링크</dt><dd>없음</dd>
-            </dl>
-            <ul class="good" style="margin-top:6px">
-              <li>살림 소재 적합도 최상 — 정수기 위 컵·티백 101회가 아직 1위</li>
-              <li>7일 답글 1 · 링크 클릭 1 — 적은 조회에 비해 반응은 남아 있음</li>
-            </ul>
-            <ul class="bad" style="margin-top:4px">
-              <li>7일 217회(<span class="dec">−54%</span>) · 평균 넘은 글 2/8(25%) · 1위가 24회(11/30)</li>
-              <li>시그니처가 글마다 섞였다 빠졌다 · 계정 껍데기 비어 있음</li>
-            </ul>
+            <dl class="kv"><dt>표시이름</dt><dd>실링 → <b>실링 | 살림 5분 줄이기</b></dd><dt>소개글</dt><dd>없음</dd><dt>링크</dt><dd>없음</dd></dl>
+            <ul class="good" style="margin-top:6px"><li>30일 상위 <b>마르비스 치약 308 · 집콕놀이 300</b> — 소재 적합도 최상</li><li>7일 답글 1 · 링크 클릭 1 — 적은 조회에 비해 반응은 남아 있음</li></ul>
+            <ul class="bad" style="margin-top:4px"><li>7일 <b>117회 = 글당 7회</b>(<span class="dec">−75%</span>) — 노출이 사실상 막힌 상태 지속</li><li>좋아요 0 · 30일 −77%(8,211 → 1,906)</li><li>시그니처가 글마다 섞였다 빠졌다 · 계정 껍데기 비어 있음</li></ul>
           </div>
         </details>
       </article>
 
     </div>
-    <p class="note">프로필 고정 URL은 <b>현행 유지</b>로 확정(11/29). 표시이름·소개글·사진 변경은 대표님 직접 진행 항목입니다. 7일 수치는 2026-12-03 08:35 수집(11.27~12.03)이고, <b>@apple_2rang은 12/02 20:11~12/03 11:40 토큰 만료 구간</b>이라 이번 7일·30일 지표를 받지 못했어요 — 직전값만 참고로 적었습니다(재연동 완료, 다음 수집부터 반영).</p>
+    <p class="note">프로필 고정 URL은 <b>현행 유지</b>로 확정(11/29). 표시이름·소개글·사진 변경은 대표님 직접 진행 항목입니다. 7일 수치는 <b>2026-12-04 08:43 수집(11.28~12.04)</b>이고, <b>@apple_2rang</b>은 12/03 11:40 재연동 후 이번에 <b>집계가 다시 잡혔어요</b>(7일 10,151 · 30일 79,867). 오늘 08:01·08:16 발행분의 조회수는 아직 거의 반영되지 않아 초기 수치는 과소입니다.</p>
   </section>
 
   <!-- ══════════ 예약 캘린더 ══════════ -->
   <section class="panel" id="p-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
-    <div class="sec"><h2>예약 대기</h2><span class="cnt">91건 · 7계정</span><span class="sub">드레쓰 보관함 · 12/03 11:40 수집</span></div>
+    <div class="sec"><h2>예약 대기</h2><span class="cnt">98건 · 7계정</span><span class="sub">드레쓰 보관함 · 12/04 08:43 수집</span></div>
 
     <div class="card">
       <div class="prow">
-        <div class="ph"><b>현재 예약 (12/03 11:40)</b><span class="b b-ok">91건</span><span class="b b-ok">@apple_2rang 7건 복구</span><span class="b b-wait">12/11부터 공백</span></div>
-        <div class="tt"><b>12/04~10 91건</b>(매일 13건 = 6계정 12 + @apple_2rang 저녁 1) = <b>91건</b> · 12/03 09:24 1건은 발행 시각 지남 · 임시저장 1,832 → apple 7건이 예약으로 복귀 · 발행 완료 1,174 · 발행중 2 · 실패 6 · 전체 3,099</div>
+        <div class="ph"><b>현재 예약 (12/04 08:43)</b><span class="b b-ok">98건</span><span class="b b-ok">7계정 연동 정상</span><span class="b b-wait">12/13부터 공백</span></div>
+        <div class="tt"><b>오늘 남은 12건</b> + <b>12/05~10 매일 14건</b>(7계정 × 2) + <b>12/11·12 @apple_2rang 각 1건</b> = <b>98건</b> · 발행 완료 992 · 임시저장 1,881 · 실패 6(목록 4행)</div>
       </div>
       <div class="prow">
-        <div class="ph"><b>어제 발행</b><span class="b b-ok">완료 2</span><span class="b b-danger">실패 1</span><span class="b b-wait">좋아요 0</span></div>
-        <div class="tt">@nan10102222 08:53 (144회) · @gracemama0 19:32 (65회) — 합계 2건 209회 · 좋아요 0 · <b>@apple_2rang 20:10 「입술 각질·립에센스」 인증 만료 실패</b></div>
+        <div class="ph"><b>어제 발행</b><span class="b b-ok">완료 1</span><span class="b b-ok">실패 0</span></div>
+        <div class="tt">@nadoongdoo 09:24 이불 빨래·건조대 — <b>66회</b>·좋아요 2·답글 3 · 12/03 예약이 원래 1건뿐이라 6계정은 발행 0건</div>
+      </div>
+      <div class="prow">
+        <div class="ph"><b>오늘(12/04) 진행</b><span class="b b-ok">2건 완료</span><span class="b b-wait">12건 남음</span></div>
+        <div class="tt">08:01 @gracemama0 「현관에서 10분…장갑 한 짝」 · 08:16 @nan10102222 「사무실 발밑이…」 발행 → 08:45 unic · 09:00 nadoongdoo · 09:15 silring · 09:30 oouuua1 · 09:30 apple(훅) · 저녁 18:00~19:30 6건 남음</div>
       </div>
       <div class="prow">
         <div class="ph"><b>재연동</b><span class="b b-ok">완료</span></div>
@@ -877,7 +807,7 @@
       </div>
       <div class="prow">
         <div class="ph"><b>등록</b><span class="b b-ok">완료</span></div>
-        <div class="tt">12/04~12/10 7일 × <b>13건</b> = <b>91건</b> — 6계정 × 하루 2건 + @apple_2rang 저녁 1건(쿠파스 7건) · 6계정 84건은 텍스트 전용(미디어 0) · 외부 링크 0건 <span class="muted">(apple 아침 1건/일은 아직 초안이라 빠짐 — 복구하면 14건/일 = 98건)</span></div>
+        <div class="tt">12/04~12/10 7일 × <b>14건</b> = <b>98건</b>에 12/11·12 apple 2건 — 6계정 × 하루 2건 + @apple_2rang 하루 2건(저녁은 쿠파스 7건) · 6계정 84건은 텍스트 전용(미디어 0) · 외부 링크 0건</div>
       </div>
       <div class="prow">
         <div class="ph"><b>교체</b><span class="b b-ok">완료</span></div>
@@ -893,89 +823,68 @@
       </div>
     </div>
 
-    <div class="sec"><h2>계정별 남은 예약</h2><span class="cnt">7계정</span><span class="sub">마지막 예약 · 12/04~10 · 실패 · 비어 있는 날</span></div>
+    <div class="sec"><h2>계정별 남은 예약</h2><span class="cnt">7계정</span><span class="sub">마지막 예약 · 12/04~12 · 실패 · 비어 있는 날</span></div>
 
     <div class="card">
       <div class="prow" data-acct="@gracemama0">
-        <div class="ph"><b>@gracemama0</b><span class="b b-ok">실패 0</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="ph"><b>@gracemama0</b><span class="b b-ok">실패 0</span><span class="v">13건</span></div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 남은 1건 + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>0건</b></div>
+          <div><em>남은 예약</em><b>13건</b></div><div><em>오늘 남은</em><b>1건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">12/02 19:32 수건 쉰내 발행 완료 · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">12/04 08:01 장갑 훅 <b>발행 완료</b> · 다음은 18:15 「아이 수건」 · <b>12/11부터 공백</b></div>
       </div>
       <div class="prow" data-acct="@nan10102222">
-        <div class="ph"><b>@nan10102222</b><span class="b b-danger">실패 1</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="ph"><b>@nan10102222</b><span class="b b-ok">실패 0</span><span class="v">13건</span></div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 남은 1건 + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>1건</b></div>
+          <div><em>남은 예약</em><b>13건</b></div><div><em>오늘 남은</em><b>1건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">12/02 08:53 라면 양은냄비 발행 완료 · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">12/04 08:16 사무실 발끝 <b>발행 완료</b> · 다음은 19:30 「주방 도구」 · <b>12/11부터 공백</b></div>
       </div>
       <div class="prow" data-acct="@apple_2rang">
-        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">재연동 완료</span><span class="v">7건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 1건(저녁 · 쿠파스 교체분)</div>
+        <div class="ph"><b>@apple_2rang</b><span class="b b-ok">연동 정상</span><span class="v">16건</span></div>
+        <div class="tt">마지막 예약 <b><b>12/12 (토)</b></b> · 오늘 2건 + 12/05~10 매일 2건 + 12/11·12 각 1건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>7건</b></div>
-          <div><em>12/04~10</em><b>7건</b></div>
-          <div><em>초안(임시저장)</em><b>8건</b></div>
-          <div><em>실패</em><b>1건</b></div>
+          <div><em>남은 예약</em><b>16건</b></div><div><em>오늘 예약</em><b>2건</b></div><div><em>12/11~12</em><b>2건</b></div><div><em>실패</em><b>1건(해소)</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">12/02 20:10 입술 각질 <b>발행 실패</b> · 12/03 11:40 재연동 후 쿠파스 7건 <span class="b b-ok">재예약 완료</span> · 아침 7건 + 12/03 08:56 1건은 임시저장 · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">12/02 20:10 립에센스 실패 → <b>12/11 18:30 재예약 완료</b> · 12/03 08:56 크리스마스 글은 <b>12/12 18:30</b> 재예약 · 남은 실패 1건은 기록용</div>
       </div>
       <div class="prow" data-acct="@unic.130">
         <div class="ph"><b>@unic.130</b><span class="b b-ok">실패 0</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 2건(08:45·18:00) + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>0건</b></div>
+          <div><em>남은 예약</em><b>14건</b></div><div><em>오늘 예약</em><b>2건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/02·12/03</b> · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">오늘 08:45 정전기 · 18:00 가습기 예약 · <b>12/11부터 공백</b></div>
       </div>
       <div class="prow" data-acct="@nadoongdoo">
-        <div class="ph"><b>@nadoongdoo</b><span class="b b-danger">실패 3</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="ph"><b>@nadoongdoo</b><span class="b b-ok">실패 0</span><span class="v">14건</span></div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 2건(09:00·19:00) + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>3건</b></div>
+          <div><em>남은 예약</em><b>14건</b></div><div><em>오늘 예약</em><b>2건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">오늘 <b>09:24</b> 이불 빨래·건조대 <span class="b b-ok">교체 완료</span> · 발행 시각 지남 · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">12/03 09:24 이불 빨래 <b>발행 완료</b>(66회·좋아요 2·답글 3) · 과거 미디어 실패 1건(10/11)은 기록용 · <b>12/11부터 공백</b></div>
       </div>
       <div class="prow" data-acct="@silring.h">
-        <div class="ph"><b>@silring.h</b><span class="b b-danger">실패 1</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="ph"><b>@silring.h</b><span class="b b-ok">실패 0</span><span class="v">14건</span></div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 2건(09:15·19:15) + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>1건</b></div>
+          <div><em>남은 예약</em><b>14건</b></div><div><em>오늘 예약</em><b>2건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/02·12/03</b> · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">과거 미디어 실패 1건(10/28)은 기록용 · <b>12/11부터 공백</b></div>
       </div>
       <div class="prow" data-acct="@oouuua1">
         <div class="ph"><b>@oouuua1</b><span class="b b-ok">실패 0</span><span class="v">14건</span></div>
-        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 12/04~12/10 매일 2건</div>
+        <div class="tt">마지막 예약 <b>12/10 (목)</b> · 오늘 2건(09:30·18:30) + 12/05~10 매일 2건</div>
         <div class="prow-n">
-          <div><em>남은 예약</em><b>14건</b></div>
-          <div><em>12/04~10</em><b>14건</b></div>
-          <div><em>12/02~03</em><b>0건</b></div>
-          <div><em>실패</em><b>0건</b></div>
+          <div><em>남은 예약</em><b>14건</b></div><div><em>오늘 예약</em><b>2건</b></div><div><em>12/05~10</em><b>12건</b></div><div><em>실패</em><b>0건</b></div>
         </div>
-        <div class="tt" style="margin-top:4px">비어 있는 날 — <b>12/02·12/03</b> · <b>12/11부터 공백</b></div>
+        <div class="tt" style="margin-top:4px">오늘 09:30 매트 · 18:30 블록 예약 · <b>12/11부터 공백</b></div>
       </div>
-      <p class="note">비어 있는 날은 <b>예약이 남아 있지 않은 날</b>이에요. 오늘 이미 발행한 계정은 오늘 칸이 비어 보이지 않습니다. 실패는 예약 대기와 별개 상태라 배지만 확인했어요(내용은 열어 보지 않음).
-        12/04~12/10은 6계정 하루 2건 + @apple_2rang 저녁 1건씩 <b>91건</b>이 남아 있고, 시각과 글 본문은 <b>날짜를 누르면 열리는 상세</b>에 들어 있어요.
-        <b>@apple_2rang 12/04~12/10</b> 쿠파스 교체 7건은 12/03 11:40 재연동 후 <b>재예약 완료</b>로 위 표에 잡혀요 — 아래 「쿠파스 교체 7건」과 날짜 상세에서 <b>예약 완료</b>로 볼 수 있습니다. 아침 08:30 7건은 아직 임시저장이에요.</p>
+      <p class="note">실패는 예약 대기와 별개 상태예요. 카드 6건 / 목록 4행 = <b>@apple_2rang 토큰 만료 1</b>(12/02 → 재연동·재예약 완료) + <b>11/20 일괄 1</b> + <b>@silring.h 10/28</b>·<b>@nadoongdoo 10/11</b> 미디어 실패 2 — 최근 실패는 없습니다.
+        12/04~12/10은 7계정 하루 2건씩 <b>96건</b>에, 12/11·12 <b>@apple_2rang</b> 2건을 더해 <b>98건</b>이 남아 있고, 시각과 글 본문은 <b>날짜를 누르면 열리는 상세</b>에 들어 있어요.
+        <b>12/13부터는 7계정 모두 0건</b>이라 다음 주 배치가 필요합니다.</p>
     </div>
 
     <details class="fold" open>
@@ -1101,91 +1010,92 @@
   <!-- ══════════ 상품 반응 ══════════ -->
   <section class="panel" id="p-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
 
-    <div class="sec"><h2>계정별 1위 글</h2><span class="cnt">11.27~12.03</span>
-      <span class="sub">기간 안에 얻은 조회 · @apple_2rang 집계 불가</span></div>
+    <div class="sec"><h2>계정별 1위 글</h2><span class="cnt">11.28~12.04</span>
+      <span class="sub">기간 안에 얻은 조회 · 7계정</span></div>
 
     <div class="card">
       <ul class="bars" style="display:flex;flex-direction:column;gap:7px">
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@apple_2rang</b><span class="muted" style="font-size:10.5px">수집 불가 (직전 1위 마트 카트 9,385)</span><span class="v" style="margin-left:auto;font-weight:800;color:var(--muted)">—</span></div><div class="track"><i style="width:0%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nadoongdoo</b><span class="muted" style="font-size:10.5px">고양이 전기 방석</span><span class="v" style="margin-left:auto;font-weight:800">585</span></div><div class="track"><i style="width:100%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@unic.130</b><span class="muted" style="font-size:10.5px">회사 화장실 파우더</span><span class="v" style="margin-left:auto;font-weight:800">251</span></div><div class="track"><i style="width:42.9%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@oouuua1</b><span class="muted" style="font-size:10.5px">수세미 17년</span><span class="v" style="margin-left:auto;font-weight:800">222</span></div><div class="track"><i style="width:37.9%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nan10102222</b><span class="muted" style="font-size:10.5px">미숫가루 안 버리고 타는 법</span><span class="v" style="margin-left:auto;font-weight:800">220</span></div><div class="track"><i style="width:37.6%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@gracemama0</b><span class="muted" style="font-size:10.5px">친정 보일러 온도</span><span class="v" style="margin-left:auto;font-weight:800">109</span></div><div class="track"><i style="width:18.6%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@silring.h</b><span class="muted" style="font-size:10.5px">창문 물방울·곰팡이</span><span class="v" style="margin-left:auto;font-weight:800">24</span></div><div class="track"><i style="width:4.1%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@apple_2rang</b><span class="muted" style="font-size:10.5px">크리스마스 선물 100원 (11/30)</span><span class="v" style="margin-left:auto;font-weight:800">5,558</span></div><div class="track"><i style="width:100%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nadoongdoo</b><span class="muted" style="font-size:10.5px">고양이 무전력 방석</span><span class="v" style="margin-left:auto;font-weight:800">585</span></div><div class="track"><i style="width:10.5%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@unic.130</b><span class="muted" style="font-size:10.5px">회사 화장실 파우더 브러시</span><span class="v" style="margin-left:auto;font-weight:800">251</span></div><div class="track"><i style="width:4.5%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nan10102222</b><span class="muted" style="font-size:10.5px">라면 양은냄비 (12/02)</span><span class="v" style="margin-left:auto;font-weight:800">145</span></div><div class="track"><i style="width:2.6%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@gracemama0</b><span class="muted" style="font-size:10.5px">7일 1위 미수집 · 30일 최고 세계사를 바꾼 그날 268</span><span class="v" style="margin-left:auto;font-weight:800;color:var(--muted)">—</span></div><div class="track"><i style="width:0%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@oouuua1</b><span class="muted" style="font-size:10.5px">7일 1위 미수집 · 30일 최고 보일러 1도 148</span><span class="v" style="margin-left:auto;font-weight:800;color:var(--muted)">—</span></div><div class="track"><i style="width:0%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@silring.h</b><span class="muted" style="font-size:10.5px">7일 1위 미수집 · 30일 최고 마르비스 치약 308</span><span class="v" style="margin-left:auto;font-weight:800;color:var(--muted)">—</span></div><div class="track"><i style="width:0%"></i></div></li>
       </ul>
-      <p class="note">기간 안에 얻은 조회만 셉니다. 6계정 1위는 <b>@nadoongdoo 고양이 방석 585회</b>이고 상위 3건(방석·파우더·수세미)이 6계정 조회의 17%예요. <b>@apple_2rang</b>은 토큰 만료 구간이라 인기글을 받지 못했어요(12/03 11:40 재연동 완료 — 다음 수집부터) — 직전 7일에는 <b>마트 카트 9,385 · 코인 키링 5,547</b> 두 글이 계정 조회의 대부분이었습니다. @gracemama0은 1위가 <b>109회</b>(12/01 보일러)이고 12/02 수건이 65회로 뒤를 이어, 소재는 맞고 도달만 막힌 상태예요. @silring.h는 11/25 정수기 101회 이후 전부 두 자리입니다.</p>
+      <p class="note">기간 안에 얻은 조회만 셉니다. <b>@apple_2rang 크리스마스 선물 100원 5,558회</b>가 7계정 7일 조회(14,390)의 39%를 혼자 만들었고, 이어 보온 텀블러 284 · 캔들워머 122 · 무선 거치대 97이에요. 6계정에서는 <b>@nadoongdoo 고양이 방석 585</b>가 1위입니다.
+        @gracemama0·@oouuua1·@silring.h는 이번 수집에서 7일 인기글 목록을 받지 못해 합계만 확인했어요(30일 최고 글은 위에 적었습니다). @nan은 7일 최고가 12/02 라면 145회로, 신규 글 도달 자체가 낮습니다.</p>
     </div>
 
-    <div class="sec"><h2>7일 반응</h2><span class="cnt">54건 · 좋아요 7</span><span class="sub">조회 대비 반응률 0.11%</span></div>
+    <div class="sec"><h2>7일 반응</h2><span class="cnt">52건 · 좋아요 14</span><span class="sub">조회 대비 반응률 0.14%</span></div>
 
     <div class="kpis">
-      <div class="kpi warn"><div class="k">반응률</div><div class="v">0.11<small>%</small></div><div class="n">직전 7계정 0.06% · 6계정 기준</div></div>
-      <div class="kpi"><div class="k">답글</div><div class="v">2<small>개</small></div><div class="n">54건 합계 · nadoongdoo 1 · silring 1</div></div>
-      <div class="kpi"><div class="k">리포스트</div><div class="v">1<small>개</small></div><div class="n">@oouuua1 1 · 인용 0</div></div>
-      <div class="kpi warn"><div class="k">링크 클릭</div><div class="v">4<small>회</small></div><div class="n">직전 7계정 21회</div></div>
+      <div class="kpi warn"><div class="k">반응률</div><div class="v">0.14<small>%</small></div><div class="n">직전 7계정 0.10% · 7계정 기준</div></div>
+      <div class="kpi"><div class="k">답글</div><div class="v">6<small>개</small></div><div class="n">52건 합계 · nadoongdoo 4 · apple 1 · silring 1</div></div>
+      <div class="kpi"><div class="k">리포스트</div><div class="v">1<small>개</small></div><div class="n">@apple_2rang 1 · 인용 0</div></div>
+      <div class="kpi good"><div class="k">링크 클릭</div><div class="v">13<small>회</small></div><div class="n">apple 9 · oouuua1 2 · unic 1 · silring 1</div></div>
     </div>
 
     <div class="card" style="margin-top:9px">
-      <p class="note" style="margin:0;padding:2px 0 6px">6계정 54글 · <b>6,162회</b>에 좋아요 <b>7</b>(0.11%) · 답글 2 · 리포스트 1 · 링크 클릭 4예요. 12/02 성공 2건도 <b>좋아요 0</b> — 조회 대비 반응이 거의 없는 구간입니다. 클릭은 7계정 21회에서 4회로 줄었지만 apple(직전 클릭 15)이 집계에서 빠진 영향이 커요.</p>
-      <p class="note" style="margin:0;padding:2px 0">인기글 반복(스크랩 영상+사진)이 가장 잘 붙는 건 그대로인데, 그 축이던 <b>@apple_2rang이 멈춰서</b> 이번 주 반복 소재 수명은 판단할 수 없어요. 반면 <b>@unic.130(+77%) · @oouuua1(+41%)</b>은 평균 초과 글 비중이 67%·56%로 짧은 실사용 후기 + 구체 수치 + 질문 마무리 포맷이 통하고 있습니다.</p>
+      <p class="note" style="margin:0;padding:2px 0 6px">7계정 52글 · <b>14,390회</b>에 좋아요 <b>14</b>(0.14%) · 답글 6 · 리포스트 1 · 링크 클릭 13이에요. 좋아요는 <b>@apple_2rang 5 · @nadoongdoo 5</b>가 대부분이고 <b>@gracemama0·@silring.h는 0</b>입니다.</p>
+      <p class="note" style="margin:0;padding:2px 0">반응이 붙는 쪽은 <b>@nadoongdoo(좋아요 5·답글 4)</b>와 <b>@apple_2rang(좋아요 5·클릭 9)</b> 두 계정이에요. 짧은 실사용 후기 + 구체 수치 + 질문 마무리 포맷을 쓰는 <b>@unic.130(+43%)</b>도 평균 초과 글이 29%로 남아 있습니다.</p>
     </div>
   </section>
 
   <!-- ══════════ 7일 성과 ══════════ -->
   <section class="panel" id="p-week" role="tabpanel" aria-labelledby="tab-week" hidden>
 
-    <div class="sec"><h2>7일 조회 배분</h2><span class="cnt">11.27~12.03 · 54건</span><span class="sub">@apple_2rang 제외 6계정</span></div>
+    <div class="sec"><h2>7일 조회 배분</h2><span class="cnt">11.28~12.04 · 52건</span><span class="sub">7계정</span></div>
 
     <div class="card">
       <ul class="bars" style="display:flex;flex-direction:column;gap:7px">
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nan10102222</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">1,878 · 30.5%</span></div><div class="track"><i style="width:30.5%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nadoongdoo</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">1,609 · 26.1%</span></div><div class="track"><i style="width:26.1%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@unic.130</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">1,232 · 20.0%</span></div><div class="track"><i style="width:20.0%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@oouuua1</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">951 · 15.4%</span></div><div class="track"><i style="width:15.4%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@gracemama0</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">275 · 4.5%</span></div><div class="track"><i style="width:4.5%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@silring.h</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">217 · 3.5%</span></div><div class="track"><i style="width:3.5%"></i></div></li>
-<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@apple_2rang</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--danger-fg)">집계 불가 · 직전 45,362</span></div><div class="track"><i style="width:0%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@apple_2rang</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">10,151 · 70.5%</span></div><div class="track"><i style="width:70.5%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nadoongdoo</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">1,190 · 8.3%</span></div><div class="track"><i style="width:8.3%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@unic.130</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">1,137 · 7.9%</span></div><div class="track"><i style="width:7.9%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@nan10102222</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">857 · 6.0%</span></div><div class="track"><i style="width:6.0%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@oouuua1</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">674 · 4.7%</span></div><div class="track"><i style="width:4.7%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@gracemama0</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">264 · 1.8%</span></div><div class="track"><i style="width:1.8%"></i></div></li>
+<li><div class="ph" style="display:flex;align-items:baseline;gap:6px;font-size:12px"><b>@silring.h</b><span class="v" style="margin-left:auto;font-weight:700;font-size:11px;color:var(--muted)">117 · 0.8%</span></div><div class="track"><i style="width:0.8%"></i></div></li>
       </ul>
-      <p class="note">6계정 합계 54건 · <b>6,162회</b>(글당 114회) · 좋아요 7개 — 직전 6계정 14,895회에서 <span class="dec">−58.6%</span>. 7일 창이 하루 밀리며 11/26 대형 글(미숫가루 220 · 창가 147)이 빠지고 <b>@apple_2rang이 0이 된 영향</b>이 커서 전주와 직접 비교는 어려워요. 상승은 <b>@unic.130(+77%) · @oouuua1(+41%)</b> 둘뿐입니다.</p>
+      <p class="note">7계정 합계 52건 · <b>14,390회</b>(글당 277회) · 좋아요 14개 — 직전 7계정 85,798회에서 <span class="dec">−83%</span>. 7일 창이 하루 밀리며(11.27~12.3 → 11.28~12.4) apple의 71,262회가 비교 구간에서 빠진 영향이 대부분이고, 나머지 6계정만 보면 45건 <b>4,239회</b>(<span class="dec">−71%</span>)입니다. 상승은 <b>@unic.130(+43%)</b> 하나, 낙폭이 가장 작은 쪽은 <b>@oouuua1(−13%)</b>이에요.</p>
     </div>
 
     <div class="kpis">
-      <div class="kpi accent"><div class="k">7일 조회 <span class="muted">(6계정)</span></div><div class="v">6,162<small>회</small></div><div class="n">직전 6계정 14,895 → −58.6% · apple 제외</div></div>
-      <div class="kpi warn"><div class="k">좋아요 · 답글</div><div class="v">7 · 2</div><div class="n">리포스트 1 · 인용 0 · 54건</div></div>
-      <div class="kpi warn"><div class="k">링크 클릭</div><div class="v">4<small>회</small></div><div class="n">unic 1 · silring 1 · oouuua1 2</div></div>
-      <div class="kpi"><div class="k">30일 <span class="muted">(6계정)</span></div><div class="v">42,091<small>회</small></div><div class="n">335글 · 팔로워 129(순증 +3)</div></div>
+      <div class="kpi accent"><div class="k">7일 조회 <span class="muted">(7계정)</span></div><div class="v">14,390<small>회</small></div><div class="n">직전 7계정 85,798 → −83% · apple 70.5%</div></div>
+      <div class="kpi warn"><div class="k">좋아요 · 답글</div><div class="v">14 · 6</div><div class="n">리포스트 1 · 인용 0 · 52건</div></div>
+      <div class="kpi"><div class="k">링크 클릭</div><div class="v">13<small>회</small></div><div class="n">apple 9 · oouuua1 2 · unic 1 · silring 1</div></div>
+      <div class="kpi good"><div class="k">30일 <span class="muted">(7계정)</span></div><div class="v">120,925<small>회</small></div><div class="n">379글 · 팔로워 603(순증 +1)</div></div>
     </div>
 
     <details class="fold">
       <summary>계정별 7일 상세 (글·조회·좋아요·답글·리포스트·클릭)</summary>
       <div class="fold-body">
-<div class="prow"><div class="ph"><b>@apple_2rang</b><span class="b b-ok">재연동 완료</span><span class="b b-mute">이번 주 집계 불가</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:0%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>—</b></span><span><em>조회</em><b>—</b></span><span><em>좋아요</em><b>—</b></span><span><em>답글</em><b>—</b></span><span><em>리포스트</em><b>—</b></span><span><em>링크 클릭</em><b>—</b></span><span><em>팔로워</em><b>475(직전)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@nan10102222</b><span class="b dec">−81%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:30.5%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>11</b></span><span><em>조회</em><b>1,878</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>56(+1)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@nadoongdoo</b><span class="b dec">−35%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:26.1%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>1,609</b></span><span><em>좋아요</em><b>3</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>59(0)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@unic.130</b><span class="b inc">+77%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:20.0%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>9</b></span><span><em>조회</em><b>1,232</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>8(+1)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@oouuua1</b><span class="b inc">+41%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:15.4%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>9</b></span><span><em>조회</em><b>951</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>2</b></span><span><em>팔로워</em><b>1(0)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@gracemama0</b><span class="b dec">−44%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:4.5%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>10</b></span><span><em>조회</em><b>275</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>1(0)</b></span></div></div>
-<div class="prow"><div class="ph"><b>@silring.h</b><span class="b dec">−54%</span></div>
-          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:3.5%"></i></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>8</b></span><span><em>조회</em><b>217</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>4(+1)</b></span></div></div>
-        <div class="prow"><div class="ph"><b>합계</b><span class="b b-mute">6계정 (apple 제외)</span></div>
-          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>54</b></span><span><em>조회</em><b>6,162</b></span><span><em>좋아요</em><b>7</b></span><span><em>답글</em><b>2</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>4</b></span><span><em>팔로워</em><b>129</b></span></div></div>
-        <p class="note"><span class="inc">초록</span> = 증가, <span class="dec">붉은색</span> = 감소(사이트 전주 대비 표기). 6계정 팔로워 129명 · 이번 주 순증 <b>+3</b>(nan · unic · silring 각 +1). <b>@apple_2rang</b>은 토큰 만료 구간(12/02 20:11~12/03 11:40) 때문에 7일·30일 지표를 받지 못했어요(재연동 완료, 다음 수집부터 반영 · 직전 팔로워 475 — 7계정의 78.6%).</p>
-        <p class="note">30일(11.4~12.3) 6계정 <b>335글 · 42,091회</b> — @nadoongdoo 14,437 · @nan10102222 13,448 · @unic.130 5,922 · @oouuua1 4,566 · @silring.h 1,919 · @gracemama0 1,799(<span class="dec">−79%</span>, 전월 8,484). apple 직전 30일은 80,390회(전체의 64.7%)였습니다.</p>
-        <p class="note">사이트 라벨은 <b>‘어제 12:08’</b>이지만 12/02 저녁 발행분(수건 65회)까지 반영된 값이에요. <b>12/03 발행분은 아직 들어 있지 않습니다.</b> 쿠팡 수익은 계정별 분리 없이 7계정 합산이고 마지막 반영일이 <b>12/1</b>이라, apple 토큰 만료 이후 유입 타격은 다음 반영분에서 확인할 수 있어요.</p>
+<div class="prow"><div class="ph"><b>@apple_2rang</b><span class="b b-ok">집계 재개</span><span class="b dec">−86%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:70.5%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>10,151</b></span><span><em>좋아요</em><b>5</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>9</b></span><span><em>팔로워</em><b>474(−2)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@nadoongdoo</b><span class="b dec">−44%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:8.3%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>1,190</b></span><span><em>좋아요</em><b>5</b></span><span><em>답글</em><b>4</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>59(0)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@unic.130</b><span class="b inc">+43%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:7.9%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>1,137</b></span><span><em>좋아요</em><b>2</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>8(+1)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@nan10102222</b><span class="b dec">−91%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:6.0%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>9</b></span><span><em>조회</em><b>857</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>56(+1)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@oouuua1</b><span class="b dec">−13%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:4.7%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>674</b></span><span><em>좋아요</em><b>1</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>2</b></span><span><em>팔로워</em><b>1(0)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@gracemama0</b><span class="b dec">−50%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:1.8%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>8</b></span><span><em>조회</em><b>264</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>0</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>0</b></span><span><em>팔로워</em><b>1(0)</b></span></div></div>
+<div class="prow"><div class="ph"><b>@silring.h</b><span class="b dec">−75%</span></div>
+          <div class="hbar thin" style="margin:4px 0 5px"><i style="width:0.8%"></i></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>7</b></span><span><em>조회</em><b>117</b></span><span><em>좋아요</em><b>0</b></span><span><em>답글</em><b>1</b></span><span><em>리포스트</em><b>0</b></span><span><em>링크 클릭</em><b>1</b></span><span><em>팔로워</em><b>4(+1)</b></span></div></div>
+        <div class="prow"><div class="ph"><b>합계</b><span class="b b-mute">7계정</span></div>
+          <div class="prow-n" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span><em>글</em><b>52</b></span><span><em>조회</em><b>14,390</b></span><span><em>좋아요</em><b>14</b></span><span><em>답글</em><b>6</b></span><span><em>리포스트</em><b>1</b></span><span><em>링크 클릭</em><b>13</b></span><span><em>팔로워</em><b>603</b></span></div></div>
+        <p class="note"><span class="inc">초록</span> = 증가, <span class="dec">붉은색</span> = 감소(사이트 전주 대비 표기). 7계정 팔로워 <b>603명</b> · 이번 주 순증 <b>+1</b>(nan·unic·silring 각 +1, apple −2, 나머지 0). 7일 창이 하루 밀려 전주 비교는 참고용입니다(apple 71,262회가 비교 구간에서 빠져 합계 −83%의 대부분).</p>
+        <p class="note">30일(11.05~12.04) 7계정 <b>379글 · 120,925회</b> — @apple_2rang 79,867(<span class="inc">+721%</span>) · @nadoongdoo 14,371(<span class="inc">+28%</span>) · @nan10102222 13,210(<span class="inc">+82%</span>) · @unic.130 5,338(<span class="dec">−51%</span>) · @oouuua1 4,430(<span class="dec">−90%</span> 역기저) · @silring.h 1,906(<span class="dec">−77%</span>) · @gracemama0 1,803(<span class="dec">−79%</span>).</p>
+        <p class="note">사이트 라벨은 <b>‘어제 12:04’</b>예요. 12/04 08:01·08:16 발행분 조회수는 아직 거의 반영 전이라 초기 수치가 과소하고, 보관함 목록의 조회 칸도 지연이 있어 <b>인사이트 API 기준</b>으로 봅니다. 쿠팡 수익은 계정별 분리 없이 7계정 합산이고 마지막 반영일이 <b>12/2</b>라 12/3 실적은 아직 빠져 있어요.</p>
       </div>
     </details>
   </section>
@@ -1193,7 +1103,7 @@
 </main>
 
 <footer>
-  <div><b>드레쓰 &amp; 스레드 분석방</b> · 7계정 대시보드 · 갱신 <b>2026-12-03 11:40 KST</b> · <a href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 ↗</a></div>
+  <div><b>드레쓰 &amp; 스레드 분석방</b> · 7계정 대시보드 · 갱신 <b>2026-12-04 08:43 KST</b> · <a href="https://app.notion.com/p/427e6e18da8681f6b3b5f35b9e0de1c9" target="_blank" rel="noopener">노션 ↗</a></div>
   <div class="fl"><span>계정 운영 기준: 2026-11-29 확정</span><span>프로필 설정: 직접 진행</span></div>
 </footer>
 
@@ -1376,8 +1286,8 @@
     '2026-12-01|19:47|@oouuua1|난방비 1℃ = 7%|타래2 링크 2 · 사진 2장 · 본문 364자|발췌',
     '2026-12-02|08:53|@nan10102222|라면 양은냄비·철수세미|타래2 링크 2 · 사진 2장 · 본문 343자|발췌',
     '2026-12-02|19:31|@gracemama0|수건 쉰내(모락셀라)|타래2 링크 2 · 사진 2장 · 본문 353자|발췌',
-    '2026-12-02|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어|발췌',
-    '2026-12-03|08:56|@apple_2rang|크리스마스 25일 금요일·선물 주문 시기|타래2 링크 2 · 사진 2장 · 본문 374자 · 12/02 20:11 자동 임시저장 전환|초안'
+    '2026-12-02|20:10|@apple_2rang|립에센스|타래2 링크 1 · 사진 3장 · 본문 147자 · 스크랩 미디어 · 12/11 18:30 재예약|발췌',
+    '2026-12-03|08:56|@apple_2rang|크리스마스 25일 금요일·선물 주문 시기|타래2 링크 2 · 사진 2장 · 본문 374자 · 12/02 20:11 임시저장 → 12/12 18:30 재예약|초안'
   ].map(function(x){ var p = x.split("|"); return { d:p[0], t:p[1], a:p[2], topic:p[3]||"", meta:p[4]||"", src:p[5] }; });
 
   /* 12/03 09:24 @nadoongdoo — 반려동물 기예약 교체 완료(드레쓰 batchKey single:1136892 · 2026-12-01 확인)
@@ -1396,14 +1306,22 @@
      b = 본문(줄바꿈 그대로), t2 = 타래 2(프로필 유도 댓글), 둘 다 없으면 시각만 있는 예약 */
   var POSTS = [{"d":"2026-12-04","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n오늘은 장갑 한 짝이 없어서 현관에서 10분 서 있었음 ㅋㅋ\n한 짝씩 사라지는 것도 아니고 정확히 한 짝만 사라지는 게 신기함\n결국 소매 안에 넣어두고 다님\n다들 장갑 어디에 둠?","thread2":null},{"d":"2026-12-04","t":"08:15","a":"@nan10102222","body":"사무실 발밑이 책상 위보다 먼저 얼어붙는데;;\n히터를 아무리 올려도 발은 안 따뜻해짐\n난방은 위로 가는 거라 발밑은 늘 마지막인데;;\n슬리퍼 하나 바꾸는 게 히터 올리는 것보다 빨랐음\n이건 반박 불가 아님? 손 ✋","thread2":null},{"d":"2026-12-04","t":"08:30","a":"@apple_2rang","body":"마트 카트 앞에서 지갑 뒤지는 사람 나뿐인 줄 알았음 ㅋㅋㅋ\n바구니로 버티다가 계산대에서 팔 아팠던 것도 겪어봄\n카트 동전 하나를 지갑에 붙여두니까 3초면 끝\n진작 살걸 필쑤!!\n장 볼 때마다 이거 왜 이제 알았지 싶음","thread2":null,"st":"임시저장"},{"d":"2026-12-04","t":"08:45","a":"@unic.130","body":"문 손잡이 잡을 때마다 손끝이 찌릿해서 알아봤더라구요\n겨울 정전기는 공기가 건조해서 몸에 쌓인 전하가 빠져나가지 못하기 때문이더라구요\n금속에 닿는 순간 한 번에 튀는 게 그래서였어요\n왜 그런지 아세요?\n습도만 조금 올려도 확실히 줄어들더라구요 🤍","thread2":null},{"d":"2026-12-04","t":"09:00","a":"@nadoongdoo","body":"전기밥솥에 보온으로 밥 하루 종일 넣어두면 바닥이 누렇게 굳음 ㅋㅋ\n먹고 쓰고 자는 게 다임\n보온은 두 끼까지만 하고 남으면 소분해서 냉동함\n누렇게 굳은 밥 세 번 먹고 나서야 바꿈","thread2":null},{"d":"2026-12-04","t":"09:15","a":"@silring.h","body":"반찬통은 많은데 뚜껑이 안 맞아서 서랍이 늘 엉망이더라\n살림은 결국 자리 문제더라\n같은 사이즈만 남기고 나머지는 아래칸으로 내려봤더라\n찾는 시간이 확 줄어듦\n뚜껑부터 한 통에 모아서 세로로 꽂아보셈","thread2":null},{"d":"2026-12-04","t":"09:30","a":"@oouuua1","body":"홈트 매트를 접어서 소파 옆에 세워둠\n펴는 게 귀찮아서 안 하게 되는 거였음\n일단 깔고 봄\n오늘도 10분 했음\n매트 펴두는 것만으로 절반은 한 셈이라 이제 안 치움\n다들 매트 어디에 두고 씀?","thread2":null},{"d":"2026-12-04","t":"18:00","a":"@unic.130","body":"겨울에 가습기 켜두면 방이 확 다르더라구요\n건조하면 코부터 먼저 알려주더라구요\n왜 그런지 아세요?\n습도가 낮으면 점막이 마르고 정전기도 같이 심해지더라구요\n너무 높이면 결로가 생기니 적당한 선에서 멈추는 게 좋더라구요 🤍","thread2":"제가 쓰는 건 프로필 링크에 정리해뒀어요"},{"d":"2026-12-04","t":"18:15","a":"@gracemama0","body":"또 시작된 등원 전쟁은 내일 아침 얘기고\n오늘 저녁은 목욕 전쟁임 ㅋㅋ\n아이 수건이 늘 축축해서 두 장 더 꺼내게 됨\n걸이에 걸면 아래쪽만 젖어서 안 마름\n저녁에 빨고 밤에 돌려서 아침에 쓰는 순서로 굳어짐","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀음 ㅋㅋ"},{"d":"2026-12-04","t":"18:30","a":"@oouuua1","body":"블록 없이 버티다가 허리만 아팠음\n높이 하나 차이로 자세가 이렇게 달라지는 줄 몰랐음\n오늘도 10분 했음\n블록 두 개는 접어서 책장 아래에 넣어둠","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-04","t":"18:45","a":"@apple_2rang","body":"우리 집 창가에서 계속 바람이 들어와서 난방비만 새는 기분이었음 뽁뽁이는 붙이다가 손만 아프고 다음 겨울엔 손도 안 댐 무점착 단열필름이라는 게 있다길래 반신반의로 질러봄 붙이는 데 5분, 그날 밤 거실이 확실히 덜 추웠음 아직 두 장 남았는데 나머지 창문은 언제 붙이지 ㅋㅋ 너네 집은 뽁뽁이파야 필름파야?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 정보 궁금하신 분들은 아래 링크 참고해봐! 👇 📌 자세히 보기: link.coupang.com/a/i7ArXD7YHI","st":"예약 완료","batch":"single:1161806","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161806","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-04","t":"19:00","a":"@nadoongdoo","body":"냉장고에 밀폐용기만 열 개 넘게 쌓였는데 뚜껑 맞는 게 없음 ㅋㅋ\n먹고 쓰고 자는 게 다임\n같은 사이즈 세 개만 남기고 나머지는 치웠음\n반찬은 한 번에 만들어서 그 세 개에만 담음","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-04","t":"19:15","a":"@silring.h","body":"욕실 물기가 안 마르면 하루 종일 기분이 찝찝하더라\n살림은 결국 자리 문제더라\n물기 많은 자리에 걸이를 하나 더 붙여봤더라\n동선이 짧아지니까 안 닦던 사람도 닦게 됨","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-04","t":"19:30","a":"@nan10102222","body":"주방 도구는 비싼 게 좋다는 말에 반박함;;\n비싼 채칼보다 싼 게 손에 더 맞았음\n이건 반박 불가 아님?\n칼질 시간 줄어드는 게 진짜 가성비인데;;","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-05","t":"08:00","a":"@nadoongdoo","body":"토요일 아침에 냄비 하나로 라면이랑 계란 다 해결함\n혼자 살면 이게 다 필요함\n설거지통에 넣을 게 하나뿐이라 좋음","thread2":null},{"d":"2026-12-05","t":"08:15","a":"@silring.h","body":"빨래 건조대를 창가에서 거실로 옮겼더라\n살림은 결국 자리 문제더라\n같은 빨래인데 마르는 속도가 다름","thread2":null},{"d":"2026-12-05","t":"08:30","a":"@gracemama0","body":"오늘 아침 목도리 안 챙긴 거 이제 알았음 ㅋㅋ\n또 시작된 등원 전쟁\n아이 가방에 하나 넣어두면 이 싸움은 끝남","thread2":null},{"d":"2026-12-05","t":"08:45","a":"@apple_2rang","body":"편의점에서 산 키링 하나가 제일 반응 좋았음 ㅋㅋㅋ\n진작 살걸 필쑤!!\n몇 천 원짜리인데 비싼 선물보다 좋아함","thread2":null,"st":"임시저장"},{"d":"2026-12-05","t":"09:00","a":"@nan10102222","body":"창문에 물 맺힌 거 아침마다 닦는데 닦을수록 더 생김;;\n이건 반박 불가 아님?\n환기 짧게 자주 하는 게 닦는 것보다 나았음","thread2":null},{"d":"2026-12-05","t":"09:15","a":"@oouuua1","body":"아침에 10분만 해도 하루가 다름\n오늘도 10분 했음\n기상하고 매트 펴는 것까지가 루틴임","thread2":null},{"d":"2026-12-05","t":"09:30","a":"@unic.130","body":"패딩이 따뜻한 건 안에 공기가 갇혀서더라구요\n같은 옷을 겹쳐 입는 게 한 겹 더 두껍게 입는 것보다 나은 이유도 그거더라구요\n왜 그런지 아세요? 🤍","thread2":null},{"d":"2026-12-05","t":"18:00","a":"@gracemama0","body":"수면조끼 입히고 이불 덮으면 새벽에 다 걷어버림 ㅋㅋ\n또 시작된 등원 전쟁은 내일 아침에\n그래서 요즘은 조끼만 입히고 잠","thread2":null},{"d":"2026-12-05","t":"18:15","a":"@nan10102222","body":"사무실 에어컨 바람이 겨울에도 나옴;;\n목이 먼저 아프면 하루가 끝임\n담요 하나 걸치니까 일단 버팀","thread2":null},{"d":"2026-12-05","t":"18:30","a":"@unic.130","body":"결로는 온도차 때문에 생기더라구요\n그 물기를 그냥 두면 곰팡이로 이어지더라구요\n왜 그런지 아세요? 🤍","thread2":null},{"d":"2026-12-05","t":"18:45","a":"@silring.h","body":"정수기 위가 늘 비어 있어서 아까웠는데\n살림은 결국 자리 문제더라\n작은 트레이 하나 올렸더니 컵이랑 티백이 다 정리됨","thread2":null},{"d":"2026-12-05","t":"19:00","a":"@apple_2rang","body":"출근만 하면 저녁엔 발등이 퉁퉁 붓는데 원인을 몰랐음 겨울엔 발이 시려서 양말을 두 겹 신었는데 그게 발을 더 조였더라 발가락을 하나하나 잡아주는 압박양말로 갈아타봄 신고 자니까 아침까지 발이 따끈하고 다음 날 붓기가 덜함 병원 갈 일 없이 해결되니까 허무하면서도 고맙네 ㅋㅋ 너네는 다리 붓기 뭐로 잡아?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 너무 많이 물어봐서 아래 링크 달게 링크 : link.coupang.com/a/i7BbFKGklo","st":"예약 완료","batch":"single:1161811","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161811","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-05","t":"19:15","a":"@nadoongdoo","body":"난방 켜면 방은 따뜻한데 코가 마름\n먹고 쓰고 자는 게 다임\n젖은 수건 하나 걸어두는 걸로 버팀","thread2":null},{"d":"2026-12-05","t":"19:30","a":"@oouuua1","body":"홈트 끝나고 매트 안 치우면 거실이 운동방이 됨\n오늘도 10분 했음\n블록이랑 밴드는 바구니 하나에 몰아넣음","thread2":null},{"d":"2026-12-06","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n현관 나서자마자 물통 없다는 말 들음 ㅋㅋ\n가방은 챙기고 물통만 늘 빠짐\n문 앞에 물통 자리를 하나 만들어두니까 그나마 덜함\n오늘은 두 걸음 만에 돌아옴","thread2":null},{"d":"2026-12-06","t":"08:15","a":"@nan10102222","body":"행주를 삶아 쓰는 게 절약인 줄 알았음;;\n삶는 시간이랑 가스값 생각하면 그냥 자주 바꾸는 게 남음\n이건 반박 불가 아님?\n면 행주 열 장이 삶는 시간보다 쌈","thread2":null},{"d":"2026-12-06","t":"08:30","a":"@apple_2rang","body":"겨울에 욕실 들어갈 때마다 발이 시려서 뛰어들어감 ㅋㅋ\n슬리퍼 하나 바꿨을 뿐인데 그게 이렇게 다를 줄 몰랐음\n천원짜리 하나로 아침이 편해짐\n진작 살걸 필쑤!!","thread2":null,"st":"임시저장"},{"d":"2026-12-06","t":"08:45","a":"@unic.130","body":"아침에 핫팩을 흔들면 갑자기 따뜻해지더라구요\n안에 든 철가루가 산소를 만나면서 열을 내기 때문이더라구요\n흔들수록 산소가 잘 닿아서 빨리 따뜻해지는 거였어요\n왜 그런지 아세요?\n주머니에 넣어두면 공기가 적어서 오래 가더라구요 🤍","thread2":null},{"d":"2026-12-06","t":"09:00","a":"@nadoongdoo","body":"일요일 아침은 냉동만두로 끝냄\n전자레인지 용기에 물 조금 넣고 돌리면 촉촉함\n혼자 살면 이게 다 필요함\n접시 하나 덜 나와서 설거지도 하나 줄어듦","thread2":null},{"d":"2026-12-06","t":"09:15","a":"@silring.h","body":"싱크대 위에 수세미랑 비누가 늘 떠다니더라\n살림은 결국 자리 문제더라\n물 빠지는 트레이 하나 깔아주니까 그 자리가 정해짐\n닦는 시간이 줄어서 5분은 아낀 듯","thread2":null},{"d":"2026-12-06","t":"09:30","a":"@oouuua1","body":"일요일 아침은 계란 두 개로 끝냄\n팬 안 대고 전자레인지에 돌리니까 설거지가 없음\n홈트하고 바로 먹기 딱 좋음\n오늘도 10분 했음","thread2":null},{"d":"2026-12-06","t":"18:00","a":"@gracemama0","body":"또 시작된 등원 전쟁은 내일 아침 몫이고\n오늘 저녁은 밥상 전쟁임 ㅋㅋ\n국에 밥 말아주면 먹고 안 말아주면 안 먹음\n결국 작은 국그릇 하나 더 꺼내서 따로 줌\n그릇 하나로 끝나는 싸움인 걸 왜 진작 몰랐을까","thread2":null},{"d":"2026-12-06","t":"18:15","a":"@nan10102222","body":"사무실 서랍을 열면 겨울마다 냄새가 남;;\n제습제 넣는다고 다 해결되는 것도 아님\n이건 반박 불가 아님?\n결국 자주 열어서 바람 통하게 하는 게 답이었음","thread2":null},{"d":"2026-12-06","t":"18:30","a":"@apple_2rang","body":"라면 끓일 때 계량컵 없어서 종이컵으로 대충 붓다가 짠 국물 먹은 적 있음 국물 요리는 눈대중이 제일 위험함 눈금 있는 내열유리 계량용기로 바꾸고 나서 실패가 없어짐 전자레인지에 그대로 넣어 데우는 것까지 한 번에 되니까 설거지도 줄었음 이제 종이컵은 손님 올 때만 씀 ㅋㅋ 너네 집 계량은 눈대중파야 눈금파야?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 제품이 궁금하면 아래 링크 확인해 링크 : link.coupang.com/a/i7BoxEBR6G","st":"예약 완료","batch":"single:1161816","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161816","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-06","t":"18:45","a":"@unic.130","body":"겨울에 창문에 뽁뽁이를 붙이면 방이 덜 추워지더라구요\n공기층이 생겨서 바깥 찬 공기가 바로 들어오지 못하기 때문이더라구요\n유리와 뽁뽁이 사이 공간이 단열재 역할을 하는 거였어요\n왜 그런지 아세요?\n유리에 꽉 밀착시키면 오히려 효과가 줄어들더라구요 🤍","thread2":null},{"d":"2026-12-06","t":"19:00","a":"@nadoongdoo","body":"원룸이라 빨래 말릴 데가 없어서 늘 골치임\n먹고 쓰고 자는 게 다임\n욕실 문 열고 선풍기 틀어두니까 하루면 마름\n이거 하나로 겨울 빨래가 해결됨","thread2":null},{"d":"2026-12-06","t":"19:15","a":"@silring.h","body":"빨래 분류를 매번 세탁기 앞에서 하니까 하루가 길어지더라\n살림은 결국 자리 문제더라\n옷장 옆에 바구니 두 개만 두고 벗을 때 바로 넣더라\n세탁 전에 고르는 시간이 사라짐","thread2":null},{"d":"2026-12-06","t":"19:30","a":"@oouuua1","body":"저녁에 홈트할 힘이 없어서 매트만 보고 지나감\n그래도 일단 깔고 봄\n펴놓으니까 결국 10분은 함\n오늘도 10분 했음","thread2":null},{"d":"2026-12-07","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n오늘은 신발을 반대로 신고 나가서 현관에서 다시 신겼음 ㅋㅋ\n아이는 하나도 안 급한데 엄마만 급함\n결국 문 앞에 앉혀놓고 신기는 걸로 정리함\n다들 아침에 신발 누가 신기심?","thread2":null},{"d":"2026-12-07","t":"08:15","a":"@nan10102222","body":"전기포트 바닥에 하얗게 끼는 거 그냥 쓰는 사람 많음;;\n석회는 시간이 지나도 저절로 없어지지 않음\n식초 붓고 한 번 끓이는 게 새로 사는 것보다 훨씬 남음\n이건 반박 불가 아님?\n한 달에 한 번이면 5분도 안 걸림","thread2":null},{"d":"2026-12-07","t":"08:30","a":"@apple_2rang","body":"겨울에 잠잘 때 발끝이 시려서 양말 신고 잤음 ㅋㅋ\n수면양말 하나 바꿨을 뿐인데 새벽에 안 깸\n마트에서 세 켤레 만원도 안 했음\n진작 살걸 필쑤!!\n다들 잘 때 양말 신고 자?","thread2":null,"st":"임시저장"},{"d":"2026-12-07","t":"08:45","a":"@unic.130","body":"겨울에 유리컵에 뜨거운 물을 바로 부으면 금이 갈 수 있더라구요\n찬 유리 바깥과 뜨거운 물 안쪽의 온도 차이 때문에 유리가 서로 다르게 늘어나기 때문이더라구요\n그래서 저는 물을 붓기 전에 컵에 따뜻한 물을 한 번 헹궈서 데워두더라구요\n왜 그런지 아세요?\n한 번 데워두면 컵도 오래 쓰고 차도 덜 빨리 식더라구요 🤍","thread2":null},{"d":"2026-12-07","t":"09:00","a":"@nadoongdoo","body":"월요일 아침에 냉장고 열면 어제 남은 밥 반 공기뿐임\n김치 썰어 넣고 볶으면 그게 아침이고 점심 도시락임\n혼자 살면 이게 다 필요함\n남은 밥 버리는 날이 없어짐\n다들 남은 밥 어케 함","thread2":null},{"d":"2026-12-07","t":"09:15","a":"@silring.h","body":"싱크대 아래가 세제 창고가 돼서 뭐가 어디 있는지 몰랐더라\n살림은 결국 자리 문제더라\n세제랑 수세미랑 비누를 한 바구니에 모아봤더라\n설거지 시작할 때 꺼내고 끝나면 다시 넣음\n세제 바구니 하나로 싱크대 위가 비었더라\n다들 세제 어디에 모아두셈?","thread2":null},{"d":"2026-12-07","t":"09:30","a":"@oouuua1","body":"폼롤러 없어서 수건 돌돌 말아서 허리 밑에 넣고 굴림\n딱딱한 것보다 오히려 편해서 계속 이걸 씀\n오늘도 10분 했음\n수건 하나로 허리까지 끝나니까 살 것도 줄었음","thread2":null},{"d":"2026-12-07","t":"18:00","a":"@gracemama0","body":"또 시작된 등원 전쟁 얘긴 내일 하고\n오늘 저녁은 준비물 전쟁임 ㅋㅋ\n내일 미술 준비물 있다는 걸 밥상에서 알았음\n결국 현관 옆에 바구니 하나 두고 거기 몰아넣기로 함\n아침엔 그 바구니만 들고 나가면 끝","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀음 ㅋㅋ"},{"d":"2026-12-07","t":"18:15","a":"@nan10102222","body":"주방 후드 필터를 반년 넘게 안 갈았음;;\n기름이 굳어서 물로도 안 씻김\n새 필터 사는 것보다 기름종이 붙이는 게 시간도 돈도 남음\n이건 반박 불가 아님?\n갈 때만 기름종이 한 장 바꾸면 끝","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-07","t":"18:30","a":"@apple_2rang","body":"비 오는 날 우산 젖은 채로 버스 타면 옆 사람 눈치부터 보임 가방에 넣자니 가방이 다 젖고 손에 들면 팔만 아픔 롱 지퍼백에 우산 넣어 다니니까 이 고민이 그냥 사라짐 한 장 접어두면 비 오는 날만 꺼내 쓰니까 두 달째 멀쩡함 왜 이걸 30대 돼서 알았지 ㅋㅋ 너네는 비 오는 날 우산 어디에 넣어?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 긍정바이브 세로형지퍼백 긴지퍼백 롱지퍼백, 1개, 100개입은 꼭 구매를 추천해 구매링크 아래에 달아놓을게 구매링크 : link.coupang.com/a/i7Bznr1Ytw","st":"예약 완료","batch":"single:1161822","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161822","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-07","t":"18:45","a":"@unic.130","body":"따뜻한 우유를 두고 나면 위에 얇은 막이 생기더라구요\n우유 속 단백질과 지방이 표면에서 마르면서 얇은 층을 만들기 때문이더라구요\n식으면 막이 더 두껍게 생기는 것도 그래서였어요\n왜 그런지 아세요?\n막이 생기기 전에 뚜껑을 덮어두면 덜 생기더라구요 🤍","thread2":"제가 쓰는 건 프로필 링크에 정리해뒀어요"},{"d":"2026-12-07","t":"19:00","a":"@nadoongdoo","body":"저녁에 장 보기 귀찮아서 냉장고만 뒤짐\n김치랑 두부랑 달걀로 찌개 하나 만듦\n먹고 쓰고 자는 게 다임\n한 냄비로 저녁이랑 내일 아침까지 해결됨","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-07","t":"19:15","a":"@silring.h","body":"세탁기 돌리고 나서 문을 닫아두니까 냄새가 배더라\n살림은 결국 자리 문제더라\n문을 열어둘 자리를 만들려고 세탁기 옆에 작은 선반을 뒀더라\n문 열고 선반에 세제 올려두는 순서로 굳음\n그 뒤로 냄새 얘기가 없어졌더라","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-07","t":"19:30","a":"@oouuua1","body":"계단 대신 엘리베이터 타는 날엔 홈트를 건너뜀\n그래서 요즘은 현관에서 바로 매트로 감\n가방 내려놓고 옷만 갈아입으면 시작이 됨\n오늘도 10분 했음","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-08","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n오늘은 양말을 안 신겠다고 바닥에 누움 ㅋㅋ\n두 켤레 꺼내놓고 고르라고 했더니 바로 신음\n다들 양말 고르게 함? 그냥 신기심?","thread2":null},{"d":"2026-12-08","t":"08:15","a":"@nan10102222","body":"전자레인지 안쪽 기름때는 그냥 씻어도 냄새가 남;;\n물 한 컵 넣고 3분 돌려 김 쐬면 한 번에 밀림\n새로 사는 것보다 훨씬 남음\n이건 반박 불가 아님?","thread2":null},{"d":"2026-12-08","t":"08:30","a":"@apple_2rang","body":"겨울에 자전거 타고 나가면 귀가 얼어서 못 감 ㅋㅋ\n마트에서 산 귀마개 하나로 그냥 참을 만해짐\n이천 원도 안 했음, 진작 살걸 필쑤!!\n다들 귀마개 씀? 그냥 참음?","thread2":null,"st":"임시저장"},{"d":"2026-12-08","t":"08:45","a":"@unic.130","body":"보온병에 뜨거운 물을 바로 넣으면 생각보다 빨리 식더라구요\n차가운 내벽이 열을 먼저 가져가기 때문이더라구요\n끓는 물을 한 번 붓고 버린 다음 채우면 훨씬 오래 가더라구요, 왜 그런지 아세요?\n다들 보온병 예열하세요? 그냥 넣으세요? 🤍","thread2":null},{"d":"2026-12-08","t":"09:00","a":"@nadoongdoo","body":"아침에 빵 사러 나가기 귀찮아서 식빵을 통째로 얼려둠\n먹고 쓰고 자는 게 다임\n두 장씩 떼서 토스터에 바로 넣으면 그게 아침임\n다들 빵 얼려둠? 그때그때 삼?","thread2":null},{"d":"2026-12-08","t":"09:15","a":"@silring.h","body":"샴푸통을 욕실 바닥에 두니까 밑에 물때가 늘 끼더라\n살림은 결국 자리 문제더라\n벽에 붙이는 후크에 걸어두니까 바닥 닦을 일이 사라지더라\n다들 샴푸 걸어두셈? 바닥에 그냥 두셈?","thread2":null},{"d":"2026-12-08","t":"09:30","a":"@oouuua1","body":"아령 없어서 1.5리터 물병 두 개 들고 함\n무게가 딱 맞아서 계속 이걸로 함\n오늘도 10분 했음\n다들 아령 삼? 물병 삼?","thread2":null},{"d":"2026-12-08","t":"18:00","a":"@gracemama0","body":"또 시작된 등원 전쟁은 내일 아침 몫이고\n오늘 밤은 물 달라고 깨는 걸로 끝났음 ㅋㅋ\n침대 옆에 물컵 하나 두니까 두 번 오던 게 한 번으로 줄음\n다들 밤에 물 달라고 깸? 안 깸?","thread2":null},{"d":"2026-12-08","t":"18:15","a":"@nan10102222","body":"사무실 탕비실 종이컵 하루에 서너 개씩 쓰는 거 아까움;;\n한 달 모으면 커피 두 잔 값은 그냥 나감\n머그 하나 놓고 씻어 쓰는 게 남는 장사임, 이건 반박 불가 아님?\n다들 머그 씀? 종이컵 씀?","thread2":null},{"d":"2026-12-08","t":"18:30","a":"@apple_2rang","body":"코트 입으면 소매 사이로 바람이 들어와서 손목만 시림 장갑은 사무실에서 벗어야 되고 답답해서 잘 안 낌 손목 토시 하나 끼우니까 코트 안이 확 달라짐 회의할 때도 안 벗어도 되고 손목이 따뜻해서 좋음 이런 걸 왜 진작 안 샀지 ㅋㅋ 겨울 코트 입을 때 손목은 어떻게 막아?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 정보 궁금하신 분들은 아래 링크 참고해봐! 👇 📌 자세히 보기: link.coupang.com/a/i7BJfvVlZc","st":"예약 완료","batch":"single:1161823","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161823","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-08","t":"18:45","a":"@unic.130","body":"겨울에 스카프를 벗으면 머리카락이 얼굴로 달라붙더라구요\n마찰로 몸에 쌓인 전하가 한꺼번에 움직이기 때문이더라구요\n벗기 전에 손에 크림을 바르면 훨씬 덜 붙더라구요, 왜 그런지 아세요?\n다들 이거 겪으세요? 안 겪으세요? 🤍","thread2":null},{"d":"2026-12-08","t":"19:00","a":"@nadoongdoo","body":"계란을 아침마다 삶는 게 귀찮아서 한 번에 여섯 개 삶아둠\n먹고 쓰고 자는 게 다임\n냉장고에 넣어두면 일주일은 아침이랑 야식이 해결됨\n다들 계란 삶아두고 씀? 그때 삶음?","thread2":null},{"d":"2026-12-08","t":"19:15","a":"@silring.h","body":"양말 짝 맞추는 데 세탁할 때마다 시간이 걸리더라\n살림은 결국 자리 문제더라\n양말만 따로 망에 모아 빨면 꺼낼 때 그대로 짝이 맞더라\n다들 양말 망에 모아 빨셈? 그냥 넣으셈?","thread2":null},{"d":"2026-12-08","t":"19:30","a":"@oouuua1","body":"운동 끝나고 배고파서 라면 먹으면 다음 날이 무거움\n요즘은 두부 반 모에 계란 하나만 부쳐서 먹음\n오늘도 10분 했음\n다들 운동하고 단백질 챙김? 그냥 먹음?","thread2":null},{"d":"2026-12-09","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n오늘은 우유를 안 먹겠다고 냉장고 앞에 앉아버림 ㅋㅋ\n빨대컵에 담아서 신발 신는 동안 들고 가라고 했더니 그건 마심\n결국 컵 들고 현관까지 감\n다들 아침에 우유 먹이심? 그냥 넘기심?","thread2":null},{"d":"2026-12-09","t":"08:15","a":"@nan10102222","body":"냉장고 문 고무패킹 벌어졌는데 거기 곰팡이가 앉아 있음;;\n닦아도 며칠이면 다시 검게 올라옴\n패킹 사이는 물티슈가 안 들어가서 칫솔에 식초 묻혀 밀었더니 그대로 감\n새로 사는 것보다 훨씬 남음\n이건 반박 불가 아님?","thread2":null},{"d":"2026-12-09","t":"08:30","a":"@apple_2rang","body":"겨울에 신발 안이 얼음장이라 발가락이 아파서 걸을 때마다 멈춤 ㅋㅋ\n마트 계산대 앞에 그냥 놓여 있길래 하나 집어 넣어봤음\n신발 깔창 위에 한 장 깔았을 뿐인데 하루 종일 따뜻했음\n천 원짜리 하나로 겨울이 달라짐, 진작 살걸 필쑤!!\n다들 발 시려서 어케 버팀?","thread2":null,"st":"임시저장"},{"d":"2026-12-09","t":"08:45","a":"@unic.130","body":"마스크를 쓰고 나가면 안경이 하얗게 되더라구요\n입김 속 수증기가 차가운 렌즈를 만나 바로 물방울로 맺히기 때문이더라구요\n렌즈에 비누를 살짝 문지르고 닦아두면 그 막 덕분에 덜 서리더라구요\n왜 그런지 아세요?\n마스크를 조금 올려 쓰는 것만으로도 확실히 줄더라구요 🤍","thread2":null},{"d":"2026-12-09","t":"09:00","a":"@nadoongdoo","body":"마늘 까는 게 제일 귀찮아서 요리를 안 하게 됨\n먹고 쓰고 자는 게 다임\n마트에서 다진 마늘 한 통이랑 대파 사서 대파만 잘라 냉동함\n한 숟갈씩 꺼내 넣으면 그게 다임\n다들 마늘 까서 씀? 그냥 다진 거 삼?","thread2":null},{"d":"2026-12-09","t":"09:15","a":"@silring.h","body":"샤워 끝나고 배수구 머리카락을 그때그때 걷어내더라\n살림은 결국 자리 문제더라\n머리카락이 쌓인 채로 물을 틀면 물이 안 내려가서 뚫는 데 5분은 걸리더라\n샤워 마지막 20초에 한 번 걷어내니까 그 5분이 사라짐\n다들 샤워 끝나고 걷어내셈? 물 막혀서 치우셈?","thread2":null},{"d":"2026-12-09","t":"09:30","a":"@oouuua1","body":"타이머 맞추는 게 은근히 귀찮아서 핸드폰만 만지다 끝남\n이제 노래 세 곡으로 정함\n한 곡에 세 동작씩 하고 세 곡 끝나면 그만 함\n오늘도 10분 했음\n숫자 세는 것보다 훨씬 덜 지침","thread2":null},{"d":"2026-12-09","t":"18:00","a":"@gracemama0","body":"또 시작된 등원 전쟁은 내일 아침 몫이고\n오늘 저녁은 목욕 끝나고 머리 말리기 전쟁임 ㅋㅋ\n드라이어 소리가 무서워서 욕실에서 도망감\n수건으로 한 번 눌러 물기를 빼고 나서 약풍으로 하니까 그제야 가만히 있음\n결국 5분이 15분이 됨","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀음 ㅋㅋ"},{"d":"2026-12-09","t":"18:15","a":"@nan10102222","body":"사무실 히터 켜면 건조해서 코부터 아픔;;\n가습기 놓을 자리도 없고 물 떠오는 것도 일이라 그냥 두고 있었음\n탕비실 젖은 행주 하나를 모니터 옆에 걸어뒀더니 그게 제일 편함\n물이 마르면 다시 적셔서 거는 게 다임\n이건 반박 불가 아님?","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-09","t":"18:30","a":"@apple_2rang","body":"겨울 코트를 옷장에 걸어두면 어깨가 축 처져서 아침마다 다림질함 다림질해도 금방 다시 처지길래 옷걸이 탓인 줄은 몰랐음 휘어지는 싸구려 대신 튼튼한 스테인리스 옷걸이로 바꿈 무거운 코트도 어깨가 칼각으로 걸리고 옷장이 정리된 느낌 아침 준비 시간이 10분은 줄었음 ㅋㅋ 너네 집 겨울 코트는 어디에 걸어?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 너무 많이 물어봐서 아래 링크 달게 링크 : link.coupang.com/a/i7BTwDJcjs","st":"예약 완료","batch":"single:1161827","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161827","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-09","t":"18:45","a":"@unic.130","body":"패딩을 세탁하고 나면 전보다 덜 따뜻해진 것 같더라구요\n충전재 사이의 공기가 빠지고 뭉치면 그 공기층이 얇아지기 때문이더라구요\n테니스공을 넣고 건조기에서 낮은 온도로 돌리면 다시 부풀더라구요\n왜 그런지 아세요?\n따뜻한 건 충전재가 아니라 그 사이의 공기라는 게 신기하더라구요 🤍","thread2":"제가 쓰는 건 프로필 링크에 정리해뒀어요"},{"d":"2026-12-09","t":"19:00","a":"@nadoongdoo","body":"귤 한 박스 사면 절반은 물러서 버림\n먹고 쓰고 자는 게 다임\n이제 마트에서 낱개로 일주일 치만 담아옴\n껍질 벗겨서 냉장고에 넣어두면 꺼내 먹는 것도 편함\n혼자 살면 이게 다 필요함","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-09","t":"19:15","a":"@silring.h","body":"겨울 니트를 그냥 세탁기에 돌렸다가 작아진 적이 있더라\n살림은 결국 자리 문제더라\n울 코스에 세탁망 넣고 돌린 다음, 건조대 맨 위에 눕혀서 말리니까 늘어나지 않더라\n옷걸이에 걸면 어깨가 뾰족하게 솟더라\n다들 니트 어떻게 말리셈?","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-09","t":"19:30","a":"@oouuua1","body":"10분 하고 나면 어깨만 굳어 있음\n벽에 손을 대고 몸을 숙여서 어깨를 눌러주는 걸 3분 함\n숨 쉬면서 버티면 다음 날이 훨씬 가벼움\n오늘도 10분 했음\n이거 안 하면 운동한 게 아니라 숙제한 기분임","thread2":"내가 쓰는 건 프로필 링크에 정리해뒀어"},{"d":"2026-12-10","t":"08:00","a":"@gracemama0","body":"또 시작된 등원 전쟁\n오늘은 이불에서 안 나온다고 머리까지 덮고 버팀 ㅋㅋ\n젖은 수건으로 얼굴 한 번 닦아주니까 그제야 일어남\n다들 이불에서 어떻게 꺼냄? 그냥 기다림?","thread2":null},{"d":"2026-12-10","t":"08:15","a":"@nan10102222","body":"싱크대 배수구에서 올라오는 냄새가 설거지보다 더 싫음;;\n트랩에 낀 기름때가 굳어서 그런 거라 베이킹소다 반 컵 붓고 뜨거운 물을 부으면 한 번에 내려감\n업체 부르는 것보다 훨씬 남음, 이건 반박 불가 아님?\n다들 배수구 냄새 잡음? 그냥 참음?","thread2":null},{"d":"2026-12-10","t":"08:30","a":"@apple_2rang","body":"겨울에 마트 카트 손잡이가 얼음장이라 장바구니 잡은 손이 시려서 못 버팀 ㅋㅋ\n계산대 앞 천 원짜리 카트 커버 하나 끼웠더니 그냥 맨손으로 다님\n천 원짜리 하나로 겨울 장보기가 달라짐, 진작 살걸 필쑤!!\n다들 카트 커버 끼움? 그냥 잡음?","thread2":null,"st":"임시저장"},{"d":"2026-12-10","t":"08:45","a":"@unic.130","body":"영하로 떨어지는 밤에는 수도꼭지를 조금 틀어두라고 하더라구요\n물이 얼면 부피가 커져서 관이 그 팽창을 못 견디기 때문이더라구요, 왜 그런지 아세요?\n한 방울씩 흐르게 두면 그 물이 얼기 전에 흘러내려서 덜 얼더라구요\n다들 밤에 수도꼭지 틀어두세요? 그냥 두세요? 🤍","thread2":null},{"d":"2026-12-10","t":"09:00","a":"@nadoongdoo","body":"파 한 단 사면 반은 시들어서 버리게 됨\n먹고 쓰고 자는 게 다임\n뿌리 잘라서 물 담은 컵에 꽂아두면 일주일은 다시 자람\n다들 파 사서 버림? 뿌리 살려 씀?","thread2":null},{"d":"2026-12-10","t":"09:15","a":"@silring.h","body":"음식물 쓰레기 봉투를 꺼내는 데만 5분이 걸리더라\n살림은 결국 자리 문제더라\n싱크대 문 안쪽에 걸이를 붙여 봉투를 매달아두니까 손이 바로 가더라\n다들 문에 걸어두셈? 바닥에 두셈?","thread2":null},{"d":"2026-12-10","t":"09:30","a":"@oouuua1","body":"아침에 일어나서 물 한 잔 마시고 종아리 들었다 놓기를 30번 함\n그것만 해도 다리 붓기가 덜해서 세수하러 갈 때 가벼움\n오늘도 10분 했음\n다들 아침에 함? 저녁에 함?","thread2":null},{"d":"2026-12-10","t":"18:00","a":"@gracemama0","body":"또 시작된 등원 전쟁은 내일 아침 몫이고\n오늘 저녁은 목욕하고 나서 로션 바르기 전쟁임 ㅋㅋ\n한 번 바르겠다고 잡으면 꼭 도망가서 결국 쫓아가며 발라줌\n다들 로션 발라주심? 그냥 넘기심?","thread2":null},{"d":"2026-12-10","t":"18:15","a":"@nan10102222","body":"사무실 의자 팔걸이가 벗겨져서 옷소매에 자꾸 걸림;;\n새로 사자니 회사 물건이라 손도 못 대고, 그냥 두자니 소매만 상함\n자전거 핸들 테이프 천 원짜리로 감았더니 그대로 감, 이건 반박 불가 아님?\n다들 감아 씀? 새로 삼?","thread2":null},{"d":"2026-12-10","t":"18:30","a":"@apple_2rang","body":"설거지하고 나서 수세미 냄새 나면 그릇을 다시 씻은 적 있음 부드러운 수세미만 써서 안 닦이는 게 당연한 줄 알았음 결이 살아있는 수세미로 바꾸니까 눌은 자국이 한 번에 지워짐 기름 묻은 프라이팬도 거품이 잘 나서 설거지가 두 배 빨라짐 17년 만에 알았으니 나는 뭘 하고 산 걸까 ㅋㅋ 너네 집 수세미는 어떤 거 써?","thread2":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 제품이 궁금하면 아래 링크 확인해 링크 : link.coupang.com/a/i7B3qpBb8C","st":"예약 완료","batch":"single:1161828","link":"https://drt.agczero.com/threads/detail?batchKey=single%3A1161828","t2label":"타래 2 · 쿠팡 파트너스 고지"},{"d":"2026-12-10","t":"18:45","a":"@unic.130","body":"겨울에 손이 시리면 따뜻한 물에 담그는 게 제일 빠르더라구요\n차가운 손은 혈관이 좁아져서 피가 덜 돌기 때문이더라구요, 왜 그런지 아세요?\n비비는 것보다 30초 담갔다가 털어내는 쪽이 금방 풀리더라구요\n다들 물에 담그세요? 그냥 비비세요? 🤍","thread2":null},{"d":"2026-12-10","t":"19:00","a":"@nadoongdoo","body":"설거지 귀찮아서 요리 한 냄비에 밥까지 말아 먹음\n먹고 쓰고 자는 게 다임\n그릇 하나면 설거지가 1분이라 그 뒤로 계속 이렇게 먹음\n다들 그릇 하나로 먹음? 다 꺼내 먹음?","thread2":null},{"d":"2026-12-10","t":"19:15","a":"@silring.h","body":"빨래를 건조대에서 걷어서 소파에 쌓아두면 그게 일주일이더라\n살림은 결국 자리 문제더라\n건조대 옆에 바구니를 두고 거기서 바로 개니까 쌓일 일이 사라지더라\n다들 그 자리서 개셈? 모아뒀다 개셈?","thread2":null},{"d":"2026-12-10","t":"19:30","a":"@oouuua1","body":"저녁에 앉아서 핸드폰 보는 시간이 아까워서 의자에 앉아 다리 들었다 놓기를 함\n한쪽에 15번씩 두 번 하면 3분도 안 걸림\n오늘도 10분 했음\n다들 앉아서 함? 일어나서 함?","thread2":null}];
 
+  /* 오늘(12/04) apple 아침 슬롯은 08:30 초안에서 09:30 훅 형식으로 다시 예약됨 → 본문 미수집이라 시각만 남김 */
+  var SKIP = {'2026-12-04|08:30|@apple_2rang':1};
+  /* 이미 발행된 건(12/04 08:01 gracemama0 · 08:16 nan · 12/03 09:24 nadoongdoo) */
+  var DONE = {'2026-12-04|08:00|@gracemama0':'발행 완료','2026-12-04|08:15|@nan10102222':'발행 완료','2026-12-03|09:24|@nadoongdoo':'발행 완료'};
   POSTS.forEach(function(p){
+    if(SKIP[p.d + '|' + p.t + '|' + p.a]) return;
     RESV_ITEMS.push({
       d:p.d, t:p.t, a:p.a, body:p.body, t2:p.thread2 || '',
       topic:p.body.split('\n')[0],
       meta:(p.thread2 ? '타래 2단' : '타래 1단') + ' · ' + p.body.split('\n').length + '줄 · ' + p.body.replace(/\n/g,'').length + '자',
-      src:'본문', st:p.st || '', link:p.link || '', batch:p.batch || '', t2label:p.t2label || ''
+      src:'본문', st:p.st || DONE[p.d + '|' + p.t + '|' + p.a] || '', link:p.link || '', batch:p.batch || '', t2label:p.t2label || ''
     });
   });
+  RESV_ITEMS.push({ d:'2026-12-04', t:'09:30', a:'@apple_2rang', topic:'겨울 아침엔 알람이 다섯 번 울려야 (훅 7건 중 1번)', meta:'훅 형식으로 재예약 · 본문 미수집', src:'시각' });
+  RESV_ITEMS.push({ d:'2026-12-11', t:'18:30', a:'@apple_2rang', topic:'립에센스 (2단 · 쿠팡 고지)', meta:'12/02 발행 실패분 재예약 · 본문 미수집', src:'시각' });
+  RESV_ITEMS.push({ d:'2026-12-12', t:'18:30', a:'@apple_2rang', topic:'크리스마스 선물 배송 마감 계산 (2단)', meta:'12/03 08:56 초안 재예약 · 본문 미수집', src:'시각' });
   var DRP_LINK = 'https://drt.agczero.com';
 
   var rdBg = document.getElementById('rdBg');
@@ -1447,17 +1365,18 @@
   }
   function footHtml(hasBody){
     rdFoot.innerHTML = hasBody
-      ? '<p><b>본문</b>은 12/04~12/10 <b>91건</b>(6계정 84 + @apple_2rang 재예약 7)과 12/03 09:24 <b>@nadoongdoo</b> 교체분 1건을 드레쓰 예약 내용 그대로 실었어요 — 항목을 누르면 본문 전체가 열려요. ' +
-        '<b>@apple_2rang</b> 12/04~12/10 저녁 쿠파스 교체 7건은 12/03 11:40 재연동 후 <b>2단(본문 + 타래 2「쿠팡 파트너스 고지 + 링크」)으로 재예약 완료</b> 상태고, 아침 08:30 7건만 아직 <b>임시저장(초안)</b>이에요. ' +
+      ? '<p><b>본문</b>은 12/04~12/10 <b>96건</b>(6계정 84 + @apple_2rang 12) 중 등록 본문을 실은 건과 12/03 09:24 <b>@nadoongdoo</b> 발행분을 드레쓰 예약 내용 그대로 실었어요 — 항목을 누르면 본문 전체가 열려요. ' +
+        '<b>@apple_2rang</b>은 12/04 09:30 훅 1건과 12/11·12 재예약 2건이 <b>본문 미수집(시각·주제만)</b>이고, 12/04~12/10 저녁 쿠파스 7건은 <b>2단(본문 + 타래 2「쿠팡 파트너스 고지 + 링크」)으로 예약 완료</b> 상태예요. ' +
         '@nadoongdoo 12/03 교체분과 apple 쿠파스 7건은 드레쓰 개별 상세로 연결했고, 나머지는 개별 글 주소가 아직 없어 <a href="' + DRP_LINK + '" target="_blank" rel="noopener">드레쓰 보관함 ↗</a>으로 연결했어요.</p>'
-      : '<p><b>달력의 초안·예약 완료 표시와 7건 배치키</b>는 12/03 11:40 기준이고, 11/30~12/03 발췌는 당시에 보관함에서 읽은 시각이에요.</p>';
+      : '<p><b>달력의 초안·발행 표시와 7건 배치키</b>는 12/04 08:43 기준이고, 11/30~12/03 발췌는 당시에 보관함에서 읽은 시각이에요.</p>';
   }
   function openDay(d){
     var rows = RESV_ITEMS.filter(function(it){ return it.d === d; });
     var withBody = rows.filter(function(it){ return !!it.body; }).length;
     var drafts = rows.filter(function(it){ return it.st === '임시저장'; }).length;
     var legacy = rows.length - withBody;
-    rdTitle.textContent = dLabel(d) + ' 예약 ' + (rows.length - drafts) + '건' + (drafts ? ' · 초안 ' + drafts + '건' : '');
+    var done = rows.filter(function(it){ return it.st === '발행 완료'; }).length;
+    rdTitle.textContent = dLabel(d) + ' 예약 ' + (rows.length - drafts - done) + '건' + (done ? ' · 발행 ' + done + '건' : '') + (drafts ? ' · 초안 ' + drafts + '건' : '');
     rdSub.textContent = withBody
       ? '본문 ' + withBody + '건' + (legacy ? ' + 발췌 ' + legacy + '건' : '') + (drafts ? ' · 초안(임시저장) ' + drafts + '건' : '') + ' · 누르면 본문이 열려요'
       : '15:12에 보관함에서 읽은 시각 목록이에요';
