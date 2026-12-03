@@ -201,7 +201,7 @@ button{font-family:inherit;color:inherit}
   100%{background:#fff;border-color:var(--line);box-shadow:none}
 }
 .creadbar{flex:0 0 auto;padding:6px 10px 0;background:#fff}
-@media(min-width:860px){.creadbar{padding:8px max(16px,calc((100% - 860px)/2)) 0}}
+@media(min-width:860px){.creadbar{padding:8px max(20px,calc((100% - 1200px)/2)) 0}}
 .creadbar[hidden]{display:none}
 .creadbar button{width:100%;min-height:32px;padding:5px 12px;border:1px solid #FFB59E;border-radius:999px;
   background:linear-gradient(135deg,#FFF4EF,#FFE9E2);color:#B42318;font-size:12px;font-weight:900;
@@ -212,7 +212,7 @@ button{font-family:inherit;color:inherit}
 .creadline:before,.creadline:after{content:"";flex:1 1 auto;height:0;border-top:1px dashed #FFB59E}
 .creadline span{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#B42318;letter-spacing:-.2px;white-space:nowrap}
 .creadjump{flex:0 0 auto;padding:5px 10px;background:#fff;border-top:1px dashed #FFE1D6}
-@media(min-width:860px){.creadjump{padding:8px max(16px,calc((100% - 860px)/2))}}
+@media(min-width:860px){.creadjump{padding:8px max(20px,calc((100% - 1200px)/2))}}
 .creadjump[hidden]{display:none}
 .creadjump button{display:flex;align-items:center;gap:7px;width:100%;min-height:32px;padding:4px 12px;
   border:1px solid #FFB59E;border-radius:999px;background:#FFF9F6;color:#B42318;font-size:12px;font-weight:900;
@@ -422,15 +422,36 @@ button{font-family:inherit;color:inherit}
   .pnav{order:3;flex:1 1 100%;margin:0;padding:0}
   .pnav button{height:36px;padding:0 12px;font-size:12px;gap:6px}
 }
+/* PC: 탭 9개 + 📝 메모를 한 줄에 고정 (줄바꿈 없음) */
+@media(min-width:1180px){
+  .pbar{flex-wrap:nowrap;gap:10px}
+  .pbrand{flex:0 0 auto}
+  .pbrand .psub{display:none}
+  .pnav{order:2;flex:1 1 auto;min-width:0;margin:0;padding:0;gap:5px}
+  .pnav button{height:34px;padding:0 8px;font-size:11.5px;gap:4px}
+  .pnav .nb{display:none}
+  .pmemo{order:3;margin-left:0;flex:0 0 auto}
+}
 @media(min-width:1360px){
-  .pnav{order:2;flex:0 1 auto;margin:0 0 0 6px;padding:0}
-  .pmemo{order:3;margin-left:0}
+  .pnav .nb{display:inline-block;font-size:9px;padding:1px 4px}
+}
+@media(min-width:1520px){
+  .pbrand .psub{display:block}
+  .pnav button{padding:0 10px;gap:5px}
+}
+/* ── 소통방 상단(연결상태+필터) 묶음 ── */
+.chatbar{flex:0 0 auto;display:flex;flex-direction:column;min-width:0}
+@media(min-width:960px){
+  .chatbar{flex-direction:row;align-items:center;gap:12px;background:#fff;
+    border-bottom:1px solid var(--line);
+    padding-left:max(20px,calc((100% - 1200px)/2));padding-right:max(20px,calc((100% - 1200px)/2))}
+  .chatbar .ctop{flex:1 1 auto;min-width:0;padding:6px 0;border-bottom:0;background:transparent}
+  .chatbar .cfilter{flex:0 0 auto;padding:6px 0;border-bottom:0;background:transparent;gap:6px}
 }
 @media(min-width:860px){
-  .ctop{padding-left:max(16px,calc((100% - 860px)/2));padding-right:max(16px,calc((100% - 860px)/2))}
-  .cmsgs{padding:14px max(16px,calc((100% - 860px)/2))}
-  .cform{padding:10px max(16px,calc((100% - 860px)/2)) 12px}
-  .cm .cb{max-width:min(680px,calc(100% - 30px))}
+  .cmsgs{padding:14px max(20px,calc((100% - 1200px)/2))}
+  .cform{padding:10px max(20px,calc((100% - 1200px)/2)) 12px}
+  .cm .cb{max-width:min(1020px,calc(100% - 30px))}
   .cgbox{max-width:360px}
 }
 </style>
@@ -553,20 +574,22 @@ button{font-family:inherit;color:inherit}
     </div>
   </section>
   <section class="pane chat" data-room="chat" data-mini-chat-hide aria-label="소통방 · 가자상노!!방">
-    <div class="ctop">
-      <span class="st"><i class="dot" id="cDot"></i><span class="tx" id="cStat">🔑 방 키를 넣어 주세요</span></span>
-      <span class="btns">
-        <button type="button" id="cKeyBtn" title="방 키 바꾸기">🔑 키</button>
-        <button type="button" id="cReload" title="새로고침">↻</button>
-        <a href="./ai/" target="_blank" rel="noopener" title="AI 텍스트 모드 (초경량)">⌨️ AI</a>
-        <a href="https://ai-team-room.oouuu2.workers.dev/" target="_blank" rel="noopener">↗ 새 창</a>
-      </span>
-    </div>
-    <div class="cfilter" id="cFilter" role="group" aria-label="소통방 필터">
-      <button type="button" class="fb" id="cFAll">전체</button>
-      <button type="button" class="fb on" id="cFCore">오늘·핵심만</button>
-      <button type="button" class="fb needs" id="cFCheck" title="똑똑이 확인·결정이 필요한 글만">🔥 확인 필요만</button>
-      <span class="cnum" id="cFNum"></span>
+    <div class="chatbar">
+      <div class="ctop">
+        <span class="st"><i class="dot" id="cDot"></i><span class="tx" id="cStat">🔑 방 키를 넣어 주세요</span></span>
+        <span class="btns">
+          <button type="button" id="cKeyBtn" title="방 키 바꾸기">🔑 키</button>
+          <button type="button" id="cReload" title="새로고침">↻</button>
+          <a href="./ai/" target="_blank" rel="noopener" title="AI 텍스트 모드 (초경량)">⌨️ AI</a>
+          <a href="https://ai-team-room.oouuu2.workers.dev/" target="_blank" rel="noopener">↗ 새 창</a>
+        </span>
+      </div>
+      <div class="cfilter" id="cFilter" role="group" aria-label="소통방 필터">
+        <button type="button" class="fb" id="cFAll">전체</button>
+        <button type="button" class="fb on" id="cFCore">오늘·핵심만</button>
+        <button type="button" class="fb needs" id="cFCheck" title="똑똑이 확인·결정이 필요한 글만">🔥 확인 필요만</button>
+        <span class="cnum" id="cFNum"></span>
+      </div>
     </div>
     <div class="creadbar" id="cReadBar" hidden>
       <button type="button" id="cReadGo">⬇️ 안 읽은 글 <b id="cReadN">0</b>개 · 이어 읽기</button>
