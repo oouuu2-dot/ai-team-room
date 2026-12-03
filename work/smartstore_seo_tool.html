@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://unpkg.com">
 <title>📊 스토어진단 — 스마트스토어 상품명 SEO 진단·추천</title>
 <meta name="description" content="상품 정보와 검색량을 넣으면 바로 쓸 상품명 1~2안과 이유를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다.">
 <style>
@@ -1613,23 +1616,44 @@
   /* ---------- 엑셀 ---------- */
   const xl = { rows: [] };
 
-  /* 엑셀 파일 읽기 — SheetJS(CDN)는 파일을 처음 올릴 때 한 번만 불러옵니다 */
-  const XLSX_SRC = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+  /* 엑셀 파일 읽기 — SheetJS(CDN)는 처음 한 번만 받아 옵니다(로드 뒤 미리 받아 둠) */
+  const XLSX_SRC = [
+    'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
   const XL_MAX_ROWS = 1500;
   let xlsxLoading = null;
+
+  function tryLoadScript(src, ms){
+    return new Promise(function(resolve, reject){
+      const s = document.createElement('script');
+      let done = false;
+      const finish = function(ok){
+        if (done) return;
+        done = true;
+        if (ok && window.XLSX) { resolve(window.XLSX); return; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error('cdn'));
+      };
+      s.src = src;
+      s.async = true;
+      s.onload = function(){ finish(true); };
+      s.onerror = function(){ finish(false); };
+      setTimeout(function(){ finish(!!window.XLSX); }, ms);
+      document.head.appendChild(s);
+    });
+  }
 
   function loadSheetJS(){
     if (window.XLSX) return Promise.resolve(window.XLSX);
     if (xlsxLoading) return xlsxLoading;
-    xlsxLoading = new Promise(function(resolve, reject){
-      const s = document.createElement('script');
-      s.src = XLSX_SRC;
-      s.async = true;
-      s.onload = function(){ window.XLSX ? resolve(window.XLSX) : reject(new Error('empty')); };
-      s.onerror = function(){ reject(new Error('cdn')); };
-      document.head.appendChild(s);
+    xlsxLoading = XLSX_SRC.reduce(function(chain, src){
+      return chain.catch(function(){ return tryLoadScript(src, 12000); });
+    }, Promise.reject(new Error('start'))).catch(function(e){
+      xlsxLoading = null;
+      throw e;
     });
-    xlsxLoading.catch(function(){ xlsxLoading = null; });
     return xlsxLoading;
   }
 
@@ -1762,7 +1786,7 @@
       toast('.xlsx · .xls · .csv 파일만 올릴 수 있습니다');
       return;
     }
-    setFileInfo('📗 <b>' + esc(name) + '</b> 읽는 중…');
+    setFileInfo('📗 <b>' + esc(name) + '</b> 읽는 중… (엑셀 라이브러리를 처음 한 번만 받아 옵니다)');
     const reader = new FileReader();
     reader.onerror = function(){ setFileInfo('⚠️ 파일을 읽지 못했습니다 — 다시 시도해 주세요.', true); };
     reader.onload = function(){
@@ -2211,6 +2235,10 @@
   /* ---------- init ---------- */
   bind();
   refresh();
+  /* 02 탭에서 바로 쓸 수 있게 엑셀 라이브러리를 미리 받아 둔다(실패해도 조용히) */
+  const prefetch = function(){ loadSheetJS().catch(function(){}); };
+  if (window.requestIdleCallback) window.requestIdleCallback(prefetch, { timeout: 4000 });
+  else setTimeout(prefetch, 1800);
 })();
 </script>
 </body>
