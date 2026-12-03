@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="data:,">
-<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 체험단 · 유튜브 · 드레쓰분석 · 카톡압축 · 엑셀뚝딱 · 소통방</title>
+<title>두두리 작업실 · 한방배포 · 릴스·카드뉴스 · 체험단 · 유튜브 · 드레쓰분석 · 카톡압축 · 엑셀뚝딱(순위분석) · 소통방</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -490,6 +490,120 @@ button{font-family:inherit;color:inherit}
   border-radius:14px;line-height:1.7;background:#FCFBF8;word-break:keep-all}
 .xspin{width:11px;height:11px;border-radius:50%;border:2px solid #E4DFD5;border-top-color:var(--brand);animation:spin .8s linear infinite;display:inline-block}
 
+/* ── 엑셀 뚝딱 서브탭 · 📊 80위 순위분석창 ── */
+.xsub{flex:0 0 auto;display:flex;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none}
+.xsub::-webkit-scrollbar{display:none}
+.xsub button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;
+  border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:900;
+  color:var(--ink2);cursor:pointer;white-space:nowrap;letter-spacing:-.2px}
+.xsub button:hover{border-color:#DCD5C9;color:var(--ink)}
+.xsub button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.xsub .cnt{font-size:9.5px;font-weight:900;background:#F4F1EA;color:var(--ink3);border-radius:999px;
+  padding:1px 6px;font-variant-numeric:tabular-nums}
+.xsub button.on .cnt{background:rgba(255,255,255,.22);color:#fff}
+.xview{display:none;flex:1 1 auto;min-height:0;flex-direction:column}
+.xview.on{display:flex}
+
+.rscroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.rwrap{max-width:1120px;margin:0 auto;display:grid;gap:12px}
+.rdates{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rd{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 13px 11px}
+.rd::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.rd.ana::before{background:var(--priv)}
+.rd .k{font-size:10px;font-weight:900;color:var(--ink3);letter-spacing:.2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rd .k .src{font-size:9px;font-weight:800;color:#0A7A54;background:var(--ok-bg);border-radius:999px;padding:1px 6px;letter-spacing:0}
+.rd .k .src.off{color:var(--ink3);background:#F4F1EA}
+.rd .v{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:17px;font-weight:900;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.25}
+.rd .v small{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:0;margin-left:0}
+.rd .s{font-size:10px;font-weight:700;color:var(--ink3);line-height:1.45;word-break:keep-all;margin-top:1px}
+@media(max-width:400px){.rd .v{font-size:15px}.rd .v small{font-size:11px}}
+
+.rtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.rtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 11px;min-width:0}
+.rt .k{font-size:10px;font-weight:900;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt .v{font-size:20px;font-weight:900;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.2}
+.rt .v i{font-size:10.5px;font-weight:800;color:var(--ink3);font-style:normal;margin-left:2px}
+.rt .n{font-size:10px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt.ok .v{color:#0A7A54}.rt.warn .v{color:#8A5A00}.rt.bad .v{color:#B42318}
+
+.rpanel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px;display:grid;gap:9px;min-width:0}
+.rctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rf{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:11px;font-weight:900;color:var(--ink3);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.rf b{font-variant-numeric:tabular-nums;font-size:10px;opacity:.8}
+.rf:hover{border-color:#DCD5C9;color:var(--ink)}
+.rf.on{background:var(--brand-soft);border-color:#FFC9BB;color:var(--brand-d)}
+.rs{flex:1 1 170px;min-width:130px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+  background:#FCFBF8;font:inherit;font-size:11.5px;outline:none}
+.rs:focus{border-color:#FFC9BB;background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+.rcount{font-size:10.5px;font-weight:800;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
+.rkw{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.rkw .lb{font-size:10px;font-weight:900;color:var(--ink3);margin-right:2px}
+.rkchip{height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:10.5px;font-weight:800;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.rkchip b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:900}
+.rkchip.out{color:var(--ink3);background:#F7F5F0;border-color:#EFEBE2}
+.rkchip.out b{color:var(--ink3)}
+.rkchip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.rkchip.on b{color:#fff}
+.rkmore{height:24px;padding:0 8px;border-radius:999px;border:1px dashed #D9D2C6;background:#fff;font-size:10.5px;font-weight:800;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.rkmore:hover{border-color:var(--brand);color:var(--brand-d)}
+
+.rtscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rtb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:880px}
+.rtb th{position:sticky;top:0;z-index:1;text-align:left;font-size:10px;font-weight:900;color:var(--ink3);
+  padding:6px 8px;border-bottom:1px solid var(--line);background:#FBF9F5;white-space:nowrap}
+.rtb td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+.rtb tr:last-child td{border-bottom:0}
+.rtb tr.pin td{background:#FFFAF7}
+.rtb .nm{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.2px;line-height:1.42;word-break:keep-all}
+.rtb .sub{display:block;font-size:10px;font-weight:700;color:var(--ink3);margin-top:2px;line-height:1.4}
+.rtb .rkcell .sub{white-space:nowrap}
+.rtb .kw{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
+  background:#F4F1EA;font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.rtb .rk{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.rtb .rk b{font-size:17px;font-weight:900;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.rtb .rk .out{font-size:10.5px;font-weight:900;color:var(--ink3)}
+.dlt{font-size:10px;font-weight:900;border-radius:999px;padding:1px 5px;white-space:nowrap;line-height:1.4}
+.dlt.up{background:#E7F7F0;color:#0A7A54}
+.dlt.down{background:#FDECEC;color:#B42318}
+.dlt.same{background:#F4F1EA;color:var(--ink3)}
+.dlt.new{background:var(--brand-soft);color:var(--brand-d)}
+.dlt.na{background:#F1EEE8;color:#8B93A1}
+.rst{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.rst.keep{background:#F4F1EA;color:var(--ink2)}
+.rst.up{background:#E7F7F0;color:#0A7A54}
+.rst.down{background:#FDECEC;color:#B42318}
+.rst.new{background:var(--brand-soft);color:var(--brand-d)}
+.rst.na{background:#F0EDFF;color:#5B3FD1}
+.rdt{font-size:10.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rdt small{display:block;font-size:9.5px;font-weight:700;color:var(--ink3)}
+.rsug{display:block;font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.45;word-break:keep-all}
+.rsug::before{content:'추천 ';color:var(--ink3);font-weight:900}
+.rnote{display:block;font-size:10px;font-weight:700;color:var(--ink2);line-height:1.5;word-break:keep-all;margin-top:3px}
+.rbadge{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:5px;background:var(--brand);
+  color:#fff;font-size:9px;font-weight:900;margin-left:5px;vertical-align:1px}
+.rempty{font-size:11.5px;font-weight:700;color:var(--ink3);text-align:center;padding:22px 12px}
+.rfoot{font-size:10px;font-weight:700;color:var(--ink3);line-height:1.6;word-break:keep-all}
+.rfoot a{color:var(--brand-d);font-weight:800;text-decoration:none;border-bottom:1px dotted #FFC9BB}
+@media(max-width:780px){
+  .rtb{min-width:0;font-size:12px}
+  .rtb thead{display:none}
+  .rtb,.rtb tbody{display:block}
+  .rtb tr{display:block;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:8px;background:#fff}
+  .rtb tr:last-child{margin-bottom:0}
+  .rtb tr.pin{background:#FFFAF7;border-color:#FFD9CD}
+  .rtb td{display:flex;gap:8px;padding:2px 0;border:0}
+  .rtb td::before{content:attr(data-l);flex:0 0 62px;font-size:9.5px;font-weight:900;color:var(--ink3);padding-top:3px}
+  .rtb td.nmcell{display:block}
+  .rtb td.nmcell::before{display:none}
+  .rtb td.rkcell::before,.rtb td.stcell::before{padding-top:5px}
+  .rsug{font-size:11px}
+  .rnote{font-size:10.5px}
+}
+
 @media(min-width:560px){
   .pbrand .psub{display:block}
   .pnav .nb{display:inline-block}
@@ -503,7 +617,7 @@ button{font-family:inherit;color:inherit}
   .pnav{order:3;flex:1 1 100%;margin:0;padding:0}
   .pnav button{height:36px;padding:0 12px;font-size:12px;gap:6px}
 }
-/* PC: 탭 9개 + 📝 메모를 한 줄에 고정 (줄바꿈 없음) */
+/* PC: 탭 9개(스토어방을 엑셀 뚝딱으로 흡수한 뒤) + 📝 메모를 한 줄에 고정 (줄바꿈 없음) */
 @media(min-width:1180px){
   .pbar{flex-wrap:nowrap;gap:10px}
   .pbrand{flex:0 0 auto}
@@ -552,9 +666,6 @@ button{font-family:inherit;color:inherit}
     <button type="button" data-room="deploy" class="on" aria-current="page">
       <span class="ic emoji">🚀</span><span class="lb">한방배포</span><span class="nb" id="ovDepNav">—</span>
     </button>
-    <button type="button" data-room="store">
-      <span class="ic emoji">🛍️</span><span class="lb">스토어방</span><span class="nb">31위</span>
-    </button>
     <button type="button" data-room="reels">
       <span class="ic emoji">🎬</span><span class="lb">릴스·카드뉴스</span><span class="nb">931+</span>
     </button>
@@ -590,10 +701,6 @@ button{font-family:inherit;color:inherit}
   <section class="pane on" data-room="deploy" aria-label="한방배포">
     <iframe data-src="./sns-deployer/index.html?embed=1&v=20261202d" title="한방배포" allow="clipboard-write; clipboard-read"></iframe>
     <div class="pload"><div><div class="spin"></div>한방배포를 불러오는 중…</div></div>
-  </section>
-  <section class="pane" data-room="store" aria-label="애플파이 스토어방">
-    <iframe data-src="./store-room/index.html?embed=1&v=20261203c" title="애플파이 스토어방" allow="clipboard-write; clipboard-read"></iframe>
-    <div class="pload"><div><div class="spin"></div>애플파이 스토어방을 불러오는 중…</div></div>
   </section>
   <section class="pane" data-room="reels" aria-label="릴스·카드뉴스방">
     <iframe data-src="./reels-cardnews-room/index.html?embed=1&v=20261202d" title="릴스·카드뉴스방" allow="clipboard-write; clipboard-read"></iframe>
@@ -660,10 +767,15 @@ button{font-family:inherit;color:inherit}
   <section class="pane xl" data-room="excel" aria-label="엑셀 뚝딱">
     <div class="xbar">
       <span class="t"><span class="emoji">📦</span> 엑셀 뚝딱</span>
-      <span class="n">엑셀 올리고 한 줄로 시키면 피클이 고쳐서 돌려줘요</span>
+      <span class="n" id="xlBarN">엑셀 올리고 한 줄로 시키면 피클이 고쳐서 돌려줘요</span>
       <span class="sp"></span>
       <button type="button" class="a" id="xlReload" title="요청·결과 새로고침">↻ 새로고침</button>
     </div>
+    <div class="xsub" id="xsub" role="tablist" aria-label="엑셀 뚝딱 서브탭">
+      <button type="button" class="on" data-xsub="req" role="tab" aria-selected="true">🚀 엑셀 뚝딱 요청</button>
+      <button type="button" data-xsub="rank" role="tab" aria-selected="false">📊 80위 순위분석창 <span class="cnt" id="xsubRankN">—</span></button>
+    </div>
+    <div class="xview on" data-xview="req">
     <div class="xscroll">
       <div class="xgrid">
         <div class="xcard">
@@ -678,7 +790,7 @@ button{font-family:inherit;color:inherit}
           <input type="text" id="xlAsk" maxlength="300" placeholder="상위노출·SEO 분석 후 수정 엑셀 생성">
           <div class="xlbl">누구에게 부탁할까요</div>
           <select id="xlWho" aria-label="호출 대상">
-            <option value="auto">자동 (피클4 우선)</option>
+            <option value="fast">⚡ 선착순 (제일 먼저 본 피클)</option>
             <option value="@피클1">@피클1</option>
             <option value="@피클2">@피클2</option>
             <option value="@피클3">@피클3</option>
@@ -686,7 +798,7 @@ button{font-family:inherit;color:inherit}
             <option value="@피클5">@피클5</option>
           </select>
           <button type="button" class="xgo" id="xlGo">🚀 AI 호출해서 뚝딱 만들기</button>
-          <div class="xnote">호출 후 최대 5분 내 피클이 자동 착수합니다 · 소통방(to-me)에 올라가요<br><span id="xlNoteSub">밤 00~09시에는 감시가 쉬어 아침에 착수해요</span></div>
+          <div class="xnote">올리면 소통방(to-me)에 요청이 올라가요 · 결과는 아래 카드에 바로 떠요<br><span id="xlNoteSub">밤 00~09시에는 감시가 쉬어 아침에 착수해요</span></div>
           <div class="xmsg" id="xlMsg" hidden></div>
           <div class="xkey" id="xlKeyBox" hidden>
             <b>🔑 방 키가 필요해요</b>
@@ -700,6 +812,48 @@ button{font-family:inherit;color:inherit}
         <div class="xcard">
           <div class="xhead">📥 뚝딱 결과 <span id="xlCount"></span></div>
           <div class="xlist" id="xlCards"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="xview" data-xview="rank">
+      <div class="rscroll">
+        <div class="rwrap">
+          <div class="rdates">
+            <div class="rd">
+              <div class="k">📌 업뎃날짜 <span class="src" id="rrUpdSrc">불러오는 중</span></div>
+              <div class="v"><b id="rrUpdDate">—</b><small id="rrUpdTime"></small></div>
+              <div class="s">보드·데이터를 마지막으로 고친 시각</div>
+            </div>
+            <div class="rd ana">
+              <div class="k">🔎 분석날짜</div>
+              <div class="v"><b id="rrAnaDate">—</b><small id="rrAnaTime"></small></div>
+              <div class="s" id="rrAnaSub">네이버 쇼핑 순위를 실제로 잰 시각</div>
+            </div>
+          </div>
+          <div class="rtiles" id="rrTiles"></div>
+          <div class="rpanel">
+            <div class="rctl" role="group" aria-label="순위 필터">
+              <button type="button" class="rf on" data-rf="all">전체 <b id="rrNAll">0</b></button>
+              <button type="button" class="rf" data-rf="in">80위 이내 <b id="rrNIn">0</b></button>
+              <button type="button" class="rf" data-rf="care">관리 필요 <b id="rrNCare">0</b></button>
+              <input type="search" class="rs" id="rrSearch" placeholder="상품명·키워드·상품번호 검색" aria-label="상품 검색">
+              <span class="rcount" id="rrCount"></span>
+            </div>
+            <div class="rkw" id="rrKws"></div>
+            <div class="rtscroll">
+              <table class="rtb">
+                <thead><tr>
+                  <th>상품명</th><th>메인 키워드</th><th>현재 순위</th><th>분석날짜</th><th>업뎃날짜</th><th>추천 상품명 / 관리 메모</th><th>상태</th>
+                </tr></thead>
+                <tbody id="rrBody"></tbody>
+              </table>
+            </div>
+            <div class="rempty" id="rrEmpty" hidden>조건에 맞는 상품이 없어요.</div>
+            <div class="rfoot" id="rrFoot"></div>
+            <div class="rfoot">키워드 추천·상품명 엑셀 변경은 기존 <a href="./store-room/index.html" target="_blank" rel="noopener">애플파이 스토어방 원본 ↗</a>에서 그대로 쓸 수 있어요. 순위 데이터는 <b>work/store_ranks.json</b> 파일 하나만 갱신하면 이 화면이 바로 바뀝니다.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -804,7 +958,6 @@ button{font-family:inherit;color:inherit}
 
   var ROOMS = {
     deploy:{label:'한방배포', short:'한방배포', title:'한방배포'},
-    store:{label:'애플파이 스토어방', short:'스토어방', title:'애플파이 스토어방'},
     reels:{label:'릴스·카드뉴스방', short:'릴스·카드뉴스방', title:'릴스·카드뉴스방'},
     exp:{label:'체험단 · 체크 신청', short:'체험단', title:'체험단 모음 · 체크 신청'},
     youtube:{label:'유튜브 채널·검색', short:'유튜브', title:'유튜브 채널·검색'},
@@ -814,7 +967,7 @@ button{font-family:inherit;color:inherit}
     excel:{label:'📦 엑셀 뚝딱', short:'엑셀 뚝딱', title:'엑셀 뚝딱'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
   };
-  var ORDER = ['deploy','store','reels','exp','youtube','insta','dreath','kakao','excel','chat'];
+  var ORDER = ['deploy','reels','exp','youtube','insta','dreath','kakao','excel','chat'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',
@@ -936,7 +1089,13 @@ button{font-family:inherit;color:inherit}
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
     if(h === 'sns') h = 'deploy';
-    if(ORDER.indexOf(h) >= 0 && h !== current) setRoom(h, {hash:false});
+    /* 스토어방을 없앴어요 — 옛 #store는 엑셀 뚝딱 › 순위분석창으로 보냅니다 */
+    var sub = '';
+    if(h === 'store' || h === 'rank'){ h = 'excel'; sub = 'rank'; }
+    if(ORDER.indexOf(h) < 0) return;
+    if(h === current){ if(sub) xlSetSub(sub, {hash:false}); return; }
+    setRoom(h, {hash:false});
+    if(sub) xlSetSub(sub, {hash:false});
   });
 
   /* ── 넘어온 대기 목록(릴스·카드뉴스방 → 한방배포) ── */
@@ -2298,8 +2457,9 @@ button{font-family:inherit;color:inherit}
   if(!Array.isArray(xlHide)) xlHide = [];
   var xlAskSaved = read(XK.ask, '');
   elXAsk.value = typeof xlAskSaved === 'string' ? xlAskSaved : '';
-  var xlWhoSaved = read(XK.who, 'auto');
-  if(!document.querySelector('#xlWho option[value="' + xlWhoSaved + '"]')) xlWhoSaved = 'auto';
+  var xlWhoSaved = read(XK.who, 'fast');
+  if(xlWhoSaved === 'auto') xlWhoSaved = 'fast';   /* 예전 기본값(피클4 우선) → 선착순 */
+  if(!document.querySelector('#xlWho option[value="' + xlWhoSaved + '"]')) xlWhoSaved = 'fast';
   elXWho.value = xlWhoSaved;
 
   function xlKey(){
@@ -2368,8 +2528,10 @@ button{font-family:inherit;color:inherit}
       if(c.indexOf(XL_REQ) < 0) return;
       var cm = c.match(/\[뚝딱요청\s*#?([A-Za-z0-9_-]+)\]/);
       var code = cm ? cm[1] : ('m' + m.id);
-      var who = (c.match(/@피클[1-5]/) || [''])[0] || '자동';
-      var ask = c.replace(/\[뚝딱요청[^\]]*\]/, '').split('\n')[0].trim();
+      var who = c.indexOf('(선착순)') > -1 ? '⚡ 선착순' : ((c.match(/@피클[1-5]/) || [''])[0] || '지정 없음');
+      var askLine = c.match(/^요청:\s*(.+)$/m);
+      var ask = askLine ? askLine[1].trim()
+        : c.replace(/\[뚝딱요청[^\]]*\]/, '').split('\n')[0].replace('(선착순)', '').trim();
       var att = m.attachment || null;
       var r = {
         id:String(m.id), code:code, who:who, ask:ask || XL_DEF_ASK, at:m.created_at,
@@ -2483,10 +2645,14 @@ button{font-family:inherit;color:inherit}
   function xlPaintNote(){
     var sub = $('#xlNoteSub');
     if(!sub) return;
-    var who = elXWho.value || 'auto';
-    sub.textContent = (who === 'auto' || who === '@피클4')
-      ? '밤 00~09시에는 감시가 쉬어 아침에 착수해요'
-      : '지금 자동 감시는 @피클4에만 걸려 있어요 — 다른 피클은 소통방을 볼 때 시작해요';
+    var who = elXWho.value || 'fast';
+    if(who === 'fast'){
+      sub.textContent = '⚡ 선착순 — 5분 감시에서 제일 먼저 본 피클이 [뚝딱진행] 답글로 찜해요 · 밤 00~09시에는 감시가 쉬어 아침에 착수해요';
+    } else if(who === '@피클4'){
+      sub.textContent = '@피클4에게 바로 올라가요 · 밤 00~09시에는 감시가 쉬어 아침에 착수해요';
+    } else {
+      sub.textContent = who + '이(가) 소통방을 볼 때 찜해요 — 5분 감시는 @피클4에 먼저 걸려 있어요';
+    }
   }
   function xlSend(){
     if(xlBusy) return;
@@ -2500,20 +2666,22 @@ button{font-family:inherit;color:inherit}
     }
     var f = xlFile;
     var ask = String(elXAsk.value || '').trim() || XL_DEF_ASK;
-    var who = elXWho.value || 'auto';
-    if(who === 'auto') who = '@피클4';
+    var who = elXWho.value || 'fast';
+    if(who === 'auto') who = 'fast';   /* 예전 화면에서 넘어온 값 */
+    var whoLine = who === 'fast' ? '(선착순)' : who;
     var code = 'x' + Date.now().toString(36);
     var sender = (elCSender && elCSender.value) ? elCSender.value : '똑똑이';
     xlBusy = true;
     elXGo.disabled = true;
     xlMsgBox('', '올리는 중…');
     write(XK.ask, String(elXAsk.value || ''));
-    write(XK.who, elXWho.value || 'auto');
+    write(XK.who, elXWho.value || 'fast');
     chReadB64(f, function(b64){
       if(!b64){ xlFinish('err', '파일을 읽지 못했어요. 다시 골라 주세요.'); return; }
       if(b64.length > XL_MAX_B64){ xlFinish('err', '파일이 700KB를 넘어 올릴 수 없어요. 필요한 시트만 남기거나 CSV로 저장해 주세요.'); return; }
-      var content = XL_REQ + ' #' + code + '] ' + ask + '\n' +
-        who + ' 파일: ' + (f.name || 'file') + ' (' + chKB(f.size) + ')\n' +
+      var content = XL_REQ + ' #' + code + '] ' + whoLine + '\n' +
+        '요청: ' + ask + '\n' +
+        '파일: ' + (f.name || 'file') + ' (' + chKB(f.size) + ')\n' +
         '완성 엑셀은 이 글에 답글로 ' + XL_DONE + ' #' + code + '] 표시와 함께 첨부해 주세요.';
       chApi('/api/rooms/' + CHAT_ROOM + '/messages', {method:'POST', body: JSON.stringify({
         sender: sender, content: content,
@@ -2522,8 +2690,8 @@ button{font-family:inherit;color:inherit}
         xlFile = null;
         elXFile.value = '';
         xlPaintDrop();
-        toast('🚀 뚝딱 요청을 올렸어요 · 5분 안에 착수해요');
-        xlFinish('ok', who + '에게 뚝딱 요청을 올렸어요. 결과는 아래 카드에 바로 떠요.');
+        toast(who === 'fast' ? '⚡ 선착순 뚝딱 요청을 올렸어요 · 먼저 본 피클이 찜해요' : '🚀 뚝딱 요청을 올렸어요 · 5분 안에 착수해요');
+        xlFinish('ok', (who === 'fast' ? '⚡ 선착순으로' : who + '에게') + ' 뚝딱 요청을 올렸어요. 결과는 아래 카드에 바로 떠요.');
         xlAt = 0;
         return xlLoad(true);
       }).catch(function(err){
@@ -2584,8 +2752,11 @@ button{font-family:inherit;color:inherit}
     });
   })();
   elXGo.addEventListener('click', xlSend);
-  elXReload.addEventListener('click', function(){ xlAt = 0; xlLoad(true); toast('📦 엑셀 뚝딱 목록을 새로 불러왔어요'); });
-  elXWho.addEventListener('change', function(){ write(XK.who, elXWho.value || 'auto'); xlPaintNote(); });
+  elXReload.addEventListener('click', function(){
+    if(XLSUB === 'rank'){ rrLoad(true); toast('📊 순위분석창을 새로 불러왔어요'); return; }
+    xlAt = 0; xlLoad(true); toast('📦 엑셀 뚝딱 목록을 새로 불러왔어요');
+  });
+  elXWho.addEventListener('change', function(){ write(XK.who, elXWho.value || 'fast'); xlPaintNote(); });
   elXAsk.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); xlSend(); } });
   elXKeyGo.addEventListener('click', xlSaveKey);
   elXKeyIn.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); xlSaveKey(); } });
@@ -2607,27 +2778,327 @@ button{font-family:inherit;color:inherit}
   xlPaintNote();
   elXAsk.placeholder = XL_DEF_ASK;  /* 엑셀 뚝딱 탭이 보일 때만 20초마다 결과 갱신 */
   setInterval(function(){
-    if(current !== 'excel') return;
+    if(current !== 'excel' || XLSUB !== 'req') return;
     if(document.visibilityState !== 'visible') return;
     if(Date.now() - xlAt < 15000) return;
     if(!xlKey()) return;
     xlLoad();
   }, 20000);
 
+  /* ══════════ 📦 엑셀 뚝딱 서브탭 · 📊 80위 순위분석창 ══════════
+     순위 데이터는 work/store_ranks.json 이 있으면 그 값으로 그리고, 없으면 아래 내장값으로 그립니다.
+     (피클이 매일 수집해 store_ranks.json 한 파일만 갱신하면 화면이 바뀝니다) */
+  var XSUB_KEY = 'portal.excel.sub.v1';
+  var XLSUB = read(XSUB_KEY, 'req') === 'rank' ? 'rank' : 'req';
+  var RR_JSON = 'store_ranks.json?v=20261204a';
+  var RR_DEF = {
+    updated: '2026-12-04 01:55',
+    analyzed: '2026-12-04 01:35',
+    source: { latest: '2026-12-04 01:35 아기 손가락장갑 가격비교 76위(2페이지 36위) 실측 / 2026-12-03 09:00 피클2 자동 추적 11개 키워드 · 11:47 장갑 4개 키워드' },
+    items: [
+      { no:'13794667728', name:'아기 손가락장갑 유아 겨울 방한 니트 곰돌이 두돌 어린이집', kw:'아기 손가락장갑', rank:76, prev:null,
+        page:2, pagePos:36, basis:'가격비교', analyzed:'2026-12-04 01:35', updated:'2026-12-04 01:55', price:4800,
+        suggest:'아기 손가락장갑 유아 겨울 방한 니트 곰돌이 두돌 어린이집',
+        note:'가격비교 76위 = 2페이지 36위(광고 포함 48번째) · 4,800원 · 별점 4.67·리뷰 3·구매 11(12/03) · 아기겨울장갑·아기장갑·유아장갑은 12/03 80위 밖 → 리뷰·구매를 올려 1페이지 진입',
+        pin:true, badge:'첫 실측' },
+      { no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', rank:2, prev:3,
+        analyzed:'2026-12-03 09:00', updated:'2026-12-03 11:47',
+        suggest:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품',
+        note:'2위 ▲1 · 아기보행기화 3위(▲1) · 아기신발 80위 밖 · 주간 클릭 275' },
+      { no:'5276274879', name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', rank:27, prev:20,
+        analyzed:'2026-12-03 09:00', updated:'2026-12-03 11:47',
+        suggest:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물',
+        note:'27위 ▼7(20→27) · 카탈로그 제외 시 21위 · 유아목도리 42위(▼1) · 주간 클릭 277 → 20위 안으로 되돌리기', care:true },
+      { no:'7114021445-2', name:'신생아신발 6개월아기 여자아기 레이스 첫 걸음마신발 110 120 130 보행기화', kw:'신생아신발', rank:38, prev:null,
+        analyzed:'2026-12-03 09:00', updated:'2026-12-03 09:00',
+        suggest:'신생아신발 6개월아기 여자아기 레이스 첫 걸음마신발 110 120 130 보행기화',
+        note:'7114021445의 다른 등록(옵션) · 12/02 40위 안에 없음 → 38위 재진입' },
+      { no:'13833012203', name:'유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자', kw:'아기 겨울모자', rank:null, prev:null, weeklyRank:'10위',
+        analyzed:'2026-12-03 09:00', updated:'2026-12-03 09:00', status:'미측정',
+        suggest:'유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자',
+        note:'쇼핑 유기 순위는 아직 미측정 · 판매자센터 주간 노출 10위·클릭 42 · 다음 09시 수집에서 확인', care:true },
+      { no:'13840052825', name:'유아모자 유아보넷 바닐라버니 골지 니트 턱끈 유아 겨울 외출 돌아기모자', kw:'유아 보넷', rank:null, prev:null, weeklyRank:'12위',
+        analyzed:'2026-12-03 09:00', updated:'2026-12-03 09:00', status:'미측정',
+        suggest:'유아모자 유아보넷 바닐라버니 골지 니트 턱끈 유아 겨울 외출 돌아기모자',
+        note:'쇼핑 유기 순위는 아직 미측정 · 판매자센터 주간 노출 12위·클릭 37 · 다음 09시 수집에서 확인', care:true }
+    ],
+    keywords: [
+      {kw:'신생아신발', rank:2, prev:3, at:'2026-12-03 09:00', item:'7114021445'},
+      {kw:'아기보행기화', rank:3, prev:4, at:'2026-12-03 09:00', item:'7114021445'},
+      {kw:'아기목도리', rank:27, prev:20, at:'2026-12-03 09:00', item:'5276274879', note:'카탈로그 제외 시 21위'},
+      {kw:'유아목도리', rank:42, prev:41, at:'2026-12-03 09:00', item:'5276274879'},
+      {kw:'아기 손가락장갑', rank:76, prev:null, at:'2026-12-04 01:35', item:'13794667728', note:'가격비교 2페이지 36위'},
+      {kw:'아기신발', rank:null, prev:null, at:'2026-12-03 09:00', item:'7114021445'},
+      {kw:'아기겨울장갑', rank:null, prev:null, at:'2026-12-03 11:47', item:'13794667728'},
+      {kw:'아기장갑', rank:null, prev:null, at:'2026-12-03 11:47', item:'13794667728'},
+      {kw:'유아장갑', rank:null, prev:null, at:'2026-12-03 11:47', item:'13794667728'},
+      {kw:'아기양말', rank:null, prev:null, at:'2026-12-03 09:00'},
+      {kw:'신생아양말', rank:null, prev:null, at:'2026-12-03 09:00'},
+      {kw:'유아양말', rank:null, prev:null, at:'2026-12-03 09:00'},
+      {kw:'아기레깅스', rank:null, prev:null, at:'2026-12-03 09:00'},
+      {kw:'베베레깅스', rank:null, prev:null, at:'2026-12-03 09:00'},
+      {kw:'신생아레깅스', rank:null, prev:null, at:'2026-12-03 09:00'}
+    ]
+  };
+  var rrData = RR_DEF, rrSrc = 'fallback', rrFilter = 'all', rrQ = '', rrKw = '', rrKwAll = false, rrLoaded = false;
+
+  function rrNum(v){
+    if(v == null || v === '') return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+  function rrIn(it){ var n = rrNum(it.rank); return n != null && n <= 80; }
+  function rrStatusOf(it){
+    if(it.status) return it.status;
+    var n = rrNum(it.rank), p = rrNum(it.prev);
+    if(n == null) return '미측정';
+    if(n > 80) return '이탈';
+    if(p == null) return '진입';
+    if(n < p) return '상승';
+    if(n > p) return '하락';
+    return '유지';
+  }
+  var RR_ST = { '유지':'keep', '상승':'up', '하락':'down', '진입':'new', '미측정':'na', '이탈':'down' };
+  function rrCare(it){
+    var st = rrStatusOf(it);
+    return it.care === true || !rrIn(it) || st === '하락' || st === '미측정' || st === '이탈';
+  }
+  function rrDelta(it){
+    var n = rrNum(it.rank), p = rrNum(it.prev);
+    if(n == null) return '<span class="dlt na">—</span>';
+    if(n > 80) return '<span class="dlt na">80위 밖</span>';
+    if(p == null) return '<span class="dlt new">진입</span>';
+    if(n === p) return '<span class="dlt same">–</span>';
+    if(n < p) return '<span class="dlt up">▲' + (p - n) + '</span>';
+    return '<span class="dlt down">▼' + (n - p) + '</span>';
+  }
+  function rrSplit(s){
+    var m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})[ T]?(\d{2}):(\d{2})/);
+    if(!m) return null;
+    return { date:m[1] + '-' + m[2] + '-' + m[3], time:m[4] + ':' + m[5] };
+  }
+  function rrRel(s){
+    var t = Date.parse(String(s || '').replace(' ', 'T') + ':00+09:00');
+    if(isNaN(t)) return '';
+    var min = Math.round((Date.now() - t) / 60000);
+    if(min < 1) return '방금';
+    if(min < 60) return min + '분 전';
+    var hr = Math.round(min / 60);
+    if(hr < 24) return hr + '시간 전';
+    return Math.round(hr / 24) + '일 전';
+  }
+  function rrPaintHead(){
+    var u = rrSplit(rrData.updated), a = rrSplit(rrData.analyzed);
+    $('#rrUpdDate').textContent = u ? u.date : '—';
+    $('#rrUpdTime').textContent = u ? u.time : '';
+    $('#rrAnaDate').textContent = a ? a.date : '—';
+    $('#rrAnaTime').textContent = a ? a.time : '';
+    var k = $('#rrUpdSrc');
+    if(k){
+      k.textContent = rrSrc === 'json' ? '실시간 JSON' : '내장 데이터';
+      k.className = 'src' + (rrSrc === 'json' ? '' : ' off');
+    }
+    $('#rrAnaSub').textContent = a ? (rrRel(rrData.analyzed) + ' 실측 · 가장 최근에 잰 값') : '네이버 쇼핑 순위를 실제로 잰 시각';
+  }
+  function rrPaintTiles(){
+    var items = rrItems();
+    var inN = items.filter(rrIn).length, up = 0, down = 0, neu = 0, care = 0, best = null;
+    items.forEach(function(it){
+      var st = rrStatusOf(it);
+      if(st === '상승') up++; else if(st === '하락') down++; else if(st === '진입') neu++;
+      if(rrCare(it)) care++;
+      var n = rrNum(it.rank);
+      if(n != null && n <= 80 && (best == null || n < best.rank)) best = { rank:n, kw:it.kw };
+    });
+    $('#rrTiles').innerHTML =
+      '<div class="rt ok"><div class="k">80위 이내</div><div class="v">' + inN + '<i>/ ' + items.length + '개</i></div><div class="n">' + (items.length - inN) + '개는 80위 밖·미측정</div></div>' +
+      '<div class="rt"><div class="k">오른 상품 / 내린 상품</div><div class="v">' + up + '<i>▲</i> · ' + down + '<i>▼</i></div><div class="n">새로 진입 ' + neu + '개</div></div>' +
+      '<div class="rt' + (best ? ' ok' : '') + '"><div class="k">최고 순위</div><div class="v">' + (best ? best.rank + '<i>위</i>' : '—') + '</div><div class="n">' + (best ? escHtml(best.kw) : '아직 없음') + '</div></div>' +
+      '<div class="rt' + (care ? ' warn' : '') + '"><div class="k">관리 필요</div><div class="v">' + care + '<i>건</i></div><div class="n">80위 밖·미측정·하락</div></div>';
+    var b = $('#xsubRankN');
+    if(b) b.textContent = String(inN);
+  }
+  function rrItems(){ return (rrData.items || []).filter(function(x){ return x && (x.no || x.name); }); }
+  function rrPaintKws(){
+    var host = $('#rrKws');
+    if(!host) return;
+    var ks = rrData.keywords || [];
+    if(!ks.length){ host.innerHTML = ''; return; }
+    var inN = ks.filter(function(k){ return rrIn(k); }).length;
+    var outs = ks.filter(function(k){ return !rrIn(k); });
+    var shown = rrKwAll ? ks : ks.filter(function(k){ return rrIn(k) || rrKw === k.kw; });
+    var h = '<span class="lb">키워드 ' + ks.length + '개 · 80위 이내 ' + inN + '</span>';
+    shown.forEach(function(k){
+      var n = rrNum(k.rank), out = !rrIn(k);
+      h += '<button type="button" class="rkchip' + (out ? ' out' : '') + (rrKw === k.kw ? ' on' : '') + '" data-kw="' + escHtml(k.kw) + '">' +
+        escHtml(k.kw) + ' <b>' + (n != null ? n + '위' : '80위 밖') + '</b></button>';
+    });
+    if(outs.length && !rrKwAll){
+      h += '<button type="button" class="rkmore" id="rrKwMore">80위 밖 ' + outs.length + '개 더 보기</button>';
+    } else if(outs.length && rrKwAll){
+      h += '<button type="button" class="rkmore" id="rrKwMore">줄여 보기</button>';
+    }
+    host.innerHTML = h;
+  }
+  function rrRowHtml(it){
+    var st = rrStatusOf(it), cls = RR_ST[st] || 'keep';
+    var n = rrNum(it.rank);
+    var ad = rrSplit(it.analyzed), ud = rrSplit(it.updated);
+    var rankTxt = st === '미측정' ? '<span class="out">미측정</span>'
+      : ((n != null && n <= 80) ? ('<b>' + n + '</b><span class="out">위</span>') : '<span class="out">80위 밖</span>');
+    var sub = st === '미측정' ? '아직 안 잼'
+      : (n != null && n <= 80)
+        ? (it.page ? (it.page + '페이지 ' + (it.pagePos || '') + '위') : '80위 이내')
+        : (n != null ? n + '위(80위 밖)' : '아직 안 잼');
+    return '<tr' + (it.pin ? ' class="pin"' : '') + '>' +
+      '<td class="nmcell"><span class="nm">' + escHtml(it.name || it.no) +
+        (it.badge ? '<span class="rbadge">' + escHtml(it.badge) + '</span>' : '') + '</span>' +
+        '<span class="sub">#' + escHtml(it.no || '—') +
+          (it.weeklyRank ? ' · 판매자센터 주간 ' + escHtml(it.weeklyRank) : '') +
+          (it.price ? ' · ' + Number(it.price).toLocaleString('ko-KR') + '원' : '') +
+          (it.basis ? ' · ' + escHtml(it.basis) : '') + '</span></td>' +
+      '<td data-l="키워드"><span class="kw">' + escHtml(it.kw || '—') + '</span></td>' +
+      '<td data-l="현재 순위" class="rkcell"><div class="rk">' + rankTxt + rrDelta(it) + '</div><span class="sub">' + escHtml(sub) + '</span></td>' +
+      '<td data-l="분석날짜"><span class="rdt">' + (ad ? ad.date + '<small>' + ad.time + '</small>' : '—') + '</span></td>' +
+      '<td data-l="업뎃날짜"><span class="rdt">' + (ud ? ud.date + '<small>' + ud.time + '</small>' : '—') + '</span></td>' +
+      '<td data-l="추천/메모"><span class="rsug">' + escHtml(it.suggest || it.name || '') + '</span>' +
+        (it.note ? '<span class="rnote">' + escHtml(it.note) + '</span>' : '') + '</td>' +
+      '<td data-l="상태" class="stcell"><span class="rst ' + cls + '">' + escHtml(st) + '</span></td>' +
+    '</tr>';
+  }
+  function rrMatch(it){
+    if(rrKw && it.kw !== rrKw) return false;
+    if(rrFilter === 'in' && !rrIn(it)) return false;
+    if(rrFilter === 'care' && !rrCare(it)) return false;
+    if(rrQ){
+      var hay = [it.name, it.kw, it.no, it.note, it.suggest, it.status].join(' ').toLowerCase();
+      if(hay.indexOf(rrQ.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+  function rrPaintRows(){
+    var items = rrItems().slice();
+    items.sort(function(a, b){
+      if(!!a.pin !== !!b.pin) return a.pin ? -1 : 1;
+      var an = rrNum(a.rank), bn = rrNum(b.rank);
+      if(an == null && bn == null) return 0;
+      if(an == null) return 1;
+      if(bn == null) return -1;
+      return an - bn;
+    });
+    var shown = items.filter(rrMatch);
+    $('#rrBody').innerHTML = shown.map(rrRowHtml).join('');
+    $('#rrEmpty').hidden = shown.length > 0;
+    $('#rrCount').textContent = shown.length + ' / ' + items.length + '건';
+    $('#rrNAll').textContent = items.length;
+    $('#rrNIn').textContent = items.filter(rrIn).length;
+    $('#rrNCare').textContent = items.filter(rrCare).length;
+  }
+  function rrPaintFoot(){
+    var src = (rrData.source && rrData.source.latest) || '';
+    $('#rrFoot').innerHTML =
+      '<b>분석날짜</b> = 그 줄의 순위를 실제로 잰 시각 · <b>업뎃날짜</b> = 이 보드에 마지막으로 반영한 시각이에요. ' +
+      '80위 밖은 1~80위 안에 노출이 없다는 뜻이고, —는 아직 안 잰 값이라 추측해서 채우지 않았어요. ' +
+      '<b>상태</b>는 직전 측정과 비교해 자동으로 정해요(진입·상승·유지·하락, 미측정은 따로 표시).' +
+      (src ? '<br>최근 수집: ' + escHtml(src) : '');
+  }
+  function rrPaint(){
+    rrPaintHead(); rrPaintTiles(); rrPaintKws(); rrPaintRows(); rrPaintFoot();
+  }
+  function rrLoad(force){
+    if(rrLoaded && !force) { rrPaint(); return; }
+    rrLoaded = true;
+    rrPaint();
+    fetch(RR_JSON, { cache:'no-store' }).then(function(r){
+      return r.ok ? r.json() : null;
+    }).then(function(d){
+      if(!d || !d.items || !d.items.length) return;
+      rrData = d; rrSrc = 'json'; rrPaint();
+    }).catch(function(){});
+  }
+  function xlSetSub(name, opt){
+    opt = opt || {};
+    if(name !== 'rank') name = 'req';
+    XLSUB = name;
+    $$('#xsub button[data-xsub]').forEach(function(b){
+      var on = b.getAttribute('data-xsub') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.pane[data-room="excel"] .xview').forEach(function(v){
+      v.classList.toggle('on', v.getAttribute('data-xview') === name);
+    });
+    var bn = $('#xlBarN');
+    if(bn) bn.textContent = name === 'rank' ? '80위 이내 추적 · 업뎃/분석 날짜와 관리 메모' : '엑셀 올리고 한 줄로 시키면 피클이 고쳐서 돌려줘요';
+    var rl = $('#xlReload');
+    if(rl) rl.textContent = name === 'rank' ? '↻ 순위 새로고침' : '↻ 새로고침';
+    write(XSUB_KEY, name);
+    if(name === 'rank') rrLoad();
+    if(opt.hash !== false && current === 'excel'){
+      var want = name === 'rank' ? '#rank' : '#excel';
+      if(location.hash !== want){
+        try{ history.replaceState(null, '', want); }catch(e){ location.hash = name === 'rank' ? 'rank' : 'excel'; }
+      }
+    }
+  }
+  $('#xsub').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-xsub]');
+    if(b) xlSetSub(b.getAttribute('data-xsub'));
+  });
+  (function(){
+    var ctl = $('.rpanel .rctl');
+    if(ctl) ctl.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-rf]');
+      if(!b) return;
+      rrFilter = b.getAttribute('data-rf') || 'all';
+      $$('.rpanel .rf').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-rf') === rrFilter); });
+      rrPaintRows();
+    });
+    var kws = $('#rrKws');
+    if(kws) kws.addEventListener('click', function(e){
+      var more = e.target.closest('button#rrKwMore');
+      if(more){ rrKwAll = !rrKwAll; rrPaintKws(); return; }
+      var b = e.target.closest('button[data-kw]');
+      if(!b) return;
+      var k = b.getAttribute('data-kw');
+      rrKw = (rrKw === k) ? '' : k;
+      rrPaintKws(); rrPaintRows();
+    });
+    var q = $('#rrSearch');
+    if(q) q.addEventListener('input', function(){ rrQ = this.value.trim(); rrPaintRows(); });
+  })();
+
   /* 소통방 탭으로 들어올 때 바로 불러오기 */
   var setRoomBase = setRoom;
   setRoom = function(r, opt){
     setRoomBase(r, opt);
     if(r === 'chat'){ chLoad(true); chPollPresence(); chReadPull(); }
-    if(r === 'excel'){ xlOnShow(); }
+    if(r === 'excel'){
+      xlOnShow();
+      if(XLSUB === 'rank'){
+        rrLoad();
+        if(!opt || opt.hash !== false){
+          try{ history.replaceState(null, '', '#rank'); }catch(e){}
+        }
+      }
+    }
   };
 
   /* ── 시작 ── */
   var start = (location.hash || '').replace('#','');
+  var startSub = '';
   if(start === 'sns') start = 'deploy';
-  if(ORDER.indexOf(start) < 0) start = read(KEY.room, 'deploy');
-  if(ORDER.indexOf(start) < 0) start = 'deploy';
+  if(start === 'store' || start === 'rank'){ start = 'excel'; startSub = 'rank'; }   /* 없어진 스토어방 → 순위분석창 */
+  if(ORDER.indexOf(start) < 0){
+    var savedRoom = read(KEY.room, 'deploy');
+    if(savedRoom === 'store'){ start = 'excel'; startSub = 'rank'; }
+    else if(ORDER.indexOf(savedRoom) >= 0) start = savedRoom;
+    else start = 'deploy';
+  }
+  if(startSub) XLSUB = startSub;
   setRoom(start);
+  xlSetSub(XLSUB, {hash:false});
+  if(XLSUB !== 'rank') rrLoad();   /* 서브탭 배지 숫자를 실제 JSON으로 맞춰 둔다 */
   paintMemoState();
   paintDeployNav();
   if(chKey){ chLoad(true); }
