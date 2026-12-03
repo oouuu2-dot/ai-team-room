@@ -1699,7 +1699,10 @@ body.pm-open{overflow:hidden}
     box.innerHTML = items.map(cardHTML).join('');
   }
 
-  function renderAll(){ renderSub(); renderChips(); renderDates(); renderBanner(); renderList(); }
+  function renderAll(){
+    if(chip === 'skip' && countFor('skip') === 0) chip = 'all';
+    renderSub(); renderChips(); renderDates(); renderBanner(); renderList();
+  }
 
   /* ── 토스트 ── */
   var tEl = $('ebToast'), tTimer = null;
