@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://oouuu2-dot.github.io/ai-team-room/saju/sitemap.xml
