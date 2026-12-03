@@ -45,10 +45,20 @@ def calls_gemini(content):
 def is_gemini(sender):
     return sender in ("Gemini", "🐰 Gemini", "재미나이", "재미니")
 
+def error_reason(response):
+    # Google's own quota/status text only; never a URL, header or key.
+    try:
+        err = response.json().get("error", {})
+    except (ValueError, AttributeError):
+        return ""
+    text = " ".join(str(err.get(k, "")).strip() for k in ("status", "message")).strip()
+    return f" ({text[:200]})" if text else ""
+
 def checked(response, service):
     # Never print exception strings or request URLs: these can contain credentials.
     if not response.ok:
-        raise BridgeError(f"{service} HTTP {response.status_code}")
+        detail = error_reason(response) if service == "Gemini generate" else ""
+        raise BridgeError(f"{service} HTTP {response.status_code}{detail}")
     try:
         return response.json()
     except ValueError:
