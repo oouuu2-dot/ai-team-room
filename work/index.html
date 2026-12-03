@@ -383,21 +383,33 @@ button{font-family:inherit;color:inherit}
 .dwrap.on{display:block}
 .dmask{position:absolute;inset:0;background:rgba(24,26,30,.34)}
 .drawer{
-  position:absolute;left:0;right:0;bottom:0;max-height:78vh;
+  position:absolute;left:0;right:0;bottom:0;max-height:85vh;
   background:#fff;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:9px;
   box-shadow:0 -18px 40px -24px rgba(0,0,0,.5);
   transform:translateY(12px);opacity:0;transition:.18s;
 }
 .dwrap.on .drawer{transform:none;opacity:1}
-@media(min-width:820px){.drawer{left:auto;right:18px;bottom:18px;width:420px;border-radius:16px;max-height:70vh}}
+@media(min-width:820px){.drawer{left:auto;right:18px;bottom:18px;width:420px;border-radius:16px;max-height:85vh}}
+/* 크기 조절 손잡이 — 위아래로 끌면 메모창이 커지고 작아져요 */
+.dgrip{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:16px;
+  margin:-8px 0 -4px;border-radius:8px;cursor:ns-resize;touch-action:none;
+  user-select:none;-webkit-user-select:none;outline:none;
+}
+.dgrip::before{content:'';display:block;width:46px;height:4px;border-radius:999px;
+  background:#E1DBD0;transition:background .15s,width .15s}
+.dgrip:hover::before,.dgrip.on::before,.dgrip:focus-visible::before{background:var(--brand);width:64px}
+.dgrip .hint{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:-.2px;margin-left:6px;opacity:0;transition:opacity .15s}
+.dgrip:hover .hint,.dgrip.on .hint,.dgrip:focus-visible .hint{opacity:1}
 .dhead{display:flex;align-items:center;gap:8px}
 .dhead b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
 .dhead .droom{font-size:10.5px;font-weight:800;color:var(--priv);background:var(--priv-bg);border-radius:999px;padding:2px 8px}
 .dhead .x{margin-left:auto;border:0;background:#F4F1EA;color:var(--ink2);width:28px;height:28px;border-radius:9px;font-size:15px;cursor:pointer;line-height:1}
 .dhint{font-size:11px;color:var(--ink3);line-height:1.55;word-break:keep-all}
 #dText{
-  width:100%;min-height:132px;resize:vertical;border:1px solid var(--line);border-radius:12px;
+  width:100%;height:240px;min-height:120px;max-height:calc(85vh - 185px);
+  resize:vertical;border:1px solid var(--line);border-radius:12px;
   padding:10px 11px;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);outline:none;
   background:#FCFBF8;
 }
@@ -647,12 +659,13 @@ button{font-family:inherit;color:inherit}
 <div class="dwrap" id="dwrap" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="dmask" id="dMask"></div>
   <div class="drawer">
+    <div class="dgrip" id="dGrip" role="separator" aria-orientation="horizontal" aria-label="메모창 크기 조절" aria-valuemin="120" tabindex="0" title="위아래로 끌어 메모창 크기 조절 (두 번 누르면 크게/기본)"><span class="hint">↕ 끌어서 크기 조절</span></div>
     <div class="dhead">
       <b id="dTitle">📝 고칠 점 메모</b>
       <span class="droom" id="dRoom">한방배포</span>
       <button class="x" id="dClose" type="button" aria-label="닫기">×</button>
     </div>
-    <p class="dhint">방마다 따로 남아요(이 기기에 저장). 복사해서 채팅에 붙여 주시면 그대로 반영할게요.</p>
+    <p class="dhint">방마다 따로 남아요(이 기기에 저장). 위 손잡이를 위아래로 끌면 창이 커져요. 복사해서 채팅에 붙여 주시면 그대로 반영할게요.</p>
     <textarea id="dText" placeholder="예) 매출연계 탭 글씨가 너무 작아요 / 넘어온 목록 순서를 바꾸고 싶어요"></textarea>
     <div class="dfoot">
       <span class="saved" id="dSaved">자동 저장</span>
@@ -684,7 +697,8 @@ button{font-family:inherit;color:inherit}
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',
-    memo:function(r){ return 'portal.memo.' + r + '.v1'; }
+    memo:function(r){ return 'portal.memo.' + r + '.v1'; },
+    memoH:'portal.memo.h.v1'
   };
   var QMAX = 40;
 
@@ -894,8 +908,68 @@ button{font-family:inherit;color:inherit}
     dSaved.textContent = '저장하는 중…';
     saveTimer = setTimeout(saveMemo, 250);
   });
+
+  /* ── 메모창 크기 조절 (위 손잡이 끄는 것 · 키보드 · 두 번 누르기) ── */
+  var dGrip = $('#dGrip'), HMIN = 120, hDrag = null;
+  function hMax(){ return Math.max(HMIN + 80, Math.round(window.innerHeight * 0.85 - 185)); }
+  function hDefault(){ return Math.min(240, hMax()); }
+  function curH(){
+    var v = parseFloat(dText.style.height);
+    if(!v || isNaN(v)) v = dText.getBoundingClientRect().height;
+    return v || hDefault();
+  }
+  function applyH(px, save){
+    var n = Number(px);
+    if(!n || isNaN(n)) n = hDefault();
+    var h = Math.round(Math.min(Math.max(n, HMIN), hMax()));
+    dText.style.height = h + 'px';
+    dGrip.setAttribute('aria-valuenow', String(h));
+    dGrip.setAttribute('aria-valuemax', String(hMax()));
+    if(save) write(KEY.memoH, h);
+    return h;
+  }
+  function saveH(){ write(KEY.memoH, Math.round(dText.getBoundingClientRect().height)); }
+  applyH(read(KEY.memoH, 0), false);   // 지난번에 맞춰 둔 크기로 열기
+  dGrip.addEventListener('pointerdown', function(e){
+    if(e.button && e.button !== 0) return;
+    hDrag = { y:e.clientY, h:dText.getBoundingClientRect().height };
+    dGrip.classList.add('on');
+    try{ dGrip.focus(); }catch(err){}
+    try{ dGrip.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  dGrip.addEventListener('pointermove', function(e){
+    if(!hDrag) return;
+    applyH(hDrag.h + (hDrag.y - e.clientY), false);   // 위로 끌수록 커져요
+    if(e.cancelable) e.preventDefault();
+  });
+  function endHDrag(){
+    if(!hDrag) return;
+    hDrag = null;
+    dGrip.classList.remove('on');
+    saveH();
+  }
+  dGrip.addEventListener('pointerup', endHDrag);
+  dGrip.addEventListener('pointercancel', endHDrag);
+  dGrip.addEventListener('lostpointercapture', endHDrag);
+  dGrip.addEventListener('keydown', function(e){
+    var h = curH(), nh = null, step = e.shiftKey ? 80 : 24;
+    if(e.key === 'ArrowUp' || e.key === 'Up') nh = h + step;
+    else if(e.key === 'ArrowDown' || e.key === 'Down') nh = h - step;
+    else if(e.key === 'Home') nh = HMIN;
+    else if(e.key === 'End') nh = hMax();
+    if(nh !== null){ e.preventDefault(); applyH(nh, true); }
+  });
+  dGrip.addEventListener('dblclick', function(){
+    applyH(curH() > hMax() * 0.7 ? hDefault() : hMax(), true);   // 크게 ↔ 기본
+  });
+  document.addEventListener('pointerup', function(){
+    if(dwrap.classList.contains('on')) saveH();   // 오른쪽 아래 손잡이로 늘린 크기도 저장
+  });
+  window.addEventListener('resize', function(){ applyH(curH(), false); });
+
   function openMemo(){
     loadMemo(current);
+    applyH(curH(), false);
     dwrap.classList.add('on');
     setTimeout(function(){ dText.focus(); }, 60);
   }
