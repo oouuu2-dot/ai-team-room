@@ -169,6 +169,100 @@
   .kwrow .kw-u{font-size:10.5px;font-weight:700;color:#fff;background:var(--green);border-radius:6px;padding:1px 6px;white-space:nowrap}
   .kwrow.used{background:#F7FAF8}
   .kwrow .kw-n .sub2{display:block;font-weight:400;font-size:11px;color:var(--ink-3)}
+
+  /* 검색량 붙여넣기 · 표 */
+  .pastebox{margin-top:12px;padding:10px 12px 12px;background:var(--paper-2);border:1px dashed var(--line-2);border-radius:12px;transition:border-color .15s,background .15s}
+  .pastebox:focus-within{border-color:var(--green);border-style:solid;background:#FCFBF7}
+  .paste-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .paste-hd b{font-size:12.5px;color:var(--green);letter-spacing:.01em}
+  .paste-hd span{font-size:11px;color:var(--ink-3)}
+  .pastebox textarea{
+    display:block;width:100%;min-height:52px;padding:9px 10px;border:1px solid var(--line-2);border-radius:9px;
+    background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.5;
+    white-space:pre;overflow-x:auto;resize:vertical;
+  }
+  .pastebox textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.08)}
+  .pastebox textarea::placeholder{color:#ADA79A;white-space:pre}
+  .vol-alert{margin-top:12px;padding:10px 13px;border-radius:10px;font-size:12.5px;line-height:1.55;font-weight:600;word-break:keep-all}
+  .vol-alert b{font-weight:700}
+  .vol-alert.ok{background:var(--green-3);color:var(--green);border:1px solid #C9DCCD}
+  .vol-alert.warn{background:var(--amber-bg);color:var(--amber);border:1px solid #E8D3AB}
+  .vol-alert.bad{background:var(--red-bg);color:var(--red);border:1px solid #EDC6BF}
+  .vol-alert .sub{display:block;font-weight:400;font-size:11.5px;color:var(--ink-2);margin-top:3px}
+  .vol-wrap{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto}
+  .vol-wrap.flash{animation:volflash 1.1s ease-out}
+  @keyframes volflash{0%{box-shadow:0 0 0 3px rgba(45,106,79,.35)}100%{box-shadow:0 0 0 3px rgba(45,106,79,0)}}
+  table.vol-tbl{width:100%;min-width:420px;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+  .vol-tbl thead th{
+    position:static;background:var(--paper-2);color:var(--green);font-size:11px;font-weight:700;
+    letter-spacing:.03em;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-2);white-space:nowrap;
+  }
+  .vol-tbl thead th.h-pc,.vol-tbl thead th.h-mo{width:58px}
+  .vol-tbl thead th.h-tot{width:64px;text-align:right}
+  .vol-tbl thead th.h-comp{width:60px}
+  .vol-tbl thead th.h-score{width:36px;text-align:right}
+  .vol-tbl thead th.h-del{width:22px}
+  .vol-tbl tbody td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .vol-tbl tbody tr:last-child td{border-bottom:0}
+  .vol-tbl tbody tr.used{background:#F7FAF8}
+  .vol-tbl tbody tr:hover{background:#FCFBF8}
+  .vol-tbl input,.vol-tbl select{
+    width:100%;font-family:inherit;font-size:12.5px;color:var(--ink);background:#FEFDFB;
+    border:1px solid transparent;border-radius:7px;padding:5px 6px;
+  }
+  .vol-tbl input:hover,.vol-tbl select:hover{border-color:var(--line-2);background:#fff}
+  .vol-tbl input:focus,.vol-tbl select:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(27,67,50,.08)}
+  .vol-tbl td.kw{width:auto;min-width:120px}
+  .vol-tbl td.kw input{font-weight:600;font-size:12px;padding:5px 4px}
+  .vol-tbl td.pc,.vol-tbl td.mo{width:58px}
+  .vol-tbl td.pc input,.vol-tbl td.mo input{text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;padding:5px 3px}
+  .vol-tbl td.tot{width:64px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600;font-size:11.5px;padding-right:6px}
+  .vol-tbl td.comp{width:60px}
+  .vol-tbl td.comp select{font-size:11px;padding:5px 1px}
+  .vol-tbl td.score{width:36px;text-align:right;white-space:nowrap;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;font-size:12px;padding-right:6px}
+  .vol-tbl td.score.none{color:var(--ink-3);font-weight:400}
+  .vol-tbl td.del{width:22px;text-align:center;padding-right:0}
+  .vol-tbl .c-del{width:24px;height:24px;border:0;background:transparent;color:var(--ink-3);font-size:15px;line-height:1;border-radius:6px;cursor:pointer}
+  .vol-tbl .c-del:hover{background:var(--red-bg);color:var(--red)}
+  .vol-tbl .kw-meta{display:none}
+  .vol-tbl .used-bdg{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#fff;background:var(--green);border-radius:5px;padding:0 4px;vertical-align:1px}
+  .vol-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 9px;border-top:1px solid var(--line);background:var(--paper)}
+  .vol-foot .hint{margin:0;font-size:11px}
+  .vol-note{margin:0;padding:7px 9px 9px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);line-height:1.5}
+  .vol-note b{color:var(--ink-2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* 검색량 표 — 모바일: 줄마다 카드 한 장 */
+  @media(max-width:760px){
+    .vol-wrap{border:0;background:transparent;overflow:visible;margin-top:10px}
+    table.vol-tbl{display:block;min-width:0}
+    .vol-tbl thead{display:none}
+    .vol-tbl tbody{display:block}
+    .vol-tbl tbody tr{
+      display:grid;grid-template-columns:1fr 1fr 1fr auto;grid-template-areas:"kw kw kw del" "pc mo comp comp";
+      gap:6px 8px;align-items:end;padding:9px 11px;margin:0 0 8px;
+      border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--shadow);
+    }
+    .vol-tbl tbody tr:hover{background:#fff}
+    .vol-tbl tbody td{display:block;padding:0;border:0;text-align:left}
+    .vol-tbl tbody td.kw{grid-area:kw;min-width:0}
+    .vol-tbl tbody td.pc{grid-area:pc;width:auto}
+    .vol-tbl tbody td.mo{grid-area:mo;width:auto}
+    .vol-tbl tbody td.comp{grid-area:comp;width:auto}
+    .vol-tbl tbody td.tot,.vol-tbl tbody td.score{display:none}
+    .vol-tbl tbody td.del{grid-area:del;width:auto;align-self:start}
+    .vol-tbl tbody td.pc::before,.vol-tbl tbody td.mo::before,.vol-tbl tbody td.comp::before{
+      content:attr(data-label);display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin:0 0 2px 6px;
+    }
+    .vol-tbl tbody td.kw::before,.vol-tbl tbody td.del::before{content:none}
+    .vol-tbl input,.vol-tbl select{font-size:14px;padding:7px 8px;border-color:var(--line-2);background:#fff}
+    .vol-tbl td.kw input{font-size:14.5px}
+    .vol-tbl td.pc input,.vol-tbl td.mo input{text-align:left;font-size:14px}
+    .vol-tbl td.comp select{font-size:13px;padding:7px 4px}
+    .vol-tbl .kw-meta{display:block;margin:3px 0 0 1px;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+    .vol-tbl .kw-meta b{color:var(--green)}
+    .vol-foot{background:transparent;border-top:0;padding:2px 0 0}
+  }
   .kw-head{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);font-weight:700;padding:0 10px 4px;text-transform:uppercase}
 
   /* recommendation */
@@ -477,31 +571,53 @@
           <p class="sample-note">예시 데이터는 아기 수면조끼 샘플이고, 검색량은 <b>예시용 가상 수치</b>예요. 실제 수치는 키워드 도구에서 붙여넣으세요.</p>
         </div>
 
-        <div class="card card-vol">
+        <div class="card card-vol" id="vol-card">
           <div class="card-head">
-            <h2>2. 검색량 붙여넣기</h2>
-            <span class="muted" id="vol-state">0개</span>
+            <h2>2. 검색량 표</h2>
+            <span class="muted" id="vol-state">0줄</span>
           </div>
-          <p class="hint">네이버 검색광고 <b>키워드 도구</b> 결과 표를 그대로 복사해 붙여넣으세요. 키워드·월간검색수(PC·모바일)·경쟁정도 열을 자동으로 찾습니다.</p>
-          <textarea id="vol-input" rows="5" placeholder="키워드&#9;월간검색수(PC)&#9;월간검색수(모바일)&#9;경쟁정도&#10;수면조끼&#9;4200&#9;18600&#9;높음&#10;신생아 수면조끼&#9;760&#9;5300&#9;낮음"></textarea>
-          <div class="btnrow" style="margin-top:12px">
+          <p class="hint">네이버 검색광고 <b>키워드 도구</b> 결과 표를 그대로 복사해 아래 칸에 붙여넣으세요. 붙이는 순간 표로 바뀌고, 표 칸을 눌러 직접 고칠 수 있습니다.</p>
+
+          <div class="pastebox" id="vol-pastebox">
+            <div class="paste-hd">
+              <b>👇 여기에 붙여넣기</b>
+              <span>Ctrl+V · 휴대폰은 칸을 길게 눌러 붙여넣기</span>
+            </div>
+            <textarea id="vol-input" rows="2" spellcheck="false" aria-label="검색량 표 붙여넣기" placeholder="키워드&#9;월간검색수(PC)&#9;월간검색수(모바일)&#9;경쟁정도&#10;수면조끼&#9;4200&#9;18600&#9;높음"></textarea>
+          </div>
+          <div class="btnrow" style="margin-top:10px">
             <button class="btn primary" id="vol-parse">표로 만들기</button>
             <button class="btn" id="vol-sample">샘플 검색량 채우기</button>
-            <button class="btn ghost" id="vol-clear">비우기</button>
+            <button class="btn ghost" id="vol-clear">전체 지우기</button>
           </div>
-          <div class="vol-cols" id="vol-cols"></div>
-        </div>
 
-        <div class="card card-kw">
-          <div class="card-head">
-            <h2>3. 인식된 키워드</h2>
-            <span class="muted" id="kw-count">0개</span>
+          <div class="vol-alert" id="vol-alert" role="status" aria-live="polite" hidden></div>
+
+          <div class="vol-cols" id="vol-cols"></div>
+
+          <div class="vol-wrap" id="vol-wrap" hidden>
+            <table class="vol-tbl">
+              <thead>
+                <tr>
+                  <th class="h-kw">키워드</th>
+                  <th class="h-pc">PC</th>
+                  <th class="h-mo">모바일</th>
+                  <th class="h-tot">합계</th>
+                  <th class="h-comp">경쟁</th>
+                  <th class="h-score">점수</th>
+                  <th class="h-del"><span class="sr">삭제</span></th>
+                </tr>
+              </thead>
+              <tbody id="kw-rows"></tbody>
+            </table>
+            <div class="vol-foot">
+              <button type="button" class="btn sm" id="vol-add">＋ 행 추가</button>
+              <button type="button" class="btn sm ghost" id="vol-sort">점수 높은 순으로</button>
+              <span class="hint" id="vol-more"></span>
+            </div>
+            <p class="vol-note">점수는 <b>1번 상품 종류</b>를 넣으면 계산됩니다. 상품 종류 단어가 없는 줄은 —로 남습니다.</p>
           </div>
-          <p class="hint">점수 높은 순입니다. 상품 종류 단어가 들어간 키워드만 점수를 내고, 나머지는 진단용으로만 씁니다.</p>
-          <div class="table-wrap" id="vol-wrap" hidden style="border:0;background:transparent;margin-top:6px">
-            <div id="kw-rows"></div>
-          </div>
-          <p class="hint" id="kw-empty-hint" style="margin:8px 0 0">검색량 표를 붙여넣으면 여기에 키워드가 점수 순으로 쌓입니다.</p>
+          <p class="hint" id="kw-empty-hint" style="margin:10px 0 0">붙여넣으면 여기에 키워드 표가 나옵니다. 키워드·PC·모바일·경쟁정도를 고치면 점수와 추천 상품명에 바로 반영됩니다.</p>
         </div>
       </div>
 
@@ -692,7 +808,7 @@
         <ol class="steps">
           <li>네이버 <b>검색광고 → 도구 → 키워드 도구</b>에서 상품 종류를 넣고 조회합니다.</li>
           <li>결과 표에서 <b>키워드 · 월간검색수 · 경쟁정도</b> 열을 통째로 복사합니다.</li>
-          <li><b>01 검색량 붙여넣기</b> 칸에 붙이면 열을 자동으로 찾아 표로 만듭니다. 탭·쉼표·세로줄 모두 인식합니다.</li>
+          <li><b>2. 검색량 표</b>의 점선 칸에 붙이면 그 자리에서 표로 바뀝니다. 탭·쉼표·세로줄 모두 인식하고, 표 칸을 눌러 직접 고치거나 <b>＋ 행 추가</b>·<b>×</b>로 줄을 늘리고 지울 수 있습니다.</li>
           <li>표에 없는 후보는 추천에서 빠집니다. 키워드를 더 넣고 싶으면 표를 다시 붙여넣으세요.</li>
         </ol>
         <div class="note">
@@ -974,7 +1090,7 @@
   }
 
   /* ---------- 검색량 표 파싱 ---------- */
-  const vol = { rows: [], cols: null, excluded: [], sample: false, parsed: false };
+  const vol = { rows: [], cols: null, excluded: 0, sample: false, parsed: false, order: 'input', dirty: true };
 
   function parseNum(s){
     const raw = String(s == null ? '' : s).trim().replace(/^["']|["']$/g, '');
@@ -1164,12 +1280,13 @@
   function candidateRows(inp){
     if (!vol.rows.length) return { rows: [], fallback: false };
     const core = normKey(inp.core);
-    let rows = vol.rows.slice();
+    let rows = vol.rows.filter(function(r){ return r.key; });
     let fallback = false;
+    if (!rows.length) return { rows: [], fallback: false };
     if (core) {
       const hit = rows.filter(function(r){ return r.key.indexOf(core) !== -1; });
       if (hit.length) rows = hit;
-      else { rows = vol.rows.slice(); fallback = true; }
+      else { fallback = true; }
     }
     return { rows: rows, fallback: fallback };
   }
@@ -1336,8 +1453,7 @@
     }
     if (recState.state === 'novol') {
       stateEl.textContent = '검색량 필요';
-      box.innerHTML = '<p class="rec-empty"><b>검색량 표가 아직 없어요.</b> 2번 칸에 네이버 키워드 도구 결과를 붙여넣거나, [샘플 검색량 채우기]를 눌러 흐름을 먼저 보세요.</p>';
-      return;
+      box.innerHTML = '<p class="rec-empty"><b>검색량 표가 아직 없어요.</b> 2번 칸에 네이버 키워드 도구 결과를 붙여넣거나, [샘플 검색량 채우기]를 눌러 흐름을 먼저 보세요.</p>';      return;
     }
     if (recState.state === 'empty' || !recState.items.length) {
       stateEl.textContent = '후보 없음';
@@ -1352,79 +1468,139 @@
   }
 
   /* ---------- 검색량 표 렌더 ---------- */
+  const VOL_SHOW_CAP = 200;
+
+  function volUsedMap(){
+    const m = {};
+    recState.items.forEach(function(it, i){ m[it.key] = (i + 1) + '안'; });
+    return m;
+  }
+
+  function volColNames(c){
+    if (!c) return '';
+    const out = [];
+    if (c.kw >= 0) out.push('키워드');
+    if (c.pc >= 0) out.push('PC 검색수');
+    if (c.mo >= 0) out.push('모바일 검색수');
+    if (c.total >= 0) out.push('합계');
+    if (c.comp >= 0) out.push('경쟁정도');
+    return out.join(' · ');
+  }
+
+  function volColsMarkup(){
+    const c = vol.cols;
+    const tail = (vol.excluded ? ' <span class="muted">· 금지어라 제외 ' + vol.excluded + '개</span>' : '') +
+      (vol.sample ? ' <span class="muted">· 예시용 가상 수치</span>' : '');
+    if (!c) {
+      return '<span class="vpill">열 자동 인식</span> <span class="vpill">키워드 · 숫자 · 경쟁정도 순서로 읽었어요</span>' + tail;
+    }
+    const names = [['키워드', c.kw >= 0], ['PC 검색수', c.pc >= 0], ['모바일 검색수', c.mo >= 0], ['합계', c.total >= 0], ['경쟁정도', c.comp >= 0]];
+    return '<span class="vpill">열 자동 인식</span>' + names.map(function(p){
+      return '<span class="vpill' + (p[1] ? '' : ' warnpill') + '">' + p[0] + (p[1] ? ' ✓' : ' —') + '</span>';
+    }).join('') + tail;
+  }
+
+  function volOrderIndices(){
+    const idx = vol.rows.map(function(_, i){ return i; });
+    if (vol.order === 'score') {
+      idx.sort(function(a, b){
+        const sa = vol.rows[a].score ? vol.rows[a].score.total : -1;
+        const sb = vol.rows[b].score ? vol.rows[b].score.total : -1;
+        if (sb !== sa) return sb - sa;
+        return (vol.rows[b].total || 0) - (vol.rows[a].total || 0);
+      });
+    }
+    return idx;
+  }
+
+  function volNumText(v, low){
+    if (v === null || v === undefined) return '';
+    return low ? '< 10' : fmt(v);
+  }
+
+  function volMetaText(r, use){
+    const tot = r.total ? '월 ' + fmt(r.total) + '회' : '검색량 없음';
+    const sc = r.score ? ' · <b>' + Math.round(r.score.total) + '점</b>' : '';
+    return tot + sc + (use ? ' · ' + use : '');
+  }
+
+  function volRowHtml(i, used){
+    const r = vol.rows[i];
+    const use = used[r.key] || '';
+    const comp = ['', '낮음', '중간', '높음'].map(function(v){
+      return '<option value="' + v + '"' + (v === r.comp ? ' selected' : '') + '>' + (v || '—') + '</option>';
+    }).join('');
+    return '<tr data-i="' + i + '"' + (use ? ' class="used"' : '') + '>' +
+      '<td class="kw"><input class="c-kw" type="text" value="' + esc(r.kw) + '" aria-label="키워드" autocomplete="off" spellcheck="false">' +
+        '<span class="kw-meta">' + volMetaText(r, use) + '</span></td>' +
+      '<td class="pc" data-label="PC"><input class="c-pc" type="text" inputmode="numeric" value="' + esc(volNumText(r.pc, r.pcLow)) + '" aria-label="PC 검색수"></td>' +
+      '<td class="mo" data-label="모바일"><input class="c-mo" type="text" inputmode="numeric" value="' + esc(volNumText(r.mo, r.moLow)) + '" aria-label="모바일 검색수"></td>' +
+      '<td class="tot c-tot" data-label="합계">' + (r.total ? fmt(r.total) : '—') + '</td>' +
+      '<td class="comp" data-label="경쟁"><select class="c-comp" aria-label="경쟁정도">' + comp + '</select></td>' +
+      '<td class="score c-score' + (r.score ? '' : ' none') + '" data-label="점수">' + (r.score ? Math.round(r.score.total) : '—') + '</td>' +
+      '<td class="del"><button type="button" class="c-del" title="이 줄 지우기" aria-label="이 줄 지우기">×</button></td>' +
+    '</tr>';
+  }
+
+  function volUpdateCells(used){
+    used = used || volUsedMap();
+    const host = $('#kw-rows');
+    if (!host) return;
+    Array.prototype.forEach.call(host.children, function(tr){
+      const i = Number(tr.getAttribute('data-i'));
+      const r = vol.rows[i];
+      if (!r) return;
+      const use = used[r.key] || '';
+      const tot = tr.querySelector('.c-tot');
+      const sc = tr.querySelector('.c-score');
+      const meta = tr.querySelector('.kw-meta');
+      if (tot) tot.textContent = r.total ? fmt(r.total) : '—';
+      if (sc) {
+        sc.textContent = r.score ? Math.round(r.score.total) : '—';
+        sc.classList.toggle('none', !r.score);
+      }
+      if (meta) meta.innerHTML = volMetaText(r, use);
+      tr.classList.toggle('used', !!use);
+    });
+  }
+
   function renderVolume(){
     const wrap = $('#vol-wrap');
     const host = $('#kw-rows');
     const colsEl = $('#vol-cols');
     const stateEl = $('#vol-state');
-    host.innerHTML = '';
-    const usedMap = {};
-    recState.items.forEach(function(it, i){ usedMap[it.key] = (i + 1) + '안'; });
+    const hint = $('#kw-empty-hint');
+    const moreEl = $('#vol-more');
 
     if (!vol.rows.length) {
+      host.innerHTML = '';
       wrap.hidden = true;
       colsEl.classList.remove('show');
       colsEl.innerHTML = '';
-      stateEl.textContent = '0개';
-      $('#kw-count').textContent = '0개';
-      $('#kw-empty-hint').hidden = false;
+      stateEl.textContent = '0줄';
+      if (hint) hint.hidden = false;
+      if (moreEl) moreEl.textContent = '';
+      vol.dirty = true;
       return;
     }
     wrap.hidden = false;
-    $('#kw-empty-hint').hidden = true;
-    stateEl.textContent = fmt(vol.rows.length) + '개 인식';
-    $('#kw-count').textContent = fmt(vol.rows.length) + '개';
-    const c = vol.cols;
-    const names = [];
-    if (c) {
-      names.push(['키워드', c.kw >= 0]);
-      names.push(['PC 검색수', c.pc >= 0]);
-      names.push(['모바일 검색수', c.mo >= 0]);
-      names.push(['합계', c.total >= 0]);
-      names.push(['경쟁정도', c.comp >= 0]);
-    }
+    if (hint) hint.hidden = true;
+    stateEl.textContent = fmt(vol.rows.length) + '줄';
     colsEl.classList.add('show');
-    if (c) {
-      colsEl.innerHTML = '<span class="vpill">열 자동 인식</span>' + names.map(function(p){
-        return '<span class="vpill' + (p[1] ? '' : ' warnpill') + '">' + p[0] + (p[1] ? ' ✓' : ' —') + '</span>';
-      }).join('') +
-      (vol.excluded ? ' <span class="muted">· 금지어라 제외 ' + vol.excluded + '개</span>' : '') +
-      (vol.sample ? ' <span class="muted">· 예시용 가상 수치</span>' : '');
-    } else {
-      colsEl.innerHTML = '<span class="vpill">열 자동 인식</span> <span class="vpill">키워드 · 숫자 · 경쟁정도 순서로 읽음</span>' +
-        (vol.sample ? ' <span class="muted">· 예시용 가상 수치</span>' : '');
-    }
+    colsEl.innerHTML = volColsMarkup();
 
-    const rows = vol.rows.slice().sort(function(a, b){
-      const sa = a.score ? a.score.total : -1, sb = b.score ? b.score.total : -1;
-      if (sb !== sa) return sb - sa;
-      return (b.total || 0) - (a.total || 0);
-    });
-    const LIMIT = 30;
-    rows.slice(0, LIMIT).forEach(function(r){
-      const compCls = r.comp === '낮음' ? 'ok' : r.comp === '높음' ? 'err' : r.comp === '중간' ? 'warn' : '';
-      const use = usedMap[r.key];
-      const div = document.createElement('div');
-      div.className = 'kwrow' + (use ? ' used' : '');
-      div.innerHTML =
-        '<span class="kw-n">' + esc(r.kw) +
-          '<span class="sub2">PC ' + (r.pc === null ? '—' : (r.pcLow ? '10 미만' : fmt(r.pc))) +
-          ' · 모바일 ' + (r.mo === null ? '—' : (r.moLow ? '10 미만' : fmt(r.mo))) + '</span>' +
-        '</span>' +
-        '<span class="kw-v">월 ' + fmt(r.total) + '회</span>' +
-        '<span class="bdg ' + compCls + '">' + (r.comp ? '경쟁 ' + esc(r.comp) : '경쟁 —') + '</span>' +
-        (r.score ? '<span class="kw-s">' + Math.round(r.score.total) + '점</span>' : '') +
-        (use ? '<span class="kw-u">' + use + '</span>' : '');
-      div.setAttribute('data-kw', r.kw);
-      host.appendChild(div);
-    });
-    if (rows.length > LIMIT) {
-      const more = document.createElement('p');
-      more.className = 'hint';
-      more.style.margin = '8px 0 0';
-      more.textContent = '외 ' + fmt(rows.length - LIMIT) + '개는 점수가 낮아 접었습니다.';
-      host.appendChild(more);
+    const used = volUsedMap();
+    if (vol.dirty || !host.children.length) {
+      const idx = volOrderIndices();
+      host.innerHTML = idx.slice(0, VOL_SHOW_CAP).map(function(i){ return volRowHtml(i, used); }).join('');
+      vol.dirty = false;
     }
+    if (moreEl) {
+      moreEl.textContent = vol.rows.length > VOL_SHOW_CAP
+        ? '표에는 ' + fmt(VOL_SHOW_CAP) + '줄까지만 보입니다(점수·추천에는 전체 ' + fmt(vol.rows.length) + '줄 반영).'
+        : '';
+    }
+    volUpdateCells(used);
   }
 
   /* ---------- 내 상품명 진단 ---------- */
@@ -1594,9 +1770,7 @@
       const el = $(FIELDS[k]);
       if (el) el.value = SAMPLE_FIELDS[k];
     });
-    $('#vol-input').value = SAMPLE_VOL.map(function(r){ return r.join('\t'); }).join('\n');
-    parseVolInput(true);
-    refresh();
+    volFillSample(true);
     toast('수면조끼 예시로 채웠습니다 — 검색량은 예시용 가상 수치예요');
     const rec = $('.rec');
     if (rec && rec.scrollIntoView) {
@@ -1604,15 +1778,108 @@
     }
   }
 
-  function parseVolInput(sample){
-    const parsed = parseVolume($('#vol-input').value);
-    vol.rows = parsed.rows;
-    vol.cols = parsed.cols;
-    vol.excluded = parsed.excluded;
-    vol.sample = !!sample;
-    return parsed;
+  /* ---------- 검색량 — 붙여넣기 · 샘플 · 알림 ---------- */
+  function setVolAlert(kind, html){
+    const el = $('#vol-alert');
+    if (!el) return;
+    if (!html) { el.hidden = true; el.innerHTML = ''; el.className = 'vol-alert'; return; }
+    el.hidden = false;
+    el.className = 'vol-alert ' + kind;
+    el.innerHTML = html;
   }
 
+  function volFlash(){
+    const wrap = $('#vol-wrap');
+    if (!wrap || wrap.hidden) return;
+    wrap.classList.remove('flash');
+    void wrap.offsetWidth;
+    wrap.classList.add('flash');
+  }
+
+  function volReveal(){
+    const el = $('#vol-alert');
+    if (!el || el.hidden) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* noop */ }
+  }
+
+  function volApply(parsed, sample){
+    vol.rows = parsed.rows;
+    vol.cols = parsed.cols;
+    vol.excluded = parsed.excluded || 0;
+    vol.sample = !!sample;
+    vol.dirty = true;
+  }
+
+  function volPasteText(text){
+    const raw = String(text == null ? '' : text);
+    if (!raw.trim()) {
+      setVolAlert('warn', '<b>붙여넣은 내용이 없어요.</b><span class="sub">네이버 키워드 도구 결과 표를 복사한 뒤 위 칸을 눌러 Ctrl+V 해 주세요.</span>');
+      return false;
+    }
+    const parsed = parseVolume(raw);
+    if (!parsed.rows.length) {
+      $('#vol-input').value = raw;
+      setVolAlert('bad', '<b>키워드를 찾지 못했어요.</b><span class="sub">표를 그대로 복사했는지 확인해 주세요 — 키워드와 검색량 숫자가 같은 줄에 있어야 읽습니다.</span>');
+      return false;
+    }
+    const wasEmpty = !vol.rows.length;
+    volApply(parsed, false);
+    $('#vol-input').value = '';
+    refresh();
+    const n = vol.rows.length;
+    setVolAlert('ok', '<b>' + fmt(n) + '개 키워드를 표에 넣었습니다.</b> 점수·추천에도 바로 반영됐어요.' +
+      '<span class="sub">' + (parsed.cols
+        ? '자동으로 찾은 열: ' + esc(volColNames(parsed.cols))
+        : '열 이름이 없어 키워드·숫자·경쟁 순서로 읽었어요. 표 칸에서 직접 고칠 수 있습니다.') +
+      (vol.excluded ? ' · 금지어라 제외 ' + vol.excluded + '개' : '') + '</span>');
+    volFlash();
+    if (wasEmpty) volReveal();
+    toast(fmt(n) + '개 키워드를 표에 넣었습니다');
+    return true;
+  }
+
+  function volFillSample(quiet){
+    const parsed = parseVolume(SAMPLE_VOL.map(function(r){ return r.join('\t'); }).join('\n'));
+    volApply(parsed, true);
+    $('#vol-input').value = '';
+    refresh();
+    setVolAlert('ok', '<b>샘플 ' + fmt(vol.rows.length) + '줄을 표에 채웠습니다.</b> 예시용 가상 수치예요.' +
+      '<span class="sub">표 칸을 눌러 고치거나, 위 칸에 실제 키워드 도구 표를 붙여넣어 바꿀 수 있어요.</span>');
+    volFlash();
+    volReveal();
+    if (!quiet) toast('샘플 ' + fmt(vol.rows.length) + '줄을 표에 채웠습니다');
+  }
+
+  function volClearAll(){
+    vol.rows = [];
+    vol.cols = null;
+    vol.excluded = 0;
+    vol.sample = false;
+    vol.dirty = true;
+    $('#vol-input').value = '';
+    setVolAlert('', '');
+    refresh();
+    toast('검색량 표를 비웠습니다');
+  }
+
+  function volAddRow(){
+    vol.rows.push({ kw: '', key: '', pc: null, mo: null, total: 0, comp: '', pcLow: false, moLow: false, score: null });
+    if (vol.order === 'score') {
+      vol.order = 'input';
+      const sb = $('#vol-sort');
+      if (sb) sb.textContent = '점수 높은 순으로';
+      setVolAlert('warn', '<b>빈 줄을 맨 아래에 추가했습니다.</b><span class="sub">점수 순서로 보던 중이라 입력 순서로 바꿨습니다.</span>');
+    }
+    vol.dirty = true;
+    refresh();
+    const trs = $('#kw-rows').children;
+    const last = trs[trs.length - 1];
+    if (last) {
+      const inp = last.querySelector('.c-kw');
+      if (inp) { try { inp.focus(); } catch (e) { /* noop */ } }
+    }
+    toast('빈 줄을 추가했습니다 — 키워드를 넣어 주세요');
+  }
   /* ---------- 엑셀 ---------- */
   const xl = { rows: [] };
 
@@ -2037,31 +2304,146 @@
       toast('입력을 비웠습니다 (검색량 표는 그대로)');
     });
 
-    // 검색량
-    let volTimer = null;
-    $('#vol-input').addEventListener('input', function(){
-      clearTimeout(volTimer);
-      volTimer = setTimeout(function(){
-        parseVolInput(false);
-        refresh();
-      }, 220);
+    // 검색량 — 붙여넣기 · 버튼
+    const volInput = $('#vol-input');
+
+    /* 붙여넣는 순간 바로 표로 */
+    volInput.addEventListener('paste', function(e){
+      const cd = e.clipboardData || window.clipboardData;
+      const text = cd ? cd.getData('text') : '';
+      if (!text) return;                 /* 클립보드 데이터가 없으면 브라우저 기본 동작에 맡김 */
+      e.preventDefault();
+      volInput.value = '';
+      volPasteText(text);
     });
+
+    /* 붙여넣기 이벤트가 오지 않는 브라우저(일부 안드로이드 키보드) 대비:
+       칸에 표 모양 글자가 들어오면 잠긐 뒤 자동으로 표로 바꾼다 */
+    let volAutoTimer = null;
+    volInput.addEventListener('input', function(){
+      const v = volInput.value;
+      if (v.indexOf('\t') < 0 && v.indexOf('\n') < 0) return;
+      clearTimeout(volAutoTimer);
+      volAutoTimer = setTimeout(function(){
+        const txt = volInput.value;
+        if (txt.trim()) volPasteText(txt);
+      }, 700);
+    });
+
+    /* 페이지 아무 곳에서 Ctrl+V 해도 표 칸으로 (다른 입력칸에 넣을 때는 그대로) */
+    document.addEventListener('paste', function(e){
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const compose = $('#tab-compose');
+      if (compose && compose.hidden) return;
+      const cd = e.clipboardData || window.clipboardData;
+      const text = cd ? cd.getData('text') : '';
+      if (!text || (text.indexOf('\t') < 0 && text.indexOf('\n') < 0)) return;
+      e.preventDefault();
+      volPasteText(text);
+    });
+
     $('#vol-parse').addEventListener('click', function(){
-      const p = parseVolInput(false);
-      refresh();
-      toast(p.rows.length ? p.rows.length + '개 키워드를 읽었습니다' : '읽을 수 있는 키워드가 없습니다 — 열 구분을 확인해 주세요');
+      const text = volInput.value;
+      if (!text.trim()) {
+        const n = vol.rows.length;
+        setVolAlert('warn', n
+          ? '<b>표에 이미 ' + fmt(n) + '줄이 있어요.</b><span class="sub">새 표로 바꾸려면 위 칸에 표를 붙여넣고 [표로 만들기]를 눌러 주세요.</span>'
+          : '<b>먼저 표를 붙여넣어 주세요.</b><span class="sub">위 칸을 누르고 Ctrl+V — 휴대폰은 칸을 길게 눌러 붙여넣기 하면 바로 표로 바뀝니다.</span>');
+        toast('붙여넣은 내용이 없습니다');
+        return;
+      }
+      volPasteText(text);
     });
-    $('#vol-sample').addEventListener('click', function(){
-      $('#vol-input').value = SAMPLE_VOL.map(function(r){ return r.join('\t'); }).join('\n');
-      parseVolInput(true);
+    $('#vol-sample').addEventListener('click', function(){ volFillSample(false); });
+    $('#vol-clear').addEventListener('click', volClearAll);
+    $('#vol-add').addEventListener('click', volAddRow);
+    $('#vol-sort').addEventListener('click', function(){
+      vol.order = vol.order === 'score' ? 'input' : 'score';
+      this.textContent = vol.order === 'score' ? '입력 순서로' : '점수 높은 순으로';
+      vol.dirty = true;
       refresh();
-      toast('샘플 검색량을 채웠습니다 — 예시용 가상 수치예요');
+      toast(vol.order === 'score' ? '점수 높은 순으로 정렬했습니다' : '붙여넣은 순서로 돌렸습니다');
     });
-    $('#vol-clear').addEventListener('click', function(){
-      $('#vol-input').value = '';
-      vol.rows = []; vol.cols = null; vol.excluded = 0; vol.sample = false;
+
+    // 검색량 표 — 칸 고치기 · 줄 지우기
+    const volRows = $('#kw-rows');
+
+    /* 표 칸에 표를 통째로 붙여넣어도 표로 바꿈 (한 칸 값만 붙일 땐 그대로) */
+    volRows.addEventListener('paste', function(e){
+      const cd = e.clipboardData || window.clipboardData;
+      const text = cd ? cd.getData('text') : '';
+      if (!text || (text.indexOf('\t') < 0 && text.indexOf('\n') < 0)) return;
+      e.preventDefault();
+      volPasteText(text);
+    });
+
+    /* 점선 칸 어디를 눌러도 입력칸으로 (버튼은 제외) */
+    const pastebox = $('#vol-pastebox');
+    if (pastebox) {
+      pastebox.addEventListener('click', function(e){
+        if (e.target.closest('button')) return;
+        if (e.target.tagName === 'TEXTAREA') return;
+        try { volInput.focus(); } catch (err) { /* noop */ }
+      });
+    }
+
+    function volRowCtx(el){
+      const tr = el.closest('tr');
+      if (!tr) return null;
+      const i = Number(tr.getAttribute('data-i'));
+      const r = vol.rows[i];
+      return r ? { tr: tr, i: i, r: r } : null;
+    }
+    volRows.addEventListener('input', function(e){
+      const c = volRowCtx(e.target);
+      if (!c) return;
+      const el = e.target, r = c.r;
+      if (el.classList.contains('c-kw')) {
+        r.kw = el.value;
+        r.key = normKey(el.value);
+      } else if (el.classList.contains('c-pc')) {
+        r.pc = parseNum(el.value);
+        r.pcLow = isLowMark(el.value);
+        r.total = (r.pc === null && r.mo === null) ? 0 : ((r.pc || 0) + (r.mo || 0));
+      } else if (el.classList.contains('c-mo')) {
+        r.mo = parseNum(el.value);
+        r.moLow = isLowMark(el.value);
+        r.total = (r.pc === null && r.mo === null) ? 0 : ((r.pc || 0) + (r.mo || 0));
+      } else {
+        return;
+      }
+      refreshSoon();
+    });
+    volRows.addEventListener('change', function(e){
+      const c = volRowCtx(e.target);
+      if (!c) return;
+      const el = e.target, r = c.r;
+      if (el.classList.contains('c-comp')) {
+        r.comp = normComp(el.value) || '';
+        refreshSoon();
+        return;
+      }
+      if (el.classList.contains('c-pc') || el.classList.contains('c-mo')) {
+        const isPc = el.classList.contains('c-pc');
+        const n = isPc ? r.pc : r.mo;
+        const low = isPc ? r.pcLow : r.moLow;
+        el.value = n === null ? '' : (low ? '< 10' : fmt(n));
+        refreshSoon();
+      }
+    });
+    volRows.addEventListener('click', function(e){
+      const btn = e.target.closest('.c-del');
+      if (!btn) return;
+      const c = volRowCtx(btn);
+      if (!c) return;
+      vol.rows.splice(c.i, 1);
+      vol.dirty = true;
       refresh();
-      toast('검색량 표를 비웠습니다');
+      if (!vol.rows.length) {
+        setVolAlert('warn', '<b>표를 모두 비웠습니다.</b><span class="sub">위 칸에 검색량 표를 다시 붙여넣으면 바로 만들어집니다.</span>');
+      }
+      toast('1줄을 지웠습니다');
     });
 
     // 추천 카드
