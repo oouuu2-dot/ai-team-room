@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="data:,">
-<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 체험단 · 유튜브 · 드레쓰분석 · 카톡압축 · 소통방</title>
+<title>두두리 작업실 · 한방배포 · 스토어방 · 릴스·카드뉴스 · 체험단 · 유튜브 · 드레쓰분석 · 카톡압축 · 엑셀뚝딱 · 소통방</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -421,6 +421,75 @@ button{font-family:inherit;color:inherit}
   font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer}
 .dfoot button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 
+/* ── 📦 엑셀 뚝딱 ── */
+.pane.xl.on{display:flex;flex-direction:column}
+.pnav .nb:empty{display:none!important}
+.xbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:32px;padding:3px 10px;
+  background:#fff;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.xbar .t{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.xbar .n{font-size:10px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xbar .sp{margin-left:auto}
+.xbar .a{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--brand-d);font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.xbar .a:hover{border-color:#FFC9BB;background:var(--brand-soft)}
+.xscroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.xgrid{max-width:1040px;margin:0 auto;display:grid;gap:12px}
+@media(min-width:900px){.xgrid{grid-template-columns:390px minmax(0,1fr);align-items:start;gap:14px}}
+.xcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:9px}
+.xcard h3{font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:6px;letter-spacing:-.2px}
+.xdrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:116px;padding:14px;
+  border:1.5px dashed #D9D2C6;border-radius:14px;background:#FCFBF8;text-align:center;cursor:pointer;transition:.15s}
+.xdrop:hover,.xdrop.on{border-color:var(--brand);background:var(--brand-soft)}
+.xdrop.has{border-style:solid;border-color:#FFC9BB;background:var(--brand-soft)}
+.xdrop .xi{font-size:22px;line-height:1}
+.xdrop b{font-size:12px;font-weight:800;line-height:1.4;word-break:keep-all}
+.xdrop .xs{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.xdrop .fn{font-size:11.5px;font-weight:900;color:var(--brand-d);word-break:break-all;line-height:1.4}
+.xlbl{font-size:10.5px;font-weight:900;color:var(--ink3);margin-bottom:-4px;letter-spacing:-.2px}
+.xcard input[type=text],.xcard select,.xkey input{width:100%;height:38px;padding:0 11px;border:1px solid var(--line);
+  border-radius:11px;background:#FCFBF8;font:inherit;font-size:12.5px;color:var(--ink);outline:none}
+.xcard select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 49%,#8B93A1 50%),linear-gradient(-45deg,transparent 49%,#8B93A1 50%);
+  background-size:6px 6px,6px 6px;background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-repeat:no-repeat;padding-right:30px}
+.xcard input[type=text]:focus,.xcard select:focus,.xkey input:focus{border-color:#FFC9BB;background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+.xgo{height:44px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:900;cursor:pointer;
+  box-shadow:0 12px 22px -16px rgba(255,90,54,1);margin-top:2px}
+.xgo:hover{background:var(--brand-d)}
+.xgo:disabled{opacity:.6;cursor:default;box-shadow:none}
+.xnote{font-size:10.5px;font-weight:700;color:var(--ink3);text-align:center;line-height:1.55;word-break:keep-all}
+.xmsg{font-size:11.5px;font-weight:800;border-radius:10px;padding:8px 10px;line-height:1.5;word-break:keep-all;background:#F4F1EA;color:var(--ink2)}
+.xmsg.ok{background:var(--ok-bg);color:#0A7A54}
+.xmsg.err{background:#FDECEC;color:#B42318}
+.xkey{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#FCFBF8}
+.xkey b{font-size:11.5px;font-weight:900}
+.xkey .row{display:flex;gap:6px}
+.xkey .row button{flex:0 0 auto;height:38px;padding:0 14px;border:0;border-radius:11px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:900;cursor:pointer}
+.xkey .err{font-size:10.5px;font-weight:800;color:#B42318;min-height:1px}
+.xhead{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:-.2px}
+.xhead span{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.xlist{display:flex;flex-direction:column;gap:9px}
+.xitem{border:1px solid var(--line);border-radius:14px;background:#FCFBF8;padding:11px 12px;display:flex;flex-direction:column;gap:7px}
+.xitem.done{border-color:#BFE6D5;background:#FBFEFC}
+.xrow1{display:flex;align-items:center;gap:7px}
+.xfn{font-size:12px;font-weight:900;letter-spacing:-.2px;word-break:break-all;flex:1 1 auto;min-width:0;line-height:1.35}
+.xst{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.xst.wait{background:var(--wait-bg);color:#8A5A00}
+.xst.done{background:var(--ok-bg);color:#0A7A54}
+.xmeta{font-size:10.5px;font-weight:700;color:var(--ink3);display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.xask{font-size:11.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.xfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xdl{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:10px;background:var(--ok);color:#fff;
+  font-size:11.5px;font-weight:900;text-decoration:none;box-shadow:0 10px 18px -14px rgba(14,159,110,1)}
+.xdl:hover{background:#0B8A5F}
+.xwait{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;background:#F6F3ED;
+  border:1px solid var(--line2);font-size:11px;font-weight:800;color:var(--ink3)}
+.xsrc{font-size:10.5px;font-weight:800;color:var(--ink3);text-decoration:none;border-bottom:1px dotted #D9D2C6}
+.xsrc:hover{color:var(--brand-d);border-bottom-color:#FFC9BB}
+.xdel{margin-left:auto;border:0;background:none;color:var(--ink3);font-size:10.5px;font-weight:800;cursor:pointer;padding:4px}
+.xdel:hover{color:#B42318}
+.xempty{font-size:11.5px;font-weight:700;color:var(--ink3);text-align:center;padding:26px 12px;border:1px dashed var(--line);
+  border-radius:14px;line-height:1.7;background:#FCFBF8;word-break:keep-all}
+.xspin{width:11px;height:11px;border-radius:50%;border:2px solid #E4DFD5;border-top-color:var(--brand);animation:spin .8s linear infinite;display:inline-block}
+
 @media(min-width:560px){
   .pbrand .psub{display:block}
   .pnav .nb{display:inline-block}
@@ -475,7 +544,7 @@ button{font-family:inherit;color:inherit}
     <span class="plogo emoji">🛠️</span>
     <div class="tx">
       <b>두두리 작업실</b>
-      <span class="psub">아홉 방을 한 화면에서</span>
+      <span class="psub">열 방을 한 화면에서</span>
     </div>
   </div>
 
@@ -503,6 +572,9 @@ button{font-family:inherit;color:inherit}
     </button>
     <button type="button" data-room="kakao">
       <span class="ic emoji">💬</span><span class="lb">카톡 압축</span><span class="nb">38.7k</span>
+    </button>
+    <button type="button" data-room="excel">
+      <span class="ic emoji">📦</span><span class="lb">엑셀 뚝딱</span><span class="nb" id="xlNavN"></span>
     </button>
     <button type="button" data-room="chat">
       <span class="ic emoji">💬</span><span class="lb">소통방</span><span class="nb">to-me</span>
@@ -585,6 +657,54 @@ button{font-family:inherit;color:inherit}
       </div>
     </div>
   </section>
+  <section class="pane xl" data-room="excel" aria-label="엑셀 뚝딱">
+    <div class="xbar">
+      <span class="t"><span class="emoji">📦</span> 엑셀 뚝딱</span>
+      <span class="n">엑셀 올리고 한 줄로 시키면 피클이 고쳐서 돌려줘요</span>
+      <span class="sp"></span>
+      <button type="button" class="a" id="xlReload" title="요청·결과 새로고침">↻ 새로고침</button>
+    </div>
+    <div class="xscroll">
+      <div class="xgrid">
+        <div class="xcard">
+          <h3><span class="emoji">📦</span> 엑셀 올리고 시키기</h3>
+          <div class="xdrop" id="xlDrop" role="button" tabindex="0" aria-label="엑셀 파일 고르기">
+            <input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+            <span class="xi emoji">📦</span>
+            <b id="xlDropT">엑셀 파일을 끌어다 놓거나 눌러서 고르세요</b>
+            <span class="xs" id="xlDropS">.xlsx · .xls · .csv · 700KB까지</span>
+          </div>
+          <div class="xlbl">한 줄 요청 (비워 두면 기본값)</div>
+          <input type="text" id="xlAsk" maxlength="300" placeholder="상위노출·SEO 분석 후 수정 엑셀 생성">
+          <div class="xlbl">누구에게 부탁할까요</div>
+          <select id="xlWho" aria-label="호출 대상">
+            <option value="auto">자동 (피클4 우선)</option>
+            <option value="@피클1">@피클1</option>
+            <option value="@피클2">@피클2</option>
+            <option value="@피클3">@피클3</option>
+            <option value="@피클4">@피클4</option>
+            <option value="@피클5">@피클5</option>
+          </select>
+          <button type="button" class="xgo" id="xlGo">🚀 AI 호출해서 뚝딱 만들기</button>
+          <div class="xnote">호출 후 최대 5분 내 피클이 자동 착수합니다 · 소통방(to-me)에 올라가요</div>
+          <div class="xmsg" id="xlMsg" hidden></div>
+          <div class="xkey" id="xlKeyBox" hidden>
+            <b>🔑 방 키가 필요해요</b>
+            <div class="row">
+              <input type="password" id="xlKeyIn" autocomplete="current-password" placeholder="뮤즈방 비밀번호">
+              <button type="button" id="xlKeyGo">연결</button>
+            </div>
+            <div class="err" id="xlKeyErr"></div>
+          </div>
+        </div>
+        <div class="xcard">
+          <div class="xhead">📥 뚝딱 결과 <span id="xlCount"></span></div>
+          <div class="xlist" id="xlCards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="pane chat" data-room="chat" data-mini-chat-hide aria-label="소통방 · 가자상노!!방">
     <div class="chatbar">
       <div class="ctop">
@@ -691,9 +811,10 @@ button{font-family:inherit;color:inherit}
     insta:{label:'인스타 · 릴스 조회수', short:'인스타', title:'인스타 · 릴스 조회수'},
     dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
     kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'},
+    excel:{label:'📦 엑셀 뚝딱', short:'엑셀 뚝딱', title:'엑셀 뚝딱'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
   };
-  var ORDER = ['deploy','store','reels','exp','youtube','insta','dreath','kakao','chat'];
+  var ORDER = ['deploy','store','reels','exp','youtube','insta','dreath','kakao','excel','chat'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',
@@ -2154,11 +2275,340 @@ button{font-family:inherit;color:inherit}
   /* 실시간 상태(생각 중·입력 중·파일 올리는 중) — 소통방 탭이 보일 때만 3초 간격 */
   setInterval(chPollPresence, 3000);
 
+  /* ── 📦 엑셀 뚝딱 ──
+     엑셀을 올리고 [뚝딱요청 #코드] 로 소통방(to-me)에 올리면,
+     피클이 [뚝딱완료 #코드] 답글에 완성 엑셀을 붙여 준다.
+     이 방은 그 요청·완료만 카드로 골라 보여 준다(잡답 없음). */
+  var XK = { hide:'portal.excel.hide.v1', who:'portal.excel.who.v1', ask:'portal.excel.ask.v1' };
+  var XL_REQ = '[뚝딱요청';
+  var XL_DONE = '[뚝딱완료';
+  var XL_DEF_ASK = '상위노출·SEO 분석 후 수정 엑셀 생성';
+  var XL_EXT = /\.(xlsx|xls|csv)$/i;
+  var XL_MAX_B64 = 900000;          /* 워커 상한 980000자보다 조금 여유 */
+
+  var elXFile = $('#xlFile'), elXDrop = $('#xlDrop'), elXDropT = $('#xlDropT'), elXDropS = $('#xlDropS'),
+      elXAsk = $('#xlAsk'), elXWho = $('#xlWho'), elXGo = $('#xlGo'), elXMsg = $('#xlMsg'),
+      elXCards = $('#xlCards'), elXCount = $('#xlCount'), elXKeyBox = $('#xlKeyBox'), elXKeyIn = $('#xlKeyIn'),
+      elXKeyGo = $('#xlKeyGo'), elXKeyErr = $('#xlKeyErr'), elXReload = $('#xlReload'), elXNavN = $('#xlNavN');
+
+  var xlFile = null, xlBusy = false, xlAt = 0;
+  var xlHide = read(XK.hide, []);
+  if(!Array.isArray(xlHide)) xlHide = [];
+  var xlAskSaved = read(XK.ask, '');
+  elXAsk.value = typeof xlAskSaved === 'string' ? xlAskSaved : '';
+  var xlWhoSaved = read(XK.who, 'auto');
+  if(!document.querySelector('#xlWho option[value="' + xlWhoSaved + '"]')) xlWhoSaved = 'auto';
+  elXWho.value = xlWhoSaved;
+
+  function xlKey(){
+    if(chKey) return chKey;
+    var v = read(CK.key, '');
+    if(typeof v === 'string' && v) chKey = v;   /* 저장된 키를 소통방과 같이 쓴다 */
+    return typeof v === 'string' ? v : '';
+  }
+  function xlMsgBox(kind, text){
+    if(!elXMsg) return;
+    if(!text){ elXMsg.hidden = true; elXMsg.textContent = ''; return; }
+    elXMsg.className = 'xmsg' + (kind ? ' ' + kind : '');
+    elXMsg.textContent = text;
+    elXMsg.hidden = false;
+  }
+  function xlShowKey(msg){
+    if(!elXKeyBox) return;
+    elXKeyBox.hidden = false;
+    elXKeyErr.textContent = msg || '';
+  }
+  function xlWhen(iso){
+    try{
+      var d = new Date(iso);
+      if(isNaN(d.getTime())) return '';
+      var p = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(d);
+      var o = {};
+      for(var i=0;i<p.length;i++){ o[p[i].type] = p[i].value; }
+      return (o.month || '') + '.' + (o.day || '') + ' ' + (o.hour || '') + ':' + (o.minute || '');
+    }catch(e){ return ''; }
+  }
+  function xlPaintDrop(){
+    if(!xlFile){
+      elXDrop.classList.remove('has');
+      elXDropT.textContent = '엑셀 파일을 끌어다 놓거나 눌러서 고르세요';
+      elXDropS.textContent = '.xlsx · .xls · .csv · 700KB까지';
+      return;
+    }
+    elXDrop.classList.add('has');
+    elXDropT.innerHTML = '<span class="fn">' + escHtml(xlFile.name || 'file') + '</span>';
+    elXDropS.textContent = chKB(xlFile.size) + ' · 바꾸려면 다시 누르세요';
+  }
+  function xlSetFile(f){
+    if(!f) return;
+    if(!XL_EXT.test(f.name || '')){
+      xlMsgBox('err', '엑셀 파일만 올릴 수 있어요 (.xlsx · .xls · .csv)');
+      return;
+    }
+    if(f.size > 700 * 1024){
+      xlMsgBox('err', '파일이 ' + chKB(f.size) + '로 700KB를 넘어요. 엑셀에서 필요한 시트만 남겨 저장하거나 CSV로 저장해 올려 주세요.');
+      return;
+    }
+    xlFile = f;
+    xlMsgBox('', '');
+    xlPaintDrop();
+  }
+  function xlUrl(u){
+    var a = String(u || '');
+    if(!a) return '';
+    if(a.indexOf('http') !== 0) a = CHAT_API + a;
+    return a + (a.indexOf('?') > -1 ? '&' : '?') + 'key=' + encodeURIComponent(xlKey());
+  }
+  function xlParse(msgs){
+    var byId = {}, byCode = {}, reqs = [];
+    (msgs || []).forEach(function(m){
+      var c = String(m.content || '');
+      if(c.indexOf(XL_REQ) < 0) return;
+      var cm = c.match(/\[뚝딱요청\s*#?([A-Za-z0-9_-]+)\]/);
+      var code = cm ? cm[1] : ('m' + m.id);
+      var who = (c.match(/@피클[1-5]/) || [''])[0] || '자동';
+      var ask = c.replace(/\[뚝딱요청[^\]]*\]/, '').split('\n')[0].trim();
+      var att = m.attachment || null;
+      var r = {
+        id:String(m.id), code:code, who:who, ask:ask || XL_DEF_ASK, at:m.created_at,
+        file: att ? (att.filename || '') : '', size: att ? (att.size || 0) : 0,
+        url: att ? (att.url || '') : '', done:null
+      };
+      reqs.push(r); byId[String(m.id)] = r; byCode[code] = r;
+    });
+    if(!reqs.length) return reqs;
+    (msgs || []).forEach(function(m){
+      var c = String(m.content || '');
+      var said = c.indexOf(XL_DONE) > -1;
+      var att = m.attachment || null;
+      var rid = m.reply_to_id == null ? '' : String(m.reply_to_id);
+      var hit = rid ? byId[rid] : null;
+      if(!hit){
+        for(var code in byCode){
+          if(c.indexOf(code) > -1 && (said || att)){ hit = byCode[code]; break; }
+        }
+      }
+      if(!hit || String(hit.id) === String(m.id)) return;
+      if(!att && !said) return;          /* 답글이라도 파일이 있어야 완성으로 본다 */
+      hit.done = { at:m.created_at, sender:m.sender || '', said:said,
+        name: att ? (att.filename || '') : '', size: att ? (att.size || 0) : 0,
+        url: att ? (att.url || '') : '', mid:String(m.id), hasFile:!!att };
+    });
+    return reqs;
+  }
+  function xlCardHtml(r){
+    var done = r.done;
+    var st = done ? '<span class="xst done">✅ 완료</span>' : '<span class="xst wait">⏳ 대기중</span>';
+    var foot;
+    if(done && done.hasFile){
+      foot = '<a class="xdl" href="' + escHtml(xlUrl(done.url)) + '" target="_blank" rel="noopener" download="' +
+          escHtml(done.name || '완성.xlsx') + '">📥 완성 엑셀 다운로드</a>';
+    } else if(done){
+      foot = '<span class="xwait">✅ 완료 표시 · 파일은 소통방 답글에서</span>';
+    } else {
+      foot = '<span class="xwait"><i class="xspin"></i> 만드는 중 · 착수까지 최대 5분</span>';
+    }
+    var meta = '<div class="xmeta"><span>' + escHtml(r.who) + '</span><span>·</span><span>' + escHtml(xlWhen(r.at)) + '</span>' +
+      (r.size ? '<span>·</span><span>' + chKB(r.size) + '</span>' : '') +
+      '<span>·</span><span>#' + escHtml(r.code) + '</span>' +
+      (done && done.hasFile && done.name ? '<span>·</span><span>' + escHtml(done.name) + ' (' + chKB(done.size) + ')</span>' : '') + '</div>';
+    return '<div class="xitem' + (done ? ' done' : '') + '">' +
+      '<div class="xrow1"><span class="xfn">' + (r.file ? '📄 ' + escHtml(r.file) : '📄 파일명 없음') + '</span>' + st + '</div>' +
+      meta +
+      (r.ask ? '<div class="xask">“' + escHtml(r.ask) + '”</div>' : '') +
+      '<div class="xfoot">' + foot +
+        (r.url ? '<a class="xsrc" href="' + escHtml(xlUrl(r.url)) + '" target="_blank" rel="noopener">올린 파일</a>' : '') +
+        '<button type="button" class="xdel" data-del="' + escHtml(r.id) + '">지우기</button>' +
+      '</div></div>';
+  }
+  function xlPaint(msgs){
+    var reqs = xlParse(msgs || []).filter(function(r){ return xlHide.indexOf(r.id) < 0; });
+    reqs.sort(function(a, b){ return Number(b.id) - Number(a.id); });
+    var waitN = 0;
+    reqs.forEach(function(r){ if(!r.done) waitN++; });
+    elXCount.textContent = reqs.length ? (reqs.length + '건 · 대기 ' + waitN) : '';
+    if(elXNavN) elXNavN.textContent = waitN ? ('⏳ ' + waitN) : '';
+    if(!reqs.length){
+      elXCards.innerHTML = '<div class="xempty">아직 뚝딱 요청이 없어요.<br>위에서 엑셀을 올려 첫 뚝딱을 시켜 보세요.</div>';
+      return;
+    }
+    var html = '';
+    reqs.forEach(function(r){ html += xlCardHtml(r); });
+    elXCards.innerHTML = html;
+  }
+  function xlLoad(force){
+    var key = xlKey();
+    if(!key){
+      xlPaint([]);
+      elXKeyBox.hidden = false;
+      elXKeyErr.textContent = '';
+      return Promise.resolve();
+    }
+    elXKeyBox.hidden = true;
+    if(xlBusy && !force) return Promise.resolve();
+    return chApi('/api/rooms/' + CHAT_ROOM + '/messages?limit=200').then(function(d){
+      xlPaint((d && d.messages) || []);
+      xlAt = Date.now();
+    }).catch(function(err){
+      if(err.status === 401){
+        xlPaint([]);
+        elXKeyBox.hidden = false;
+        elXKeyErr.textContent = '키가 맞지 않아요. 다시 넣어 주세요.';
+        return;
+      }
+      elXCards.innerHTML = '<div class="xempty">목록을 불러오지 못했어요 · ' + escHtml(err.message || '잠시 뒤 다시 시도') + '</div>';
+    });
+  }
+  function xlSaveKey(){
+    var v = String(elXKeyIn.value || '').trim();
+    if(!v){ elXKeyErr.textContent = '키를 입력해 주세요.'; return; }
+    elXKeyErr.textContent = '확인 중…';
+    var before = chKey;
+    chKey = v;
+    chApi('/api/rooms').then(function(){
+      write(CK.key, v);
+      elXKeyIn.value = '';
+      elXKeyBox.hidden = true;
+      elXKeyErr.textContent = '';
+      toast('🔑 방 키를 저장했어요');
+      xlAt = 0;
+      xlLoad(true);
+    }).catch(function(err){
+      chKey = before;
+      elXKeyErr.textContent = err.status === 401 ? '키가 맞지 않아요.' : '연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
+    });
+  }
+  function xlSend(){
+    if(xlBusy) return;
+    var key = xlKey();
+    if(!key){ xlShowKey('먼저 방 키를 넣어 주세요.'); toast('🔑 방 키를 먼저 넣어 주세요'); return; }
+    if(!xlFile){
+      xlMsgBox('err', '엑셀 파일을 먼저 골라 주세요.');
+      elXDrop.classList.add('on');
+      setTimeout(function(){ elXDrop.classList.remove('on'); }, 700);
+      return;
+    }
+    var f = xlFile;
+    var ask = String(elXAsk.value || '').trim() || XL_DEF_ASK;
+    var who = elXWho.value || 'auto';
+    if(who === 'auto') who = '@피클4';
+    var code = 'x' + Date.now().toString(36);
+    var sender = (elCSender && elCSender.value) ? elCSender.value : '똑똑이';
+    xlBusy = true;
+    elXGo.disabled = true;
+    xlMsgBox('', '올리는 중…');
+    write(XK.ask, String(elXAsk.value || ''));
+    write(XK.who, elXWho.value || 'auto');
+    chReadB64(f, function(b64){
+      if(!b64){ xlFinish('err', '파일을 읽지 못했어요. 다시 골라 주세요.'); return; }
+      if(b64.length > XL_MAX_B64){ xlFinish('err', '파일이 700KB를 넘어 올릴 수 없어요. 필요한 시트만 남기거나 CSV로 저장해 주세요.'); return; }
+      var content = XL_REQ + ' #' + code + '] ' + ask + '\n' +
+        who + ' 파일: ' + (f.name || 'file') + ' (' + chKB(f.size) + ')\n' +
+        '완성 엑셀은 이 글에 답글로 ' + XL_DONE + ' #' + code + '] 표시와 함께 첨부해 주세요.';
+      chApi('/api/rooms/' + CHAT_ROOM + '/messages', {method:'POST', body: JSON.stringify({
+        sender: sender, content: content,
+        attachment: { filename: f.name || 'file', mime_type: f.type || 'application/octet-stream', data_base64: b64 }
+      })}).then(function(){
+        xlFile = null;
+        elXFile.value = '';
+        xlPaintDrop();
+        toast('🚀 뚝딱 요청을 올렸어요 · 5분 안에 착수해요');
+        xlFinish('ok', who + '에게 뚝딱 요청을 올렸어요. 결과는 아래 카드에 바로 떠요.');
+        xlAt = 0;
+        return xlLoad(true);
+      }).catch(function(err){
+        if(err.status === 401){
+          xlShowKey('키가 맞지 않아요. 다시 넣어 주세요.');
+          xlFinish('err', '방 키가 맞지 않아요.');
+          return;
+        }
+        if(err.status === 413){ xlFinish('err', '파일이 너무 커요(700KB까지). 시트를 줄이거나 CSV로 저장해 주세요.'); return; }
+        xlFinish('err', '올리지 못했어요 · ' + (err.message || '다시 시도'));
+      });
+    });
+  }
+  function xlFinish(kind, text){
+    xlBusy = false;
+    elXGo.disabled = false;
+    xlMsgBox(kind, text);
+  }
+  function xlOnShow(){
+    var key = xlKey();
+    if(!key){ xlPaint([]); elXKeyBox.hidden = false; elXKeyErr.textContent = ''; return; }
+    elXKeyBox.hidden = true;
+    if(Date.now() - xlAt < 8000) return;
+    xlLoad();
+  }
+
+  elXDrop.addEventListener('click', function(e){
+    if(e.target === elXFile) return;
+    elXFile.click();
+  });
+  elXDrop.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); elXFile.click(); }
+  });
+  elXFile.addEventListener('change', function(){ xlSetFile(elXFile.files && elXFile.files[0]); elXFile.value = ''; });
+  (function(){
+    var pane = paneOf('excel');
+    if(!pane) return;
+    var over = 0;
+    pane.addEventListener('dragenter', function(e){
+      if(!e.dataTransfer) return;
+      e.preventDefault(); over++;
+      if(current === 'excel') elXDrop.classList.add('on');
+    });
+    pane.addEventListener('dragover', function(e){
+      if(!e.dataTransfer) return;
+      e.preventDefault();
+      try{ e.dataTransfer.dropEffect = 'copy'; }catch(err){}
+    });
+    pane.addEventListener('dragleave', function(e){
+      over = Math.max(0, over - 1);
+      if(!over || !pane.contains(e.relatedTarget)) elXDrop.classList.remove('on');
+    });
+    pane.addEventListener('drop', function(e){
+      e.preventDefault();
+      over = 0; elXDrop.classList.remove('on');
+      var dt = e.dataTransfer;
+      if(dt && dt.files && dt.files.length) xlSetFile(dt.files[0]);
+    });
+  })();
+  elXGo.addEventListener('click', xlSend);
+  elXReload.addEventListener('click', function(){ xlAt = 0; xlLoad(true); toast('📦 엑셀 뚝딱 목록을 새로 불러왔어요'); });
+  elXWho.addEventListener('change', function(){ write(XK.who, elXWho.value || 'auto'); });
+  elXAsk.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); xlSend(); } });
+  elXKeyGo.addEventListener('click', xlSaveKey);
+  elXKeyIn.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); xlSaveKey(); } });
+  elXCards.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-del]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-del');
+    if(!id) return;
+    if(xlHide.indexOf(id) < 0) xlHide.push(id);
+    if(xlHide.length > 200) xlHide = xlHide.slice(xlHide.length - 200);
+    write(XK.hide, xlHide);
+    var node = b.closest('.xitem');
+    if(node){ node.parentNode.removeChild(node); }
+    toast('카드에서만 지웠어요 (소통방 기록은 그대로)');
+    if(!elXCards.querySelector('.xitem')) xlPaint([]);
+  });
+  elXAsk.value = typeof xlAskSaved === 'string' ? xlAskSaved : '';
+  xlPaintDrop();
+  elXAsk.placeholder = XL_DEF_ASK;  /* 엑셀 뚝딱 탭이 보일 때만 20초마다 결과 갱신 */
+  setInterval(function(){
+    if(current !== 'excel') return;
+    if(document.visibilityState !== 'visible') return;
+    if(Date.now() - xlAt < 15000) return;
+    if(!xlKey()) return;
+    xlLoad();
+  }, 20000);
+
   /* 소통방 탭으로 들어올 때 바로 불러오기 */
   var setRoomBase = setRoom;
   setRoom = function(r, opt){
     setRoomBase(r, opt);
     if(r === 'chat'){ chLoad(true); chPollPresence(); chReadPull(); }
+    if(r === 'excel'){ xlOnShow(); }
   };
 
   /* ── 시작 ── */
