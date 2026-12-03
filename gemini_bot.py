@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 import requests
 
@@ -13,7 +14,12 @@ FALLBACK_MODEL = "gemini-3.8-flash"
 AVAILABLE_MODELS = set()
 STATE_PATH = Path(os.environ.get("GEMINI_STATE_PATH", ".gemini-state.json"))
 INITIAL_AFTER = int(os.environ.get("GEMINI_INITIAL_AFTER", "1400"))
-MAX_REPLIES_PER_RUN = 3
+# A backlog can build up while Gemini or the schedule is unhealthy; drain it faster
+# per run, but never risk the job being killed before pending calls are saved.
+MAX_REPLIES_PER_RUN = int(os.environ.get("GEMINI_MAX_REPLIES", "8"))
+# Stop starting new calls after this many seconds so the 8-minute job timeout is
+# never reached with unsaved work; leftovers simply stay pending for the next run.
+RUN_BUDGET_SECONDS = int(os.environ.get("GEMINI_RUN_BUDGET", "240"))
 CALL = re.compile(r"(?:^|\n)\s*(?:@[^\s]+\s+)*@(?:gemini|재미나이|재미니|재미나|재미)(?![가-힣a-z0-9_])|^\s*\[gemini\]", re.I)
 SYSTEM = (
     "너는 회의실의 Gemini이며 빠른 리서치와 상위노출 분석 담당이다. 한국어 5줄 이내로 답한다. "
@@ -147,12 +153,16 @@ def scan(state, key):
     return errors
 
 def run(state, room_key, api_key):
+    started = time.monotonic()
     errors = scan(state, room_key)
     save_state(state)
     # Model/key check runs even with an empty queue, so a green job is meaningful.
     validate_model(api_key)
     replied = 0
     for p in list(state["pending"])[:MAX_REPLIES_PER_RUN]:
+        if time.monotonic() - started > RUN_BUDGET_SECONDS:
+            print(f"run budget reached; {len(state['pending'])} call(s) left for the next run")
+            break
         try:
             messages = room_get(p["room"], room_key, p["id"] - 1, 1)
             target = next((m for m in messages if m["id"] == p["id"]), None)

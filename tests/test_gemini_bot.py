@@ -78,6 +78,30 @@ class BridgeTests(unittest.TestCase):
             self.assertIn(bot.FALLBACK_MODEL,post.call_args.args[0])
             self.assertEqual(post.call_count,2)
 
+    def test_backlog_drains_several_calls_per_run_without_losing_the_rest(self):
+        state=bot.load_state()
+        state['pending']=[{'room':'general','id':1500+i} for i in range(3)]
+        def get(room,key,after,limit=50):
+            return [{'id':after+1,'sender':'뮤즈','content':'@Gemini 확인'}] if limit==1 else []
+        posts=[]
+        def post(room,key,text,reply_to_id):
+            posts.append(reply_to_id)
+            return {'message':{'id':9000+reply_to_id}}
+        with patch.object(bot,'MAX_REPLIES_PER_RUN',2),patch.object(bot,'room_get',side_effect=get),patch.object(bot,'validate_model'),patch.object(bot,'gemini_reply',return_value='확인'),patch.object(bot,'room_post',side_effect=post):
+            self.assertEqual(bot.run(state,'room-secret','model-secret'),0)
+        self.assertEqual(posts,[1500,1501])
+        self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1502])
+
+    def test_time_budget_stops_starting_new_calls_and_keeps_them_pending(self):
+        state=bot.load_state()
+        state['pending']=[{'room':'general','id':1500}]
+        def get(room,key,after,limit=50):
+            return [{'id':after+1,'sender':'뮤즈','content':'@Gemini 확인'}] if limit==1 else []
+        with patch.object(bot,'RUN_BUDGET_SECONDS',-1),patch.object(bot,'room_get',side_effect=get),patch.object(bot,'validate_model'),patch.object(bot,'gemini_reply',return_value='확인') as reply, patch.object(bot,'room_post',return_value={'message':{'id':1600}}):
+            self.assertEqual(bot.run(state,'room-secret','model-secret'),0)
+            self.assertEqual(reply.call_count,0)
+        self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1500])
+
     def test_incomplete_output_is_not_published_as_a_finished_answer(self):
         class Response:
             status_code=200
