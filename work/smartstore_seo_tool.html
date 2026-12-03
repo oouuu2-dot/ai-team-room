@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🩺 상품명 닥터 — 검색량으로 고르는 스마트스토어 상품명</title>
-<meta name="description" content="상품 정보와 검색량을 넣으면, 바로 쓸 상품명 1~2안과 이유를 보여드려요.">
+<title>📊 스토어진단 — 스마트스토어 상품명 SEO 진단·추천</title>
+<meta name="description" content="상품 정보와 검색량을 넣으면 바로 쓸 상품명 1~2안과 이유를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다.">
 <style>
   :root{
     --paper:#FBF9F5;
@@ -252,6 +252,35 @@
   .bdg.warn{color:var(--amber);border-color:#E8D3AB;background:var(--amber-bg)}
   .bdg.err{color:var(--red);border-color:#EDC6BF;background:var(--red-bg)}
 
+  /* excel — 업로드 박스 */
+  .up{
+    position:relative;border:2px dashed var(--line-2);border-radius:16px;background:var(--paper);
+    padding:24px 18px 20px;text-align:center;margin:4px 0 18px;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .up.hot{border-color:var(--green);background:var(--green-3);box-shadow:0 0 0 4px rgba(27,67,50,.07)}
+  .up.done{border-style:solid;border-color:#BBD8C4;background:#F7FBF8}
+  .up-ic{font-size:30px;line-height:1;margin-bottom:6px}
+  .up-t{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+  .up-s{font-size:12.5px;color:var(--ink-2);margin:0 auto 12px;max-width:54ch;word-break:keep-all;line-height:1.6}
+  .up-s b{color:var(--ink)}
+  .up-ext{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .up-ext span{font-size:11.5px;font-weight:700;color:var(--green);background:#fff;border:1px solid #C9DCCD;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .up-info{font-size:12px;color:var(--ink-2);margin:12px auto 0;max-width:64ch;word-break:keep-all;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .up-info:empty{display:none}
+  .up-info b{color:var(--green)}
+  .up-info.err{color:var(--red);border-color:#EDC6BF;background:#FEF7F5}
+  .up-alt{margin-top:2px}
+  .up-alt summary{
+    cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);list-style:none;
+    padding:9px 2px;border-top:1px solid var(--line);
+  }
+  .up-alt summary::-webkit-details-marker{display:none}
+  .up-alt summary::before{content:'＋';color:var(--gold);font-weight:700;margin-right:6px}
+  .up-alt[open] summary::before{content:'－'}
+  .up-alt summary:hover{color:var(--green)}
+  .up-alt .up-body{padding:2px 0 2px}
+
   /* excel */
   .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
   table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:13px;table-layout:fixed}
@@ -382,12 +411,12 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="eyebrow">Smartstore · Product Name Doctor</div>
-    <h1>🩺 상품명 닥터</h1>
-    <p class="sub">검색량으로 고르는 스마트스토어 상품명</p>
-    <p class="lead">상품 정보와 검색량을 넣으면, 바로 쓸 상품명 1~2안과 이유를 보여드려요</p>
+    <div class="eyebrow">SMARTSTORE · SEO DIAGNOSIS</div>
+    <h1>📊 스토어진단</h1>
+    <p class="sub">스마트스토어 상품명 SEO 진단·추천</p>
+    <p class="lead">상품 정보와 검색량을 넣으면 바로 쓸 상품명 1~2안과 이유를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다</p>
     <div class="meta-line">
-      <span class="pill g">단일 HTML 파일 · 인터넷 없이 동작</span>
+      <span class="pill g">엑셀·CSV 바로 업로드</span>
       <span class="pill">검색량 표 붙여넣기</span>
       <span class="pill">금지어 자동 검사</span>
     </div>
@@ -419,7 +448,7 @@
             </label>
             <label class="fld">
               <span class="fl">브랜드 <small>선택 — 우리 브랜드일 때만</small></span>
-              <input type="text" id="in-brand" placeholder="예: 애플파이 (비우면 제품명이 앞으로)" autocomplete="off" spellcheck="false">
+              <input type="text" id="in-brand" placeholder="예: 아동복 (비우면 제품명이 앞으로)" autocomplete="off" spellcheck="false">
             </label>
             <div class="fld">
               <span class="fl">특징 <small>2~3개 — 소재·계절·연령</small></span>
@@ -512,16 +541,33 @@
   <section id="tab-excel" hidden>
     <div class="card">
       <div class="card-head">
-        <h2>엑셀 일괄수정 보조</h2>
+        <h2>엑셀 일괄 수정</h2>
         <span class="muted">상품명 열만 다룹니다</span>
       </div>
-      <p class="hint">판매자센터에서 내려받은 엑셀에서 <b>상품번호 · 상품명 · 판매가</b> 세 열을 복사해 그대로 붙여넣으세요. 탭·쉼표·세로줄(|) 구분 모두 인식합니다.</p>
-      <textarea id="xl-input" rows="5" placeholder="상품번호&#9;기존 상품명&#9;판매가&#10;8801234500012&#9;아동 아동 티셔츠 무지 특가 무료배송&#9;9900"></textarea>
-      <div class="btnrow" style="margin-top:12px">
-        <button class="btn primary" id="xl-parse">표로 만들기</button>
-        <button class="btn" id="xl-sample">샘플 3행 채우기</button>
-        <button class="btn ghost" id="xl-clear">초기화</button>
+      <p class="hint">판매자센터에서 내려받은 <b>엑셀 파일을 그대로 올리면</b> <b>상품번호 · 상품명 · 판매가</b> 열을 자동으로 찾아 아래 표에 채웁니다.</p>
+
+      <div class="up" id="xl-drop">
+        <input type="file" id="xl-file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+        <div class="up-ic">📗</div>
+        <p class="up-t">엑셀 파일을 여기로 끌어다 놓으세요</p>
+        <p class="up-s">판매자센터의 <b>상품 일괄등록·수정 양식</b>이나 <b>상품 목록 내려받기</b> 파일을 그대로 쓰면 됩니다. 헤더(상품명·판매가) 행을 찾아 열을 자동으로 맞춥니다.</p>
+        <div class="up-ext"><span>.XLSX</span><span>.XLS</span><span>.CSV</span></div>
+        <button class="btn primary" id="xl-pick" type="button">엑셀 파일 선택</button>
+        <div class="up-info" id="xl-fileinfo"></div>
       </div>
+
+      <details class="up-alt">
+        <summary>엑셀 없이 표를 복사해 붙여넣기 (보조)</summary>
+        <div class="up-body">
+          <p class="hint" style="margin:6px 0 10px">엑셀에서 <b>상품번호 · 기존 상품명 · 판매가</b> 세 열을 복사해 붙여넣으세요. 탭·쉼표·세로줄(|) 구분 모두 인식합니다.</p>
+          <textarea id="xl-input" rows="5" placeholder="상품번호&#9;기존 상품명&#9;판매가&#10;8801234500012&#9;아동 아동 티셔츠 무지 특가 무료배송&#9;9900"></textarea>
+          <div class="btnrow" style="margin-top:12px">
+            <button class="btn primary" id="xl-parse">표로 만들기</button>
+            <button class="btn" id="xl-sample">샘플 3행 채우기</button>
+            <button class="btn ghost" id="xl-clear">초기화</button>
+          </div>
+        </div>
+      </details>
 
       <div class="sum" id="xl-sum" hidden>
         <span>전체 <b id="sum-total">0</b>행</span>
@@ -551,15 +597,16 @@
 
       <div class="btnrow" style="margin-top:14px" id="xl-actions" hidden>
         <button class="btn primary" id="xl-copycol">수정된 상품명만 복사</button>
-        <button class="btn" id="xl-tsv">TSV 다운로드</button>
+        <button class="btn" id="xl-xlsx">엑셀(XLSX) 다운로드</button>
         <button class="btn" id="xl-csv">CSV 다운로드</button>
+        <button class="btn" id="xl-tsv">TSV 다운로드</button>
         <button class="btn" id="xl-tidy">빈 칸 자동 정리 제안</button>
       </div>
 
       <div class="note">
-        <b>판매자센터에 붙여넣는 요령</b> — <b>수정된 상품명만 복사</b>를 누르면 상품명만 한 줄에 하나씩 복사됩니다.
-        판매자센터 일괄수정에서 상품명 열의 첫 칸을 클릭하고 붙여넣으면 판매가·재고·상품번호는 그대로 남습니다.
-        엑셀에서 작업한다면 TSV 파일을 열어 <b>수정 상품명</b> 열만 복사해 쓰세요.
+        <b>판매자센터에 반영하는 방법</b> — <b>상품 일괄수정 양식</b>에 올릴 파일을 <b>엑셀(XLSX) 다운로드</b>로 받아 <b>수정 상품명</b> 열만 골라 쓰세요.
+        한 행만 고칠 때는 <b>수정된 상품명만 복사</b>를 눌러 상품명 열 첫 칸에 붙여넣으면 판매가·재고·상품번호는 그대로 남습니다.
+        원본 파일의 다른 열은 건드리지 않습니다.
       </div>
     </div>
 
@@ -651,12 +698,25 @@
       </div>
 
       <div class="card">
+        <h2 style="margin-bottom:12px">엑셀 파일, 이렇게 올려요</h2>
+        <ol class="steps">
+          <li>판매자센터 → <b>상품 관리 → 상품 일괄등록·수정</b>에서 <b>양식(엑셀) 내려받기</b>를 하거나, 상품 목록을 엑셀로 저장합니다.</li>
+          <li><b>02 엑셀 일괄 수정</b> 탭의 점선 박스에 파일을 끌어다 놓거나 <b>엑셀 파일 선택</b>을 누릅니다. <b>.xlsx · .xls · .csv</b> 모두 됩니다.</li>
+          <li>첫 시트에서 <b>상품명·판매가·상품번호</b> 머리글 행을 찾아 열을 자동으로 맞춥니다. 머리글이 없으면 값 모양으로 열을 추정합니다.</li>
+          <li>읽은 열과 행 수가 박스 아래에 표시됩니다. 열이 다르게 잡혔다면 <b>표를 복사해 붙여넣기</b>를 쓰세요.</li>
+        </ol>
+        <div class="note">
+          엑셀 읽기는 <b>SheetJS</b>라는 라이브러리를 파일을 처음 올릴 때 인터넷에서 한 번 받아 씁니다(파일은 브라우저 안에서만 읽고 어디로도 보내지 않습니다). 인터넷이 없으면 <b>표를 복사해 붙여넣기</b>가 그대로 동작합니다.
+        </div>
+      </div>
+
+      <div class="card">
         <h2 style="margin-bottom:12px">세 탭 쓰는 순서</h2>
         <ol class="steps">
           <li><b>01 상품명 진단·추천</b> — 상품 정보와 검색량을 넣고 1안을 복사합니다. 태그 추천은 태그 칸에 따로 넣으세요.</li>
           <li><b>내 상품명 진단</b> — 지금 쓰는 상품명을 넣어 금지어·중복·길이·검색량 없는 단어를 확인합니다.</li>
-          <li><b>02 엑셀 일괄 수정</b> — 기존 상품 목록을 붙여넣고 행마다 검사받으며 고칩니다. <b>빈 칸 자동 정리 제안</b>은 금지어·중복만 걸러 낸 초안입니다.</li>
-          <li>문제가 다 사라지면 <b>수정된 상품명만 복사</b>로 판매자센터에 붙여넣고, 이틀 뒤 노출을 확인합니다.</li>
+          <li><b>02 엑셀 일괄 수정</b> — 판매자센터에서 내려받은 <b>엑셀(.xlsx·.xls·.csv)</b>을 끌어다 놓으면 상품번호·상품명·판매가 열을 자동으로 찾아 표에 채웁니다. 행마다 검사받으며 고치고, <b>빈 칸 자동 정리 제안</b>은 금지어·중복만 걸러 낸 초안입니다.</li>
+          <li>문제가 다 사라지면 <b>엑셀(XLSX)</b> 또는 <b>CSV</b>로 내려받아 판매자센터 일괄수정에 올리고, 이틀 뒤 노출을 확인합니다.</li>
         </ol>
         <div class="note">
           이 도구는 <b>상품명·태그 작성 보조</b>입니다. 네이버 상위노출 기준은 공개되지 않아 결과를 보장하지 않아요. 카테고리·속성·태그도 함께 채워주세요.
@@ -666,7 +726,7 @@
   </section>
 
   <div class="foot">
-    <span class="fn">🩺 상품명 닥터 · 검색량으로 고르는 스마트스토어 상품명</span>
+    <span class="fn">📊 스토어진단 · 스마트스토어 상품명 SEO 진단·추천</span>
     <span>네이버 상위노출 기준은 공개되지 않아 결과를 보장하지 않아요. 카테고리·속성·태그도 함께 채워주세요</span>
     <span>모든 계산은 이 파일 안에서만 실행됩니다 · 입력한 내용은 어디로도 전송되지 않습니다</span>
   </div>
@@ -1518,7 +1578,7 @@
 
   const SAMPLE_FIELDS = {
     product: '아기 수면조끼',
-    brand: '애플파이',
+    brand: '아동복',
     material: '누빔',
     season: '겨울',
     age: '신생아',
@@ -1552,6 +1612,214 @@
 
   /* ---------- 엑셀 ---------- */
   const xl = { rows: [] };
+
+  /* 엑셀 파일 읽기 — SheetJS(CDN)는 파일을 처음 올릴 때 한 번만 불러옵니다 */
+  const XLSX_SRC = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+  const XL_MAX_ROWS = 1500;
+  let xlsxLoading = null;
+
+  function loadSheetJS(){
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (xlsxLoading) return xlsxLoading;
+    xlsxLoading = new Promise(function(resolve, reject){
+      const s = document.createElement('script');
+      s.src = XLSX_SRC;
+      s.async = true;
+      s.onload = function(){ window.XLSX ? resolve(window.XLSX) : reject(new Error('empty')); };
+      s.onerror = function(){ reject(new Error('cdn')); };
+      document.head.appendChild(s);
+    });
+    xlsxLoading.catch(function(){ xlsxLoading = null; });
+    return xlsxLoading;
+  }
+
+  const normHead = function(v){
+    return String(v == null ? '' : v).replace(/\uFEFF/g, '').replace(/[\s\u00a0]+/g, '');
+  };
+  const cellText = function(v){
+    if (v == null) return '';
+    if (v instanceof Date) return v.toISOString().slice(0, 10);
+    return String(v).replace(/[\s\u00a0]+/g, ' ').trim();
+  };
+  const cleanNum = function(v){
+    const t = cellText(v);
+    return /^\d+\.0+$/.test(t) ? t.replace(/\.0+$/, '') : t;
+  };
+
+  /* 헤더 행과 열 찾기: 상품명(필수) + 판매가·상품번호 */
+  function detectColumns(matrix){
+    let head = null;
+    const limit = Math.min(matrix.length, 20);
+    for (let i = 0; i < limit; i++){
+      const H = (matrix[i] || []).map(normHead);
+      if (!H.length) continue;
+      const nameI = H.findIndex(function(h){ return h && (h === '상품명' || h === '스토어전용상품명' || h === '스마트스토어전용상품명' || /상품명$/.test(h)); });
+      const priceI = H.findIndex(function(h){ return h === '판매가' || h === '할인가' || /판매가$/.test(h); });
+      const noI = (function(){
+        const prefs = ['상품번호(스마트스토어)', '상품번호', '상품번호(윈도)'];
+        for (let p = 0; p < prefs.length; p++){
+          const i = H.indexOf(prefs[p]);
+          if (i >= 0) return i;
+        }
+        return H.findIndex(function(h){ return /상품번호|상품코드/.test(h) && !/그룹/.test(h); });
+      })();
+      if (nameI < 0) continue;
+      if (priceI < 0 && noI < 0) continue;
+      const score = 3 + (priceI >= 0 ? 2 : 0) + (noI >= 0 ? 1 : 0);
+      if (!head || score > head.score) head = { row: i, score: score, name: nameI, price: priceI, no: noI };
+    }
+    if (head){
+      const H = (matrix[head.row] || []).map(normHead);
+      const data = matrix.slice(head.row + 1);
+      const filled = function(i){
+        if (i < 0) return 0;
+        let n = 0;
+        for (let r = 0; r < Math.min(data.length, 60); r++){ if (cellText((data[r] || [])[i])) n++; }
+        return n;
+      };
+      /* 스마트스토어전용 상품명에 값이 있으면 그 열을 우선 */
+      const smart = H.indexOf('스마트스토어전용상품명');
+      if (smart >= 0 && smart !== head.name && filled(smart) > filled(head.name)) head.name = smart;
+      if (head.price < 0){
+        const alt = H.findIndex(function(h){ return /^판매가격$|^가격$/.test(h); });
+        if (alt >= 0) head.price = alt;
+      }
+      head.how = 'header';
+      head.start = head.row + 1;
+      return head;
+    }
+    return inferByData(matrix);
+  }
+
+  /* 헤더가 없는 파일: 데이터 모양으로 열 추정 */
+  function inferByData(matrix){
+    const n = Math.min(matrix.length, 60);
+    let width = 0;
+    for (let r = 0; r < n; r++) width = Math.max(width, (matrix[r] || []).length);
+    const stats = [];
+    for (let c = 0; c < Math.min(width, 12); c++){
+      const s = { c: c, text: 0, long: 0, code: 0, num: 0 };
+      for (let r = 0; r < n; r++){
+        const v = cellText((matrix[r] || [])[c]);
+        if (!v) continue;
+        const bare = v.replace(/[\s,]/g, '');
+        if (/^\d{8,}$/.test(bare)) s.code++;
+        else if (/^[\d,.]+$/.test(bare)) s.num++;
+        else { s.text++; if (bare.length >= 4) s.long++; }
+      }
+      stats.push(s);
+    }
+    const pick = function(fn, exclude){
+      let best = null;
+      stats.forEach(function(s){
+        if (exclude.indexOf(s.c) >= 0) return;
+        if (!best || fn(s) > fn(best)) best = s;
+      });
+      return best && fn(best) > 0 ? best.c : -1;
+    };
+    const nameI = pick(function(s){ return s.long; }, []);
+    if (nameI < 0) return null;
+    const noI = pick(function(s){ return s.code; }, [nameI]);
+    const priceI = pick(function(s){ return s.num; }, [nameI, noI]);
+    return { row: -1, start: 0, name: nameI, price: priceI, no: noI, how: 'infer' };
+  }
+
+  function rowsFromMatrix(matrix, cols){
+    const out = [];
+    let cut = false;
+    for (let i = cols.start; i < matrix.length; i++){
+      const r = matrix[i] || [];
+      const name = cellText(r[cols.name]);
+      if (!name) continue;
+      out.push({
+        no: cols.no >= 0 ? cleanNum(r[cols.no]) : '',
+        orig: name,
+        price: cols.price >= 0 ? cleanNum(r[cols.price]) : '',
+        edit: ''
+      });
+      if (out.length >= XL_MAX_ROWS){ cut = true; break; }
+    }
+    return { rows: out, cut: cut };
+  }
+
+  function setFileInfo(html, isErr){
+    const el = $('#xl-fileinfo');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.className = 'up-info' + (isErr ? ' err' : '');
+  }
+  function openAlt(){
+    const d = document.querySelector('.up-alt');
+    if (d && !d.open) d.open = true;
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    const name = file.name || '파일';
+    const ext = (String(name).split('.').pop() || '').toLowerCase();
+    if (['xlsx', 'xls', 'xlsm', 'csv', 'txt'].indexOf(ext) < 0){
+      setFileInfo('⚠️ <b>' + esc(name) + '</b> — .xlsx · .xls · .csv 파일만 올릴 수 있습니다.', true);
+      toast('.xlsx · .xls · .csv 파일만 올릴 수 있습니다');
+      return;
+    }
+    setFileInfo('📗 <b>' + esc(name) + '</b> 읽는 중…');
+    const reader = new FileReader();
+    reader.onerror = function(){ setFileInfo('⚠️ 파일을 읽지 못했습니다 — 다시 시도해 주세요.', true); };
+    reader.onload = function(){
+      const buf = reader.result;
+      loadSheetJS().then(function(XLSX){
+        let wb = null;
+        try {
+          const bytes = new Uint8Array(buf);
+          if (ext === 'csv' || ext === 'txt'){
+            const txt = new TextDecoder('utf-8').decode(bytes);
+            wb = txt.indexOf('\uFFFD') >= 0
+              ? XLSX.read(bytes, { type: 'array', codepage: 949 })
+              : XLSX.read(txt, { type: 'string' });
+          } else {
+            wb = XLSX.read(bytes, { type: 'array', cellDates: true });
+          }
+        } catch (e) {
+          wb = null;
+        }
+        if (!wb || !wb.SheetNames || !wb.SheetNames.length){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — 엑셀 형식을 읽지 못했어요. 엑셀에서 <b>.xlsx</b>로 다시 저장한 뒤 올려 주세요.', true);
+          return;
+        }
+        const sheetName = wb.SheetNames[0];
+        const matrix = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: false, defval: '', blankrows: false });
+        const cols = detectColumns(matrix);
+        if (!cols){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — <b>상품명</b> 열을 찾지 못했습니다. 상품명·판매가 머리글이 있는 파일인지 확인하거나, 아래 <b>표를 복사해 붙여넣기</b>를 쓰세요.', true);
+          openAlt();
+          return;
+        }
+        const res = rowsFromMatrix(matrix, cols);
+        if (!res.rows.length){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — 상품명 열이 비어 있습니다. 다른 시트나 다른 파일을 확인해 주세요.', true);
+          return;
+        }
+        xl.rows = res.rows;
+        renderTable();
+        updateSummary();
+        $('#xl-drop').classList.add('done');
+        const headCells = matrix[cols.row] || [];
+        const label = function(i, fallback){ return i >= 0 ? '<b>' + esc(cellText(headCells[i]) || fallback) + '</b>' : '<b>' + fallback + '</b> 없음'; };
+        let info = '📗 <b>' + esc(name) + '</b>';
+        if (wb.SheetNames.length > 1) info += ' · 시트 <b>' + esc(sheetName) + '</b>';
+        info += '<br>읽은 열: ' + label(cols.no, '상품번호') + ' · ' + label(cols.name, '상품명') + ' · ' + label(cols.price, '판매가');
+        info += '<br><b>' + res.rows.length.toLocaleString('ko-KR') + '행</b>을 표에 채웠습니다';
+        if (cols.how === 'infer') info += ' — 머리글을 찾지 못해 값 모양으로 열을 잡았습니다. 표에서 맞는지 확인해 주세요';
+        if (res.cut) info += ' — 앞 ' + XL_MAX_ROWS.toLocaleString('ko-KR') + '행만 표시합니다';
+        setFileInfo(info, false);
+        toast(res.rows.length + '행을 표로 만들었습니다');
+      }).catch(function(){
+        setFileInfo('⚠️ 엑셀 읽기 라이브러리(SheetJS)를 불러오지 못했어요 — 인터넷 연결을 확인하거나, 아래 <b>표를 복사해 붙여넣기</b>로 진행해 주세요.', true);
+        openAlt();
+      });
+    };
+    reader.readAsArrayBuffer(file);
+  }
 
   const SAMPLE = [
     ['8801234500012', '아동 아동 티셔츠 무지 티셔츠 특가 무료배송', '9900'],
@@ -1797,7 +2065,32 @@
       }
     });
 
-    // 엑셀
+    // 엑셀 — 파일 업로드(드래그앤드롭 · 파일 선택)
+    const drop = $('#xl-drop');
+    const fileInp = $('#xl-file');
+    ['dragenter', 'dragover'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.add('hot'); });
+    });
+    ['dragleave', 'dragend'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.remove('hot'); });
+    });
+    drop.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.remove('hot');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    /* 파일을 잘못 떨구면 브라우저가 그 파일을 열어버리는 것을 막음 */
+    window.addEventListener('dragover', function(e){ e.preventDefault(); });
+    window.addEventListener('drop', function(e){ e.preventDefault(); });
+    $('#xl-pick').addEventListener('click', function(){ fileInp.click(); });
+    fileInp.addEventListener('change', function(){
+      const f = this.files && this.files[0];
+      if (f) handleFile(f);
+      this.value = '';
+    });
+
+    // 엑셀 — 붙여넣기(보조)
     $('#xl-sample').addEventListener('click', function(){
       $('#xl-input').value = SAMPLE.map(function(r){ return r.join('\t'); }).join('\n');
       doParse();
@@ -1815,6 +2108,8 @@
       xl.rows = [];
       renderTable();
       updateSummary();
+      $('#xl-drop').classList.remove('done');
+      setFileInfo('');
       toast('초기화했습니다');
     });
     $('#xl-body').addEventListener('input', function(e){
@@ -1881,6 +2176,26 @@
       });
       download('상품명_수정_' + stamp() + '.csv', '\uFEFF' + head + '\n' + lines.join('\n'), 'text/csv');
       toast('CSV 파일을 내려받았습니다');
+    });
+    $('#xl-xlsx').addEventListener('click', function(){
+      if (!xl.rows.length) { toast('먼저 엑셀 파일을 올리거나 표를 만드세요'); return; }
+      const btn = this;
+      btn.disabled = true;
+      loadSheetJS().then(function(XLSX){
+        const aoa = [['상품번호', '기존 상품명', '수정 상품명', '판매가']];
+        xl.rows.forEach(function(r){
+          const p = String(r.price == null ? '' : r.price).replace(/[^0-9.-]/g, '');
+          aoa.push([r.no, r.orig, (r.edit || '').trim() || r.orig, p === '' ? '' : Number(p)]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{ wch: 16 }, { wch: 46 }, { wch: 46 }, { wch: 10 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, '상품명 수정');
+        XLSX.writeFile(wb, '상품명_수정_' + stamp() + '.xlsx');
+        toast('엑셀 파일을 내려받았습니다');
+      }).catch(function(){
+        toast('엑셀 라이브러리를 불러오지 못했습니다 — CSV 다운로드를 쓰세요');
+      }).then(function(){ btn.disabled = false; });
     });
   }
 
