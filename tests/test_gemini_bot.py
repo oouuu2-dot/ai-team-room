@@ -92,6 +92,28 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(posts,[1500,1501])
         self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1502])
 
+    def test_remembered_model_is_tried_first(self):
+        class Response:
+            status_code=200
+            ok=True
+            def json(self):
+                return {'candidates':[{'content':{'parts':[{'text':'연결 확인'}]}}]}
+        with patch.object(bot,'AVAILABLE_MODELS',{bot.FALLBACK_MODEL,bot.MODEL}),patch.object(bot.requests,'post',return_value=Response()) as post:
+            bot.gemini_reply('secret','general','뮤즈','@Gemini 확인',None,bot.FALLBACK_MODEL)
+            self.assertIn(bot.FALLBACK_MODEL,post.call_args.args[0])
+            self.assertEqual(bot.LAST_MODEL,bot.FALLBACK_MODEL)
+
+    def test_quota_rejection_is_retried_once_before_giving_up(self):
+        class Response:
+            def __init__(self,status):
+                self.status_code=status
+                self.ok=status==200
+            def json(self):
+                return {'candidates':[{'content':{'parts':[{'text':'연결 확인'}]}}]}
+        with patch.object(bot,'AVAILABLE_MODELS',set()),patch.object(bot,'QUOTA_RETRY_SECONDS',0),patch.object(bot.requests,'post',side_effect=[Response(429),Response(200)]) as post:
+            self.assertEqual(bot.gemini_reply('secret','general','뮤즈','@Gemini 확인'),'연결 확인')
+            self.assertEqual(post.call_count,2)
+
     def test_time_budget_stops_starting_new_calls_and_keeps_them_pending(self):
         state=bot.load_state()
         state['pending']=[{'room':'general','id':1500}]

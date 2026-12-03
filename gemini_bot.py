@@ -9,8 +9,12 @@ import requests
 
 ROOM_BASE = "https://ai-team-room.oouuu2.workers.dev"
 ROOMS = ["general", "orders", "instagram", "blog", "store", "threads", "to-me"]
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
-FALLBACK_MODEL = "gemini-3.8-flash"
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# gemini-3.6-flash answered 503 on every attempt during the 2026-12-03 incident while
+# 3.8 kept answering. The workflow still pins GEMINI_MODEL, so the bridge also remembers
+# whichever model actually answered last and tries it first on the next run.
+FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
+LAST_MODEL = ""
 AVAILABLE_MODELS = set()
 STATE_PATH = Path(os.environ.get("GEMINI_STATE_PATH", ".gemini-state.json"))
 INITIAL_AFTER = int(os.environ.get("GEMINI_INITIAL_AFTER", "1400"))
@@ -20,6 +24,10 @@ MAX_REPLIES_PER_RUN = int(os.environ.get("GEMINI_MAX_REPLIES", "8"))
 # Stop starting new calls after this many seconds so the 8-minute job timeout is
 # never reached with unsaved work; leftovers simply stay pending for the next run.
 RUN_BUDGET_SECONDS = int(os.environ.get("GEMINI_RUN_BUDGET", "240"))
+# Space calls out so a burst does not trip the per-minute quota (HTTP 429).
+INTER_CALL_SECONDS = float(os.environ.get("GEMINI_INTER_CALL_SECONDS", "4"))
+# One short retry when the quota window rejects a single call.
+QUOTA_RETRY_SECONDS = float(os.environ.get("GEMINI_QUOTA_RETRY_SECONDS", "20"))
 CALL = re.compile(r"(?:^|\n)\s*(?:@[^\s]+\s+)*@(?:gemini|재미나이|재미니|재미나|재미)(?![가-힣a-z0-9_])|^\s*\[gemini\]", re.I)
 SYSTEM = (
     "너는 회의실의 Gemini이며 빠른 리서치와 상위노출 분석 담당이다. 한국어 5줄 이내로 답한다. "
@@ -81,17 +89,35 @@ def validate_model(api_key):
     except requests.RequestException:
         raise BridgeError("Gemini model list network error") from None
 
-def gemini_reply(api_key, room, sender, content):
+def model_order(preferred):
+    order = []
+    for model in [preferred, MODEL, FALLBACK_MODEL]:
+        if model and model not in order and (model == MODEL or model in AVAILABLE_MODELS):
+            order.append(model)
+    return order
+
+def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
+    global LAST_MODEL
     try:
-        models = [MODEL] + ([FALLBACK_MODEL] if FALLBACK_MODEL != MODEL and FALLBACK_MODEL in AVAILABLE_MODELS else [])
+        models = model_order(preferred)
         for model in models:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            headers={"x-goog-api-key": api_key}, timeout=60,
-            json={"systemInstruction": {"parts": [{"text": SYSTEM}]},
-                  "contents": [{"role": "user", "parts": [{"text": f"방: {room}\n발신자: {sender}\n메시지:\n{content}"}]}],
-                  "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4}})
+            attempt = 0
+            while True:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": api_key}, timeout=60,
+                json={"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                      "contents": [{"role": "user", "parts": [{"text": f"방: {room}\n발신자: {sender}\n메시지:\n{content}"}]}],
+                      "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4}})
+                # A single 429 is usually a short quota window: wait once, then give the same
+                # model one more go, but never past the run budget.
+                if r.status_code == 429 and attempt == 0 and (deadline is None or time.monotonic() + QUOTA_RETRY_SECONDS < deadline):
+                    print("Gemini quota window; retrying once after a short wait")
+                    time.sleep(QUOTA_RETRY_SECONDS)
+                    attempt = 1
+                    continue
+                break
             if r.status_code in (404, 500, 502, 503, 504) and model != models[-1]:
-                print("Gemini primary unavailable; trying validated supported fallback")
+                print("Gemini model unavailable; trying validated supported fallback")
                 continue
             break
         data = checked(r, "Gemini generate")
@@ -102,13 +128,14 @@ def gemini_reply(api_key, room, sender, content):
         if not answer:
             raise BridgeError("Gemini empty or blocked response")
         # Never post either credential even if untrusted input induces an echo.
+        LAST_MODEL = model
         return "\n".join(answer.splitlines()[:5])[:3500]
     except requests.RequestException:
         raise BridgeError("Gemini generate network error") from None
 
 def load_state():
     if not STATE_PATH.exists():
-        return {"version": 1, "last_ids": {}, "pending": [], "answered": []}
+        return {"version": 1, "last_ids": {}, "pending": [], "answered": [], "preferred_model": ""}
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     if state.get("version") != 1:
         raise BridgeError("unsupported state version")
@@ -159,17 +186,22 @@ def run(state, room_key, api_key):
     # Model/key check runs even with an empty queue, so a green job is meaningful.
     validate_model(api_key)
     replied = 0
-    for p in list(state["pending"])[:MAX_REPLIES_PER_RUN]:
-        if time.monotonic() - started > RUN_BUDGET_SECONDS:
+    deadline = started + RUN_BUDGET_SECONDS
+    for index, p in enumerate(list(state["pending"])[:MAX_REPLIES_PER_RUN]):
+        if time.monotonic() > deadline:
             print(f"run budget reached; {len(state['pending'])} call(s) left for the next run")
             break
+        if index and INTER_CALL_SECONDS:
+            time.sleep(min(INTER_CALL_SECONDS, max(0.0, deadline - time.monotonic())))
         try:
             messages = room_get(p["room"], room_key, p["id"] - 1, 1)
             target = next((m for m in messages if m["id"] == p["id"]), None)
             if target is None:
                 state["pending"].remove(p)
                 continue  # Original was removed; do not answer a different message.
-            text = gemini_reply(api_key, p["room"], target.get("sender", "?"), target.get("content", ""))
+            text = gemini_reply(api_key, p["room"], target.get("sender", "?"), target.get("content", ""), deadline, state.get("preferred_model"))
+            if LAST_MODEL and LAST_MODEL != state.get("preferred_model"):
+                state["preferred_model"] = LAST_MODEL
             text = text.replace(api_key, "[인증정보 생략]").replace(room_key, "[인증정보 생략]")
             result = room_post(p["room"], room_key, text, p["id"])
             if not result.get("message", {}).get("id"):
