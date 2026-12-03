@@ -275,7 +275,7 @@ span.thb.none{display:flex;align-items:center;justify-content:center;font-size:1
 .cmpbar .dot{width:7px;height:7px;border-radius:2px;background:#D8D2C8;flex:0 0 auto}
 .cmpbar .dot.wk{background:#B4472A}.cmpbar .dot.d9{background:#0A7A54}.cmpbar .dot.ck{background:#6B7280}
 .cmpbar .when{margin-left:auto;font-size:9.5px;color:#98A0AC}
-@media(max-width:620px){.cmpbar .when{margin-left:0;flex:1 0 100%}}
+@media(max-width:620px){.cmpbar .lg{white-space:normal}.cmpbar .when{margin-left:0;flex:1 0 100%}}
 .rkwrap{display:flex;flex-direction:column;gap:3px;min-width:98px}
 .rkrow{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--ink3);white-space:nowrap}
 .rkrow .lab{font-size:8.5px;font-weight:800;color:var(--ink3);background:#F4F1EA;border-radius:4px;padding:0 4px;line-height:1.6}
@@ -301,6 +301,15 @@ span.thb.none{display:flex;align-items:center;justify-content:center;font-size:1
 .ourcard .okw{font-size:9.5px;font-weight:800;color:var(--ink3);background:#F4F1EA;border-radius:5px;padding:1px 5px;white-space:nowrap}
 .ourcard .rk{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;background:#F4F1EA;color:var(--ink2);white-space:nowrap}
 .ourcard .rk.dash{color:#B9BEC9}
+.ourcard.ex{border-style:dashed}
+/* ── 09시 키워드 추적 ── */
+.d9grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+@media(min-width:760px){.d9grid{grid-template-columns:1fr 1fr 1fr}}
+.d9k{display:flex;align-items:center;gap:4px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#FCFBF8;padding:5px 7px;min-width:0}
+.d9k .k{font-size:10.5px;font-weight:800;color:var(--ink2);word-break:keep-all}
+.d9k .v{font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:auto}
+.d9k .v.out{color:#B9BEC9}
+.d9k .nt{flex:1 0 100%;font-size:9px;color:#98A0AC;line-height:1.3;word-break:keep-all}
 .kwprod{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9.5px;color:var(--ink3);font-weight:700;flex-wrap:wrap}
 .kwprod .pno{font-variant-numeric:tabular-nums;color:var(--ink2)}
 .kwprod .thb{width:26px;height:26px;border-radius:6px}
@@ -343,7 +352,7 @@ html.embed .wrap{padding-top:12px}
       </div>
     </div>
     <div class="top-right">
-      <span class="date-chip">12/02 · 주간 11/23~29 · 09시 추적 대기</span>
+      <span class="date-chip">12/03 · 주간 11/23~29 · 09시 추적 반영</span>
       <div class="avatar">두</div>
     </div>
   </header>
@@ -461,6 +470,15 @@ html.embed .wrap{padding-top:12px}
       <div class="tile warn"><div class="k">간판 상품</div><div class="v"><b>31</b><span>위</span></div><div class="n">아기목도리 · 리뷰 1,710</div></div>
     </section>
 
+    <section class="card" id="d9Card">
+      <div class="ih">
+        <div><h2>09시 키워드 추적 — 11개</h2><p>네이버 쇼핑 PC·비로그인·랭킹순 · 광고 제외 · 카탈로그 포함 · 1~80위 전수 (피클2 09:00 자동 추적)</p></div>
+        <div class="right"><span class="bdg live">● 09시</span></div>
+      </div>
+      <div class="d9grid" id="d9Grid"></div>
+      <p class="notes"><b>80위 밖</b>은 1~80위 안에 노출이 없다는 뜻이에요(회색). <b>▲▼</b>는 직전 측정(12/02) 대비 등락이에요. <b>아기목도리</b>는 카탈로그를 빼고 세면 21위(▼3)예요.</p>
+    </section>
+
     <section class="card">
       <div class="ih">
         <div><h2>신상품 17개 주 키워드</h2><p>2026-11-29 14:05~14:55 · PC·비로그인·네이버 랭킹순(광고 제외) · 1페이지 80개</p></div>
@@ -488,7 +506,7 @@ html.embed .wrap{padding-top:12px}
       </div>
       <p class="notes">
         <b>주간 순위</b>는 11/23~29 판매자센터 노출 순위(네이버 쇼핑 유기 순위와 다른 숫자)예요. <b>당일 09시</b>는 피클2가 매일 09:00에 재는 네이버 쇼핑 PC·비로그인 유기 순위이고, <b>—</b>는 아직 안 잰 값이에요(추측해서 채우지 않았어요).<br>
-        <b>최근 확인</b>은 09시 추적이 시작되기 전 마지막 수동 점검 값으로, 언제 잰 값인지 함께 보여 줘요. <b>▲▼</b>는 직전 값 대비 등락이고, 회색 <b>—</b>는 비교할 이전 값이 없다는 뜻이에요.
+        <b>최근 확인</b>은 09시 추적이 시작되기 전 마지막 수동 점검 값으로, 언제 잰 값인지 함께 보여 줘요. <b>▲▼</b>는 직전 값 대비 등락이고, 회색 <b>—</b>는 비교할 이전 값이 없다는 뜻이에요. 회색 <b>키워드</b> 라벨 줄은 같은 09시 추적에서 그 상품이 잡힌 다른 키워드예요.
       </p>
     </section>
 
@@ -513,7 +531,7 @@ html.embed .wrap{padding-top:12px}
     </section>
   </div>
 
-  <footer>애플파이 스토어방 · 주간 2026-11-23~29 실측 · 당일 09시 추적 2026-12-03 09:00부터</footer>
+  <footer>애플파이 스토어방 · 주간 2026-11-23~29 실측 · 당일 09시 추적 2026-12-03 09:00 기준</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1510,7 +1528,7 @@ html.embed .wrap{padding-top:12px}
 
   var PRODUCTS = [
     {no:'5276274879', name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', price:'6,400원', review:'1,710', buy:'177', rank:'31위', tone:'', note:'간판 · 유기 25~30위', clicks:'277'},
-    {no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', price:'12,800원', review:'595', buy:'157', rank:'4위', tone:'top', note:'유기 · 신생아신발 4번째', clicks:'275'},
+    {no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', price:'12,800원', review:'595', buy:'157', rank:'4위', tone:'top', note:'유기 · 09시 2위', clicks:'275'},
     {no:'', name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', kw:'아기 목도리', price:'8,600~19,000원', review:'0~6', buy:'', rank:'80위 밖', tone:'out', note:'리뷰 0 · 같은 도매 최고가 · 상품 10종 묶음이라 번호 하나로는 안 열려요', clicks:''}
   ];
   PRODUCTS.forEach(function(p){ if(typeof p.clicks !== 'string') p.clicks = ''; });
@@ -1564,15 +1582,22 @@ html.embed .wrap{padding-top:12px}
   /* ══════════ 순위 비교 데이터 (주간 / 당일 09시) ══════════
      weeklyRank  : 2026-11-23~29 판매자센터 주간 노출 순위 (11/30 10:33 공유본)
      daily09Rank : 매일 09:00 피클2 자동 추적 · 네이버 쇼핑 PC·비로그인 유기 순위. null = 미측정(추측으로 채우지 않음)
-     latestRank  : 09시 추적 전 마지막 수동 점검 값 (피클2 12/02 13:07 보고, 직전 11/23 대비)
+     daily09[]   : 그 09시 추적의 키워드별 값 {kw, rank, prev, note} · prev는 직전 측정 대비
+     daily09Prev : 대표 키워드의 직전 값 (daily09[]가 없을 때 등락 계산용)
+     latest[]    : 09시 추적 전 마지막 수동 점검 값 (daily09가 있으면 화면은 09시 값을 보여 줌)
+     extras[]    : 상품번호가 따로 없는 같은 상품의 다른 등록·옵션 (우리 상품 카드 아래에 붙음)
      external data/work/store-room/data/ranks.json 이 있으면 그 값으로 덮어씀 */
   var RANKS = {
-    updated: '2026-12-02 13:07',
+    updated: '2026-12-03 09:00',
     dailyFrom: '2026-12-03 09:00',
     items: {
-      '5276274879': {weeklyRank:'31위', weeklyClicks:'277', d29:'14', daily09Rank:null,
+      '5276274879': {weeklyRank:'31위', weeklyClicks:'277', d29:'14',
+        daily09Rank:'27위', daily09Prev:'20위', daily09At:'2026-12-03 09:00',
+        daily09:[{kw:'아기목도리', rank:'27위', prev:'20위', note:'카탈로그 제외 시 21위'}, {kw:'유아목도리', rank:'42위', prev:'41위'}],
         latest:[{kw:'아기목도리', rank:'20위', prev:'32위'}]},
-      '7114021445': {weeklyRank:'4위', weeklyClicks:'275', d29:'34', daily09Rank:null,
+      '7114021445': {weeklyRank:'4위', weeklyClicks:'275', d29:'34',
+        daily09Rank:'2위', daily09Prev:'3위', daily09At:'2026-12-03 09:00',
+        daily09:[{kw:'신생아신발', rank:'2위', prev:'3위'}, {kw:'아기보행기화', rank:'3위', prev:'4위'}, {kw:'아기신발', rank:'80위 밖', prev:null}],
         latest:[{kw:'신생아신발', rank:'3위', prev:'2위'}, {kw:'아기보행기화', rank:'4위', prev:'1위'}]},
       '13833012203': {weeklyRank:'10위', weeklyClicks:'42', d29:'5', daily09Rank:null, latest:[]},
       '13840052825': {weeklyRank:'12위', weeklyClicks:'37', d29:'1', daily09Rank:null, latest:[]},
@@ -1585,12 +1610,24 @@ html.embed .wrap{padding-top:12px}
       '13896638643': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
       '11117342418': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]}
     },
-    /* 키워드 단위 점검 값 (상품번호를 모르는 17개 키워드 표에서 쓰기) */
+    /* 상품번호가 따로 없는 같은 상품의 다른 등록·옵션 */
+    extras: [
+      {no:'7114021445-2', parent:'7114021445', name:'신생아신발 6개월아기 여자아기 레이스 첫 걸음마신발 110 120 130 보행기화',
+        kw:'신생아신발', daily09Rank:'38위', daily09Prev:null, daily09At:'2026-12-03 09:00', note:'12/02 40위 내 없음 → 재진입'}
+    ],
+    /* 키워드 단위 09시 추적값 (상품번호를 모르는 키워드 표 · 09시 키워드 추적 카드에서 쓰기) */
     keywords: {
-      '아기목도리': {latestRank:'20위', prev:'32위'},
-      '유아목도리': {latestRank:'41위', prev:'48위'},
-      '신생아신발': {latestRank:'3위', prev:'2위'},
-      '아기보행기화': {latestRank:'4위', prev:'1위'}
+      '아기목도리': {latestRank:'27위', prev:'20위', at:'2026-12-03 09:00', note:'카탈로그 제외 시 21위(▼3)'},
+      '유아목도리': {latestRank:'42위', prev:'41위', at:'2026-12-03 09:00'},
+      '신생아신발': {latestRank:'2위', prev:'3위', at:'2026-12-03 09:00'},
+      '아기보행기화': {latestRank:'3위', prev:'4위', at:'2026-12-03 09:00'},
+      '아기신발': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '아기양말': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '신생아양말': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '유아양말': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '아기레깅스': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '베베레깅스': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'},
+      '신생아레깅스': {latestRank:'80위 밖', prev:null, at:'2026-12-03 09:00'}
     }
   };
   function rankItem(no){
@@ -1616,18 +1653,47 @@ html.embed .wrap{padding-top:12px}
       '<span class="val big' + (has ? '' : ' dash') + '">' + (has ? esc(val) : '—') + '</span>' +
       (extra || '') + '</div>';
   }
-  /* 순위 비교 셀 — 주간 / 당일 09시 / 최근 확인(있을 때) + 등락 */
+  /* 09시 추적값 → 키워드별 줄 목록. daily09[]가 있으면 그걸, 없으면 daily09Rank 한 줄 */
+  function d9Rows(r){
+    if(!r) return [];
+    if(r.daily09 && r.daily09.length) return r.daily09;
+    if(!r.daily09Rank) return [];
+    return [{kw:'', rank:r.daily09Rank, prev:r.daily09Prev || null}];
+  }
+  function d9RowHtml(d, lab){
+    return '<div class="rkrow"><span class="lab d9">' + esc(lab || '09시') + '</span>' +
+      '<span class="val big' + (d.rank ? '' : ' dash') + '"' + (d.note ? ' title="' + esc(d.note) + '"' : '') + '>' +
+      esc(d.rank || '—') + '</span>' + (d.prev ? deltaChip(d.rank, d.prev) : '') + '</div>';
+  }
+  /* 09시 칩 — 대표 키워드 + 등락, 키워드가 여럿이면 둘째 줄까지 */
+  function d9Chip(r){
+    var d9 = d9Rows(r);
+    if(!d9.length) return '<span class="rk dash" title="매일 09:00 피클2 추적 — 아직 미측정">09시 —</span>';
+    var h = '<span class="rk" title="매일 09:00 피클2 추적' + (r.daily09At ? ' · ' + esc(r.daily09At) : '') + '">09시 ' + esc(d9[0].rank) + '</span>' + (d9[0].prev ? deltaChip(d9[0].rank, d9[0].prev) : '');
+    d9.slice(1, 3).forEach(function(d){
+      h += '<span class="rk" title="' + esc(d.kw) + ' · 09시 추적">' + esc(d.kw) + ' ' + esc(d.rank) + '</span>' + (d.prev ? deltaChip(d.rank, d.prev) : '');
+    });
+    return h;
+  }
+  /* 순위 비교 셀 — 주간 / 당일 09시(키워드별) / 최근 수동 점검(09시 값이 없을 때) + 등락 */
   function rankCell(no, kw){
     var r = rankItem(no) || {};
     var h = '<div class="rkwrap">';
     h += rkRow('주간', 'wk', r.weeklyRank || null);
-    h += rkRow('09시', 'd9', r.daily09Rank || null);
-    var lt = (r.latest && r.latest.length) ? r.latest : null;
-    if(lt){
-      h += '<div class="rkrow"><span class="lab ck">최근</span><span class="val' + (lt[0].rank ? '' : ' dash') + '">' + esc(lt[0].rank || '—') + '</span>' + deltaChip(lt[0].rank, lt[0].prev) + '</div>';
-      if(lt[1]) h += '<div class="rkrow"><span class="lab ck">' + esc(lt[1].kw.slice(0, 4)) + '</span><span class="val">' + esc(lt[1].rank) + '</span>' + deltaChip(lt[1].rank, lt[1].prev) + '</div>';
+    var d9 = d9Rows(r);
+    if(d9.length){
+      d9.forEach(function(d, i){ h += d9RowHtml(d, i === 0 ? '09시' : d.kw); });
+    }else{
+      h += rkRow('09시', 'd9', null);
+      var lt = (r.latest && r.latest.length) ? r.latest : null;
+      if(lt){
+        h += '<div class="rkrow"><span class="lab ck">최근</span><span class="val' + (lt[0].rank ? '' : ' dash') + '">' + esc(lt[0].rank || '—') + '</span>' + deltaChip(lt[0].rank, lt[0].prev) + '</div>';
+        lt.slice(1).forEach(function(x){
+          h += '<div class="rkrow"><span class="lab ck">' + esc(String(x.kw || '').slice(0, 4)) + '</span><span class="val">' + esc(x.rank) + '</span>' + deltaChip(x.rank, x.prev) + '</div>';
+        });
+      }
+      if(!r.weeklyRank && !r.daily09Rank && !lt) h += '<div class="rkrow"><span class="lab">미측정</span><span class="val dash">—</span></div>';
     }
-    if(!r.weeklyRank && !r.daily09Rank && !lt) h += '<div class="rkrow"><span class="lab">미측정</span><span class="val dash">—</span></div>';
     h += '</div>';
     return h;
   }
@@ -1635,7 +1701,7 @@ html.embed .wrap{padding-top:12px}
   /* ══════════ 우리 상품 목록 (이미지 · 상품번호 · 순위) ══════════ */
   var OUR = [
     {no:'5276274879', name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', tag:'간판'},
-    {no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', tag:'주간 4위'},
+    {no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발'},
     {no:'13833012203', name:'유아모자 겨울모자 아이오 오리 니트 후드 유아 외출용 돌아기모자', kw:'아기 겨울모자'},
     {no:'13840052825', name:'유아모자 유아보넷 바닐라버니 골지 니트 턱끈 유아 겨울 외출 돌아기모자', kw:'유아 보넷'},
     {no:'13840052830', name:'키즈모자 군밤모자 바닐라버니 배색 귀달이 유아 겨울 외출 돌아기모자', kw:'아동 귀달이모자'},
@@ -1664,11 +1730,45 @@ html.embed .wrap{padding-top:12px}
       h += '<div class="ost">';
       if(p.kw) h += '<span class="okw">' + esc(p.kw) + '</span>';
       h += '<span class="rk' + (r.weeklyRank ? '' : ' dash') + '" title="주간 순위 11/23~29">주간 ' + (r.weeklyRank || '—') + '</span>';
-      h += '<span class="rk' + (r.daily09Rank ? '' : ' dash') + '" title="당일 09시 순위">09시 ' + (r.daily09Rank || '—') + '</span>';
-      if(r.latest && r.latest.length) h += '<span class="rk">최근 ' + esc(r.latest[0].rank) + '</span>' + deltaChip(r.latest[0].rank, r.latest[0].prev);
+      h += d9Chip(r);
+      if(!d9Rows(r).length && r.latest && r.latest.length) h += '<span class="rk">최근 ' + esc(r.latest[0].rank) + '</span>' + deltaChip(r.latest[0].rank, r.latest[0].prev);
       if(p.tag) h += '<span class="okw">' + esc(p.tag) + '</span>';
       h += '</div></div></div>';
       return h;
+    }).join('') + extrasHtml();
+  }
+  /* 같은 상품의 다른 등록·옵션 — 상품번호가 따로 없어 표에 못 넣은 건 */
+  function extrasHtml(){
+    var ex = RANKS.extras || [];
+    if(!ex.length) return '';
+    return ex.map(function(x){
+      var h = '<div class="ourcard ex">';
+      h += (x.parent ? thumbHtml(x.parent, 46) : '<span class="thb none" style="width:46px;height:46px" title="썸네일 미확보">?</span>');
+      h += '<div class="oinfo">';
+      h += '<div class="oname">' + esc(x.name) + '</div>';
+      h += '<div class="ono"><span>상품번호 <b>' + esc(x.no) + '</b></span>' + (x.parent ? '<span>· ' + esc(x.parent) + '의 다른 등록</span>' : '') + '</div>';
+      h += '<div class="ost">';
+      if(x.kw) h += '<span class="okw">' + esc(x.kw) + '</span>';
+      h += '<span class="rk' + (x.daily09Rank ? '' : ' dash') + '" title="매일 09:00 피클2 추적">09시 ' + esc(x.daily09Rank || '—') + '</span>' + (x.daily09Prev ? deltaChip(x.daily09Rank, x.daily09Prev) : '');
+      if(x.note) h += '<span class="okw">' + esc(x.note) + '</span>';
+      h += '</div></div></div>';
+      return h;
+    }).join('');
+  }
+  /* 09시 키워드 추적 카드 — ranks.json keywords{} 를 그대로 보여 줌 */
+  function renderD9(){
+    var host = $('#d9Grid');
+    if(!host) return;
+    var ks = Object.keys(RANKS.keywords || {});
+    host.innerHTML = ks.map(function(k){
+      var x = RANKS.keywords[k] || {};
+      var out = !x.latestRank || String(x.latestRank).indexOf('밖') >= 0;
+      return '<div class="d9k">' +
+        '<span class="k">' + esc(k) + '</span>' +
+        '<span class="v' + (out ? ' out' : '') + '"' + (x.note ? ' title="' + esc(x.note) + '"' : '') + '>' + esc(x.latestRank || '—') + '</span>' +
+        (out ? '' : deltaChip(x.latestRank, x.prev)) +
+        (x.note ? '<span class="nt">' + esc(x.note) + '</span>' : '') +
+        '</div>';
     }).join('');
   }
 
@@ -1685,6 +1785,7 @@ html.embed .wrap{padding-top:12px}
           RANKS.items[no] = Object.assign({}, cur, nxt);
         });
         if(d.keywords) Object.keys(d.keywords).forEach(function(k){ RANKS.keywords[k] = Object.assign({}, RANKS.keywords[k] || {}, d.keywords[k]); });
+        if(d.extras) RANKS.extras = d.extras;
         if(d.updated) RANKS.updated = d.updated;
         if(d.dailyFrom) RANKS.dailyFrom = d.dailyFrom;
         renderRank(); renderOur(); paintCmpWhen();
@@ -1795,8 +1896,8 @@ html.embed .wrap{padding-top:12px}
         '<div class="pt">' + (p.no ? thumbHtml(p.no, 40) : '') + '<div class="t">' + esc(p.name) + '</div></div>' +
         '<div class="m">' +
           '<span class="rk ' + esc(p.tone) + '" title="11/23~29 주간 노출 순위">주간 ' + esc(rk.weeklyRank || p.rank) + '</span>' +
-          '<span class="rk' + (rk.daily09Rank ? '' : ' dash') + '" title="매일 09:00 피클2 추적">09시 ' + esc(rk.daily09Rank || '—') + '</span>' +
-          ((rk.latest && rk.latest[0]) ? '<span class="rk">최근 ' + esc(rk.latest[0].rank) + '</span>' + deltaChip(rk.latest[0].rank, rk.latest[0].prev) : '') +
+          d9Chip(rk) +
+          ((!d9Rows(rk).length && rk.latest && rk.latest[0]) ? '<span class="rk">최근 ' + esc(rk.latest[0].rank) + '</span>' + deltaChip(rk.latest[0].rank, rk.latest[0].prev) : '') +
           (p.price ? '<span>가격 <b>' + esc(p.price) + '</b></span>' : '') +
           (p.review ? '<span>리뷰 <b>' + esc(p.review) + '</b></span>' : '') +
           (p.buy ? '<span>구매 <b>' + esc(p.buy) + '</b></span>' : '') +
@@ -1811,6 +1912,7 @@ html.embed .wrap{padding-top:12px}
       '</div>';
     }).join('');
     renderOur();
+    renderD9();
     paintCmpWhen();
   }
   document.addEventListener('input', function(e){
