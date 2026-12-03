@@ -163,6 +163,20 @@
   .inc{color:var(--inc);font-weight:800}
   .dec{color:var(--dec);font-weight:800}
   .bset{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+  .role{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px}
+  .b-role-main{background:linear-gradient(180deg,#B2661D,#96500F);color:#FFF7EA;font-size:10px;letter-spacing:-.01em}
+  .b-role-sub{background:var(--brown-soft);color:var(--brown-deep);border:1px solid var(--brown-line);font-size:10px}
+  /* 목표 진행률 (data-followers / data-goal 로 계산) */
+  .acct .goal{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+  .acct .goal .glbl{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:var(--brown-deep);
+    background:var(--brown-soft);border:1px solid var(--brown-line);border-radius:999px;padding:0 6px;white-space:nowrap}
+  .acct .goal .track{flex:1 1 auto;height:6px;min-width:24px}
+  .acct .goal .gval{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* 2단 운영 규칙 한 줄 */
+  .step2{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;border:1px solid var(--brown-line);background:var(--brown-soft);
+    border-radius:12px;padding:6px 10px;margin:0 0 9px;font-size:11.5px;line-height:1.45;color:var(--text-2)}
+  .step2 > b{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--brown-deep);white-space:nowrap}
+  .step2 span b{color:var(--brown-deep);font-weight:800}
 
   /* ── 오늘 할 일 ── */
   .todo{border:1px solid var(--brown-line);background:var(--brown-soft);border-radius:14px;padding:9px 11px;margin:9px 0 0}
@@ -570,6 +584,11 @@
   <section class="panel on" id="p-persona" role="tabpanel" aria-labelledby="tab-persona">
     <div class="sec"><h2>계정 7개</h2><span class="cnt">지표 12/03 08:35 · 프로필 11/29</span></div>
 
+    <div class="step2">
+      <b>오른쪽날개 2단 운영</b>
+      <span><b>1단계</b>(약 1달) 서브 6계정 <b>2천</b> 달성 → <b>2단계</b>(약 6개월) 메인 <b>@apple_2rang 1만</b> + 서브 <b>3~4천</b></span>
+    </div>
+
     <div class="toolbar">
       <div class="search"><input id="q" type="search" placeholder="계정·소재 검색 (예: 자취, 링크)" aria-label="계정 검색"></div>
       <button class="chip on" type="button" data-filter="all">전체 7</button>
@@ -584,11 +603,14 @@
       <article class="acct" data-status="todo risk" data-key="@apple_2rang 천원대 해결 언니 천원으로 해결 링크 클릭 소재 고정 반복 미디어 교체 마트 카트 100원 재연동 완료 토큰 만료 복구">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-main">메인 · 목표 1만</span></div>
             <div class="h">@apple_2rang</div>
             <div class="p">천원대 해결 언니 · 팔로워 475 (직전) · <b>지표 다음 수집</b></div>
           </div>
           <div class="bset"><span class="b b-ok">재연동 완료</span><span class="b b-ok">예약 7건</span></div>
         </div>
+        <!-- 진행률: data-followers(현재 팔로워) · data-goal(목표)만 갱신하면 자동 계산 -->
+        <div class="goal" data-followers="475" data-goal="10000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:0%"></i></span><span class="pct">—</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>수집 전</b></div><div><em>7일 글</em><b>—</b></div><div><em>좋아요</em><b>—</b></div><div><em>링크 클릭</em><b>—</b></div>
@@ -618,11 +640,13 @@
       <article class="acct" data-status="todo risk" data-key="@nan10102222 반박 불가 가성비 실험러 난 가성비 실험 기록 시그니처 소개글 링크 재택 사무실 전자책 홍보">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@nan10102222</div>
             <div class="p">반박 불가 가성비 실험러 · 팔로워 56 (+1)</div>
           </div>
           <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−81%</span></div>
         </div>
+        <div class="goal" data-followers="56" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:30.5%"></i></span><span class="pct">30.5%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>1,878</b></div><div><em>7일 글</em><b>11</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>0</b></div>
@@ -652,11 +676,13 @@
       <article class="acct" data-status="todo risk" data-key="@nadoongdoo 자취 집밥 생활 꿀템 반려 폐기 12/03 교체 완료 방석">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@nadoongdoo</div>
             <div class="p">자취·집밥·생활 꿀템 · 팔로워 59 (0)</div>
           </div>
           <div class="bset"><span class="b b-ok">교체 완료</span><span class="b dec">−35%</span></div>
         </div>
+        <div class="goal" data-followers="59" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:26.1%"></i></span><span class="pct">26.1%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>1,609</b></div><div><em>7일 글</em><b>7</b></div><div><em>좋아요</em><b>3</b></div><div><em>링크 클릭</em><b>0</b></div>
@@ -686,11 +712,13 @@
       <article class="acct" data-status="todo ok" data-key="@unic.130 생활 속 과학 한 줄 유닉 이거싸 오픈채팅 링크 재지정 정전기 결로 가습기">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@unic.130</div>
             <div class="p">생활 속 과학 한 줄 · 팔로워 8 (+1)</div>
           </div>
           <div class="bset"><span class="b inc">+77% 성장</span><span class="b b-ok">평균 초과 67%</span></div>
         </div>
+        <div class="goal" data-followers="8" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:20.0%"></i></span><span class="pct">20.0%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>1,232</b></div><div><em>7일 글</em><b>9</b></div><div><em>좋아요</em><b>2</b></div><div><em>링크 클릭</em><b>1</b></div>
@@ -719,11 +747,13 @@
       <article class="acct" data-status="todo ok" data-key="@oouuua1 오우 홈트 일상 요가 매트 실명 변경 완료 소개글">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@oouuua1</div>
             <div class="p">홈트·일상 · 팔로워 1 (0)</div>
           </div>
           <div class="bset"><span class="b inc">+41% 성장</span><span class="b b-info">이름 변경 완료</span></div>
         </div>
+        <div class="goal" data-followers="1" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:15.4%"></i></span><span class="pct">15.4%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>951</b></div><div><em>7일 글</em><b>9</b></div><div><em>좋아요</em><b>1</b></div><div><em>링크 클릭</em><b>2</b></div>
@@ -752,11 +782,13 @@
       <article class="acct" data-status="todo risk" data-key="@gracemama0 그레이스맘 등원 전쟁 엄마 육아 프로필 사진 소개글 링크 맞팔">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@gracemama0</div>
             <div class="p">등원 전쟁 엄마 · 팔로워 1 (0)</div>
           </div>
           <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">30일 −79%</span></div>
         </div>
+        <div class="goal" data-followers="1" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:4.5%"></i></span><span class="pct">4.5%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>275</b></div><div><em>7일 글</em><b>10</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>0</b></div>
@@ -786,11 +818,13 @@
       <article class="acct" data-status="todo" data-key="@silring.h 실링 살림 5분 줄이기 정수기 정리함 리메이크 수납 욕실">
         <div class="acct-h">
           <div>
+            <div class="role"><span class="b b-role-sub">서브 · 목표 2천(→3~4천)</span></div>
             <div class="h">@silring.h</div>
             <div class="p">살림 5분 줄이는 누나 · 팔로워 4 (+1)</div>
           </div>
           <div class="bset"><span class="b b-wait">조치 필요</span><span class="b dec">−54%</span></div>
         </div>
+        <div class="goal" data-followers="4" data-goal="2000"></div>
         <div class="share"><span class="lbl">7일 조회 비중</span><span class="track"><i style="width:3.5%"></i></span><span class="pct">3.5%</span></div>
         <div class="stats">
           <div><em>7일 조회</em><b>217</b></div><div><em>7일 글</em><b>8</b></div><div><em>좋아요</em><b>0</b></div><div><em>링크 클릭</em><b>1</b></div>
@@ -1269,6 +1303,22 @@
     });
     apply();
   }
+
+  /* ── 목표 대비 진행률 (data-followers / data-goal) ── */
+  Array.prototype.slice.call(document.querySelectorAll('.goal[data-goal]')).forEach(function(g){
+    var cur = Number(g.dataset.followers || 0);
+    var goal = Number(g.dataset.goal || 0);
+    if(!(goal > 0) || !isFinite(cur)) return;
+    var pct = cur / goal * 100;
+    var pctTxt = (pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%';
+    var glbl = goal >= 10000 ? (goal / 10000) + '만' : goal.toLocaleString('ko-KR');
+    var num = cur.toLocaleString('ko-KR') + ' / ' + goal.toLocaleString('ko-KR') + ' (' + pctTxt + ')';
+    g.innerHTML = '<span class="glbl">목표 ' + glbl + '</span>' +
+      '<span class="track" role="img" aria-label="목표 대비 ' + pctTxt + '"><i style="width:' +
+      Math.min(100, Math.max(pct, 1.5)).toFixed(2) + '%"></i></span>' +
+      '<span class="gval">' + num + '</span>';
+    g.setAttribute('aria-label', '팔로워 ' + num);
+  });
 
   /* ── 예약 상세 ── */
   var smBg = document.getElementById('smodalBg');
