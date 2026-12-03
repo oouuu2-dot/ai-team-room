@@ -15,6 +15,9 @@ class BridgeTests(unittest.TestCase):
         self.path = patch.object(bot,'STATE_PATH',Path(self.temp.name)/'state.json')
         self.path.start()
         self.addCleanup(self.path.stop)
+        quota = patch.object(bot,'QUOTA_EXHAUSTED_MODELS',set())
+        quota.start()
+        self.addCleanup(quota.stop)
 
     def test_explicit_aliases_not_status_mentions(self):
         for text in ['@Gemini 확인','@재미 확인','@재미나이 확인','@클로드 @Gemini 협업','[Gemini] 확인']:
@@ -91,6 +94,20 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(bot.run(state,'room-secret','model-secret'),0)
         self.assertEqual(posts,[1500,1501])
         self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1502])
+
+    def test_spare_flash_model_answers_when_the_pinned_ones_cannot(self):
+        class Response:
+            def __init__(self,status,payload=None):
+                self.status_code=status
+                self.ok=status==200
+                self.payload=payload or {'candidates':[{'content':{'parts':[{'text':'연결 확인'}]}}]}
+            def json(self):
+                return self.payload
+        quota={'error':{'status':'RESOURCE_EXHAUSTED','message':'exceeded your current quota'}}
+        with patch.object(bot,'AVAILABLE_MODELS',{'gemini-9.9-flash'}),patch.object(bot.requests,'post',side_effect=[Response(429,quota),Response(200)]) as post:
+            self.assertEqual(bot.gemini_reply('secret','general','뮤즈','@Gemini 확인'),'연결 확인')
+            self.assertIn('gemini-9.9-flash',post.call_args.args[0])
+            self.assertEqual(bot.LAST_MODEL,'gemini-9.9-flash')
 
     def test_daily_quota_exhaustion_stops_the_run_and_keeps_the_queue(self):
         class Response:

@@ -15,6 +15,10 @@ MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 # whichever model actually answered last and tries it first on the next run.
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
 LAST_MODEL = ""
+# Quotas are per model per day, so a model whose day is spent is skipped for the rest
+# of the run and another flash model may answer instead.
+QUOTA_EXHAUSTED_MODELS = set()
+SPARE_FLASH_LIMIT = int(os.environ.get("GEMINI_SPARE_FLASH_MODELS", "2"))
 AVAILABLE_MODELS = set()
 STATE_PATH = Path(os.environ.get("GEMINI_STATE_PATH", ".gemini-state.json"))
 INITIAL_AFTER = int(os.environ.get("GEMINI_INITIAL_AFTER", "1400"))
@@ -102,20 +106,26 @@ def validate_model(api_key):
             params["pageToken"] = data["nextPageToken"]
         if not found:
             raise BridgeError("configured Gemini model unavailable")
+        print("flash models offered: " + ", ".join(sorted(m for m in AVAILABLE_MODELS if "flash" in m)))
     except requests.RequestException:
         raise BridgeError("Gemini model list network error") from None
 
 def model_order(preferred):
     order = []
     for model in [preferred, MODEL, FALLBACK_MODEL]:
-        if model and model not in order and (model == MODEL or model in AVAILABLE_MODELS):
+        if model and model not in order and model not in QUOTA_EXHAUSTED_MODELS and (model == MODEL or model in AVAILABLE_MODELS):
             order.append(model)
+    spares = sorted(m for m in AVAILABLE_MODELS
+        if "flash" in m and m not in order and m not in QUOTA_EXHAUSTED_MODELS)
+    order.extend(spares[:SPARE_FLASH_LIMIT])
     return order
 
 def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
     global LAST_MODEL
     try:
         models = model_order(preferred)
+        if not models:
+            raise QuotaExhausted("every available flash model is out of quota for today")
         for model in models:
             attempt = 0
             while True:
@@ -126,9 +136,11 @@ def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
                       "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4}})
                 reason = error_reason(r) if not r.ok else ""
                 if r.status_code == 429 and is_quota_error(reason):
-                    # The day's quota is gone: no model or retry can answer, so stop the run
-                    # instead of burning minutes on calls that cannot succeed.
-                    raise QuotaExhausted(f"Gemini generate HTTP 429{reason}")
+                    # This model's day is spent: skip it for the rest of the run and let the
+                    # next flash model try. All exhausted means no answer is possible now.
+                    QUOTA_EXHAUSTED_MODELS.add(model)
+                    print("Gemini daily quota reached for this model; moving to the next")
+                    break
                 # A single 429 is usually a short quota window: wait once, then give the same
                 # model one more go, but never past the run budget.
                 if r.status_code == 429 and attempt == 0 and (deadline is None or time.monotonic() + QUOTA_RETRY_SECONDS < deadline):
@@ -137,10 +149,14 @@ def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
                     attempt = 1
                     continue
                 break
+            if r.status_code == 429 and is_quota_error(error_reason(r)) and model != models[-1]:
+                continue
             if r.status_code in (404, 500, 502, 503, 504) and model != models[-1]:
                 print("Gemini model unavailable; trying validated supported fallback")
                 continue
             break
+        if r.status_code == 429 and is_quota_error(error_reason(r)):
+            raise QuotaExhausted(f"Gemini generate HTTP 429{error_reason(r)}")
         data = checked(r, "Gemini generate")
         candidates = data.get("candidates", [])
         if candidates and candidates[0].get('finishReason') not in (None, 'STOP'):
