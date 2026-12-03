@@ -39,6 +39,12 @@ SYSTEM = (
 class BridgeError(Exception):
     pass
 
+class QuotaExhausted(BridgeError):
+    pass
+
+def is_quota_error(error):
+    return "RESOURCE_EXHAUSTED" in str(error)
+
 def calls_gemini(content):
     return bool(CALL.search(content or ""))
 
@@ -118,6 +124,11 @@ def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
                 json={"systemInstruction": {"parts": [{"text": SYSTEM}]},
                       "contents": [{"role": "user", "parts": [{"text": f"방: {room}\n발신자: {sender}\n메시지:\n{content}"}]}],
                       "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4}})
+                reason = error_reason(r) if not r.ok else ""
+                if r.status_code == 429 and is_quota_error(reason):
+                    # The day's quota is gone: no model or retry can answer, so stop the run
+                    # instead of burning minutes on calls that cannot succeed.
+                    raise QuotaExhausted(f"Gemini generate HTTP 429{reason}")
                 # A single 429 is usually a short quota window: wait once, then give the same
                 # model one more go, but never past the run budget.
                 if r.status_code == 429 and attempt == 0 and (deadline is None or time.monotonic() + QUOTA_RETRY_SECONDS < deadline):
@@ -223,6 +234,9 @@ def run(state, room_key, api_key):
             print(f"[{p['room']}] replied to {p['id']}: message {result['message']['id']}")
         except BridgeError as e:
             errors.append(f"[{p['room']}] message {p['id']}: {e}")
+            if isinstance(e, QuotaExhausted):
+                print(f"Gemini quota exhausted; {len(state['pending'])} call(s) stay pending for a later run")
+                break
     save_state(state)
     print(f"done, replied={replied}, pending={len(state['pending'])}")
     for error in errors:

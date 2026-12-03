@@ -92,6 +92,21 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(posts,[1500,1501])
         self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1502])
 
+    def test_daily_quota_exhaustion_stops_the_run_and_keeps_the_queue(self):
+        class Response:
+            status_code=429
+            ok=False
+            def json(self):
+                return {'error':{'status':'RESOURCE_EXHAUSTED','message':'You exceeded your current quota'}}
+        state=bot.load_state()
+        state['pending']=[{'room':'general','id':1500},{'room':'general','id':1501}]
+        def get(room,key,after,limit=50):
+            return [{'id':after+1,'sender':'뮤즈','content':'@Gemini 확인'}] if limit==1 else []
+        with patch.object(bot,'AVAILABLE_MODELS',set()),patch.object(bot,'room_get',side_effect=get),patch.object(bot,'validate_model'),patch.object(bot.requests,'post',return_value=Response()) as post:
+            self.assertEqual(bot.run(state,'room-secret','model-secret'),1)
+            self.assertEqual(post.call_count,1)
+        self.assertEqual([p['id'] for p in bot.load_state()['pending']],[1500,1501])
+
     def test_remembered_model_is_tried_first(self):
         class Response:
             status_code=200
