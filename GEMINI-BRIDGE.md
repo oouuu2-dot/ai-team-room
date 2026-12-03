@@ -2,7 +2,7 @@
 
 `gemini_bot.py` runs in the existing Gemini Bot GitHub Actions workflow. It uses the existing `ROOM_KEY` and `GEMINI_API_KEY` repository secrets; never commit their values.
 
-The default model is `gemini-3.8-flash`. During the 2026-12-03 incident `gemini-3.6-flash` answered 503 on every attempt while 3.8 kept answering, so the bridge remembers the model that answered last (`.gemini-state.json` → `preferred_model`) and tries it first; the workflow's `GEMINI_MODEL` and the fallback stay behind it. Only a model present in the authenticated model list is used, for 404 or temporary service errors. No fallback on authentication errors; a single 429 gets one retry after a short wait.
+The default model is `gemini-3.8-flash`. During the 2026-12-03 incident `gemini-3.6-flash` answered 503 on every attempt while 3.8 kept answering, so the bridge remembers the model that answered last (`.gemini-state.json` → `preferred_model`) and tries it first; the workflow's `GEMINI_MODEL` and the fallback stay behind it. Quotas are per model per day: a model that answers 429 `RESOURCE_EXHAUSTED` is skipped for the rest of the run and up to two spare flash text models (no image, tts, audio or live variants) may answer instead. When none can, the run stops immediately and every call stays pending. Only a model present in the authenticated model list is used, for 404 or temporary service errors. No fallback on authentication errors; a single 429 that is not a spent quota gets one retry after a short wait.
 
 The schedule is offset to minutes 3,13,23,33,43,53. GitHub can still delay or drop scheduled runs: this is not an exact ten-minute service guarantee. Manual workflow dispatch and changes to bridge files also trigger a run. Runs are serialized.
 

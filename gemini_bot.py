@@ -115,8 +115,10 @@ def model_order(preferred):
     for model in [preferred, MODEL, FALLBACK_MODEL]:
         if model and model not in order and model not in QUOTA_EXHAUSTED_MODELS and (model == MODEL or model in AVAILABLE_MODELS):
             order.append(model)
-    spares = sorted(m for m in AVAILABLE_MODELS
-        if "flash" in m and m not in order and m not in QUOTA_EXHAUSTED_MODELS)
+    spares = sorted((m for m in AVAILABLE_MODELS
+        if "flash" in m and m not in order and m not in QUOTA_EXHAUSTED_MODELS
+        and not any(k in m for k in ("image", "tts", "audio", "live", "embedding"))),
+        key=lambda m: ("preview" in m, "lite" in m, m))
     order.extend(spares[:SPARE_FLASH_LIMIT])
     return order
 
