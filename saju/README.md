@@ -40,6 +40,11 @@ work/saju-app/
   # 브라우저에서 http://localhost:8000
   ```
 
+### 배포 (GitHub Pages)
+- 저장소: `oouuu2-dot/ai-team-room`, 브랜치 `gh-pages`, 폴더 `saju/`
+- 주소: https://oouuu2-dot.github.io/ai-team-room/saju/
+- `saju/robots.txt`, `saju/sitemap.xml` 함께 배포
+
 ---
 
 ## 3. 배포하기
@@ -59,27 +64,26 @@ work/saju-app/
 
 ## 4. 애드센스(Google AdSense) 넣는 방법
 
-`index.html` 안에 **주석으로 표시된 3곳**이 있습니다. 검색(Ctrl+F)으로 `애드센스`를 찾으면 됩니다.
+`index.html` 안에 **주석으로 표시된 3곳**이 있습니다. 검색(Ctrl+F)으로 `ADSENSE_SLOT`을 찾으면 됩니다.
 
-| 위치 | 슬롯 | 설명 |
+| 위치 | 주석 마커 | 컨테이너 |
 |---|---|---|
-| ① 상단 배너 | `id="ad-top"` | 입력 폼 아래, 결과 위 (970×90 / 모바일 320×100) |
-| ② 결과 중간 | `id="ad-mid"` | 사주 명식 아래, 탭 위 (반응형) |
-| ③ 하단 배너 | `id="ad-bottom"` | 결과 아래, 이용안내 위 (반응형) |
+| ① 상단 배너 | `ADSENSE_SLOT_1_TOP` | `id="ad-top"` (입력 폼 아래, 결과 위) |
+| ② 결과 중간 | `ADSENSE_SLOT_2_MID` | `id="ad-mid"` (사주 명식 아래, 탭 위) |
+| ③ 하단 배너 | `ADSENSE_SLOT_3_BOTTOM` | `id="ad-bottom"` (결과 아래, 이용안내 위) |
 
 **넣는 순서**
 1. AdSense 승인 후 `광고 → 광고 단위별` 에서 반응형 광고 단위를 만들고 코드를 복사합니다.
-2. `index.html`에서 `<!-- ============ 애드센스 1 ...` 주석 블록을 찾습니다.
-3. 주석 기호 `<!--` 와 `-->`를 지우고, 안의 예시 `<ins ...>` 코드를 본인 코드로 바꿉니다.
-4. `<head>` 안에 애드센스 로더 스크립트를 한 번 넣습니다:
+2. `index.html`에서 `<!-- ADSENSE_SLOT_1_TOP ... -->` 주석을 찾습니다.
+3. 바로 아래 `div` 안에 발급받은 광고 코드를 그대로 붙여넣습니다.
+4. `<head>` 안에 애드센스 로더 스크립트를 한 번 넣습니다(발급받은 퍼블리셔 ID 사용):
    ```html
-   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-발급받은ID" crossorigin="anonymous"></script>
    ```
 5. 저장 후 광고가 뜨는지 확인합니다. (승인 직후에는 빈 영역으로 보일 수 있습니다.)
 
-**광고 영역 미리보기**: 페이지 맨 아래 `광고 영역 미리보기` 버튼을 누르면 3개 슬롯의 위치와 크기를 점선 박스로 확인할 수 있습니다. (기본값은 숨김이라 실제 방문자에게는 보이지 않습니다.)
-
-> 광고 코드를 넣기 전에는 슬롯 높이가 0이라 레이아웃에 빈 공간이 생기지 않습니다. 실제 광고 코드를 넣으면 자동으로 그 자리에 표시됩니다. `광고 영역 미리보기`를 켜면 점선 박스로 자리만 확인할 수 있습니다.
+> 광고 코드를 넣기 전에는 컨테이너가 비어 있어 `.ad-slot:empty { display: none; }` 로 화면에서 완전히 숨겨집니다. 위·아래 여백도 생기지 않습니다. 코드를 넣으면 그때부터 자리와 여백이 자동으로 표시됩니다.
+> `ads.txt`는 승인 후 저장소 루트에 퍼블리셔 ID로 추가하면 됩니다(현재는 미발급 상태라 없습니다).
 
 ---
 
@@ -106,10 +110,10 @@ work/saju-app/
 ### 공유·수익화
 - **결과 복사**(클립보드, 실패 시 textarea 폴백), **공유**(Web Share API → 미지원 시 링크 복사)
 - 공유 링크에 입력값이 담겨 **상대방이 같은 결과를 바로 재현** (궁합 상대까지 포함)
-- 광고 슬롯 3곳 + 미리보기 토글
-- SEO 메타(타이틀/설명/OG/JSON-LD WebApplication·FAQPage)
+- 광고 슬롯 3곳(빈 상태에서는 완전히 숨김) + 승인 후 코드 삽입용 주석 마커
+- SEO 메타(타이틀/설명/OG/JSON-LD WebApplication·FAQPage) + canonical·robots·sitemap
 - **사주 기초 가이드 6개 주제 + FAQ 5문항** (애드센스 심사·검색 유입용 정적 콘텐츠)
-- 이용안내·개인정보 안내 섹션
+- 이용안내·개인정보 안내 섹션, 푸터 **개인정보처리방침·면책조항 모달**(쿠키/광고 고지 포함)
 
 ---
 
@@ -129,7 +133,7 @@ work/saju-app/
 - 입력값은 **서버로 전송되지 않습니다.** 모든 계산은 브라우저 자바스크립트로만 처리됩니다.
 - 값을 저장(localStorage 등)하지 않습니다.
 - **공유 버튼을 누를 때만** 결과 재현에 필요한 최소 정보(이름·성별·생년월일시, 궁합 상대 정보)가 링크 주소에 담깁니다. 민감한 정보라면 공유 전에 확인하세요.
-- 애드센스를 붙이면 구글의 광고 쿠키가 사용될 수 있으므로, 운영 시 개인정보처리방침에 광고 쿠키 조항을 추가하는 것이 좋습니다.
+- 애드센스를 붙이면 구글의 광고 쿠키가 사용될 수 있습니다. 푸터의 **개인정보처리방침** 모달에 광고 쿠키·맞춤 광고 중지 방법·제3자 광고 사업자 안내를 넣어 두었습니다.
 
 ---
 
@@ -146,7 +150,11 @@ work/saju-app/
 | 탭 전환 | 5개 탭 모두 렌더링·스크롤 정상 |
 | 궁합 | 상대 입력 → 점수·세부점수·케미 정상, 공유 링크 재현 시 궁합 탭 자동 열림 |
 | 복사/공유 | file:// 환경에서 폴백 복사 동작, 토스트 표시 |
-| 광고 슬롯 | 토글 시 3곳 표시, 미표시 시 높이 0 (레이아웃 영향 없음) |
+| 광고 슬롯 | 3곳 모두 빈 상태에서 `display:none`·높이 0 (레이아웃 영향 없음), `ADSENSE_SLOT` 주석 3곳 유지 |
+| 애드센스 잔여물 | `ins.adsbygoogle` 0개, `data-ad-client` 0개, `ca-pub` 문자열 0건, 미리보기 버튼 제거 확인 |
+| 개인정보처리방침 | 모달 열림·닫힘(×·배경·Esc), 서버 미수집·브라우저 계산·쿠키/광고 고지 문구 확인 |
+| 면책조항 | 모달 열림, 참고용·의료/투자/법률 근거 불가·계산 한계 문구 확인 |
+| SEO | canonical·og:url이 `https://oouuu2-dot.github.io/ai-team-room/saju/`, robots `index, follow` |
 | 외부 요청 | 페이지 로드 시 요청 1건(자기 자신) — 완전 오프라인 |
 
 스크린샷: `shots/` 폴더 — 모바일 `01`~`10`, 데스크톱 `11`~`13`
@@ -170,7 +178,8 @@ work/saju-app/
 | 사주 풀이 문구 | `src/data.js`의 `ILGAN`, `ILJU`, `SIPSIN`, `SINSAL`, `TOJEONG` |
 | 타로 카드 문구 | `src/data.js`의 `TAROT` |
 | 오늘의 운세 점수 감각 | `src/app.js`의 `SCORE_BASE` |
-| 광고 위치 | `index.html`의 `ad-top` / `ad-mid` / `ad-bottom` |
+| 광고 위치 | `index.html`의 `ad-top` / `ad-mid` / `ad-bottom` (주석 `ADSENSE_SLOT_*`) |
+| 개인정보처리방침·면책조항 문구 | `src/head.html`의 `privacyModal` / `disclaimerModal` |
 
 수정 후 `index.html`을 직접 고쳤다면 그대로 저장하면 되고,
 `src/`를 고쳤다면 `python3 _build/build.py`를 실행하세요.

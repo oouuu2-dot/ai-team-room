@@ -7,8 +7,11 @@
 <meta name="description" content="생년월일시로 보는 정통 사주팔자. 만세력 기준 사주 명식과 오행 분석, 오늘의 운세, 2026년 병오년 신년운세, 두 사람의 궁합까지 한 번에 확인하세요.">
 <meta name="keywords" content="사주, 사주팔자, 만세력, 오늘의운세, 신년운세, 2026운세, 궁합, 오행, 십신, 일주">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://oouuu2-dot.github.io/ai-team-room/saju/">
 <meta name="theme-color" content="#0d0b09">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://oouuu2-dot.github.io/ai-team-room/saju/">
+<meta property="og:site_name" content="천기 사주">
 <meta property="og:title" content="천기(天機) 사주 — 오늘의 운세·정통 사주·2026 신년운세·궁합">
 <meta property="og:description" content="생년월일시로 읽는 나의 결. 만세력 기준 사주 명식, 오늘의 운세, 2026 신년운세, 궁합을 무료로 확인하세요.">
 <meta property="og:locale" content="ko_KR">
@@ -27,7 +30,7 @@
   천기(天機) 사주 — 단일 HTML 파일 (외부 CDN·폰트·이미지 의존 없음)
   · 모든 계산(음양력 변환, 절기, 사주팔자, 십신, 궁합)은 브라우저 안에서만 이루어집니다.
   · 입력값은 서버로 전송되지 않습니다.
-  · 애드센스 코드는 파일 안의 "애드센스" 주석 위치 3곳에 붙여넣으면 됩니다.
+  · 애드센스 코드는 파일 안의 ADSENSE_SLOT_1_TOP / 2_MID / 3_BOTTOM 주석 위치에 넣으면 됩니다.
 -->
 <style>
 /* ============================================================
@@ -228,20 +231,13 @@ h1 em::after{
 .privacy-note svg{flex:0 0 auto;margin-top:2px}
 
 /* ============================================================
-   3. Ad slots
+   3. 광고 슬롯 (Google AdSense)
+   승인 후 해당 주석 위치의 .ad-slot 안에 광고 코드를 넣으면 그때만 자리와 여백이 생깁니다.
    ============================================================ */
-.ad-slot{
-  display:flex;align-items:center;justify-content:center;
-  margin:0;padding:0;border:0;background:none;min-height:0;
-  color:#6f6350;font-size:11.5px;letter-spacing:.12em;text-align:center;
-}
-.ad-slot > span{display:none}
-.ad-slot ins{width:100%}
-body.show-ads .ad-slot{
-  min-height:96px;margin:22px 0;padding:14px;border-radius:var(--r-md);
-  border:1px dashed rgba(200,169,106,.28);background:rgba(200,169,106,.025);
-}
-body.show-ads .ad-slot > span{display:inline}
+.ad-slot{margin:0;padding:0;border:0;background:none;min-height:0;overflow:hidden}
+.ad-slot:empty{display:none}
+.ad-slot:not(:empty){margin:22px 0}
+.ad-slot ins{display:block;width:100%}
 
 /* ============================================================
    4. Result — head
@@ -487,11 +483,37 @@ footer{margin-top:34px;padding:24px 0 46px;border-top:1px solid rgba(200,169,106
 footer .f-brand{font-family:var(--serif);color:var(--gold-dim);letter-spacing:.14em;font-size:12px}
 footer .f-links{display:flex;gap:14px;justify-content:center;margin:12px 0;font-size:12px;color:#7f7158}
 footer .f-copy{font-size:11px;color:#5d5344;line-height:1.7}
-.ad-toggle{
-  display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#6f6350;margin-top:10px;
-  border:1px dashed rgba(200,169,106,.25);padding:5px 10px;border-radius:99px;
+/* 개인정보처리방침 · 면책조항 모달 */
+.f-link{
+  font-size:12px;color:#8a7c63;padding:0;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(200,169,106,.3);
 }
-.ad-toggle[aria-pressed="true"]{color:var(--gold);border-color:var(--line-strong)}
+.f-link:hover{color:var(--gold-2)}
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(6,5,4,.8)}
+.modal-panel{
+  position:relative;z-index:1;width:100%;max-width:640px;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#1b1712,#14110d);border:1px solid var(--line-strong);
+  border-radius:var(--r-lg);box-shadow:0 30px 80px -30px #000;padding:22px 20px 26px;
+}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(200,169,106,.12)}
+.modal-head h2{margin:0;font-family:var(--serif);font-size:19px;font-weight:400;color:var(--cream)}
+.modal-head .m-date{display:block;font-size:11px;color:#7f7158;margin-top:4px;letter-spacing:.02em}
+.modal-close{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(200,169,106,.25);
+  color:var(--cream-2);font-size:18px;line-height:1;display:grid;place-items:center;
+}
+.modal-close:hover{border-color:var(--line-strong);color:var(--gold-2)}
+.modal-body{font-size:13px;line-height:1.85;color:var(--cream-2)}
+.modal-body h3{margin:16px 0 6px;font-family:var(--serif);font-size:14px;font-weight:400;color:var(--gold-2)}
+.modal-body h3:first-child{margin-top:0}
+.modal-body p{margin:0 0 8px}
+.modal-body ul{margin:0 0 8px;padding-left:18px}
+.modal-body li{margin:0 0 4px}
+.modal-body a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.modal-body .fine{font-size:11.5px;color:#8a7c63}
 
 /* toast */
 .toast{
@@ -846,14 +868,10 @@ footer .f-copy{font-size:11px;color:#5d5344;line-height:1.7}
     <p>만세력으로 사주를 세우는 중…</p>
   </div>
 
-  <!-- ============================================================
-       애드센스 1 : 상단 배너
-       아래 주석을 풀고 본인의 광고 코드로 바꿔 넣으세요.
-       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-            data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-       ============================================================ -->
-  <div class="ad-slot" id="ad-top" aria-hidden="true"><span>광고 영역 · 상단 배너 (970×90 / 모바일 320×100)</span></div>
+  <!-- ADSENSE_SLOT_1_TOP : 상단 배너 (입력 폼 아래 · 결과 위)
+       애드센스 승인 후 발급받은 광고 단위 코드를 아래 컨테이너 안에 넣으면 됩니다.
+       비어 있는 동안에는 화면에 아무것도 표시되지 않습니다. -->
+  <div class="ad-slot" id="ad-top"></div>
 
   <section id="result" hidden>
     <div class="result-head">
@@ -875,11 +893,8 @@ footer .f-copy{font-size:11px;color:#5d5344;line-height:1.7}
       </div>
     </div>
 
-    <!-- ============================================================
-         애드센스 2 : 결과 중간 (사주 명식 아래 · 탭 위)
-         아래 주석을 풀고 본인의 광고 코드로 바꿔 넣으세요.
-         ============================================================ -->
-    <div class="ad-slot" id="ad-mid" aria-hidden="true"><span>광고 영역 · 결과 중간 (반응형)</span></div>
+    <!-- ADSENSE_SLOT_2_MID : 결과 중간 (사주 명식 아래 · 탭 위) -->
+    <div class="ad-slot" id="ad-mid"></div>
 
     <div class="tabs" role="tablist" aria-label="사주 결과 메뉴">
       <button class="tab" role="tab" aria-selected="true" aria-controls="panel-today" id="tab-today" data-tab="today"><span class="t-ic">☀</span>오늘의 운세</button>
@@ -896,11 +911,8 @@ footer .f-copy{font-size:11px;color:#5d5344;line-height:1.7}
     <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot" hidden></section>
   </section>
 
-  <!-- ============================================================
-       애드센스 3 : 하단 배너
-       아래 주석을 풀고 본인의 광고 코드로 바꿔 넣으세요.
-       ============================================================ -->
-  <div class="ad-slot" id="ad-bottom" aria-hidden="true"><span>광고 영역 · 하단 배너 (반응형)</span></div>
+  <!-- ADSENSE_SLOT_3_BOTTOM : 하단 배너 (결과 아래 · 이용안내 위) -->
+  <div class="ad-slot" id="ad-bottom"></div>
 
 
   <section class="guide" id="guide">
@@ -958,19 +970,99 @@ footer .f-copy{font-size:11px;color:#5d5344;line-height:1.7}
     <details>
       <summary>개인정보 처리 안내</summary>
       <p>이 페이지는 입력값을 서버로 보내지 않습니다. 모든 계산은 이용자의 브라우저에서 자바스크립트로만 처리되며, 입력값을 저장하거나 제3자에게 제공하지 않습니다. ‘공유’를 누르면 결과 재현에 필요한 최소 정보(이름·성별·생년월일시)가 링크 주소에 담길 수 있으니, 공유 전에 확인해 주세요.</p>
+      <p style="margin-top:8px"><button class="f-link" type="button" data-modal="privacyModal">개인정보처리방침 전문 보기</button></p>
     </details>
     <p class="muted" style="margin-top:14px">※ 본 서비스는 오락과 자기 성찰을 위한 참고 자료이며, 의료·투자·법률 등 중요한 결정의 근거로 사용할 수 없습니다.</p>
+    <p class="muted"><button class="f-link" type="button" data-modal="disclaimerModal">면책조항 전문 보기</button></p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-brand">天機 · 四柱</div>
-    <div class="f-links"><a href="#about">이용안내</a><a href="#about">개인정보</a><a href="#top">맨 위로</a></div>
-    <div class="f-copy">© 2026 천기 사주. 전통 명리학을 바탕으로 한 참고용 콘텐츠입니다.</div>
-    <button class="ad-toggle" id="adToggle" type="button" aria-pressed="false">광고 영역 미리보기</button>
+    <div class="f-links">
+      <a href="#about">이용안내</a>
+      <button class="f-link" type="button" data-modal="privacyModal">개인정보처리방침</button>
+      <button class="f-link" type="button" data-modal="disclaimerModal">면책조항</button>
+      <a href="#top">맨 위로</a>
+    </div>
+    <div class="f-copy">© 2026 천기 사주. 전통 명리학을 바탕으로 한 참고용 콘텐츠입니다.<br>모든 풀이는 참고용이며, 의료·투자·법률 판단의 근거가 아닙니다.</div>
   </div>
 </footer>
+
+<!-- ===================== 개인정보처리방침 ===================== -->
+<div class="modal" id="privacyModal" hidden>
+  <div class="modal-backdrop" data-close="modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-describedby="privacyBody">
+    <div class="modal-head">
+      <h2 id="privacyTitle">개인정보처리방침<span class="m-date">시행일 2026년 12월 3일</span></h2>
+      <button class="modal-close" type="button" data-close="modal" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body" id="privacyBody">
+      <p>천기 사주(이하 ‘본 사이트’)는 이용자의 개인정보를 소중히 여기며, 아래와 같이 개인정보를 처리합니다.</p>
+
+      <h3>1. 입력 정보의 처리</h3>
+      <p>입력하신 이름·성별·생년월일·태어난 시간 정보는 별도 서버에 수집·저장되지 않으며, 사용자 기기 브라우저 내에서만 계산됩니다. 본 사이트는 회원가입이 없고, 사주 계산을 위해 입력한 값을 어떠한 서버로도 전송하지 않습니다.</p>
+      <p>입력값은 브라우저 저장소(localStorage·쿠키 등)에도 저장하지 않으므로, 페이지를 닫거나 새로 고치면 입력한 내용은 남지 않습니다.</p>
+
+      <h3>2. 공유 링크</h3>
+      <p>이용자가 ‘공유’ 또는 ‘결과 복사’를 직접 선택할 때만 결과 재현에 필요한 최소 정보(이름·성별·양/음력·생년월일·태어난 시간, 궁합 상대 정보)가 링크 주소(URL)에 담깁니다. 링크를 받은 사람은 해당 정보를 볼 수 있으므로 공유 대상을 확인해 주세요. 만들어진 링크는 본 사이트 서버에 저장되지 않습니다.</p>
+
+      <h3>3. 쿠키 및 광고</h3>
+      <p>본 사이트는 Google AdSense를 통해 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용하여 이용자의 본 사이트 및 다른 사이트 방문 기록에 기반한 맞춤 광고를 게재할 수 있습니다.</p>
+      <ul>
+        <li>Google의 광고 쿠키 사용에 따라 Google과 파트너가 이용자의 방문 기록에 기반하여 광고를 게재할 수 있습니다.</li>
+        <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 사용 중지할 수 있습니다.</li>
+        <li>제3자 광고 사업자의 쿠키 사용은 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a> 또는 <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener">youronlinechoices.com</a>에서 거부할 수 있습니다.</li>
+        <li>브라우저 설정에서 쿠키를 차단할 수 있으나, 이 경우 일부 기능이나 광고 표시가 제한될 수 있습니다.</li>
+      </ul>
+
+      <h3>4. 외부 서비스</h3>
+      <p>본 사이트는 GitHub Pages를 통해 제공되며, 접속 과정에서 호스팅 사업자(GitHub)가 IP 주소·접속 일시 등 접속 기록을 수집할 수 있습니다. 광고가 게재되는 경우 Google의 개인정보처리방침이 함께 적용됩니다.</p>
+
+      <h3>5. 이용자의 권리</h3>
+      <p>본 사이트는 별도로 수집·보관하는 개인정보가 없으므로 열람·정정·삭제를 요청할 대상이 존재하지 않습니다. 공유 링크에 담긴 정보는 이용자가 링크를 만들지 않거나 브라우저 기록을 지우는 것으로 관리할 수 있습니다.</p>
+
+      <h3>6. 방침의 변경 및 문의</h3>
+      <p>본 방침이 변경되면 이 페이지에 게시하며, 중요한 변경은 시행일과 함께 안내합니다. 문의는 GitHub 저장소(oouuu2-dot/ai-team-room)의 이슈로 남겨 주세요.</p>
+      <p class="fine">※ Google의 광고 관련 개인정보 처리에 대한 자세한 내용은 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 정책</a>을 참고하세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 면책조항 ===================== -->
+<div class="modal" id="disclaimerModal" hidden>
+  <div class="modal-backdrop" data-close="modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerBody">
+    <div class="modal-head">
+      <h2 id="disclaimerTitle">면책조항<span class="m-date">참고용 콘텐츠</span></h2>
+      <button class="modal-close" type="button" data-close="modal" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body" id="disclaimerBody">
+      <h3>1. 콘텐츠의 성격</h3>
+      <p>본 사이트의 사주·오행·십신·신살·대운·신년운세·궁합·타로 콘텐츠는 전통 명리학과 상징 체계를 바탕으로 한 오락 및 자기 성찰용 참고 자료입니다. 미래의 특정 사건이나 성과를 예측·보장하지 않습니다.</p>
+
+      <h3>2. 중요한 결정의 근거로 사용 불가</h3>
+      <p>본 사이트의 풀이는 의료·건강·투자·금융·법률·세무·결혼·이사·취업 등 중요한 의사결정의 근거로 사용할 수 없습니다. 해당 분야의 전문가 상담을 권합니다. 풀이를 참고하여 내린 결정과 그 결과에 대한 책임은 이용자 본인에게 있습니다.</p>
+
+      <h3>3. 계산 기준과 한계</h3>
+      <ul>
+        <li>음력·윤달 변환은 한국천문연구원 음양력 데이터를 기준으로 합니다.</li>
+        <li>연주·월주는 절기 절입 시각을 기준으로 하며, 절입 시각은 천문 계산값으로 공표 시각과 수 분 차이가 날 수 있습니다.</li>
+        <li>출생 시간은 12지시(2시간 단위)로 입력하므로, 절입 시각이 해당 시간대에 걸치면 결과가 달라질 수 있습니다.</li>
+        <li>자시는 23:00~00:59로 보는 조자시 기준입니다.</li>
+        <li>대운수는 근사값이며, 토정비결식 풀이는 전통 144괘 원문이 아닌 간이 해설입니다.</li>
+      </ul>
+
+      <h3>4. 정확성의 보장 없음</h3>
+      <p>본 사이트는 결과의 정확성·완전성·최신성을 보장하지 않으며, 서비스 중단·오류·데이터 손실로 인한 손해에 대해 책임지지 않습니다. 사주 해석은 유파와 해석자에 따라 달라질 수 있습니다.</p>
+
+      <h3>5. 저작권</h3>
+      <p>본 사이트의 화면 구성과 해설 문구는 운영자에게 있으며, 무단 복제·재배포·상업적 이용을 금합니다. 공유 기능으로 만든 링크는 개인적인 용도로만 사용해 주세요.</p>
+      <p class="fine">※ 본 면책조항은 참고용으로 작성되었으며, 법률 자문을 대신하지 않습니다.</p>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2723,6 +2815,26 @@ function applyParams() {
   return parsed;
 }
 
+/* ---------- 개인정보처리방침 · 면책조항 모달 ---------- */
+let modalLastFocus = null;
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  modalLastFocus = document.activeElement;
+  m.hidden = false;
+  document.body.classList.add('modal-open');
+  const closeBtn = m.querySelector('.modal-close');
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+}
+function closeModal(m) {
+  if (!m) return;
+  m.hidden = true;
+  if (!$$('.modal').some(x => !x.hidden)) document.body.classList.remove('modal-open');
+  if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
+    modalLastFocus.focus({ preventScroll: true });
+  }
+}
+
 /* ---------- 시작 ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   initMainForm();
@@ -2735,10 +2847,12 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#result').hidden = true;
     window.scrollTo({ top: $('#formCard').getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
   });
-  $('#adToggle').addEventListener('click', e => {
-    const on = document.body.classList.toggle('show-ads');
-    e.currentTarget.setAttribute('aria-pressed', String(on));
-    e.currentTarget.textContent = on ? '광고 영역 숨기기' : '광고 영역 미리보기';
+  $$('[data-modal]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.modal)));
+  $$('[data-close="modal"]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal'))));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = $$('.modal').filter(m => !m.hidden).pop();
+    if (open) closeModal(open);
   });
 
   const p = applyParams();
