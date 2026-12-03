@@ -512,12 +512,12 @@ html.embed .wrap{padding-top:12px}
 
     <section class="card">
       <div class="ih">
-        <div><h2>우리 상품 — 이미지 · 상품번호 · 순위</h2><p>판매자센터·11/29 실측에서 확인된 15개 + 묶음 1건 · 상품번호를 누르면 스마트스토어로 열려요</p></div>
+        <div><h2>우리 상품 — 이미지 · 상품번호 · 순위</h2><p>상품번호 30개(11/29 확인 15개 + 12/02 신규 15개) + 묶음 1건 · 상품번호를 누르면 스마트스토어로 열려요</p></div>
         <div class="right"><span class="bdg live">● 실측</span></div>
       </div>
       <div class="ourlist" id="ourList"></div>
       <p class="notes">
-        상품번호는 11/29 순위를 재면서 확인한 값(11개)과 11/30 주간 리포트(수정 대상 10건)를 합쳐 채웠어요. 같은 상품을 두 번 등록한 <b>13896721571</b>은 삭제·비공개 상태라 <b>13896638643</b> 대표이미지를 써요. 순위가 <b>—</b>인 상품은 아직 재지 않은 값이라 비워 뒀어요.
+        상품번호는 11/29 순위를 재면서 확인한 값(11개)과 11/30 주간 리포트(수정 대상 10건)를 합쳐 채웠어요. 같은 상품을 두 번 등록한 <b>13896721571</b>은 삭제·비공개 상태라 <b>13896638643</b> 대표이미지를 써요. 순위가 <b>—</b>인 상품은 아직 재지 않은 값이라 비워 뒀어요.<br><b>12/02 신규 15건</b>은 12/02 20:37 상품 추출 CSV에서 넣었어요(앙뜨제이 13건·블랙핑크 2건). CSV에는 15건 모두 <b>판매중지·전시중</b>이었는데, 12/03 11:03 공개 상품 페이지로 다시 확인하니 <b>14건은 판매중</b>(구매하기 열림)이고 <b>13914418927</b>만 아직 <b>판매중지</b>예요. 순위는 아직 한 번도 재지 않아 전부 <b>—</b>예요.
       </p>
     </section>
 
@@ -946,7 +946,24 @@ html.embed .wrap{padding-top:12px}
     /* 2026-12-02 상품 페이지 og:image로 추가 */
     '9124389291': 'https://shop-phinf.pstatic.net/20230825_44/1692946372264QdNtI_JPEG/7839661499795351_1396246558.jpg',
     '10885362620': 'https://shop-phinf.pstatic.net/20240912_142/1726148014744UN58A_JPEG/6096779390716249_189963319.jpg',
-    '13813280939': 'https://shop-phinf.pstatic.net/20261016_282/1792082401903bG845_JPEG/prod_img_0014.jpg'
+    '13813280939': 'https://shop-phinf.pstatic.net/20261016_282/1792082401903bG845_JPEG/prod_img_0014.jpg',
+    /* 2026-12-02 신규 15건 — 애플파이 상품 추출 CSV(12/02 20:37)의 대표이미지 URL.
+       CSV는 http://shop1.phinf.naver.net 주소라 https 페이지에서 막히므로 호스트만 shop-phinf.pstatic.net으로 바꿔 넣었어요(같은 경로·같은 이미지, 12/03 15건 모두 200 확인). */
+    '13917349105': 'https://shop-phinf.pstatic.net/20261202_174/1796210146044YiAEF_JPEG/m0013.jpg',
+    '13917349104': 'https://shop-phinf.pstatic.net/20261202_275/1796210145321NRrxJ_JPEG/m0012.jpg',
+    '13917349103': 'https://shop-phinf.pstatic.net/20261202_46/1796210145162NeT3e_JPEG/m0011.jpg',
+    '13917349102': 'https://shop-phinf.pstatic.net/20261202_236/17962101449439CwRI_JPEG/m0010.jpg',
+    '13917349101': 'https://shop-phinf.pstatic.net/20261202_150/17962101444265NaKq_JPEG/m0009.jpg',
+    '13917349100': 'https://shop-phinf.pstatic.net/20261202_60/1796210144186VEYj9_JPEG/m0008.jpg',
+    '13917349099': 'https://shop-phinf.pstatic.net/20261202_68/1796210143620bIP8P_JPEG/m0007.jpg',
+    '13917349098': 'https://shop-phinf.pstatic.net/20261202_267/1796210143340vX9Dr_JPEG/m0006.jpg',
+    '13917349097': 'https://shop-phinf.pstatic.net/20261202_116/1796210143120hVOqb_JPEG/m0005.jpg',
+    '13917349096': 'https://shop-phinf.pstatic.net/20261202_198/1796210142962HmsA0_JPEG/m0004.jpg',
+    '13917349095': 'https://shop-phinf.pstatic.net/20261202_234/17962101425054U4Xl_JPEG/m0003.jpg',
+    '13917349094': 'https://shop-phinf.pstatic.net/20261202_114/1796210142214MHi16_JPEG/m0002.jpg',
+    '13917349093': 'https://shop-phinf.pstatic.net/20261202_253/1796210141921FqjQk_JPEG/m0001.jpg',
+    '13914418928': 'https://shop-phinf.pstatic.net/20261202_46/1796139551510rKv4S_JPEG/m0002.jpg',
+    '13914418927': 'https://shop-phinf.pstatic.net/20261202_48/1796139551286XuJ3B_JPEG/m0001.jpg'
   };
   function thumbUrl(no){
     var u = THUMB[no];
@@ -1608,7 +1625,23 @@ html.embed .wrap{padding-top:12px}
       '13862100175': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
       '13893293997': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
       '13896638643': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
-      '11117342418': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]}
+      '11117342418': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      /* 12/02 신규 15건 — 주간 리포트·09시 추적 전이라 전부 미측정(추측값 넣지 않음) */
+      '13917349105': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349104': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349103': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349102': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349101': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349100': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349099': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349098': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349097': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349096': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349095': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349094': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13917349093': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13914418928': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]},
+      '13914418927': {weeklyRank:null, weeklyClicks:'0', d29:'0', daily09Rank:null, latest:[]}
     },
     /* 상품번호가 따로 없는 같은 상품의 다른 등록·옵션 */
     extras: [
@@ -1715,7 +1748,23 @@ html.embed .wrap{padding-top:12px}
     {no:'9124389291', name:'신생아모자 백일아기 니트보넷 곰돌이 비니', kw:'아기 보넷'},
     {no:'10885362620', name:'마스크바라클라바 아기 후드넥워머', kw:'유아 후드워머'},
     {no:'13813280939', name:'돌아기모자 듀디 토끼 귀 뽀글 니트 턱끈 귀달이 귀도리모자', kw:'돌아기 귀도리모자'},
-    {no:'', name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', kw:'아기 목도리', tag:'상품번호 없음 · 묶음'}
+    {no:'', name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', kw:'아기 목도리', tag:'상품번호 없음 · 묶음'},
+    /* 2026-12-02 신규 15건 — 앙뜨제이 13건(13917349093~105) · 블랙핑크 2건(13914418927~928) */
+    {no:'13917349105', name:'키즈신발 유아로퍼 앙뜨제이 도트 두줄 버클 털배색 유아 겨울 코디', kw:'유아로퍼', tag:'12/02 신규'},
+    {no:'13917349104', name:'유아겨울신발 유아로퍼 앙뜨제이 털배색 버클 유아 외출용', kw:'유아 겨울신발', tag:'12/02 신규'},
+    {no:'13917349103', name:'겨울신발 아동부츠 앙뜨제이 호피 털안감 아동 외출 코디', kw:'아동부츠', tag:'12/02 신규'},
+    {no:'13917349102', name:'아동겨울신발 아동방한화 앙뜨제이 체크 배색 지퍼 아동 등하교용', kw:'아동방한화', tag:'12/02 신규'},
+    {no:'13917349101', name:'유아겨울신발 아동플랫슈즈 앙뜨제이 뽀글 패턴 스트랩 아동 외출 코디', kw:'아동플랫슈즈', tag:'12/02 신규'},
+    {no:'13917349100', name:'초등겨울신발 아동방한화 앙뜨제이 배색 끈조임 초등 등하교용', kw:'초등 아동방한화', tag:'12/02 신규'},
+    {no:'13917349099', name:'초등학생신발 아동운동화 앙뜨제이 호피 어글리 기모 선택 초등 등하교용', kw:'아동운동화', tag:'12/02 신규'},
+    {no:'13917349098', name:'주니어신발 주니어운동화 앙뜨제이 호피 배색 기모 선택 주니어 등하교용', kw:'주니어운동화', tag:'12/02 신규'},
+    {no:'13917349097', name:'유아겨울신발 유아운동화 앙뜨제이 기모 하이탑 유아 등원용', kw:'유아운동화', tag:'12/02 신규'},
+    {no:'13917349096', name:'키즈신발 아동운동화 앙뜨제이 호피 브라운 하이탑 아동 외출용', kw:'아동 하이탑', tag:'12/02 신규'},
+    {no:'13917349095', name:'키즈신발 아동부츠 앙뜨제이 태슬 스티치 털배색 아동 겨울 코디', kw:'아동부츠 태슬', tag:'12/02 신규'},
+    {no:'13917349094', name:'아동겨울신발 아동방한화 앙뜨제이 두줄 배색 부츠 아동 등하교용', kw:'아동방한화 배색', tag:'12/02 신규'},
+    {no:'13917349093', name:'유아겨울신발 유아운동화 앙뜨제이 호피 털안감 유아 외출 코디', kw:'유아운동화 호피', tag:'12/02 신규'},
+    {no:'13914418928', name:'유아머리핀 똑딱핀 호피 4종 세트 옆머리 정리', kw:'유아머리핀', tag:'12/02 신규'},
+    {no:'13914418927', name:'유아헤어핀 어린이집선물 호피 하트 미니 5종 세트 머리 장식', kw:'유아헤어핀', tag:'12/02 신규 · 판매중지'}
   ];
   function renderOur(){
     var host = $('#ourList');
