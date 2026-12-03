@@ -686,7 +686,7 @@ button{font-family:inherit;color:inherit}
             <option value="@피클5">@피클5</option>
           </select>
           <button type="button" class="xgo" id="xlGo">🚀 AI 호출해서 뚝딱 만들기</button>
-          <div class="xnote">호출 후 최대 5분 내 피클이 자동 착수합니다 · 소통방(to-me)에 올라가요</div>
+          <div class="xnote">호출 후 최대 5분 내 피클이 자동 착수합니다 · 소통방(to-me)에 올라가요<br><span id="xlNoteSub">밤 00~09시에는 감시가 쉬어 아침에 착수해요</span></div>
           <div class="xmsg" id="xlMsg" hidden></div>
           <div class="xkey" id="xlKeyBox" hidden>
             <b>🔑 방 키가 필요해요</b>
@@ -2478,6 +2478,14 @@ button{font-family:inherit;color:inherit}
       elXKeyErr.textContent = err.status === 401 ? '키가 맞지 않아요.' : '연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
     });
   }
+  function xlPaintNote(){
+    var sub = $('#xlNoteSub');
+    if(!sub) return;
+    var who = elXWho.value || 'auto';
+    sub.textContent = (who === 'auto' || who === '@피클4')
+      ? '밤 00~09시에는 감시가 쉬어 아침에 착수해요'
+      : '지금 자동 감시는 @피클4에만 걸려 있어요 — 다른 피클은 소통방을 볼 때 시작해요';
+  }
   function xlSend(){
     if(xlBusy) return;
     var key = xlKey();
@@ -2575,7 +2583,7 @@ button{font-family:inherit;color:inherit}
   })();
   elXGo.addEventListener('click', xlSend);
   elXReload.addEventListener('click', function(){ xlAt = 0; xlLoad(true); toast('📦 엑셀 뚝딱 목록을 새로 불러왔어요'); });
-  elXWho.addEventListener('change', function(){ write(XK.who, elXWho.value || 'auto'); });
+  elXWho.addEventListener('change', function(){ write(XK.who, elXWho.value || 'auto'); xlPaintNote(); });
   elXAsk.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); xlSend(); } });
   elXKeyGo.addEventListener('click', xlSaveKey);
   elXKeyIn.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); xlSaveKey(); } });
@@ -2594,6 +2602,7 @@ button{font-family:inherit;color:inherit}
   });
   elXAsk.value = typeof xlAskSaved === 'string' ? xlAskSaved : '';
   xlPaintDrop();
+  xlPaintNote();
   elXAsk.placeholder = XL_DEF_ASK;  /* 엑셀 뚝딱 탭이 보일 때만 20초마다 결과 갱신 */
   setInterval(function(){
     if(current !== 'excel') return;
