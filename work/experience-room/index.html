@@ -299,6 +299,15 @@ body.pm-open{overflow:hidden}
 .sbadge.s-rn{background:#EAF1FE;color:#1D4ED8;border-color:#C7D8FB}
 .sbadge.s-tq{background:#FBEFE7;color:#A9521F;border-color:#F0D6C2}
 .sbadge.s-rv{background:#FFF0E4;color:#C2410C;border-color:#F5CBAB}
+/* 캠페인 채널 칩 (구매평·릴스·클립·블로그·인스타 …) */
+.tchip{flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 5px;line-height:1.7;letter-spacing:-.2px;
+  white-space:nowrap;border:1px solid #E3E7DD;background:#F8FAF4;color:#4B5563}
+.tchip.ch-purchase{background:#EEF4FF;border-color:#D3E0FA;color:#2453B8}
+.tchip.ch-reels{background:#F6EEFF;border-color:#E1CFF9;color:#7B2FBE}
+.tchip.ch-clip{background:#FFF0F5;border-color:#F8D2E1;color:#BE185D}
+.tchip.ch-blog{background:#EFFAF3;border-color:#C9EBD6;color:#137A45}
+.tchip.ch-insta{background:#FDF0F6;border-color:#F7CFDF;color:#C1356B}
+.tchip.ch-yt{background:#FFF1F1;border-color:#FBD3D3;color:#C02626}
 .sfilter{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 0 3px;margin:0 0 6px}
 .sfilter::-webkit-scrollbar{display:none}
 .sfilter button{flex:0 0 auto;height:29px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;
@@ -840,6 +849,10 @@ body.pm-open{overflow:hidden}
     th.appendChild(el('span', 'ph-i', '🎁'));
     if(it.img){
       var im = document.createElement('img');
+      /* 택배의여왕 이미지 CDN(dq-files.gcdn.ntruss.com)이 github.io 리퍼러를 403으로 막아서
+         리퍼러를 아예 보내지 않는다 — src보다 먼저 걸어야 첫 요청부터 적용된다 */
+      im.referrerPolicy = 'no-referrer';
+      im.setAttribute('referrerpolicy', 'no-referrer');
       im.src = thumbSrc(it, 200);
       im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 200; im.height = 200;
       im.addEventListener('error', function(){ th.classList.add('ph'); });
@@ -857,6 +870,10 @@ body.pm-open{overflow:hidden}
     body.appendChild(el('div', 'rprod', it.p));
 
     var meta = el('div', 'rmeta');
+    (it.t || []).forEach(function(t){
+      var lb = chLabel(t);
+      if(lb) meta.appendChild(el('span', 'tchip ch-' + t, lb));
+    });
     if(it.n != null && it.a != null){
       meta.appendChild(el('span', null, fmt(it.n) + '명 모집'));
       meta.appendChild(el('i', null, '·'));
@@ -1080,7 +1097,12 @@ body.pm-open{overflow:hidden}
   }
 
   /* ───────── 사이트 탭 ───────── */
-  function tagLabel(t){ return t === 'visit' ? '방문' : t === 'ship' ? '배송' : t === 'insta' ? '인스타' : t === 'blog' ? '블로그' : '쇼핑앱'; }
+  /* 채널 태그 — 사이트 목록(SITES)과 수집 항목(t)이 같은 이름표를 쓴다 */
+  var CH_LABEL = { purchase:'구매평', reels:'릴스', clip:'클립', blog:'블로그', insta:'인스타',
+                   yt:'유튜브', short:'숏츠', threads:'스레드', tiktok:'틱톡',
+                   visit:'방문', ship:'배송', shop:'쇼핑앱' };
+  function chLabel(t){ return CH_LABEL[t] || ''; }
+  function tagLabel(t){ return chLabel(t) || '쇼핑앱'; }
   function tagChips(s, skipCat){
     var tags = el('div', 'srtags');
     ['visit','ship','insta','blog','shop'].forEach(function(t){
@@ -1159,6 +1181,8 @@ body.pm-open{overflow:hidden}
     pmMedia.innerHTML = pmCloseBtn();
     if(it.img){
       var im = document.createElement('img');
+      im.referrerPolicy = 'no-referrer';
+      im.setAttribute('referrerpolicy', 'no-referrer');
       im.src = thumbSrc(it, 600);
       im.alt = it.b + ' ' + it.p;
       im.decoding = 'async';
@@ -1173,6 +1197,7 @@ body.pm-open{overflow:hidden}
     h += '<div class="pm-chips">';
     h += '<span class="pm-chip ' + ddChipClass(d) + '">' + esc(ddText(d)) + ' · ' + esc(it.e) + '</span>';
     h += '<span class="pm-chip">' + esc(siteName(it)) + '</span>';
+    (it.t || []).forEach(function(t){ var lb = chLabel(t); if(lb) h += '<span class="pm-chip">' + esc(lb) + '</span>'; });
     if(it.mt) h += '<span class="pm-chip">🎬 ' + esc(it.mt) + '</span>';
     if(applied) h += '<span class="pm-chip ok">🧾 신청완료 · 목록에서 숨김</span>';
     else if(on) h += '<span class="pm-chip ok">☑ 체크됨</span>';
