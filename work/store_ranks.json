@@ -3,12 +3,15 @@
   "_format": {
     "updated": "이 보드를 마지막으로 갱신한 시각 (업뎃날짜)",
     "analyzed": "가장 최근에 네이버 순위를 실제로 잰 시각 (분석날짜)",
+    "analyzedBy": "그 순위를 실제로 잰 피클 이름 (분석자 — 예 '피클2'). 없으면 source.latest 의 '피클N' 표기를 읽는다",
+    "updatedBy": "이 보드(JSON)를 마지막으로 고친 피클 이름 (업뎃 주체 — 예 '피클3')",
     "items[]": "한 줄 = 상품 1개. no(상품번호) · name · kw(메인 키워드) · rank(숫자, 80위 밖이면 null) · prev(직전 순위, 처음이면 null) · analyzed/updated(그 줄의 분석·갱신 시각) · suggest(추천 상품명) · note(관리 메모) · status(직접 지정할 때만: 미측정/이탈/유지/상승/하락/진입) · care(true면 관리 필요) · pin(true면 맨 위 고정) · badge(작은 표식) · checked(확인한 범위를 그대로 적을 때: 예 '1페이지(1~40위) 0건 · 41~80위 미확인')",
     "keywords[]": "키워드 단위 순위. rank가 null이면 80위 밖 · mark(칩에 쓸 짧은 표기: 80위 밖 / 1p / 미측정) · checked(확인 범위)",
     "coverage": "이번 회차에 어디까지 쟀는지 — full80(1~80위 전수) · page1only(1페이지만) · notMeasured(IP 차단 등으로 못 잼) · notInRound(이번 목록에 없음)"
   },
   "updated": "2026-12-04 09:26",
   "analyzed": "2026-12-04 09:05",
+  "analyzedBy": "피클2",
   "updatedBy": "피클3",
   "source": {
     "rankBasis": "네이버 쇼핑 PC·비로그인 유기 순위 1~80위(랭킹순·광고 제외·카탈로그 포함)",
