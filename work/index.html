@@ -2573,9 +2573,13 @@ button{font-family:inherit;color:inherit}
       var rid = m.reply_to_id == null ? '' : String(m.reply_to_id);
       var byReply = !!(rid && byId[rid]);          /* 요청 글에 달린 진짜 답글인지 */
       var att = m.attachment || null;
-      var head = c.slice(0, 40);
-      /* 답글이면 표시가 어디에 있어도 되고, 코드만 보고 찾은 글이면 맨 앞 표시만 믿는다
-         (뮤즈가 '답글로 [뚝딱완료] 붙여 주세요'라고 쓴 안내 글을 완료로 오인하지 않게) */
+      var head = c.slice(0, 16);
+      /* 완료/진행으로 보는 기준
+         · 요청에 달린 답글이면 표시가 어디에 있어도 된다
+         · 코드만 보고 찾은 글이면 맨 앞의 표시만 믿는다
+           (뮤즈가 '답글로 [뚝딱완료] 붙여 주세요'라고 쓴 안내 글이나
+            요청 내용을 그대로 인용한 글을 완료로 오인하지 않게) */
+      if(!byReply && c.indexOf(XL_REQ) > -1) return;
       var said = c.indexOf(XL_DONE) > -1 && (byReply || head.indexOf(XL_DONE) > -1);
       var progging = !said && c.indexOf(XL_PROG) > -1 && (byReply || head.indexOf(XL_PROG) > -1);
       var hit = byReply ? byId[rid] : null;
