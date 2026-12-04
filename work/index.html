@@ -475,10 +475,11 @@ button{font-family:inherit;color:inherit}
 .xst.wait{background:var(--wait-bg);color:#8A5A00}
 .xst.done{background:var(--ok-bg);color:#0A7A54}
 .xst.prog{background:#FFF3DC;color:#8A5A00}
+.xkey[hidden]{display:none}
 .xana{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;
-  font-size:10.5px;font-weight:800;color:var(--ink3);background:#F4F1EA;border:1px solid #E7E2D8;
-  border-radius:999px;padding:3px 9px;line-height:1.35;letter-spacing:-.1px;word-break:keep-all}
-.xana b{font-size:11.5px;font-weight:900;color:var(--ink2)}
+  font-size:12px;font-weight:800;color:var(--ink3);background:#F4F1EA;border:1px solid #E7E2D8;
+  border-radius:999px;padding:4px 10px;line-height:1.35;letter-spacing:-.1px;word-break:keep-all}
+.xana b{font-size:13px;font-weight:900;color:var(--ink2)}
 .xana.done{background:#EAF7F0;border-color:#C9E9D9;color:#0A7A54}
 .xana.done b{color:#0A7A54}
 .xana.prog{background:#FFF6E5;border-color:#F3E2BE;color:#8A5A00}
@@ -2613,6 +2614,7 @@ button{font-family:inherit;color:inherit}
     return '';
   }
   function xlCardHtml(r){
+    window.__xlT = {parse:xlParse, card:xlCardHtml};   /* TEMP-TEST */
     var done = r.done, prog = r.prog;
     var by = xlAnalystOf(r);
     var st = done ? '<span class="xst done">✅ 완료</span>'
