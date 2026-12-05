@@ -1551,7 +1551,7 @@ html.embed .wrap{padding-top:12px}
   KW17.forEach(function(r){ if(typeof r.click !== 'string') r.click = ''; });
 
   var PRODUCTS = [
-    {no:'5276274879', name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', price:'6,400원', review:'1,710', buy:'177', rank:'31위', tone:'', note:'간판 · 유기 25~30위', clicks:'277'},
+    {no:'5276274879', name:'아기 네키목도리 뜨개 니트 뽀글이 퍼 머플러 양털 넥워머 어린이집 유치원 선물', kw:'아기목도리', price:'6,400원', review:'1,710', buy:'190', rank:'31위', tone:'', note:'간판 · 유기 30위 안팋', clicks:'277'},
     {no:'7114021445', name:'신생아 신발 아기 첫 걸음마신발 돌아기 실내화 만삭촬영소품', kw:'신생아신발', price:'12,800원', review:'595', buy:'157', rank:'4위', tone:'top', note:'유기 · 09시 2위', clicks:'275'},
     {no:'', name:'미소 목도리 신상품 10종 (스위트·솜솜단가라·루돌프 등)', kw:'아기 목도리', price:'8,600~19,000원', review:'0~6', buy:'', rank:'80위 밖', tone:'out', note:'리뷰 0 · 같은 도매 최고가 · 상품 10종 묶음이라 번호 하나로는 안 열려요', clicks:''}
   ];
@@ -1703,8 +1703,10 @@ html.embed .wrap{padding-top:12px}
   }
   /* "31위" → 31 · 숫자가 없으면 null */
   function rankNum(t){
-    var m = String(t == null ? '' : t).match(/\d+/);
-    return m ? parseInt(m[0], 10) : null;
+    /* '32위'·32 같은 순위 숫자만 읽는다 — '1페이지 밖'·'80위 밖'·'미측정'은 null(등락 칩은 —) */
+    var s = String(t == null ? '' : t).replace(/\s/g, '');
+    var m = s.match(/^(\d+)위?$/);
+    return m ? parseInt(m[1], 10) : null;
   }
   /* 직전 → 현재 등락 칩 (낮을수록 순위가 올라간 것) */
   function deltaChip(cur, prev){
