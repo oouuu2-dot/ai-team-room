@@ -221,3 +221,13 @@
 - **항목 필드**: `file`·`duration`·`hook`(2줄 배열)·`caption`·`firstComment`·`drive`(폴더 링크)·`at`/`time`·`views`·`note`.
 - **현재 값**: 12/06 납품 3편은 모두 `hold`(대표님 직접 업로드, to-me #5472) · 12/01~02 발행분은 `done`(인스타 12/03 실측 링크·조회수).
 - 캐시 버스터: `work/index.html`의 릴스 iframe `?embed=1&v=…`.
+
+## 2026-12-06 📝 블로그방 — 구글·네이버 예약·작업현황 (피클3)
+
+- **화면**: `work/blog-room/index.html` — 작업실 탭 `📝 블로그`(해시 `#blog`). 구글 블로그 카드와 네이버 블로그 카드를 따로 두고, 항목마다 작업현황 배지와 바로가기 링크를 답니다.
+- **데이터**: `work/blog_status.json` 한 파일만 고치면 화면이 바뀝니다(갱신 시 `updated`·`updatedBy`도 함께). 페이지가 `../blog_status.json?t=…`로 매번 새로 읽습니다.
+- **구조**: `blogs[]` — `key`(`google`·`naver`) · `name` · `platform` · `title` · `freshness`(`live`/`stale`) · `counts[]`(`status`·`label`·`n`) · `links[]` · `staleNote` · `groups[]`(`title`·`sub`·`items[]` 또는 `summary`).
+- **항목 필드**: `title` · `status`(`published` 게시됨 / `scheduled` 예약 / `draft` 임시보관 / `stale` 미확인) · `eta`(예약 시각 배지) · `note` · `url`(바로가기).
+- **현재 값(12/06 12:38 피클1 확정, `orders #5509`·`to-me #5513`)**: 구글 블로그 `소라빵의 일상 기록` **게시됨 5 · 임시보관 3**(대표님 확인·발행 대기, 「12월 대형마트 의무휴업일」은 12/06 20:00 게시 예정). 네이버 블로그 `소라빵`은 **`stale`** — 12/06 직접·QR 로그인 중단 지시(`to-me #5442`)로 실시간 조회를 하지 않아 **12/03 임시저장 9편**이 마지막 확인분입니다.
+- 확인하지 못한 값은 숫자를 비우고 `미확인` 배지로 둡니다(없는 수치·완료를 만들지 않음).
+- 캐시 버스터: `work/index.html`의 블로그 iframe `?embed=1&v=…`.

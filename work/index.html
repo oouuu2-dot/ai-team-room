@@ -770,6 +770,9 @@ button{font-family:inherit;color:inherit}
     <button type="button" data-room="insta">
       <span class="ic emoji">📸</span><span class="lb">인스타</span><span class="nb">5계정</span>
     </button>
+    <button type="button" data-room="blog">
+      <span class="ic emoji">📝</span><span class="lb">블로그</span><span class="nb">임시 3</span>
+    </button>
     <button type="button" data-room="dreath">
       <span class="ic emoji">🧵</span><span class="lb">드레쓰 분석</span><span class="nb">9,797</span>
     </button>
@@ -829,6 +832,17 @@ button{font-family:inherit;color:inherit}
     <div class="ebox">
       <iframe data-src="./instagram-room/index.html?embed=1&v=20261203a" title="인스타 · 릴스 조회수"></iframe>
       <div class="pload"><div><div class="spin"></div>인스타 계정·릴스 조회수를 불러오는 중…</div></div>
+    </div>
+  </section>
+  <section class="pane eb" data-room="blog" aria-label="블로그 · 예약·작업현황">
+    <div class="ebar">
+      <span class="t"><span class="emoji">📝</span> 블로그 · 예약·작업현황</span>
+      <span class="n">구글 게시 5 · 임시보관 3 · 네이버 미확인</span>
+      <a class="a" href="./blog-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
+    </div>
+    <div class="ebox">
+      <iframe data-src="./blog-room/index.html?embed=1&v=20261206a" title="블로그 · 예약·작업현황"></iframe>
+      <div class="pload"><div><div class="spin"></div>블로그방을 불러오는 중…</div></div>
     </div>
   </section>
   <section class="pane eb" data-room="dreath" aria-label="드레쓰 &amp; 스레드 분석방">
@@ -1056,10 +1070,11 @@ button{font-family:inherit;color:inherit}
     insta:{label:'인스타 · 릴스 조회수', short:'인스타', title:'인스타 · 릴스 조회수'},
     dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
     kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'},
+    blog:{label:'📝 블로그 · 예약·작업현황', short:'블로그', title:'블로그 · 예약·작업현황'},
     excel:{label:'📦 엑셀 뚝딱', short:'엑셀 뚝딱', title:'엑셀 뚝딱'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
   };
-  var ORDER = ['deploy','reels','exp','youtube','insta','dreath','kakao','excel','chat'];
+  var ORDER = ['deploy','reels','exp','youtube','insta','blog','dreath','kakao','excel','chat'];
   var KEY = {
     room:'portal.room.v1',
     queue:'portal.queue.v1',

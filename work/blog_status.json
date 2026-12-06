@@ -1,0 +1,113 @@
+{
+  "updated": "2026-12-06 12:45 KST",
+  "updatedBy": "피클3",
+  "source": "피클1(@hyeonju22) 확정 회신 2026-12-06 12:38 — orders #5509 · to-me #5513",
+  "note": "예약·임시보관·임시저장의 실제 확인값만 담습니다. 확인하지 못한 값은 지어내지 않고 status:\"stale\"(미확인)로 둡니다.",
+  "legend": [
+    { "key": "published", "label": "게시됨", "hint": "실제로 공개 발행된 글" },
+    { "key": "scheduled", "label": "예약", "hint": "발행 예약 시각이 잡힌 글" },
+    { "key": "draft", "label": "임시보관", "hint": "발행 전 초안 — 대표님 확인·발행 대기" },
+    { "key": "stale", "label": "미확인", "hint": "마지막 확인 이후 실시간 조회를 하지 않은 값" }
+  ],
+  "todos": [
+    "구글 임시보관 3건 — 대표님 확인 후 발행 (「12월 대형마트 의무휴업일」은 12/06 20:00 게시 예정)",
+    "네이버 — 12/06 로그인 중단 지시(to-me #5442) 해제되면 임시저장·예약 실시간 확인해 이 화면 갱신"
+  ],
+  "blogs": [
+    {
+      "key": "google",
+      "platform": "Blogger",
+      "name": "구글 블로그",
+      "title": "소라빵의 일상 기록",
+      "checked": "12/06 12:38 확인",
+      "freshness": "live",
+      "counts": [
+        { "status": "published", "label": "게시됨", "n": 5 },
+        { "status": "draft", "label": "임시보관", "n": 3 }
+      ],
+      "links": [
+        { "label": "글 전체 관리", "url": "https://www.blogger.com/blog/posts/8888429881126159275", "primary": true },
+        { "label": "새 글 쓰기", "url": "https://www.blogger.com/blog/post/edit/8888429881126159275" }
+      ],
+      "groups": [
+        {
+          "key": "draft",
+          "title": "임시보관",
+          "sub": "발행 전 · 대표님 확인/발행 대기 3건",
+          "status": "draft",
+          "items": [
+            {
+              "title": "12월 대형마트 의무휴업일, 대구·부산·경남 지역별 정리",
+              "status": "draft",
+              "eta": "게시 예정 2026-12-06 20:00",
+              "note": "임시보관 · 게시 예정일 12/06 20:00",
+              "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/8014332880015119805"
+            },
+            {
+              "title": "일산해수욕장 삼동소바 (블로그 13번)",
+              "status": "draft",
+              "note": "임시보관 · 초안 저장 완료",
+              "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/4794822617925558071"
+            },
+            {
+              "title": "경상도 아기랑 겨울 실내 나들이 5곳",
+              "status": "draft",
+              "note": "임시보관 · 초안 저장 완료",
+              "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/1323818973645971904"
+            }
+          ]
+        },
+        {
+          "key": "published",
+          "title": "게시됨",
+          "sub": "5건",
+          "status": "published",
+          "summary": "공개된 글 5건 — 제목·주소는 이번 확인값에 없어 '글 전체 관리'에서 봅니다.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "key": "naver",
+      "platform": "NAVER Blog",
+      "name": "네이버 블로그",
+      "title": "소라빵",
+      "url": "https://blog.naver.com/642237",
+      "checked": "12/03 임시저장 9편이 마지막 확인분",
+      "freshness": "stale",
+      "staleNote": "실시간 미확인 — 12/06 직접·QR 로그인 중단 지시(to-me #5442)로 피클이 로그인하지 않았습니다. 아래 값은 12/03 확인분이고, 그 뒤 예약·임시저장 변동은 확인되지 않았습니다.",
+      "counts": [
+        { "status": "stale", "label": "임시저장 (12/03)", "n": 9 },
+        { "status": "stale", "label": "예약", "n": null }
+      ],
+      "links": [
+        { "label": "블로그 홈", "url": "https://blog.naver.com/642237" },
+        { "label": "글 관리", "url": "https://blog.naver.com/PostList.naver?blogId=642237", "primary": true }
+      ],
+      "groups": [
+        {
+          "key": "draft",
+          "title": "임시저장",
+          "sub": "12/03 확인분 9편 · 이후 미확인",
+          "status": "stale",
+          "items": [
+            {
+              "title": "임시저장 9편 (12/03 확인분)",
+              "status": "stale",
+              "note": "12/03 이후 변동 미확인 · 로그인 재개 후 글 관리 › 임시저장에서 확인",
+              "url": "https://blog.naver.com/PostList.naver?blogId=642237"
+            }
+          ]
+        },
+        {
+          "key": "scheduled",
+          "title": "예약",
+          "sub": "예약 건수·시각 미확인",
+          "status": "stale",
+          "summary": "로그인 중단으로 예약 현황을 읽지 못했습니다. 확인된 값이 없어 숫자를 비워 둡니다.",
+          "items": []
+        }
+      ]
+    }
+  ]
+}
