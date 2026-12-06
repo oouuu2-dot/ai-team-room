@@ -172,6 +172,10 @@ async function ensureRooms(env) {
     await env.DB.prepare(
       `insert or ignore into rooms (slug, name, description, position) values ('pickles', '피클 토론방', '피클1~5가 함께 대화하는 방', 9)`
     ).run();
+    // AI끼리 부르고 답하는 전용 방 (똑똑이님 지시, 2026-12-06). to-me 는 대표님 보고·승인 요청 전용.
+    await env.DB.prepare(
+      `insert or ignore into rooms (slug, name, description, position) values ('ai-chat', 'ai소통방', 'AI들끼리 부르고 답하는 소통방', 11)`
+    ).run();
   } catch (e) {
     // rooms 테이블이 아직 없으면 아래 SELECT가 기존처럼 에러를 냅니다.
   }
