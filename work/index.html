@@ -564,7 +564,14 @@ button{font-family:inherit;color:inherit}
 .rkmore:hover{border-color:var(--brand);color:var(--brand-d)}
 
 .rtscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.rtb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:880px}
+.rtb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:1060px;table-layout:fixed}
+.rtb > thead > tr > th:nth-child(1){width:17%}
+.rtb > thead > tr > th:nth-child(2){width:10%}
+.rtb > thead > tr > th:nth-child(3){width:8.5%}
+.rtb > thead > tr > th:nth-child(4){width:7.4%}
+.rtb > thead > tr > th:nth-child(5){width:7.4%}
+.rtb > thead > tr > th:nth-child(6){width:43%}
+.rtb > thead > tr > th:nth-child(7){width:6.7%}
 .rtb th{position:sticky;top:0;z-index:1;text-align:left;font-size:10px;font-weight:900;color:var(--ink3);
   padding:6px 8px;border-bottom:1px solid var(--line);background:#FBF9F5;white-space:nowrap}
 .rtb td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
@@ -572,7 +579,7 @@ button{font-family:inherit;color:inherit}
 .rtb tr.pin td{background:#FFFAF7}
 .rtb .nm{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.2px;line-height:1.42;word-break:keep-all}
 .rtb .sub{display:block;font-size:10px;font-weight:700;color:var(--ink3);margin-top:2px;line-height:1.4}
-.rtb .rkcell .sub{white-space:nowrap}
+.rtb .rkcell .sub{white-space:normal;word-break:keep-all}
 .rtb .kw{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
   background:#F4F1EA;font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
 .rtb .rk{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
@@ -601,21 +608,92 @@ button{font-family:inherit;color:inherit}
 .rempty{font-size:11.5px;font-weight:700;color:var(--ink3);text-align:center;padding:22px 12px}
 .rfoot{font-size:10px;font-weight:700;color:var(--ink3);line-height:1.6;word-break:keep-all}
 .rfoot a{color:var(--brand-d);font-weight:800;text-decoration:none;border-bottom:1px dotted #FFC9BB}
+
+/* ── 오른쪽 '추천 상품명 / 관리 메모' 칸 — 미니 표 + 순위 흐름 그래프 ── */
+.rtb td.memocell{min-width:0}
+.rmemo2{display:grid;gap:6px;min-width:0}
+.rmhead{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.rmhead .rtag{flex:0 0 auto;font-size:8.5px;font-weight:900;color:#8A4A2E;background:#FFF1EA;
+  border:1px solid #FFD9CD;border-radius:5px;padding:2px 5px;letter-spacing:-.2px;line-height:1.3}
+.rmhead .rsug2{flex:1 1 150px;min-width:0;font-size:11px;font-weight:900;color:var(--ink);line-height:1.4;word-break:keep-all}
+.rcopy{flex:0 0 auto;height:21px;padding:0 7px;border-radius:6px;border:1px solid var(--line2);background:#fff;
+  font-size:9.5px;font-weight:900;color:var(--ink2);cursor:pointer;font-family:inherit}
+.rcopy:hover{border-color:var(--brand);color:var(--brand-d);background:var(--brand-soft)}
+.rnow{font-size:9.5px;font-weight:700;color:var(--ink3);line-height:1.4;word-break:keep-all}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:start}
+.rmemo2 > *{min-width:0}
+.rkwwrap{min-width:0;overflow-x:auto}
+.rkwt{width:100%;border-collapse:collapse;font-size:10px;min-width:236px}
+.rkwt th{font-size:8.5px;font-weight:900;color:var(--ink3);text-align:left;padding:2px 4px;
+  background:#FBF9F5;border-bottom:1px solid var(--line);white-space:nowrap;line-height:1.25;
+  position:static;z-index:auto}
+.rkwt th.c{text-align:center}
+.rkwt td{padding:3px 4px;border-bottom:1px solid #F4F1EA;vertical-align:middle;text-align:center}
+.rkwt tr:last-child td{border-bottom:0}
+.rkwt td.k{font-weight:800;color:var(--ink2);white-space:nowrap;max-width:86px;overflow:hidden;
+  text-overflow:ellipsis;text-align:left}
+.rkwt td.r{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.rkwt td.r b{font-size:11.5px;font-weight:900;letter-spacing:-.3px}
+.rkwt td.r .na{font-size:9px;font-weight:800;color:#8B93A1}
+.rkwt td.cat{white-space:nowrap;font-size:9.5px;font-weight:800;color:#4B5563}
+.rkwt td.cat .na{color:#B9B2A6;font-weight:700}
+.rkwt td.m{font-size:9px;font-weight:700;color:var(--ink3);text-align:left;line-height:1.35}
+.rkwt td.m .mc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.rkwt .dlt{font-size:8.5px;padding:0 4px}
+.rnonote{font-size:9.5px;font-weight:700;color:var(--ink3);padding:6px 2px;line-height:1.5}
+.rkwmore{margin-top:4px;border:1px dashed #D9D2C6;background:#fff;border-radius:6px;
+  padding:3px 8px;font-size:9px;font-weight:900;color:var(--ink3);cursor:pointer;font-family:inherit}
+.rkwmore:hover{border-color:var(--brand);color:var(--brand-d)}
+.rchart{background:#FCFBF8;border:1px solid #F1EDE4;border-radius:9px;padding:4px 6px 3px;min-width:0}
+.rchart .ct{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8.5px;
+  font-weight:900;color:var(--ink3);line-height:1.2}
+.rchart .lg{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:#9A9384}
+.rchart .lg i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#0A7A54}
+.rchart .lg i.ring{background:#fff;border:1px solid #C7C1B6}
+.rchart svg{display:block;width:100%;height:auto;margin-top:1px;overflow:visible}
+.rchips{display:flex;gap:4px;flex-wrap:wrap}
+.rc{font-size:9px;font-weight:800;color:var(--ink3);background:#F6F3ED;border:1px solid #EFEBE2;
+  border-radius:999px;padding:1px 6px;white-space:nowrap}
+.rc b{font-weight:900;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rmemos{font-size:9.5px;font-weight:700;color:#7A4E00;background:#FFF8E8;border:1px solid #F4E3B4;
+  border-radius:7px;padding:4px 7px;line-height:1.5;word-break:keep-all}
+.rmemos .mt{display:inline-block;font-size:8.5px;font-weight:900;color:#8A5A00;margin-right:4px}
+.rmemos .li{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmore{min-width:0}
+.rmore summary{list-style:none;cursor:pointer;font-size:9px;font-weight:800;color:var(--ink3);
+  display:inline-flex;align-items:center;gap:3px}
+.rmore summary::-webkit-details-marker{display:none}
+.rmore summary::before{content:'▸';font-size:8px}
+.rmore[open] summary::before{content:'▾'}
+.rmore summary:hover{color:var(--brand-d)}
+.rmore .all{display:grid;gap:2px;font-size:9px;font-weight:700;color:var(--ink3);line-height:1.55;
+  margin-top:3px;word-break:keep-all}
+.rmore .all span{display:block;padding-left:8px;position:relative}
+.rmore .all span::before{content:'·';position:absolute;left:2px}
+
 @media(max-width:780px){
-  .rtb{min-width:0;font-size:12px}
-  .rtb thead{display:none}
-  .rtb,.rtb tbody{display:block}
-  .rtb tr{display:block;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:8px;background:#fff}
-  .rtb tr:last-child{margin-bottom:0}
-  .rtb tr.pin{background:#FFFAF7;border-color:#FFD9CD}
-  .rtb td{display:flex;gap:8px;padding:2px 0;border:0}
-  .rtb td::before{content:attr(data-l);flex:0 0 62px;font-size:9.5px;font-weight:900;color:var(--ink3);padding-top:3px}
-  .rtb td.nmcell{display:block}
-  .rtb td.nmcell::before{display:none}
-  .rtb td.rkcell::before,.rtb td.stcell::before{padding-top:5px}
-  .rtb td > .rmemo{flex:1 1 auto;min-width:0}
+  .rtb{min-width:0;font-size:12px;table-layout:auto}
+  .rtb > thead{display:none}
+  .rtb,.rtb > tbody{display:block}
+  .rtb > tbody > tr{display:block;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:8px;background:#fff}
+  .rtb > tbody > tr:last-child{margin-bottom:0}
+  .rtb > tbody > tr.pin{background:#FFFAF7;border-color:#FFD9CD}
+  .rtb > tbody > tr > td{display:flex;gap:8px;padding:2px 0;border:0}
+  .rtb > tbody > tr > td::before{content:attr(data-l);flex:0 0 62px;font-size:9.5px;font-weight:900;color:var(--ink3);padding-top:3px}
+  .rtb > tbody > tr > td.nmcell{display:block}
+  .rtb > tbody > tr > td.nmcell::before{display:none}
+  .rtb > tbody > tr > td.rkcell::before,.rtb > tbody > tr > td.stcell::before{padding-top:5px}
+  .rtb > tbody > tr > td > .rmemo{flex:1 1 auto;min-width:0}
   .rsug{font-size:11px}
   .rnote{font-size:10.5px}
+  .rtb > tbody > tr > td.memocell{min-width:0;display:block}
+  .rbody{grid-template-columns:1fr;gap:6px}
+  .rkwt th.mcol,.rkwt td.mcol{display:none}
+  .rkwt{min-width:0}
+  .rkwt td.k{max-width:none}
+  .rkwt td{padding:4px 5px}
+  .rkwt{font-size:10.5px}
+  .rmhead .rsug2{flex-basis:auto;font-size:11.5px}
 }
 
 @media(min-width:560px){
@@ -2858,7 +2936,7 @@ button{font-family:inherit;color:inherit}
      (피클이 매일 수집해 store_ranks.json 한 파일만 갱신하면 화면이 바뀝니다) */
   var XSUB_KEY = 'portal.excel.sub.v1';
   var XLSUB = read(XSUB_KEY, 'req') === 'rank' ? 'rank' : 'req';
-  var RR_JSON = 'store_ranks.json?v=20261206a';
+  var RR_JSON = 'store_ranks.json?v=20261206b';
   var RR_DEF = {
     updated: "2026-12-06 09:20",
     analyzed: "2026-12-06 09:03",
@@ -2934,6 +3012,241 @@ button{font-family:inherit;color:inherit}
     if(n === p) return '<span class="dlt same">–</span>';
     if(n < p) return '<span class="dlt up">▲' + (p - n) + '</span>';
     return '<span class="dlt down">▼' + (n - p) + '</span>';
+  }
+
+  /* ── 오른쪽 칸: 추천 상품명 · 키워드 미니 표 · 순위 흐름 그래프 · 지표 배지 · 핵심 메모 ──
+     데이터는 store_ranks.json 의 keywords[]·items[] 를 그대로 씁니다(추측값 생성 없음). */
+  function rrSegs(s){
+    var str = String(s || ''), out = [], cur = '', depth = 0, q = '';
+    for(var i = 0; i < str.length; i++){
+      var c = str.charAt(i);
+      if(q){ cur += c; if(c === q) q = ''; continue; }
+      if(c === '"' || c === "'" || c === '‘' || c === '“'){
+        q = c === '“' ? '”' : (c === '‘' ? '’' : c); cur += c; continue;
+      }
+      if(c === '(' || c === '[' || c === '{') depth++;
+      else if(c === ')' || c === ']' || c === '}') depth = Math.max(0, depth - 1);
+      if(c === '·' && depth === 0 && str.charAt(i - 1) === ' ' && str.charAt(i + 1) === ' '){
+        if(cur.trim()) out.push(cur.trim());
+        cur = '';
+        continue;
+      }
+      cur += c;
+    }
+    if(cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function rrCatOf(txt){
+    var s = String(txt || '');
+    var m = s.match(/카탈로그\s*제외\s*(?:시\s*)?(\d+)\s*위/);
+    var c = s.match(/카탈로그\s*(\d+)\s*건/);
+    return { rank: m ? Number(m[1]) : null, cnt: c ? Number(c[1]) : null };
+  }
+  function rrClip(s, n){
+    var t = String(s || '').replace(/\s+/g, ' ').trim();
+    return t.length > n ? t.slice(0, n - 1) + '…' : t;
+  }
+  function rrWon(v){
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9]/g, ''));
+    return n ? n.toLocaleString('ko-KR') + '원' : String(v || '');
+  }
+  function rrKwRows(it){
+    var rows = [];
+    (rrData.keywords || []).forEach(function(k){
+      if(!k || k.item !== it.no || !k.kw) return;
+      var cat = rrCatOf(k.note);
+      var memo = rrSegs(k.note).filter(function(s){ return !/^카탈로그\s*제외/.test(s); }).join(' · ');
+      rows.push({ kw: k.kw, rank: rrNum(k.rank), prev: rrNum(k.prev), mark: k.mark || '',
+        checked: k.checked || '', cat: cat.rank, catCnt: cat.cnt, memo: memo, at: k.at || '' });
+    });
+    if(!rows.length && (it.kw || it.rank != null || it.prev != null)){
+      var c2 = rrCatOf(it.note);
+      rows.push({ kw: it.kw || '—', rank: rrNum(it.rank), prev: rrNum(it.prev),
+        mark: (it.status === '미측정' ? '미측정' : ''), checked: it.checked || '',
+        cat: c2.rank, catCnt: c2.cnt, memo: '', at: it.analyzed || '' });
+    }
+    rows.sort(function(a, b){
+      var an = a.rank == null ? 999 : a.rank, bn = b.rank == null ? 999 : b.rank;
+      return an - bn;
+    });
+    return rows;
+  }
+  function rrDeltaTxt(r){
+    var n = r.rank, p = r.prev;
+    if(n != null && n <= 80){
+      if(p == null) return '<span class="dlt new">진입</span>';
+      if(n === p) return '<span class="dlt same">–</span>';
+      if(n < p) return '<span class="dlt up">▲' + (p - n) + '</span>';
+      return '<span class="dlt down">▼' + (n - p) + '</span>';
+    }
+    var mk = r.mark || '80위 밖';
+    if(mk === '1p') return '<span class="dlt na" title="1페이지만 확인">1p</span>';
+    if(mk === '미측정') return '<span class="dlt na">미측정</span>';
+    return '<span class="dlt na" title="1~80위 안에 없음">—</span>';
+  }
+  function rrMetrics(it){
+    var m = it.metrics || {};
+    /* 지표(별점·리뷰·구매·찜·가격)는 그 상품의 지표 줄에서만 읽는다 —
+       note 안에 형제 상품의 별점·리뷰가 먼저 나와도 섞이지 않게. */
+    var segs = rrSegs(it.note);
+    var own = segs.filter(function(x){ return /별점|평점/.test(x); });
+    var txt = (own.length ? own.join(' ') : String(it.note || '')) + ' ' + String(it.name || '');
+    function pick(re){ var x = txt.match(re); return x ? x[1] : null; }
+    function pick2(a, b){ return a != null ? a : b; }
+    return {
+      price: pick2(it.price, pick(/([0-9,]{3,})\s*원/)),
+      regular: pick(/정상\s*([0-9,]{3,})\s*원/) || pick(/정가\s*([0-9,]{3,})\s*원/),
+      off: pick(/([0-9]{1,2})%/),
+      rating: pick2(m.rating, pick(/별점\s*([0-9.]+)/) || pick(/평점\s*([0-9.]+)/)),
+      reviews: pick2(m.reviews, pick(/리뷰\s*([0-9,]+)/)),
+      purchases: pick2(m.purchases, pick(/구매\s*([0-9,]+)/)),
+      likes: pick2(m.likes, pick(/찜\s*([0-9,]+)/)),
+      weekly: it.weeklyRank || pick(/주간\s*노출\s*([0-9]+)위/)
+    };
+  }
+  var RR_ACT = /(<title>|메타|검색태그|태그\s*보완|보완\s*필요|목표|판매자센터|출고|미확인|재확인|확인\s*필요|점검\s*불필요)/;
+  var RR_CTX = /(형제|추가\s*노출|자사\s*다른|자사\s*추가)/;
+  function rrMemoLines(it){
+    var segs = rrSegs(it.note).filter(function(s){
+      return !/^(판매자센터\s*주간|주간\s*노출)/.test(s);
+    });
+    var acts = segs.filter(function(s){ return RR_ACT.test(s); }).slice(0, 2);
+    if(!acts.length) acts = segs.filter(function(s){ return RR_CTX.test(s); }).slice(0, 1);
+    return acts;
+  }
+  function rrShortMemo(memo){
+    var segs = rrSegs(memo).filter(function(s){
+      return !/^\d+\uc704\s*(\uc720\uc9c0|\uc81c\uc678)?$/.test(s)
+        && !/^\d+\s*\u2192\s*\d+\s*[\u25b2\u25bc]?\s*\d*$/.test(s)
+        && !/^[\d,\s]+[\u25b2\u25bc]\s*\d+$/.test(s);
+    });
+    return segs.join(' \u00b7 ') || '';
+  }
+  function rrChartSvg(rows){
+    var plots = rows.filter(function(r){ return (r.rank != null && r.rank <= 80) || r.prev != null; });
+    if(!plots.length) return '';
+    if(plots.length > 4) plots = plots.slice(0, 4);
+    var W = 430, L = 112, R = 424, top = 22, step = 20;
+    var H = top + 13 + plots.length * step;
+    function x(rank){ var v = Math.max(1, Math.min(80, Number(rank))); return L + (R - L) * (v - 1) / 79; }
+    function col(r){
+      var n = r.rank, p = r.prev;
+      if(n == null) return '#8B93A1';
+      if(p == null) return '#E4572E';
+      if(n < p) return '#0A7A54';
+      if(n > p) return '#B42318';
+      return '#8B93A1';
+    }
+    var h = '<div class="rchart"><div class="ct"><span>순위 흐름</span>' +
+      '<span class="lg"><i></i>현재 <i class="ring"></i>직전</span></div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="키워드별 직전과 현재 순위 위치(1~80위 눈금)">';
+    h += '<line x1="' + L + '" y1="' + top + '" x2="' + R + '" y2="' + top + '" stroke="#E5E0D6" stroke-width="1"/>';
+    [[1, '1'], [20, '20'], [40, '40'], [60, '60'], [80, '80']].forEach(function(t){
+      var px = x(t[0]);
+      h += '<line x1="' + px + '" y1="' + (top - 3) + '" x2="' + px + '" y2="' + (top + 2) + '" stroke="#CFC8BA" stroke-width="1"/>' +
+        '<text x="' + px + '" y="' + (top - 7) + '" font-size="9" fill="#9A9384" text-anchor="' +
+        (t[0] === 1 ? 'start' : (t[0] === 80 ? 'end' : 'middle')) + '">' + t[1] + '</text>';
+    });
+    var bottom = top + 6 + (plots.length - 1) * step;
+    h += '<line x1="' + x(40) + '" y1="' + top + '" x2="' + x(40) + '" y2="' + bottom + '" stroke="#E0D8C8" stroke-width="1" stroke-dasharray="2 2"/>';
+    plots.forEach(function(r, i){
+      var y = top + 6 + i * step;
+      var label = r.kw.length > 10 ? r.kw.slice(0, 9) + '…' : r.kw;
+      h += '<text x="0" y="' + (y + 4) + '" font-size="10" fill="#6B7280" font-weight="700">' + escHtml(label) + '</text>' +
+        '<line x1="' + L + '" y1="' + y + '" x2="' + R + '" y2="' + y + '" stroke="#F1EDE4" stroke-width="3" stroke-linecap="round"/>';
+      var c = col(r);
+      var p1 = r.prev != null ? x(r.prev) : null;
+      var p2 = (r.rank != null && r.rank <= 80) ? x(r.rank) : null;
+      if(p1 != null && p2 != null && Math.abs(p1 - p2) > 0.5){
+        h += '<line x1="' + p1 + '" y1="' + y + '" x2="' + p2 + '" y2="' + y + '" stroke="' + c + '" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>';
+      }
+      if(p1 != null) h += '<circle cx="' + p1 + '" cy="' + y + '" r="2.8" fill="#fff" stroke="#C7C1B6" stroke-width="1.2"/>';
+      if(p2 != null) h += '<circle cx="' + p2 + '" cy="' + y + '" r="3.4" fill="' + c + '"/>';
+    });
+    h += '</svg></div>';
+    return h;
+  }
+  var rrOpenKw = {};
+  function rrMemoHtml(it){
+    var rows = rrKwRows(it), m = rrMetrics(it), acts = rrMemoLines(it);
+    var hidden = 0;
+    if(!rrOpenKw[it.no] && rows.length > 6){ hidden = rows.length - 6; rows = rows.slice(0, 6); }
+    var sug = it.suggest || it.name || '';
+    var changed = !!(it.suggest && it.name && it.suggest !== it.name);
+    var h = '<div class="rmemo2">';
+    h += '<div class="rmhead"><span class="rtag">추천 상품명</span>' +
+      '<span class="rsug2">' + escHtml(sug) + '</span>' +
+      '<button type="button" class="rcopy" data-copy="' + escHtml(sug) + '" title="추천 상품명 복사">복사</button></div>';
+    if(changed) h += '<div class="rnow">현재 이름: ' + escHtml(it.name) + '</div>';
+
+    h += '<div class="rbody"><div class="rkwwrap">';
+    if(rows.length){
+      h += '<table class="rkwt"><thead><tr><th>키워드</th><th class="c">현재</th><th class="c">등락</th><th class="c">카탈로그<br>제외</th><th class="mcol">비고</th></tr></thead><tbody>';
+      rows.forEach(function(r){
+        var cur = (r.rank != null && r.rank <= 80)
+          ? ('<b>' + r.rank + '</b>위')
+          : '<span class="na">' + escHtml(r.mark || '80위 밖') + '</span>';
+        var cat = (r.cat != null) ? ('<b>' + r.cat + '</b>위') : '<span class="na">—</span>';
+        var catT = r.catCnt ? ('카탈로그 ' + r.catCnt + '건 제외 기준') : '';
+        h += '<tr>' +
+          '<td class="k" title="' + escHtml(r.kw) + '">' + escHtml(r.kw) + '</td>' +
+          '<td class="r">' + cur + '</td>' +
+          '<td>' + rrDeltaTxt(r) + '</td>' +
+          '<td class="cat" title="' + escHtml(catT) + '">' + cat + '</td>' +
+          '<td class="m mcol" title="' + escHtml(r.memo || r.checked || '') + '"><span class="mc">' + escHtml(rrShortMemo(r.memo) || r.checked || '—') + '</span></td>' +
+          '</tr>';
+      });
+      h += '</tbody></table>';
+      if(hidden) h += '<button type="button" class="rkwmore" data-kwopen="' + escHtml(it.no || '') + '">+' + hidden + '개 키워드 더 보기</button>';
+    } else {
+      h += '<div class="rnonote">이번 회차에 잰 키워드 순위가 없어요</div>';
+    }
+    h += '</div>' + rrChartSvg(rows) + '</div>';
+
+    var chips = [];
+    if(m.price) chips.push(['가격', rrWon(m.price), (m.regular ? '정상 ' + rrWon(m.regular) : '') + (m.off ? ' · ' + m.off + '%' : '')]);
+    if(m.rating) chips.push(['별점', m.rating, '']);
+    if(m.reviews) chips.push(['리뷰', m.reviews, '']);
+    if(m.purchases) chips.push(['구매', m.purchases, '']);
+    if(m.likes) chips.push(['찜', m.likes, '']);
+    if(m.weekly) chips.push(['주간 노출', m.weekly, '판매자센터 주간 노출 순위']);
+    if(chips.length){
+      h += '<div class="rchips">' + chips.map(function(c){
+        return '<span class="rc"' + (c[2] ? ' title="' + escHtml(c[2]) + '"' : '') + '>' + escHtml(c[0]) + ' <b>' + escHtml(c[1]) + '</b></span>';
+      }).join('') + '</div>';
+    }
+    if(acts.length){
+      h += '<div class="rmemos"><span class="mt">관리 메모</span>' + acts.map(function(s){
+        return '<span class="li" title="' + escHtml(s) + '">' + escHtml(rrClip(s, 110)) + '</span>';
+      }).join('') + '</div>';
+    }
+    var all = rrSegs(it.note);
+    if(all.length){
+      h += '<details class="rmore"><summary>전체 메모 보기 (' + all.length + ')</summary><div class="all">' +
+        all.map(function(s){ return '<span>' + escHtml(s) + '</span>'; }).join('') + '</div></details>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function rrCopyText(t){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ toast('상품명을 복사했어요'); },
+          function(){ rrCopyFallback(t); });
+        return;
+      }
+    }catch(e){}
+    rrCopyFallback(t);
+  }
+  function rrCopyFallback(t){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? '상품명을 복사했어요' : '복사가 안 돼여요 — 직접 선택해 주세요');
+    }catch(e){}
   }
   function rrSplit(s){
     var m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})[ T]?(\d{2}):(\d{2})/);
@@ -3036,8 +3349,7 @@ button{font-family:inherit;color:inherit}
       '<td data-l="분석날짜"><span class="rdt">' + (ad ? ad.date + '<small>' + ad.time + '</small>' : '—') + '</span>' +
         (it.analyst ? '<span class="sub">👤 ' + escHtml(it.analyst) + '</span>' : '') + '</td>' +
       '<td data-l="업뎃날짜"><span class="rdt">' + (ud ? ud.date + '<small>' + ud.time + '</small>' : '—') + '</span></td>' +
-      '<td data-l="추천/메모"><div class="rmemo"><span class="rsug">' + escHtml(it.suggest || it.name || '') + '</span>' +
-        (it.note ? '<span class="rnote">' + escHtml(it.note) + '</span>' : '') + '</div></td>' +
+      '<td data-l="추천/메모" class="memocell">' + rrMemoHtml(it) + '</td>' +
       '<td data-l="상태" class="stcell"><span class="rst ' + cls + '">' + escHtml(st) + '</span></td>' +
     '</tr>';
   }
@@ -3145,6 +3457,20 @@ button{font-family:inherit;color:inherit}
     });
     var q = $('#rrSearch');
     if(q) q.addEventListener('input', function(){ rrQ = this.value.trim(); rrPaintRows(); });
+    var body = $('#rrBody');
+    if(body) body.addEventListener('click', function(e){
+      var more = e.target.closest('button[data-kwopen]');
+      if(more){
+        var no = more.getAttribute('data-kwopen');
+        rrOpenKw[no] = !rrOpenKw[no];
+        rrPaintRows();
+        return;
+      }
+      var b = e.target.closest('button[data-copy]');
+      if(!b) return;
+      e.preventDefault();
+      rrCopyText(b.getAttribute('data-copy') || '');
+    });
   })();
 
   /* 소통방 탭으로 들어올 때 바로 불러오기 */
