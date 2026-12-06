@@ -1436,7 +1436,7 @@
     rdTitle.textContent = dLabel(d) + ' 예약 ' + Math.max(total - drafts - done, 0) + '건' + (done ? ' · 발행 ' + done + '건' : '') + (drafts ? ' · 초안 ' + drafts + '건' : '');
     rdSub.textContent = (withBody
       ? '본문 ' + withBody + '건' + (legacy ? ' + 발췌 ' + legacy + '건' : '') + (drafts ? ' · 초안(임시저장) ' + drafts + '건' : '') + ' · 누르면 본문이 열려요'
-      : '15:12에 보관함에서 읽은 시각 목록이에요') + (missing ? ' · 시각·본문 미수집 ' + missing + '건' : '');
+      : '보관함에서 읽은 예약 시각 목록이에요') + (missing ? ' · 시각·본문 미수집 ' + missing + '건' : '');
     rows.sort(function(a,b){ return (a.t < b.t ? -1 : a.t > b.t ? 1 : 0); });
     var tools = withBody ? '<div class="rd-tools"><button type="button" id="rdAll">본문 전체 펼치기</button></div>' : '';
     rdBody.innerHTML = rows.length ? tools + rows.map(itemHtml).join('')
