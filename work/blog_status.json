@@ -22,8 +22,8 @@
       "checked": "12/06 12:38 확인",
       "freshness": "live",
       "counts": [
-        { "status": "published", "label": "게시됨", "n": 5 },
-        { "status": "draft", "label": "임시보관", "n": 3 }
+        { "status": "published", "label": "게시됨", "n": 5, "note": "12/06 실시간 확인" },
+        { "status": "draft", "label": "임시보관", "n": 3, "note": "발행 전 · 대표님 확인 대기" }
       ],
       "links": [
         { "label": "글 전체 관리", "url": "https://www.blogger.com/blog/posts/8888429881126159275", "primary": true },
@@ -39,20 +39,20 @@
             {
               "title": "12월 대형마트 의무휴업일, 대구·부산·경남 지역별 정리",
               "status": "draft",
-              "eta": "게시 예정 2026-12-06 20:00",
-              "note": "임시보관 · 게시 예정일 12/06 20:00",
+              "eta": "게시 예정 12/06 20:00",
+              "note": "발행 전 · 대표님 확인 대기",
               "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/8014332880015119805"
             },
             {
               "title": "일산해수욕장 삼동소바 (블로그 13번)",
               "status": "draft",
-              "note": "임시보관 · 초안 저장 완료",
+              "note": "임시보관 · 초안 저장 완료 · 대표님 확인 대기",
               "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/4794822617925558071"
             },
             {
               "title": "경상도 아기랑 겨울 실내 나들이 5곳",
               "status": "draft",
-              "note": "임시보관 · 초안 저장 완료",
+              "note": "임시보관 · 초안 저장 완료 · 대표님 확인 대기",
               "url": "https://www.blogger.com/blog/post/edit/8888429881126159275/1323818973645971904"
             }
           ]
@@ -75,10 +75,10 @@
       "url": "https://blog.naver.com/642237",
       "checked": "12/03 임시저장 9편이 마지막 확인분",
       "freshness": "stale",
-      "staleNote": "실시간 미확인 — 12/06 직접·QR 로그인 중단 지시(to-me #5442)로 피클이 로그인하지 않았습니다. 아래 값은 12/03 확인분이고, 그 뒤 예약·임시저장 변동은 확인되지 않았습니다.",
+      "staleNote": "12/06 직접·QR 로그인 중단 지시(to-me #5442)로 피클이 로그인하지 않았습니다 — 아래는 12/03 확인분이고 그 뒤 변동은 확인하지 못했습니다.",
       "counts": [
-        { "status": "stale", "label": "임시저장 (12/03)", "n": 9 },
-        { "status": "stale", "label": "예약", "n": null }
+        { "status": "stale", "label": "임시저장 (12/03)", "n": 9, "note": "12/03 확인분 · 이후 미확인" },
+        { "status": "stale", "label": "예약", "n": null, "note": "로그인 중단으로 확인 안 함" }
       ],
       "links": [
         { "label": "블로그 홈", "url": "https://blog.naver.com/642237" },

@@ -29,7 +29,8 @@ body::before{
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 22px 40px}
 button{font-family:inherit}
 .emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif;font-style:normal;line-height:1;letter-spacing:0}
-html.embed header.top{display:none}
+html.embed .brand{display:none}
+html.embed .top{justify-content:flex-end;margin-bottom:6px}
 html.embed .wrap{padding-top:12px}
 
 /* ── 머리 ── */
@@ -223,12 +224,12 @@ html.embed .wrap{padding-top:12px}
       var b = x.b, c = x.c;
       var stale = c.status === 'stale';
       var t = el('div', 'tile ' + (c.status === 'published' ? 'ok' : stale ? 'stale' : 'wait'));
-      var k = el('div', 'k', (b.key === 'google' ? '🅖 ' : '🅝 ') + b.name.replace(' 블로그', '') + ' ' + c.label);
+      var k = el('div', 'k', b.name.replace(' 블로그', '') + ' ' + c.label);
       var v = el('div', 'v');
       v.appendChild(el('b', null, c.n == null ? '미확인' : String(c.n)));
       if(c.n != null) v.appendChild(el('span', null, '건'));
-      var n = el('div', 'n', stale ? (b.key === 'naver' ? '12/03 확인분 · 이후 미확인' : '실시간 미확인') :
-        (c.status === 'published' ? '12/06 실시간 확인' : '발행 전 · 대표님 확인 대기'));
+      var n = el('div', 'n', c.note || (stale ? (b.key === 'naver' ? '12/03 확인분 · 이후 미확인' : '실시간 미확인') :
+        (c.status === 'published' ? '12/06 실시간 확인' : '발행 전 · 대표님 확인 대기')));
       t.appendChild(k); t.appendChild(v); t.appendChild(n);
       box.appendChild(t);
     });
@@ -269,7 +270,7 @@ html.embed .wrap{padding-top:12px}
     (b.counts || []).forEach(function(c){
       var cls = c.status === 'published' ? 'pub' : c.status === 'draft' ? 'dft' : c.status === 'scheduled' ? 'scd' : 'stl';
       var p = el('span', 'c ' + cls);
-      p.appendChild(el('b', null, c.n == null ? '—' : String(c.n)));
+      p.appendChild(el('b', null, c.n == null ? '미확인' : String(c.n)));
       p.appendChild(el('span', null, c.label));
       cnt.appendChild(p);
     });
