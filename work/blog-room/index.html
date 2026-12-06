@@ -270,8 +270,13 @@ html.embed .wrap{padding-top:12px}
     (b.counts || []).forEach(function(c){
       var cls = c.status === 'published' ? 'pub' : c.status === 'draft' ? 'dft' : c.status === 'scheduled' ? 'scd' : 'stl';
       var p = el('span', 'c ' + cls);
-      p.appendChild(el('b', null, c.n == null ? '미확인' : String(c.n)));
-      p.appendChild(el('span', null, c.label));
+      if(c.n == null){
+        p.appendChild(el('span', null, c.label));
+        p.appendChild(el('b', null, '미확인'));
+      } else {
+        p.appendChild(el('b', null, String(c.n)));
+        p.appendChild(el('span', null, c.label));
+      }
       cnt.appendChild(p);
     });
     card.appendChild(cnt);
