@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-07 13:25 KST",
+  "updated": "2026-12-07 20:05 KST",
   "updatedBy": "피클3",
-  "version": "20261207a",
-  "note": "릴스 3계정 업뎃방 데이터. 영상이 들어오면 클로드가 분석·후킹을 붙이고, 피클3이 상태(업뎃대기 → 업뎃예약완료(시간) → 업뎃완 / 업뎃보류)를 갱신한다. 스튜디오 `/studio/api/reels-rooms`와 같은 내역으로 2026-12-07 13:25 동기화했다. Buffer 예약·게시 시각은 Buffer API 실조회(12/07 13:20 KST) 기준, 조회수는 초기 시드(12/06) 기록이라 이후 변동될 수 있다.",
+  "version": "20261207b",
+  "note": "릴스 3계정 업뎃방 데이터. 영상이 들어오면 클로드가 분석·후킹을 붙이고, 피클3이 상태(업뎃대기 → 업뎃예약완료(시간) → 업뎃완 / 업뎃보류)를 갱신한다. 2026-12-07 20:05 KST 스튜디오 `/studio/api/reels-rooms`와 같은 내역으로 동기화했다. 12/06 납품 3편(하하 반대차로 우회·지비 황제펭귄 두 달·유닉 문어 심장 3개)은 회의실 orders #5692·instagram #5695(to-me #5688) 지시로 폐기해 대기 목록에서 제거했다(스튜디오 API에서도 삭제). Buffer 예약·게시 시각은 Buffer API 실조회(12/07 19:55 KST) 기준, 조회수는 초기 시드(12/06) 기록이라 이후 변동될 수 있다.",
   "statuses": [
     { "key": "wait",  "label": "업뎃대기",                "hint": "영상·후킹·캡션 준비 완료, 업로드·예약 대기" },
     { "key": "sched", "label": "업뎃예약완료",            "hint": "예약 시각을 붙여 표시 — 업뎃예약완료(12/12 12:20)" },
@@ -16,20 +16,6 @@
       "handle": "@hahah.zip",
       "followers": 571,
       "items": [
-        {
-          "id": "hahah-1206",
-          "status": "hold",
-          "statusNote": "대표님 직접 업로드",
-          "time": "12/06",
-          "file": "1206_hahah_반대차로_우회.mp4",
-          "duration": "15.2초",
-          "added": "2026-12-06",
-          "hook": ["막힌 도로, 이 차는", "반대 차로로 넘어갑니다"],
-          "caption": "막힌 도로, 반대 차로로 넘어가도 될까요",
-          "firstComment": "정체된 도로에서 중앙선 넘었다가 사고 나면, 과실 몇 %일까요?",
-          "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia 퍼블릭 도메인 CCTV · 원본 무음(BGM 필요)"
-        },
         {
           "id": "hahah-1212",
           "status": "sched",
@@ -89,20 +75,6 @@
       "followers": 707,
       "items": [
         {
-          "id": "zivizizi-1206",
-          "status": "hold",
-          "statusNote": "대표님 직접 업로드",
-          "time": "12/06",
-          "file": "1206_zivizizi_황제펭귄_두달.mp4",
-          "duration": "17.9초",
-          "added": "2026-12-06",
-          "hook": ["알을 발등에 올렸습니다", "두 달을 서서 버팁니다"],
-          "caption": "두 달 동안 아무것도 먹지 못합니다",
-          "firstComment": "엄마 펭귄은 어디로 갔을까요?",
-          "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia CC BY 3.0 · 원본 무음(BGM 필요)"
-        },
-        {
           "id": "zivizizi-1205",
           "status": "done",
           "at": "12/05 23:00",
@@ -135,20 +107,6 @@
       "handle": "@unic.130",
       "followers": 1009,
       "items": [
-        {
-          "id": "unic130-1206",
-          "status": "hold",
-          "statusNote": "대표님 직접 업로드",
-          "time": "12/06",
-          "file": "1206_unic130_문어_심장3개.mp4",
-          "duration": "16.0초",
-          "added": "2026-12-06",
-          "hook": ["심장이 세 개인데도", "헤엄치면 하나가 멈춥니다"],
-          "caption": "문어가 헤엄을 안 치는 이유",
-          "firstComment": "문어 피가 무슨 색인지 알고 있었어요?",
-          "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia CC BY-SA 4.0 · 원본 무음(BGM 필요)"
-        },
         {
           "id": "unic130-1205",
           "status": "done",
