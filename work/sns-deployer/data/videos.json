@@ -1,7 +1,142 @@
 {
-  "updated_at": "2026-12-01T21:47:00+09:00",
-  "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다.",
+  "updated_at": "2026-12-07T15:45:00+09:00",
+  "note": "공개 저장소용 — 게시물 주소와 영상 ID만 둡니다. 계정 비밀번호·토큰·이메일은 넣지 않습니다. 2026-12-07: 12/03 보풀제거기·12/04 전기담요·12/05 전기장판을 실측으로 채웠고, 그 이전 기록(발난로·단열필름 등)은 그대로 뒀습니다. 네이버 클립은 로그아웃이라 확인하지 못했습니다.",
   "items": [
+    {
+      "id": "electric-heating-mat",
+      "series": "전기장판",
+      "ep": null,
+      "title": "전기장판 켜고 자면 다음 날 더 피곤한 이유",
+      "title_jp": "電気毛布つけて寝たのに翌朝もっと疲れる理由",
+      "published_at": "2026-12-05",
+      "state": "한방배포 — 유튜브·인스타 한·일 + 틱톡 공개 (네이버 클립 미확인)",
+      "link_no": {
+        "kr": 250,
+        "jp": 28
+      },
+      "posts": [
+        {
+          "channel": "yt-kr",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/uNcK1JroDGs"
+        },
+        {
+          "channel": "yt-jp",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/OKOGOLdhWUM"
+        },
+        {
+          "channel": "ig-kr",
+          "state": "공개 게시 (12/05 21:35 KST)",
+          "url": "https://www.instagram.com/reel/DgkStL-MwPp/"
+        },
+        {
+          "channel": "ig-jp",
+          "state": "공개 게시 (12/05 20:55 KST)",
+          "url": "https://www.instagram.com/reel/DgkOIXWJFKQ/"
+        },
+        {
+          "channel": "tiktok-kr",
+          "state": "공개 업로드",
+          "url": "https://www.tiktok.com/@a6060102/video/7715799490413858068"
+        },
+        {
+          "channel": "naver-clip",
+          "state": "미확인 — 네이버 로그아웃 상태",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "wearable-electric-blanket",
+      "series": "전기담요",
+      "ep": null,
+      "title": "입는 전기담요 하나로 겨울 준비!",
+      "title_jp": "着る電気毛布で冬の暖房対策！",
+      "published_at": "2026-12-04",
+      "state": "한방배포 — 유튜브·인스타 한·일 + 틱톡 공개 (네이버 클립 미확인)",
+      "link_no": {
+        "kr": 249,
+        "jp": 27
+      },
+      "posts": [
+        {
+          "channel": "yt-kr",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/Y9ItH2JXjFE"
+        },
+        {
+          "channel": "yt-jp",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/1tNdVyg3jRo"
+        },
+        {
+          "channel": "ig-kr",
+          "state": "공개 게시 (12/04 10:08 KST)",
+          "url": "https://www.instagram.com/reel/DggfCdFMZm9/"
+        },
+        {
+          "channel": "ig-jp",
+          "state": "공개 게시 (12/04 10:43 KST)",
+          "url": "https://www.instagram.com/reel/Dggiwb0JU03/"
+        },
+        {
+          "channel": "tiktok-kr",
+          "state": "공개 업로드",
+          "url": "https://www.tiktok.com/@a6060102/video/7715254101784661269"
+        },
+        {
+          "channel": "naver-clip",
+          "state": "미확인 — 네이버 로그아웃 상태",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "boppul-shorts",
+      "series": "보풀제거기",
+      "ep": null,
+      "title": "보풀 일어난 니트, 버리면 안 됨 (KR 17.8초 · JP 26.2초)",
+      "title_jp": "毛玉だらけのニット、捨てちゃダメ",
+      "published_at": "2026-12-03",
+      "state": "한방배포 — 유튜브·인스타 한·일 + 틱톡 공개 (네이버 클립 미확인)",
+      "link_no": {
+        "kr": 248,
+        "jp": 26
+      },
+      "posts": [
+        {
+          "channel": "yt-kr",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/abohS6SxOm4"
+        },
+        {
+          "channel": "yt-jp",
+          "state": "공개 업로드",
+          "url": "https://youtube.com/shorts/WbSEL0cYe2U"
+        },
+        {
+          "channel": "ig-kr",
+          "state": "공개 게시 (12/03 11:27 KST)",
+          "url": "https://www.instagram.com/reel/DgeDiqKsmAs/"
+        },
+        {
+          "channel": "ig-jp",
+          "state": "공개 게시 (12/03 11:54 KST)",
+          "url": "https://www.instagram.com/reel/DgeGlnIJXgV/"
+        },
+        {
+          "channel": "tiktok-kr",
+          "state": "공개 업로드",
+          "url": "https://www.tiktok.com/@a6060102/video/7714903971407826182"
+        },
+        {
+          "channel": "naver-clip",
+          "state": "미확인 — 네이버 로그아웃 상태",
+          "url": ""
+        }
+      ]
+    },
     {
       "id": "boiler-shorts",
       "series": "발난로",
@@ -115,5 +250,6 @@
         }
       ]
     }
-  ]
+  ],
+  "source": "실측 2026-12-07 15:30~15:45 KST — 유튜브 공개 RSS · 인스타 공개 릴스 · 틱톡 공개 프로필"
 }
