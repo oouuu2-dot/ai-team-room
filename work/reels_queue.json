@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-06 12:55 KST",
+  "updated": "2026-12-07 13:25 KST",
   "updatedBy": "피클3",
-  "version": "20261206a",
-  "note": "릴스 3계정 업뎃방 데이터. 영상이 들어오면 클로드가 분석·후킹을 붙이고, 피클3이 상태(업뎃대기 → 업뎃예약완료(시간) → 업뎃완)를 갱신한다. 업뎃완 링크·조회수는 인스타 12/03 실측값이라 이후 변동될 수 있다.",
+  "version": "20261207a",
+  "note": "릴스 3계정 업뎃방 데이터. 영상이 들어오면 클로드가 분석·후킹을 붙이고, 피클3이 상태(업뎃대기 → 업뎃예약완료(시간) → 업뎃완 / 업뎃보류)를 갱신한다. 스튜디오 `/studio/api/reels-rooms`와 같은 내역으로 2026-12-07 13:25 동기화했다. Buffer 예약·게시 시각은 Buffer API 실조회(12/07 13:20 KST) 기준, 조회수는 초기 시드(12/06) 기록이라 이후 변동될 수 있다.",
   "statuses": [
     { "key": "wait",  "label": "업뎃대기",                "hint": "영상·후킹·캡션 준비 완료, 업로드·예약 대기" },
-    { "key": "sched", "label": "업뎃예약완료",            "hint": "예약 시각을 붙여 표시 — 업뎃예약완료(2026-12-06 23:00)" },
+    { "key": "sched", "label": "업뎃예약완료",            "hint": "예약 시각을 붙여 표시 — 업뎃예약완료(12/12 12:20)" },
     { "key": "done",  "label": "업뎃완",                  "hint": "실제 게시 완료 · 링크 있음" },
     { "key": "hold",  "label": "업뎃보류",                "hint": "대표님이 직접 올리기로 해 피클 업로드·예약 없음" }
   ],
@@ -20,6 +20,7 @@
           "id": "hahah-1206",
           "status": "hold",
           "statusNote": "대표님 직접 업로드",
+          "time": "12/06",
           "file": "1206_hahah_반대차로_우회.mp4",
           "duration": "15.2초",
           "added": "2026-12-06",
@@ -27,25 +28,57 @@
           "caption": "막힌 도로, 반대 차로로 넘어가도 될까요",
           "firstComment": "정체된 도로에서 중앙선 넘었다가 사고 나면, 과실 몇 %일까요?",
           "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 방향이 맞지 않아 대표님이 직접 올리기로 함 (to-me #5472)"
+          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia 퍼블릭 도메인 CCTV · 원본 무음(BGM 필요)"
         },
         {
-          "id": "hahah-1202",
-          "status": "done",
-          "at": "2026-12-02",
-          "caption": "남의 차를 긁어놓고도 오히려 적반하장으로 화를 내던 운전자..",
-          "views": 184,
-          "link": "https://www.instagram.com/reel/DgcGRSnSeJV/",
-          "note": "12/03 실측 기준 가장 최근 발행"
+          "id": "hahah-1212",
+          "status": "sched",
+          "time": "12/12 12:20",
+          "file": "12.12_주차빌런.mp4",
+          "caption": "주차 칸 두 칸을 다 차지해 놓고 오히려 큰소리치는 차주",
+          "drive": "https://drive.google.com/file/d/1-ybPoQE5srzroL7ipC1acTx6uUlfBFYG/view",
+          "note": "Buffer 예약(video/mp4) 확인 · Drive `12.12` 폴더 18.0MB · 첫댓글: 이 주차 몇 점 주실 건가요?"
         },
         {
-          "id": "hahah-1201",
+          "id": "hahah-1213",
+          "status": "sched",
+          "time": "12/13 12:20",
+          "file": "12.13_도로시비빌런.mp4",
+          "caption": "도로 위에서 끼어들며 시비 걸던 운전자, 차에서 내리자마자 바로 태도가 달라졌습니다",
+          "drive": "https://drive.google.com/file/d/1yALQ4rBUjzlQkwf8PEZpqsUNODHeRiS_/view",
+          "note": "Buffer 예약(video/mp4) 확인 · Drive `12.13` 폴더 26.3MB"
+        },
+        {
+          "id": "hahah-1214",
+          "status": "sched",
+          "time": "12/14 12:20",
+          "caption": "끼어들고 나서 오히려 화를 내는 차주, 하필 그 뒤에 경찰차가 붙어 있었습니다",
+          "note": "Buffer 예약(video/mp4) 확인 · Drive는 hahah.zip 루트 3.mp4 계열(12.14 폴더 없음)"
+        },
+        {
+          "id": "hahah-1205",
           "status": "done",
-          "at": "2026-12-01",
-          "caption": "보복운전 해놓고 차에서 내려 큰소리 치던 차주, 결국 특수협박",
-          "views": 396,
-          "link": "https://www.instagram.com/reel/DgZrORYStiH/",
-          "note": "12/03 실측"
+          "at": "12/05 22:43",
+          "caption": "이렇게 주차해놓고 오히려 따지는 차주 본인만 모르는 진상ㄷㄷ",
+          "link": "https://www.instagram.com/reel/DgkaSjQxXDc/",
+          "note": "Buffer 자동 게시 확인"
+        },
+        {
+          "id": "hahah-1204",
+          "status": "done",
+          "at": "12/04 23:07",
+          "hook": ["도로에서 시비 걸던 빌런", "차에서 내렸는데 하필 상대가ㄷㄷ"],
+          "caption": "도로에서 시비 걸던 빌런 차에서 내렸는데 하필 상대가ㄷㄷ",
+          "link": "https://www.instagram.com/reel/Dgh4ZdTMCAp/",
+          "note": "12/05 오전 104.4만 회 · 결말 숨김 + 논쟁 떡밥 + 가운데 2줄 자막 + 한 줄 캡션(해시태그 없음)"
+        },
+        {
+          "id": "hahah-1203",
+          "status": "done",
+          "at": "12/03 19:47",
+          "caption": "야 긁힌다 긁히다 야 멈춰!! 1미리 남긴 초근접 주차",
+          "link": "https://www.instagram.com/reel/Dge8unARF2B/",
+          "note": "Buffer 자동 게시 확인"
         }
       ]
     },
@@ -59,6 +92,7 @@
           "id": "zivizizi-1206",
           "status": "hold",
           "statusNote": "대표님 직접 업로드",
+          "time": "12/06",
           "file": "1206_zivizizi_황제펭귄_두달.mp4",
           "duration": "17.9초",
           "added": "2026-12-06",
@@ -66,25 +100,32 @@
           "caption": "두 달 동안 아무것도 먹지 못합니다",
           "firstComment": "엄마 펭귄은 어디로 갔을까요?",
           "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 방향이 맞지 않아 대표님이 직접 올리기로 함 (to-me #5472)"
+          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia CC BY 3.0 · 원본 무음(BGM 필요)"
         },
         {
-          "id": "zivizizi-1202",
+          "id": "zivizizi-1205",
           "status": "done",
-          "at": "2026-12-02",
-          "caption": "도로 옆 인도에서 외발자전거 묘기 부리던 남자",
-          "views": 424,
-          "link": "https://www.instagram.com/reel/DgcG-2QhxWW/",
-          "note": "12/03 실측 기준 가장 최근 발행"
+          "at": "12/05 23:00",
+          "caption": "버스정류장에서 순식간에 벌어진 돌발 상황과 그 직후의 엇갈린 반응",
+          "link": "https://www.instagram.com/reel/DgkcaJkx8sf/",
+          "note": "Buffer 자동 게시 확인"
         },
         {
-          "id": "zivizizi-1201",
+          "id": "zivizizi-1204",
           "status": "done",
-          "at": "2026-12-01",
-          "caption": "가게 앞 안전 콘을 발로 걷어찬 남자, 그 콘은 콘크리트였습니다",
-          "views": 737,
-          "link": "https://www.instagram.com/reel/DgZrorhhxN_/",
-          "note": "12/03 실측"
+          "at": "12/04 23:03",
+          "views": 268,
+          "caption": "새벽 3시, 중국 안후이성의 한 아파트 지하주차장에서 전기차 한 대가 혼자 움직였습니다",
+          "link": "https://www.instagram.com/reel/Dgh332GvbTH/",
+          "note": "첫 장면이 정적 CCTV · 10줄 기사체 + 해시태그 5개 → 완주·확산 실패 · 조회수는 12/06 시드 기록"
+        },
+        {
+          "id": "zivizizi-1203",
+          "status": "done",
+          "at": "12/03 20:01",
+          "caption": "일방통행으로 보이는 좁은 골목, 차 한 대가 정면으로 마주 옵니다",
+          "link": "https://www.instagram.com/reel/Dge-U5YvcTS/",
+          "note": "Buffer 자동 게시 확인"
         }
       ]
     },
@@ -98,6 +139,7 @@
           "id": "unic130-1206",
           "status": "hold",
           "statusNote": "대표님 직접 업로드",
+          "time": "12/06",
           "file": "1206_unic130_문어_심장3개.mp4",
           "duration": "16.0초",
           "added": "2026-12-06",
@@ -105,25 +147,32 @@
           "caption": "문어가 헤엄을 안 치는 이유",
           "firstComment": "문어 피가 무슨 색인지 알고 있었어요?",
           "drive": "https://drive.google.com/drive/folders/1TtuJjqAL26M0LgglmlHXDHSTXWkYToHI",
-          "note": "12/06 납품분 · 방향이 맞지 않아 대표님이 직접 올리기로 함 (to-me #5472)"
+          "note": "12/06 납품분 · 대표님이 직접 올리기로 해 피클 업로드·예약 보류(to-me #5472) · Wikimedia CC BY-SA 4.0 · 원본 무음(BGM 필요)"
         },
         {
-          "id": "unic130-1202",
+          "id": "unic130-1205",
           "status": "done",
-          "at": "2026-12-02",
-          "caption": "우주에서는 초에 불을 붙여도 불꽃이 위로 타오르지 않음",
-          "views": 320,
-          "link": "https://www.instagram.com/reel/DgchWYmyOnk/",
-          "note": "12/03 실측 기준 가장 최근 발행"
+          "at": "12/05 23:08",
+          "caption": "망설임은 길지 않았습니다. 엘리베이터 문 두 개가 동시에 열립니다",
+          "link": "https://www.instagram.com/reel/DgkdXrLycKQ/",
+          "note": "Buffer 자동 게시 확인"
         },
         {
-          "id": "unic130-1201",
+          "id": "unic130-1204",
           "status": "done",
-          "at": "2026-12-01",
-          "caption": "달이 지금 이 순간에도 도망가는 중임",
-          "views": 490,
-          "link": "https://www.instagram.com/reel/DgZY52ohnRE/",
-          "note": "12/03 실측"
+          "at": "12/04 23:15",
+          "views": 275,
+          "caption": "아기는 높은 곳을 무서워할까? 투명 유리 위에서 딱 멈춘 이유",
+          "link": "https://www.instagram.com/reel/Dgh5TWQzQF2/",
+          "note": "3번째 줄에 정답 노출 · 교과서 설명 + 해시태그 5개 · 조회수는 12/06 시드 기록"
+        },
+        {
+          "id": "unic130-1203",
+          "status": "done",
+          "at": "12/03 21:49",
+          "caption": "이 정도면 계란이랑 심리전 한 판 뜬 거임 ㄹㅇ",
+          "link": "https://www.instagram.com/reel/DgfKnJ2ygVd/",
+          "note": "Buffer 자동 게시 확인"
         }
       ]
     }
