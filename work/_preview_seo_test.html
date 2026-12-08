@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://unpkg.com">
+<title>📊 스토어진단 — 스마트스토어 상품명 SEO 진단·추천</title>
+<meta name="description" content="상품 정보를 넣으면 바로 쓸 상품명 1~2안과 이유를, 상품명을 넣으면 금지어·중복·글자수를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다.">
+<style>
+  :root{
+    --paper:#FBF9F5;
+    --paper-2:#F4F1EA;
+    --ink:#17140F;
+    --ink-2:#4A4E48;
+    --ink-3:#7B7C74;
+    --green:#1B4332;
+    --green-2:#2D6A4F;
+    --green-3:#E8F1EA;
+    --gold:#A8823F;
+    --line:#E3DDD0;
+    --line-2:#D6CFC0;
+    --red:#9B2C20;
+    --red-bg:#FBEBE8;
+    --amber:#8A5A00;
+    --amber-bg:#FBF0DC;
+    --white:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,20,15,.05), 0 8px 24px -18px rgba(23,20,15,.35);
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang","Apple SD Gothic Neo",Georgia,serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+
+  /* header */
+  .top{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:600;text-transform:uppercase}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(26px,3.6vw,36px);
+    line-height:1.26;
+    letter-spacing:-.02em;
+    margin:10px 0 6px;
+    font-weight:600;
+  }
+  .sub{margin:0;color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .lead{margin:7px 0 0;color:var(--ink-2);font-size:14px;max-width:64ch;word-break:keep-all}
+  .meta-line{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{
+    font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);
+    color:var(--ink-2);background:var(--white);letter-spacing:.02em;
+  }
+  .pill.g{border-color:#C9DCCD;background:var(--green-3);color:var(--green)}
+
+  /* 상단 배지 = 실제 바로가기 버튼 */
+  button.pill{
+    appearance:none;-webkit-appearance:none;font-family:inherit;font-size:11.5px;
+    line-height:1.5;display:inline-flex;align-items:center;gap:5px;
+    cursor:pointer;transition:color .15s,border-color .15s,background .15s,box-shadow .15s,transform .1s;
+  }
+  button.pill:hover{border-color:var(--green);color:var(--green);background:#F3F7F4;box-shadow:0 6px 16px -10px rgba(23,20,15,.55)}
+  button.pill.g:hover{background:#DCEADD;border-color:var(--green)}
+  button.pill:active{transform:translateY(1px)}
+  button.pill:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  button.pill .ar{font-size:10px;opacity:.5;line-height:1;transition:opacity .15s,transform .15s}
+  button.pill:hover .ar{opacity:.9;transform:translateY(1px)}
+
+  /* 배지로 이동한 대상 강조 */
+  @keyframes flashBox{
+    0%{box-shadow:0 0 0 0 rgba(27,67,50,.40)}
+    70%{box-shadow:0 0 0 10px rgba(27,67,50,0)}
+    100%{box-shadow:0 0 0 0 rgba(27,67,50,0)}
+  }
+  .flash{border-color:var(--green)!important;animation:flashBox 1.1s ease-out 2}
+  @media(prefers-reduced-motion:reduce){
+    button.pill,button.pill .ar{transition:none}
+    .flash{animation:none}
+  }
+
+  /* tabs */
+  .tabs{display:flex;gap:4px;margin:20px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+    padding:11px 14px;font-family:inherit;font-size:14.5px;color:var(--ink-3);
+    cursor:pointer;font-weight:500;letter-spacing:-.01em;transition:color .15s,border-color .15s;
+    margin-bottom:-1px;
+  }
+  .tab .num{font-size:11px;color:var(--gold);margin-right:5px;font-weight:600}
+  .tab:hover{color:var(--green)}
+  .tab.on{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:18px;align-items:start}
+  @media(max-width:920px){
+    /* 모바일: 추천 결과가 입력 카드 아래로 밀리지 않게 카드 순서를 다시 잡음 */
+    .grid{grid-template-columns:1fr;gap:16px}
+    .col{display:contents}
+    .card-form{order:1}.card-rec{order:2}.card-diag{order:3}
+    .card + .card{margin-top:0}
+  }
+
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .card + .card{margin-top:16px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  h2{
+    font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0;
+  }
+  h3{font-family:var(--sans);font-size:14px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .hint{font-size:12.5px;color:var(--ink-3);margin:2px 0 14px;word-break:keep-all}
+  .hint b{color:var(--ink-2)}
+  .rule{height:1px;background:linear-gradient(90deg,rgba(168,130,63,.5),rgba(168,130,63,0));margin:12px 0 16px}
+
+  /* form */
+  .frm{display:flex;flex-direction:column;gap:12px}
+  .fld{display:block}
+  .fl{display:block;font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:5px;letter-spacing:-.01em}
+  .fl b{color:var(--red);font-weight:700}
+  .fl small{font-weight:400;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+  .fld input[type=text]{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);
+    background:#FEFDFB;font-family:inherit;font-size:14.5px;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .fld input[type=text]::placeholder{color:#B6B2A6}
+  .fld input[type=text]:focus{
+    outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.08);background:#fff;
+  }
+  .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  @media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{
+    appearance:none;font-family:inherit;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer;
+    transition:all .13s;white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--green);color:var(--green);background:#fff}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* buttons */
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button.btn{
+    appearance:none;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;
+    padding:9px 14px;border-radius:10px;border:1px solid var(--line-2);background:#fff;
+    color:var(--green);cursor:pointer;transition:all .14s;
+  }
+  button.btn:hover{border-color:var(--green);background:#F7FAF8}
+  button.btn.primary{background:var(--green);border-color:var(--green);color:#FBF9F5}
+  button.btn.primary:hover{background:#16382A}
+  button.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-3);padding:9px 8px}
+  button.btn.ghost:hover{color:var(--green);background:var(--paper-2)}
+  button.btn.sm{font-size:12px;padding:6px 10px;border-radius:8px}
+  button.btn:active{transform:translateY(1px)}
+
+  /* textareas */
+  textarea{
+    width:100%;font-family:inherit;font-size:13.5px;line-height:1.65;color:var(--ink);
+    padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:#FEFDFB;
+    resize:vertical;transition:border-color .15s, box-shadow .15s;
+  }
+  textarea::placeholder{color:#B6B2A6}
+  textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.08);background:#fff}
+  select{
+    font-family:inherit;font-size:12.5px;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink-2);
+  }
+  select:focus{outline:none;border-color:var(--green)}
+
+  .muted{font-size:12px;color:var(--ink-3)}
+  .sample-note{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);background:var(--paper-2);border-radius:9px;padding:8px 10px;border-left:3px solid var(--line-2)}
+
+  /* recommendation */
+  .rec{padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--paper);}
+  .rec.second{background:#fff;margin-top:12px;padding:13px}
+  .rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rec-no{font-size:10.5px;letter-spacing:.12em;font-weight:700;color:#fff;background:var(--gold);border-radius:6px;padding:2px 8px}
+  .rec.second .rec-no{background:var(--ink-3)}
+  .rec-name{
+    font-family:var(--serif);font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-.02em;
+    margin:9px 0 4px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .rec.second .rec-name{font-size:17px}
+  .rec-act{display:flex;align-items:center;gap:12px;margin:8px 0 2px;flex-wrap:wrap}
+  .rec-act .score{display:flex;align-items:baseline;gap:2px;min-width:62px}
+  .rec-act .score b{font-family:var(--serif);font-size:28px;line-height:1;color:var(--green);font-weight:600}
+  .rec-act .score span{font-size:12px;color:var(--ink-3)}
+  .subbars{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin:11px 0 2px}
+  @media(max-width:480px){.subbars{grid-template-columns:1fr}}
+  .sb{display:flex;align-items:center;gap:8px;font-size:11.5px}
+  .sbl{flex:0 0 42px;color:var(--ink-2);font-weight:600}
+  .sbv{flex:0 0 46px;text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:11px}
+  .bar{flex:1;height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2D6A4F,#1B4332);transition:width .3s ease}
+  .bar.sm{height:5px}
+  .why{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:12px 0 0;padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:9px;word-break:keep-all}
+  .rec.second .why{background:var(--paper)}
+  .why b{color:var(--green);font-weight:700;margin-right:3px}
+  .rec-empty{font-size:13px;color:var(--ink-2);line-height:1.7;margin:6px 0 0;padding:14px;border:1px dashed var(--line-2);border-radius:11px;background:var(--paper);word-break:keep-all}
+  .rec-empty b{color:var(--ink)}
+
+  /* diagnosis */
+  .pv-text{
+    font-size:17px;line-height:1.6;font-weight:600;letter-spacing:-.015em;color:var(--ink);
+    min-height:56px;padding:13px 14px;border-radius:12px;background:var(--paper);
+    border:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .pv-text.empty{color:#B6B2A6;font-weight:400;font-size:13.5px}
+  .mark-f{background:#FADBD6;color:#8A2318;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 #D97668}
+  .mark-d{box-shadow:inset 0 -2px 0 #C9932F;background:#FDF3E0;border-radius:3px}
+  .mark-c{box-shadow:inset 0 -2px 0 #C7BFAF}
+
+  .len{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-3);background:#fff;white-space:nowrap}
+  .len.good{color:#14603C;border-color:#BBD8C4;background:var(--green-3)}
+  .len.mid{color:var(--amber);border-color:#E8D3AB;background:var(--amber-bg)}
+  .len.bad{color:var(--red);border-color:#EDC6BF;background:var(--red-bg)}
+
+  .issues{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .issues li{
+    display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink-2);
+    padding:9px 11px;border-radius:10px;background:var(--paper);border:1px solid var(--line);
+  }
+  .issues li .ic{
+    flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    font-size:11px;font-weight:700;margin-top:1px;
+  }
+  .issues li.ok .ic{background:var(--green-3);color:var(--green)}
+  .issues li.warn .ic{background:var(--amber-bg);color:var(--amber)}
+  .issues li.err .ic{background:var(--red-bg);color:var(--red)}
+  .issues li.err{background:#FEF7F5;border-color:#F0D3CC}
+  .issues b{font-weight:700;color:var(--ink)}
+  .issues .k{font-weight:700;color:var(--red)}
+  .issues li.warn .k{color:var(--amber)}
+  .leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--ink-3);margin-top:10px}
+  .leg span{display:inline-flex;align-items:center;gap:4px}
+  .leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .leg .l1{background:#FADBD6}
+  .leg .l2{background:#FDF3E0}
+
+  /* candidate badges */
+  [hidden]{display:none !important}
+  .bdg{font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line-2);color:var(--ink-3);background:#fff;white-space:nowrap}
+  .bdg.ok{color:#14603C;border-color:#BBD8C4;background:var(--green-3)}
+  .bdg.warn{color:var(--amber);border-color:#E8D3AB;background:var(--amber-bg)}
+  .bdg.err{color:var(--red);border-color:#EDC6BF;background:var(--red-bg)}
+
+  /* excel — 업로드 박스 */
+  .up{
+    position:relative;border:2px dashed var(--line-2);border-radius:16px;background:var(--paper);
+    padding:24px 18px 20px;text-align:center;margin:4px 0 18px;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .up.hot{border-color:var(--green);background:var(--green-3);box-shadow:0 0 0 4px rgba(27,67,50,.07)}
+  .up.done{border-style:solid;border-color:#BBD8C4;background:#F7FBF8}
+  .up-ic{font-size:30px;line-height:1;margin-bottom:6px}
+  .up-t{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+  .up-s{font-size:12.5px;color:var(--ink-2);margin:0 auto 12px;max-width:54ch;word-break:keep-all;line-height:1.6}
+  .up-s b{color:var(--ink)}
+  .up-ext{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .up-ext span{font-size:11.5px;font-weight:700;color:var(--green);background:#fff;border:1px solid #C9DCCD;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .up-info{font-size:12px;color:var(--ink-2);margin:12px auto 0;max-width:64ch;word-break:keep-all;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .up-info:empty{display:none}
+  .up-info b{color:var(--green)}
+  .up-info.err{color:var(--red);border-color:#EDC6BF;background:#FEF7F5}
+  /* excel */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:13px;table-layout:fixed}
+  col.c-idx{width:38px}
+  col.c-no{width:132px}
+  col.c-orig{width:26%}
+  col.c-price{width:80px}
+  col.c-edit{width:30%}
+  col.c-stat{width:170px}
+  thead th{
+    position:sticky;top:0;background:var(--paper-2);color:var(--green);font-size:11.5px;font-weight:700;
+    text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-2);letter-spacing:.02em;white-space:nowrap;z-index:2;
+  }
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#FCFBF8}
+  td.idx{color:var(--ink-3);font-size:11.5px;width:34px}
+  td.no{color:var(--ink-2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap}
+  td.orig{color:var(--ink-2);max-width:250px;word-break:keep-all}
+  td.price{color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.edit{min-width:270px}
+  td.edit input{
+    width:100%;font-family:inherit;font-size:13px;padding:8px 10px;border-radius:8px;
+    border:1px solid var(--line-2);background:#FEFDFB;color:var(--ink);
+  }
+  td.edit input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.08);background:#fff}
+  td.edit .mini{display:flex;gap:6px;align-items:center;margin-top:5px;flex-wrap:wrap}
+  td.edit .mini .len{padding:2px 7px;font-size:11px}
+  td.stat{min-width:150px}
+  .stat-line{display:flex;flex-wrap:wrap;gap:5px}
+  .stat-note{font-size:11.5px;color:var(--red);margin-top:4px;line-height:1.4}
+  .stat-note.warn{color:var(--amber)}
+
+  /* 모바일: 표를 카드형으로 */
+  @media(max-width:760px){
+    .table-wrap{border:0;background:transparent;overflow:visible;margin-top:10px}
+    table{display:block;min-width:0;table-layout:auto;font-size:13.5px}
+    thead,colgroup{display:none}
+    tbody{display:block}
+    tbody tr{display:block;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px;background:#fff;box-shadow:var(--shadow)}
+    tbody tr:hover{background:#fff}
+    tbody td{display:block;border:0;padding:3px 0;max-width:none}
+    tbody td.idx{display:none}
+    tbody td::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.05em;color:var(--ink-3);font-weight:700;margin-bottom:2px}
+    td.edit{padding-top:9px !important}
+    td.edit input{font-size:14px;padding:9px 11px}
+    td.stat{padding-top:6px !important}
+    td.stat::before{margin-bottom:4px}
+    td.no{font-size:12.5px}
+    td.orig{line-height:1.5}
+  }
+
+  .sum{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:11px 14px;margin-top:16px;
+    background:var(--paper);border:1px solid var(--line);border-radius:11px;font-size:12.5px;color:var(--ink-2);
+  }
+  .sum b{color:var(--green);font-size:14px}
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{
+    position:relative;padding:0 0 14px 30px;font-size:13.5px;color:var(--ink-2);line-height:1.65;
+  }
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{
+    counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+    width:20px;height:20px;border-radius:50%;background:var(--green-3);color:var(--green);
+    font-size:11px;font-weight:700;display:grid;place-items:center;border:1px solid #C9DCCD;
+  }
+  .steps li b{color:var(--ink);font-weight:700}
+  .note{
+    margin-top:14px;padding:12px 14px;border-radius:11px;background:var(--paper-2);
+    border-left:3px solid var(--gold);font-size:12.5px;color:var(--ink-2);line-height:1.65;
+  }
+  .note b{color:var(--ink)}
+
+  /* guide */
+  .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:920px){.g-grid{grid-template-columns:1fr}}
+  .kv{display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--ink-2)}
+  .kv div{display:flex;gap:10px;align-items:flex-start;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+  .kv div:last-child{border-bottom:0;padding-bottom:0}
+  .kv i{
+    flex:0 0 auto;font-style:normal;font-size:11px;font-weight:700;color:var(--green);
+    background:var(--green-3);border:1px solid #C9DCCD;border-radius:6px;padding:2px 7px;margin-top:1px;white-space:nowrap;
+  }
+  .bad-word{
+    display:inline-block;font-size:12px;padding:3px 8px;margin:0 5px 5px 0;border-radius:7px;
+    background:var(--red-bg);color:var(--red);border:1px solid #EDC6BF;font-weight:600;
+  }
+  .bad-word.c{background:var(--amber-bg);color:var(--amber);border-color:#E8D3AB}
+  .score-tbl{width:100%;border-collapse:collapse;min-width:0;font-size:12.5px;table-layout:auto}
+  .score-tbl th,.score-tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  .score-tbl th{font-size:11px;color:var(--ink-3);font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .score-tbl td.n{font-weight:700;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .score-tbl tr:last-child td{border-bottom:0}
+
+  /* notice + footer */
+  .notice{
+    margin-top:16px;padding:13px 15px;border-radius:12px;background:var(--green-3);
+    border:1px solid #C9DCCD;font-size:12.5px;color:var(--green);line-height:1.65;word-break:keep-all;
+  }
+  .notice b{font-weight:700}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:6px}
+  .foot .fn{color:var(--ink-2);font-weight:600;font-size:12px}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--green);color:#FBF9F5;font-size:13px;font-weight:600;
+    padding:11px 20px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(23,20,15,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 모바일(≤480px) */
+  @media(max-width:480px){
+    .tabs{gap:0;flex-wrap:wrap}
+    .tab{font-size:12.5px;padding:10px 6px}
+    .tab .num{font-size:10px;margin-right:3px}
+    .wrap{padding:20px 14px 60px}
+    .card{padding:16px;border-radius:14px}
+    .pv-text{font-size:15.5px;padding:11px 12px}
+    .rec-name{font-size:18px}
+    .rec.second .rec-name{font-size:15.5px}
+    .fl{font-size:12px}
+    .card-head h2{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">SMARTSTORE · SEO DIAGNOSIS</div>
+    <h1>📊 스토어진단</h1>
+    <p class="sub">스마트스토어 상품명 SEO 진단·추천</p>
+    <p class="lead">상품 정보를 넣으면 바로 쓸 상품명 1~2안과 이유를, 상품명을 넣으면 금지어·중복·글자수를 바로 검사하고, 엑셀 파일을 올리면 모든 상품명을 한 번에 진단합니다</p>
+    <div class="meta-line" aria-label="바로가기">
+      <button type="button" class="pill g" id="qa-excel" aria-label="엑셀·CSV 바로 업로드 — 엑셀 일괄 수정 탭으로 이동하고 파일 선택 창 열기">엑셀·CSV 바로 업로드<span class="ar" aria-hidden="true">↓</span></button>
+      <button type="button" class="pill" id="qa-banned" aria-label="금지어 자동 검사 — 현재 상품명 진단으로 이동해 바로 검사">금지어 자동 검사<span class="ar" aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="compose" role="tab" aria-selected="true"><span class="num">01</span>상품명 진단·추천</button>
+    <button class="tab" data-tab="excel" role="tab" aria-selected="false"><span class="num">02</span>엑셀 일괄 수정</button>
+    <button class="tab" data-tab="guide" role="tab" aria-selected="false"><span class="num">03</span>기준·사용법</button>
+  </nav>
+
+  <!-- ============ TAB 1 ============ -->
+  <section id="tab-compose">
+    <div class="grid">
+
+      <!-- LEFT -->
+      <div class="col colL">
+        <div class="card card-form">
+          <div class="card-head">
+            <h2>1. 상품 정보</h2>
+            <span class="muted">* 표시만 필수</span>
+          </div>
+          <p class="hint">상품 종류와 특징을 넣으면 후보 키워드를 조합하고, 상품명 규칙으로 점수를 매겨 1~2안을 고릅니다.</p>
+          <div class="rule"></div>
+          <div class="frm">
+            <label class="fld">
+              <span class="fl">상품 종류 <b>*</b><small>고객이 부르는 제품명</small></span>
+              <input type="text" id="in-product" placeholder="예: 아기 수면조끼" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="fld">
+              <span class="fl">브랜드 <small>선택 — 우리 브랜드일 때만</small></span>
+              <input type="text" id="in-brand" placeholder="예: 아동복 (비우면 제품명이 앞으로)" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="fld">
+              <span class="fl">특징 <small>2~3개 — 소재·계절·연령</small></span>
+              <div class="feat-grid">
+                <input type="text" id="in-material" placeholder="소재 예: 누빔" autocomplete="off" spellcheck="false" aria-label="소재 특징">
+                <input type="text" id="in-season" placeholder="계절·용도 예: 겨울" autocomplete="off" spellcheck="false" aria-label="계절·용도 특징">
+                <input type="text" id="in-age" placeholder="연령 예: 신생아" autocomplete="off" spellcheck="false" aria-label="연령 특징">
+              </div>
+            </div>
+            <label class="fld">
+              <span class="fl">카테고리 <small>선택</small></span>
+              <input type="text" id="in-category" placeholder="예: 출산·유아동 > 수면조끼" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="fld">
+              <span class="fl">내 현재 상품명 <small>진단용</small></span>
+              <input type="text" id="in-current" placeholder="지금 쓰는 상품명을 넣으면 문제를 표시합니다" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="btnrow" style="margin-top:16px">
+            <button class="btn primary" id="btn-sample">예시 데이터로 보기</button>
+            <button class="btn ghost" id="btn-reset">비우기</button>
+          </div>
+          <p class="sample-note">예시 데이터는 아기 수면조끼 샘플입니다. <b>[예시 데이터로 보기]</b>를 누르면 입력과 추천 1안까지 한 번에 채워집니다.</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col colR">
+        <div class="card card-rec">
+          <div class="card-head">
+            <h2>추천 상품명</h2>
+            <span class="muted" id="rec-state">대기</span>
+          </div>
+          <p class="hint" id="rec-hint">상품 정보를 넣으면 점수 높은 순으로 <b>1~2안만</b> 고릅니다.</p>
+          <div id="rec-body">
+            <p class="rec-empty"><b>처음이면 [예시 데이터로 보기]</b>를 눌러보세요. 수면조끼 샘플로 입력과 추천 1안까지 한 번에 채워집니다.</p>
+          </div>
+        </div>
+
+        <div class="card card-diag" id="card-diag">
+          <div class="card-head">
+            <h2>내 상품명 진단</h2>
+            <span class="len" id="cur-len">0자</span>
+          </div>
+          <p class="hint">지금 쓰는 상품명의 금지어·중복 단어·글자수·특수문자를 검사해 표시합니다.</p>
+          <div id="cur-text" class="pv-text empty">내 현재 상품명을 넣으면 여기에 진단이 표시됩니다.</div>
+          <ul id="cur-issues" class="issues"></ul>
+          <div class="leg">
+            <span><i class="l1"></i>금지·감점 수식어</span>
+            <span><i class="l2"></i>중복 단어</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>알아두세요.</b> 네이버 상위노출 기준은 공개되지 않아 결과를 보장하지 않아요. 카테고리·속성·태그도 함께 채워주세요.
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section id="tab-excel" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>엑셀 일괄 수정</h2>
+        <span class="muted">상품명 열만 다룹니다</span>
+      </div>
+      <p class="hint">판매자센터에서 내려받은 <b>엑셀 파일을 그대로 올리면</b> <b>상품번호 · 상품명 · 판매가</b> 열을 자동으로 찾아 아래 표에 채웁니다.</p>
+
+      <div class="up" id="xl-drop">
+        <input type="file" id="xl-file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+        <div class="up-ic">📗</div>
+        <p class="up-t">엑셀 파일을 여기로 끌어다 놓으세요</p>
+        <p class="up-s">판매자센터의 <b>상품 일괄등록·수정 양식</b>이나 <b>상품 목록 내려받기</b> 파일을 그대로 쓰면 됩니다. 헤더(상품명·판매가) 행을 찾아 열을 자동으로 맞춥니다.</p>
+        <div class="up-ext"><span>.XLSX</span><span>.XLS</span><span>.CSV</span></div>
+        <button class="btn primary" id="xl-pick" type="button">엑셀 파일 선택</button>
+        <div class="up-info" id="xl-fileinfo"></div>
+      </div>
+
+      <div class="sum" id="xl-sum" hidden>
+        <span>전체 <b id="sum-total">0</b>행</span>
+        <span>수정 입력 <b id="sum-edit">0</b>행</span>
+        <span>문제 남음 <b id="sum-problem">0</b>행</span>
+        <span style="margin-left:auto" class="muted">판매가·재고는 건드리지 않습니다</span>
+      </div>
+
+      <div class="table-wrap" id="xl-wrap" hidden>
+        <table>
+          <colgroup>
+            <col class="c-idx"><col class="c-no"><col class="c-orig"><col class="c-price"><col class="c-edit"><col class="c-stat">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>상품번호</th>
+              <th>기존 상품명</th>
+              <th>판매가</th>
+              <th>수정 상품명</th>
+              <th>검사</th>
+            </tr>
+          </thead>
+          <tbody id="xl-body"></tbody>
+        </table>
+      </div>
+
+      <div class="btnrow" style="margin-top:14px" id="xl-actions" hidden>
+        <button class="btn primary" id="xl-copycol">수정된 상품명만 복사</button>
+        <button class="btn" id="xl-xlsx">엑셀(XLSX) 다운로드</button>
+        <button class="btn" id="xl-csv">CSV 다운로드</button>
+        <button class="btn" id="xl-tsv">TSV 다운로드</button>
+        <button class="btn" id="xl-tidy">빈 칸 자동 정리 제안</button>
+      </div>
+
+      <div class="note">
+        <b>판매자센터에 반영하는 방법</b> — <b>상품 일괄수정 양식</b>에 올릴 파일을 <b>엑셀(XLSX) 다운로드</b>로 받아 <b>수정 상품명</b> 열만 골라 쓰세요.
+        한 행만 고칠 때는 <b>수정된 상품명만 복사</b>로 복사해 판매자센터 상품명 칸에 넣으면 판매가·재고·상품번호는 그대로 남습니다.
+        원본 파일의 다른 열은 건드리지 않습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">엑셀 반영 전에 확인할 것</h2>
+      <ol class="steps">
+        <li><b>스마트스토어 전용 상품명 체크 여부</b> — 이 항목을 켜 둔 상품은 엑셀 일괄수정의 상품명이 노출에 반영되지 않을 수 있습니다. 먼저 상품 화면에서 상태를 확인하세요.</li>
+        <li><b>반영은 즉시가 아닙니다</b> — 저장 후 검색 노출에 반영되기까지 보통 1~2일 걸립니다. 같은 날 여러 번 고치면 어느 값이 적용됐는지 확인하기 어렵습니다.</li>
+        <li><b>수정한 열만 반영하기</b> — 상품번호·판매가·재고 값까지 함께 넣으면 값이 밀려 들어갈 수 있습니다. 상품명 열만 골라 반영하세요.</li>
+        <li><b>한 번에 많이 바꾸지 않기</b> — 잘 팔리는 상품은 한두 개씩 바꾸고 며칠 뒤 노출을 비교해야 원인을 알 수 있습니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3 ============ -->
+  <section id="tab-guide" hidden>
+    <div class="g-grid">
+      <div class="card">
+        <h2 style="margin-bottom:10px">점수는 이렇게 매겨요</h2>
+        <p class="hint">이름마다 100점 만점으로 계산하고, 점수가 높은 이름을 1안·2안으로 보여줍니다.</p>
+        <table class="score-tbl">
+          <thead><tr><th>항목</th><th>비중</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td class="n">핵심 단어</td><td class="n">25</td><td>상품 종류가 이름에 그대로 들어간 비율. '아기 수면조끼'라면 두 단어가 모두 들어갈 때 만점입니다.</td></tr>
+            <tr><td class="n">특징 반영</td><td class="n">25</td><td>입력한 소재·계절·연령이 이름에 들어간 비율.</td></tr>
+            <tr><td class="n">글자수</td><td class="n">25</td><td>25~45자 만점 · 20~24자나 46~50자 15점 · 그 밖은 6점.</td></tr>
+            <tr><td class="n">정리 상태</td><td class="n">25</td><td>금지어·중복 단어·겹치는 단어·특수문자가 없으면 만점, 하나씩 감점.</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          점수는 <b>입력한 상품 정보와 상품명 규칙</b>만으로 계산합니다. 실제 노출은 카테고리·속성·태그와 함께 판단하세요.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:14px">상품명 조립 규칙</h2>
+        <div class="kv">
+          <div><i>1</i><span><b>브랜드</b> — 우리 가게만의 브랜드일 때만. 공용 도매 브랜드명은 같은 상품을 파는 다른 셀러를 돕는 꼴이 됩니다.</span></div>
+          <div><i>2</i><span><b>점수 높은 세부 키워드</b> — 상품 종류·특징을 조합한 후보 중 점수가 가장 높은 것을 앞쪽에.</span></div>
+          <div><i>3</i><span><b>핵심 특징</b> — 소재·계절·연령 중 키워드에 없는 것 하나를 덧붙입니다.</span></div>
+          <div><i>4</i><span><b>제품명</b> — 고객이 실제로 검색하는 제품명이 상품명 안에 반드시 들어갑니다.</span></div>
+          <div><i>5</i><span><b>중복 금지</b> — 한 상품명 안에서 같은 단어를 두 번 쓰지 않습니다. 30자 안팎을 권장합니다.</span></div>
+        </div>
+        <div class="note">
+          앞쪽에 올수록 검색에서 비중이 큽니다. 브랜드를 빼면 그만큼 <b>제품명이 앞으로</b> 당겨집니다.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:14px">걸러야 하는 말</h2>
+        <p class="hint" style="margin-bottom:10px">들어가면 즉시 빨간 경고가 뜨는 단어입니다.</p>
+        <div>
+          <span class="bad-word">특가</span><span class="bad-word">초특가</span><span class="bad-word">최저가</span>
+          <span class="bad-word">무료배송</span><span class="bad-word">무배</span><span class="bad-word">추천</span>
+          <span class="bad-word">인기</span><span class="bad-word">1위</span><span class="bad-word">할인</span>
+          <span class="bad-word">세일</span><span class="bad-word">사은품</span><span class="bad-word">증정</span>
+          <span class="bad-word">주문폭주</span><span class="bad-word">대박</span><span class="bad-word">당일발송</span>
+          <span class="bad-word">품절임박</span><span class="bad-word">한정수량</span><span class="bad-word">마감임박</span>
+          <span class="bad-word">반값</span><span class="bad-word">파격</span><span class="bad-word">무료</span>
+          <span class="bad-word">이벤트</span><span class="bad-word">오픈기념</span><span class="bad-word">쿠폰</span>
+        </div>
+        <p class="hint" style="margin:14px 0 8px">감점 후보 — 상품명에 넣기보다 상세·태그로 보내는 편이 안전합니다.</p>
+        <div><span class="bad-word c">선물</span><span class="bad-word c">코디</span></div>
+        <p class="hint" style="margin-top:14px">네이버 쇼핑 SEO 가이드는 상품명 안의 과장·홍보 수식어와 중복 단어를 감점 요인으로 안내합니다. 같은 말을 두 번 쓰는 것만으로도 손해입니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:14px">글자수와 특수문자</h2>
+        <div class="kv">
+          <div><i style="background:var(--green-3);color:var(--green)">25~45자</i><span>권장 구간. 핵심 키워드 두세 개가 자연스럽게 들어가는 길이입니다.</span></div>
+          <div><i style="background:var(--amber-bg);color:var(--amber);border-color:#E8D3AB">46~50자</i><span>조금 깁니다. 뒤쪽 단어는 검색에서 거의 읽히지 않습니다.</span></div>
+          <div><i style="background:var(--red-bg);color:var(--red);border-color:#EDC6BF">50자 초과</i><span>잘라내세요. 앞부분만 남기고 특징을 하나 버리는 편이 낫습니다.</span></div>
+          <div><i>특수문자</i><span>! ? * / [ ] ( ) # @ 등은 경고 대상입니다. 하이픈(-)과 마침표는 괜찮습니다.</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:12px">엑셀 파일, 이렇게 올려요</h2>
+        <ol class="steps">
+          <li>판매자센터 → <b>상품 관리 → 상품 일괄등록·수정</b>에서 <b>양식(엑셀) 내려받기</b>를 하거나, 상품 목록을 엑셀로 저장합니다.</li>
+          <li><b>02 엑셀 일괄 수정</b> 탭의 점선 박스에 파일을 끌어다 놓거나 <b>엑셀 파일 선택</b>을 누릅니다. <b>.xlsx · .xls · .csv</b> 모두 됩니다.</li>
+          <li>첫 시트에서 <b>상품명·판매가·상품번호</b> 머리글 행을 찾아 열을 자동으로 맞춥니다. 머리글이 없으면 값 모양으로 열을 추정합니다.</li>
+          <li>읽은 열과 행 수가 박스 아래에 표시됩니다. 열이 다르게 잡혔다면 엑셀에서 <b>상품번호·상품명·판매가</b> 머리글을 확인한 뒤 다시 올려 주세요.</li>
+        </ol>
+        <div class="note">
+          엑셀 읽기는 <b>SheetJS</b>라는 라이브러리를 파일을 처음 올릴 때 한 번 받아 씁니다(파일은 브라우저 안에서만 읽고 어디로도 보내지 않습니다). 연결이 없으면 엑셀 업로드만 되지 않으니 인터넷을 확인해 주세요.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:12px">세 탭 쓰는 순서</h2>
+        <ol class="steps">
+          <li><b>01 상품명 진단·추천</b> — 상품 정보를 넣고 1안을 복사합니다.</li>
+          <li><b>내 상품명 진단</b> — 지금 쓰는 상품명을 넣어 금지어·중복·글자수·특수문자를 확인합니다.</li>
+          <li><b>02 엑셀 일괄 수정</b> — 판매자센터에서 내려받은 <b>엑셀(.xlsx·.xls·.csv)</b>을 끌어다 놓으면 상품번호·상품명·판매가 열을 자동으로 찾아 표에 채웁니다. 행마다 검사받으며 고치고, <b>빈 칸 자동 정리 제안</b>은 금지어·중복만 걸러 낸 초안입니다.</li>
+          <li>문제가 다 사라지면 <b>엑셀(XLSX)</b> 또는 <b>CSV</b>로 내려받아 판매자센터 일괄수정에 올리고, 이틀 뒤 노출을 확인합니다.</li>
+        </ol>
+        <div class="note">
+          이 도구는 <b>상품명·태그 작성 보조</b>입니다. 네이버 상위노출 기준은 공개되지 않아 결과를 보장하지 않아요. 카테고리·속성·태그도 함께 채워주세요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span class="fn">📊 스토어진단 · 스마트스토어 상품명 SEO 진단·추천</span>
+    <span>네이버 상위노출 기준은 공개되지 않아 결과를 보장하지 않아요. 카테고리·속성·태그도 함께 채워주세요</span>
+    <span>모든 계산은 이 파일 안에서만 실행됩니다 · 입력한 내용은 어디로도 전송되지 않습니다</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- utils ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const cps = (s) => String(s || '').length;
+  const fmt = (n) => (n || n === 0) ? Number(n).toLocaleString('ko-KR') : '0';
+  const normKey = (s) => String(s == null ? '' : s).replace(/[\s\u00a0]+/g, '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+
+  let toastTimer = null;
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
+  }
+
+  async function copyText(text){
+    if (!text) { toast('복사할 내용이 없습니다'); return false; }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        toast('복사했습니다');
+        return true;
+      }
+    } catch (e) { /* fall through */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '복사했습니다' : '복사가 막혔습니다 — 길게 눌러 직접 복사해 주세요');
+    return ok;
+  }
+
+  /* ---------- SEO rules ---------- */
+  const FORBIDDEN = [
+    '초특가','최저가','무료배송','주문폭주','당일발송','품절임박','한정수량','마감임박',
+    '특가','최저','무배','추천','인기','1위','할인','세일','사은품','증정','대박',
+    '반값','파격','무료','이벤트','오픈기념','쿠폰','BEST','best'
+  ];
+  const FORBIDDEN_SORTED = FORBIDDEN.slice().sort((a, b) => b.length - a.length);
+  const CAUTION = ['선물', '코디'];
+  const ALLOWED_CHAR = /[가-힣a-zA-Z0-9\s\-\.\+%&]/;
+  const AGE_WORDS = ['신생아','돌아기','아기','유아','키즈','아동','초등','주니어','남아','여아','어린이'];
+
+  const LEN_MIN = 25, LEN_MAX = 45, LEN_HARD = 50;
+
+  function lengthBand(n){
+    if (n === 0) return 'none';
+    if (n > LEN_HARD) return 'over';
+    if (n > LEN_MAX) return 'long';
+    if (n < LEN_MIN) return 'short';
+    return 'good';
+  }
+  function lenClass(band){
+    if (band === 'good') return 'good';
+    if (band === 'long') return 'mid';
+    if (band === 'over') return 'bad';
+    return '';
+  }
+  function lenLabel(n){
+    const b = lengthBand(n);
+    if (b === 'none') return '0자';
+    if (b === 'over') return n + '자 · 초과';
+    if (b === 'long') return n + '자 · 조금 김';
+    if (b === 'short') return n + '자 · 짧은 편';
+    return n + '자 · 좋음';
+  }
+
+  function analyze(raw){
+    const text = String(raw || '').replace(/[\n\r\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    const len = cps(text);
+    const lower = text.toLowerCase();
+    const res = {
+      text: text, len: len, band: lengthBand(len),
+      hits: [], cautions: [], dups: [], partials: [], badChars: [],
+      tokens: []
+    };
+    if (!text) return res;
+
+    // 금지어 (긴 단어 우선, 겹치는 구간은 한 번만)
+    const used = new Array(text.length).fill(false);
+    FORBIDDEN_SORTED.forEach(function(w){
+      const wl = w.toLowerCase();
+      let idx = lower.indexOf(wl);
+      while (idx !== -1) {
+        let overlap = false;
+        for (let k = idx; k < idx + wl.length; k++) { if (used[k]) { overlap = true; break; } }
+        if (!overlap) {
+          res.hits.push({ word: w, start: idx, end: idx + wl.length });
+          for (let k = idx; k < idx + wl.length; k++) used[k] = true;
+        }
+        idx = lower.indexOf(wl, idx + 1);
+      }
+    });
+
+    // 감점 후보
+    CAUTION.forEach(function(w){
+      let idx = lower.indexOf(w.toLowerCase());
+      while (idx !== -1) {
+        let overlap = false;
+        for (let k = idx; k < idx + w.length; k++) { if (used[k]) { overlap = true; break; } }
+        if (!overlap) {
+          res.cautions.push({ word: w, start: idx, end: idx + w.length });
+          for (let k = idx; k < idx + w.length; k++) used[k] = true;
+        }
+        idx = lower.indexOf(w.toLowerCase(), idx + 1);
+      }
+    });
+
+    // 토큰
+    const re = /[^\s]+/g; let m;
+    while ((m = re.exec(text)) !== null) {
+      const t = m[0];
+      const norm = t.replace(/[^0-9a-zA-Z가-힣]/g, '').toLowerCase();
+      res.tokens.push({ text: t, norm: norm, start: m.index, end: m.index + t.length });
+    }
+
+    // 완전 중복
+    const map = new Map();
+    res.tokens.forEach(function(tk){
+      if (!tk.norm) return;
+      if (!map.has(tk.norm)) map.set(tk.norm, []);
+      map.get(tk.norm).push(tk);
+    });
+    map.forEach(function(list, key){
+      if (list.length > 1) res.dups.push({ word: key, count: list.length, ranges: list });
+    });
+
+    // 한 토큰 안 반복 (예: 아동아동, 뽀글이뽀글이)
+    res.tokens.forEach(function(tk){
+      const mm = tk.norm.match(/^(.{2,6})\1+$/);
+      if (!mm) return;
+      const already = res.dups.some(function(d){ return d.word === tk.norm; });
+      if (!already) res.dups.push({ word: tk.norm, count: 2, ranges: [tk], inside: mm[1] });
+    });
+
+    // 포함 중복 (아동 ⊂ 아동복)
+    const uniq = [];
+    const seen = new Set();
+    res.tokens.forEach(function(tk){
+      if (tk.norm.length < 2 || seen.has(tk.norm)) return;
+      seen.add(tk.norm); uniq.push(tk.norm);
+    });
+    for (let i = 0; i < uniq.length; i++) {
+      for (let j = 0; j < uniq.length; j++) {
+        if (i === j) continue;
+        const a = uniq[i], b = uniq[j];
+        if (b.length > a.length && b.indexOf(a) !== -1) {
+          const dupe = res.partials.some(function(p){ return p.short === a && p.long === b; });
+          if (!dupe) res.partials.push({ short: a, long: b });
+        }
+      }
+    }
+
+    // 특수문자
+    const bad = [];
+    text.split('').forEach(function(ch){
+      if (!ALLOWED_CHAR.test(ch) && bad.indexOf(ch) === -1) bad.push(ch);
+    });
+    res.badChars = bad;
+    return res;
+  }
+
+  /* 엑셀 탭용 품질 점수 (감점 방식) */
+  function score(an){
+    if (!an.len) return { score: 0, level: 'none' };
+    let s = 100;
+    s -= an.hits.length * 20;
+    s -= an.dups.length * 15;
+    s -= an.partials.length * 4;
+    s -= an.badChars.length * 7;
+    s -= an.cautions.length * 3;
+    if (an.band === 'over') s -= 28;
+    else if (an.band === 'long') s -= 10;
+    else if (an.band === 'short') s -= 3;
+    s = Math.max(0, Math.min(100, s));
+    let level = 'good';
+    if (s < 55) level = 'bad';
+    else if (s < 80) level = 'warn';
+    return { score: s, level: level };
+  }
+
+  /* ---------- 입력 ---------- */
+  const FIELDS = {
+    product: '#in-product',
+    brand: '#in-brand',
+    material: '#in-material',
+    season: '#in-season',
+    age: '#in-age',
+    category: '#in-category',
+    current: '#in-current'
+  };
+  function fv(key){ const el = $(FIELDS[key]); return el ? el.value.replace(/\s+/g, ' ').trim() : ''; }
+
+  function readInputs(){
+    const product = fv('product');
+    const brand = fv('brand');
+    const material = fv('material');
+    const season = fv('season');
+    const age = fv('age');
+    const category = fv('category');
+    const current = fv('current');
+
+    const productTokens = product.split(/\s+/).filter(Boolean);
+    const core = productTokens.length ? productTokens[productTokens.length - 1] : '';
+    return {
+      product: product, brand: brand, material: material, season: season, age: age,
+      category: category, current: current, productTokens: productTokens, core: core
+    };
+  }
+
+  /* ---------- 후보 키워드 — 상품 정보만으로 조합 ---------- */
+  function candidateKeywords(inp){
+    const out = [];
+    const seen = new Set();
+    function add(words){
+      const parts = words.map(function(w){ return String(w == null ? '' : w).trim(); }).filter(Boolean);
+      if (!parts.length) return;
+      const kw = parts.join(' ').replace(/\s+/g, ' ').trim();
+      const key = normKey(kw);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      out.push({ kw: kw, key: key });
+    }
+    const core = inp.core || inp.product;
+    if (!core) return out;
+    /* 구체적인 조합부터 — 앞쪽 후보일수록 특징이 많이 들어갑니다 */
+    add([inp.age, inp.season, inp.material, core]);
+    add([inp.season, inp.material, core]);
+    add([inp.age, inp.material, core]);
+    add([inp.age, inp.season, core]);
+    add([inp.material, core]);
+    add([inp.season, core]);
+    add([inp.age, core]);
+    add([core]);
+    add([inp.product]);
+    return out;
+  }
+
+  /* ---------- 상품명 조립 ---------- */
+  function assemble(row, inp){
+    const core = inp.core;
+    const kw = row.kw;
+    const corePos = core ? kw.indexOf(core) : -1;
+    const pre = corePos > 0 ? kw.slice(0, corePos).trim() : '';
+    const post = corePos >= 0 ? kw.slice(corePos + core.length).trim() : '';
+    const head = [];
+    if (inp.brand) head.push(inp.brand);
+    if (pre) head.push(pre);
+
+    const kwHasAge = AGE_WORDS.some(function(w){ return row.key.indexOf(normKey(w)) !== -1; });
+    const feats = [];
+    /* 키워드 뒤에 이미 수식어가 붙어 있으면(예: '수면조끼 누빔') 특징은 더 넣지 않음 */
+    [inp.material, inp.season, inp.age].forEach(function(f){
+      if (post) return;
+      const t = String(f || '').trim();
+      if (!t) return;
+      if (inp.age && t === inp.age && kwHasAge) return;
+      const cur = normKey(head.concat(feats, [core || '', post]).join(' '));
+      const nt = normKey(t);
+      if (!nt || cur.indexOf(nt) !== -1) return;
+      feats.push(t);
+    });
+
+    const tail = [];
+    if (corePos >= 0) {
+      tail.push(core);
+      if (post) tail.push(post);
+    } else {
+      tail.push(kw);
+      const extra = inp.product || core;
+      if (extra && normKey(extra) !== normKey(kw)) tail.push(extra);
+    }
+
+    const parts = head.concat(feats, tail);
+    const seen = new Set();
+    const toks = parts.join(' ').split(/\s+/).filter(Boolean).filter(function(t){
+      const n = normKey(t);
+      if (!n) return false;
+      if (seen.has(n)) return false;
+      seen.add(n);
+      return true;
+    });
+
+    /* 길면 뒤쪽 수식어부터 버리되, 상품 종류·브랜드 단어는 남긴다 */
+    const keep = function(t){
+      const n = normKey(t);
+      if (core && n === normKey(core)) return true;
+      if (inp.brand && n === normKey(inp.brand)) return true;
+      if (inp.productTokens.some(function(p){ return normKey(p) === n; })) return true;
+      return false;
+    };
+    while (cps(toks.join(' ')) > LEN_MAX && toks.length > 2){
+      let idx = -1;
+      for (let i = toks.length - 1; i >= 0; i--){
+        if (!keep(toks[i])) { idx = i; break; }
+      }
+      if (idx === -1) break;
+      toks.splice(idx, 1);
+    }
+
+    const name = toks.join(' ');
+    const an = analyze(name);
+    if (!name || an.hits.length) return null;
+    return { name: name, an: an };
+  }
+
+  /* ---------- 점수 — 입력 정보와 상품명 규칙만으로 계산 ---------- */
+  function nameScore(item, inp){
+    const nk = normKey(item.name);
+    const an = item.an;
+
+    const prodTokens = (inp.productTokens || []).filter(function(t){ return normKey(t); });
+    const coreHit = prodTokens.filter(function(t){ return nk.indexOf(normKey(t)) !== -1; }).length;
+    const coreScore = prodTokens.length ? 25 * (coreHit / prodTokens.length) : 0;
+
+    const given = [inp.material, inp.season, inp.age].filter(function(t){ return String(t || '').trim(); });
+    const featHit = given.filter(function(t){ return nk.indexOf(normKey(t)) !== -1; }).length;
+    const featScore = given.length ? 25 * (featHit / given.length) : 25;
+
+    let lenScore;
+    if (an.band === 'good') lenScore = 25;
+    else if (an.band === 'long' || an.band === 'short') lenScore = 15;
+    else lenScore = 6;
+
+    let clean = 25;
+    clean -= an.hits.length * 12;
+    clean -= an.dups.length * 8;
+    clean -= an.partials.length * 2;
+    clean -= an.badChars.length * 6;
+    clean = Math.max(0, clean);
+
+    return {
+      core: coreScore, feat: featScore, len: lenScore, clean: clean,
+      total: Math.round(coreScore + featScore + lenScore + clean)
+    };
+  }
+
+  function whyLine(item, inp){
+    const an = item.an;
+    const feats = [inp.material, inp.season, inp.age].filter(function(t){
+      return String(t || '').trim() && normKey(item.name).indexOf(normKey(t)) !== -1;
+    });
+    const lenTxt = an.band === 'good' ? '권장 길이(25~45자)에 들어갑니다'
+      : an.band === 'long' ? '45자를 조금 넘습니다'
+      : an.band === 'short' ? '25자보다 짧은 편입니다'
+      : '50자를 넘습니다';
+    return "'" + (inp.product || inp.core) + "'를 그대로 넣고" +
+      (feats.length ? " 입력한 '" + feats.join('·') + "'를 더한 " : ' ') +
+      an.len + '자 이름입니다. ' + lenTxt + '.';
+  }
+
+  const recState = { items: [], state: 'idle' };
+
+  function buildRecommendations(inp){
+    recState.items = [];
+    if (!inp.product) { recState.state = 'noproduct'; return; }
+    const built = [];
+    const seen = new Set();
+    candidateKeywords(inp).forEach(function(c){
+      const b = assemble(c, inp);
+      if (!b) return;
+      const k = normKey(b.name);
+      if (seen.has(k)) return;
+      seen.add(k);
+      built.push({ kw: c.kw, key: c.key, name: b.name, an: b.an });
+    });
+    if (!built.length) { recState.state = 'empty'; return; }
+    built.forEach(function(b){ b.score = nameScore(b, inp); });
+    built.sort(function(a, b){ return b.score.total - a.score.total; });
+
+    const picked = [];
+    for (let i = 0; i < built.length && picked.length < 2; i++){
+      const b = built[i];
+      if (picked.length === 1 && normKey(picked[0].name) === normKey(b.name)) continue;
+      b.why = whyLine(b, inp);
+      picked.push(b);
+    }
+    recState.items = picked;
+    recState.state = picked.length ? 'ok' : 'empty';
+  }
+
+  function recCard(item, idx){
+    const sc = item.score;
+    const pairs = [['핵심 단어', sc.core, 25], ['특징 반영', sc.feat, 25], ['글자수', sc.len, 25], ['정리 상태', sc.clean, 25]];
+    const sub = pairs.map(function(p){
+      const pct = Math.max(0, Math.min(100, Math.round(p[1] / p[2] * 100)));
+      return '<div class="sb"><span class="sbl">' + p[0] + '</span>' +
+        '<div class="bar sm"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="sbv">' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
+    }).join('');
+    return '<div class="rec' + (idx ? ' second' : '') + '">' +
+      '<div class="rec-top"><span class="rec-no">' + (idx + 1) + '안</span>' +
+        '<span class="len ' + lenClass(item.an.band) + '">' + esc(lenLabel(item.an.len)) + '</span></div>' +
+      '<div class="rec-name">' + esc(item.name) + '</div>' +
+      '<div class="rec-act">' +
+        '<div class="score"><b>' + Math.round(sc.total) + '</b><span>점</span></div>' +
+        '<button type="button" class="btn sm primary" data-copy-rec="' + idx + '">상품명 복사</button>' +
+      '</div>' +
+      '<div class="subbars">' + sub + '</div>' +
+      '<p class="why"><b>왜?</b> ' + esc(item.why) + '</p>' +
+      '</div>';
+  }
+
+  function renderRecommendations(){
+    const box = $('#rec-body');
+    const stateEl = $('#rec-state');
+    if (recState.state === 'noproduct') {
+      stateEl.textContent = '상품 종류 필요';
+      box.innerHTML = '<p class="rec-empty"><b>상품 종류</b>를 먼저 넣어주세요. 예: 아기 수면조끼</p>';
+      return;
+    }
+    if (recState.state === 'empty' || !recState.items.length) {
+      stateEl.textContent = '후보 없음';
+      box.innerHTML = '<p class="rec-empty">상품명을 만들지 못했습니다. 상품 종류를 조금 더 구체적으로 넣어보세요.</p>';
+      return;
+    }
+    stateEl.textContent = recState.items.length + '안';
+    box.innerHTML = recState.items.map(recCard).join('');
+  }
+
+  /* ---------- 내 상품명 진단 ---------- */
+  function diagMarkup(an){
+    const text = an.text;
+    if (!text) return '';
+    const kind = new Array(text.length).fill(0);
+    function paint(a, b, k){
+      for (let i = a; i < b && i < text.length; i++) if (kind[i] < k) kind[i] = k;
+    }
+    an.cautions.forEach(function(c){ paint(c.start, c.end, 1); });
+    an.dups.forEach(function(d){ (d.ranges || []).forEach(function(r){ paint(r.start, r.end, 2); }); });
+    an.hits.forEach(function(h){ paint(h.start, h.end, 3); });
+    const cls = ['', 'mark-c', 'mark-d', 'mark-f'];
+    let out = '', run = 0, buf = '';
+    function flush(){
+      if (!buf) return;
+      out += run ? '<span class="' + cls[run] + '">' + esc(buf) + '</span>' : esc(buf);
+      buf = '';
+    }
+    for (let i = 0; i < text.length; i++) {
+      if (kind[i] !== run) { flush(); run = kind[i]; }
+      buf += text[i];
+    }
+    flush();
+    return out;
+  }
+
+  function renderDiagnosis(inp){
+    const cur = inp.current;
+    const pv = $('#cur-text');
+    const lenEl = $('#cur-len');
+    const host = $('#cur-issues');
+    host.innerHTML = '';
+    if (!cur) {
+      pv.className = 'pv-text empty';
+      pv.textContent = '내 현재 상품명을 넣으면 여기에 진단이 표시됩니다.';
+      lenEl.textContent = '0자';
+      lenEl.className = 'len';
+      host.innerHTML = '<li class="warn"><span class="ic">!</span><span>진단할 상품명이 비어 있습니다. <b>내 현재 상품명</b> 칸에 지금 쓰는 이름을 넣어보세요.</span></li>';
+      return;
+    }
+    const an = analyze(cur);
+    pv.className = 'pv-text';
+    pv.innerHTML = diagMarkup(an);
+    lenEl.textContent = lenLabel(an.len);
+    lenEl.className = 'len ' + lenClass(an.band);
+
+    const items = [];
+    if (an.hits.length) {
+      items.push('<li class="err"><span class="ic">!</span><span><b>금지·감점 수식어 ' + an.hits.length + '개</b> — ' +
+        an.hits.map(function(h){ return '<span class="k">' + esc(h.word) + '</span>'; }).join(', ') +
+        ' 를 빼세요.</span></li>');
+    }
+    if (an.dups.length) {
+      items.push('<li class="err"><span class="ic">!</span><span><b>중복 단어 ' + an.dups.length + '개</b> — ' +
+        an.dups.map(function(d){ return '<span class="k">' + esc(d.word) + '</span> ×' + d.count; }).join(', ') +
+        ' 가 두 번 이상 들어갔습니다.</span></li>');
+    }
+    if (an.band === 'over') {
+      items.push('<li class="err"><span class="ic">!</span><span><b>' + an.len + '자</b> — 50자를 넘었습니다. 뒤쪽 특징을 덜어내세요.</span></li>');
+    } else if (an.band === 'long') {
+      items.push('<li class="warn"><span class="ic">·</span><span><b>' + an.len + '자</b> — 45자를 넘어 조금 깁니다.</span></li>');
+    } else if (an.band === 'short') {
+      items.push('<li class="warn"><span class="ic">·</span><span><b>' + an.len + '자</b> — 25자보다 짧은 편입니다. 특징 단어를 하나 더 넣어도 좋습니다.</span></li>');
+    }
+    if (an.partials.length) {
+      items.push('<li class="warn"><span class="ic">·</span><span><b>겹치는 단어</b> — ' +
+        an.partials.map(function(p){ return '<span class="k">' + esc(p.short) + '</span> ⊂ ' + esc(p.long); }).join(', ') +
+        ' 처럼 한 단어가 다른 단어 안에 들어 있습니다.</span></li>');
+    }
+    if (an.cautions.length) {
+      items.push('<li class="warn"><span class="ic">·</span><span><b>감점 후보</b> — ' +
+        an.cautions.map(function(c){ return '<span class="k">' + esc(c.word) + '</span>'; }).join(', ') +
+        ' 은 상세·태그로 보내는 편이 안전합니다.</span></li>');
+    }
+    if (an.badChars.length) {
+      items.push('<li class="err"><span class="ic">!</span><span><b>특수문자</b> — ' +
+        an.badChars.map(function(c){ return '<span class="k">' + esc(c) + '</span>'; }).join(' ') + ' 를 지우세요.</span></li>');
+    }
+    if (!an.hits.length && !an.dups.length && !an.badChars.length && an.band !== 'over' && an.band !== 'long') {
+      items.push('<li class="ok"><span class="ic">✓</span><span>금지어·중복·특수문자·글자수 모두 통과했습니다.</span></li>');
+    }
+    host.innerHTML = items.join('');
+  }
+
+  /* ---------- 새로고침 ---------- */
+  let refreshTimer = null;
+  function refresh(){
+    const inp = readInputs();
+    buildRecommendations(inp);
+    renderRecommendations();
+    renderDiagnosis(inp);
+  }
+  function refreshSoon(){
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refresh, 180);
+  }
+
+  /* ---------- 예시 데이터 ---------- */
+  const SAMPLE_FIELDS = {
+    product: '아기 수면조끼',
+    brand: '아동복',
+    material: '누빔',
+    season: '겨울',
+    age: '신생아',
+    category: '출산·유아동 > 수면조끼',
+    current: '아기 수면조끼 겨울 누빔 신생아 특가 무료배송 아기 수면조끼 돌아기 조끼'
+  };
+
+  function fillSample(){
+    Object.keys(SAMPLE_FIELDS).forEach(function(k){
+      const el = $(FIELDS[k]);
+      if (el) el.value = SAMPLE_FIELDS[k];
+    });
+    refresh();
+    toast('수면조끼 예시로 채웠습니다 — 추천 1안까지 바로 나옵니다');
+    const rec = $('.rec');
+    if (rec && rec.scrollIntoView) {
+      try { rec.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 엑셀 ---------- */
+  const xl = { rows: [] };
+
+  /* 엑셀 파일 읽기 — SheetJS(CDN)는 처음 한 번만 받아 옵니다(로드 뒤 미리 받아 둠) */
+  const XLSX_SRC = [
+    'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
+  const XL_MAX_ROWS = 1500;
+  let xlsxLoading = null;
+
+  function tryLoadScript(src, ms){
+    return new Promise(function(resolve, reject){
+      const s = document.createElement('script');
+      let done = false;
+      const finish = function(ok){
+        if (done) return;
+        done = true;
+        if (ok && window.XLSX) { resolve(window.XLSX); return; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error('cdn'));
+      };
+      s.src = src;
+      s.async = true;
+      s.onload = function(){ finish(true); };
+      s.onerror = function(){ finish(false); };
+      setTimeout(function(){ finish(!!window.XLSX); }, ms);
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadSheetJS(){
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (xlsxLoading) return xlsxLoading;
+    xlsxLoading = XLSX_SRC.reduce(function(chain, src){
+      return chain.catch(function(){ return tryLoadScript(src, 12000); });
+    }, Promise.reject(new Error('start'))).catch(function(e){
+      xlsxLoading = null;
+      throw e;
+    });
+    return xlsxLoading;
+  }
+
+  const normHead = function(v){
+    return String(v == null ? '' : v).replace(/\uFEFF/g, '').replace(/[\s\u00a0]+/g, '');
+  };
+  const cellText = function(v){
+    if (v == null) return '';
+    if (v instanceof Date) return v.toISOString().slice(0, 10);
+    return String(v).replace(/[\s\u00a0]+/g, ' ').trim();
+  };
+  const cleanNum = function(v){
+    const t = cellText(v);
+    return /^\d+\.0+$/.test(t) ? t.replace(/\.0+$/, '') : t;
+  };
+
+  /* 헤더 행과 열 찾기: 상품명(필수) + 판매가·상품번호 */
+  function detectColumns(matrix){
+    let head = null;
+    const limit = Math.min(matrix.length, 20);
+    for (let i = 0; i < limit; i++){
+      const H = (matrix[i] || []).map(normHead);
+      if (!H.length) continue;
+      const nameI = H.findIndex(function(h){ return h && (h === '상품명' || h === '스토어전용상품명' || h === '스마트스토어전용상품명' || /상품명$/.test(h)); });
+      const priceI = H.findIndex(function(h){ return h === '판매가' || h === '할인가' || /판매가$/.test(h); });
+      const noI = (function(){
+        const prefs = ['상품번호(스마트스토어)', '상품번호', '상품번호(윈도)'];
+        for (let p = 0; p < prefs.length; p++){
+          const i = H.indexOf(prefs[p]);
+          if (i >= 0) return i;
+        }
+        return H.findIndex(function(h){ return /상품번호|상품코드/.test(h) && !/그룹/.test(h); });
+      })();
+      if (nameI < 0) continue;
+      if (priceI < 0 && noI < 0) continue;
+      const score = 3 + (priceI >= 0 ? 2 : 0) + (noI >= 0 ? 1 : 0);
+      if (!head || score > head.score) head = { row: i, score: score, name: nameI, price: priceI, no: noI };
+    }
+    if (head){
+      const H = (matrix[head.row] || []).map(normHead);
+      const data = matrix.slice(head.row + 1);
+      const filled = function(i){
+        if (i < 0) return 0;
+        let n = 0;
+        for (let r = 0; r < Math.min(data.length, 60); r++){ if (cellText((data[r] || [])[i])) n++; }
+        return n;
+      };
+      /* 스마트스토어전용 상품명에 값이 있으면 그 열을 우선 */
+      const smart = H.indexOf('스마트스토어전용상품명');
+      if (smart >= 0 && smart !== head.name && filled(smart) > filled(head.name)) head.name = smart;
+      if (head.price < 0){
+        const alt = H.findIndex(function(h){ return /^판매가격$|^가격$/.test(h); });
+        if (alt >= 0) head.price = alt;
+      }
+      head.how = 'header';
+      head.start = head.row + 1;
+      return head;
+    }
+    return inferByData(matrix);
+  }
+
+  /* 헤더가 없는 파일: 데이터 모양으로 열 추정 */
+  function inferByData(matrix){
+    const n = Math.min(matrix.length, 60);
+    let width = 0;
+    for (let r = 0; r < n; r++) width = Math.max(width, (matrix[r] || []).length);
+    const stats = [];
+    for (let c = 0; c < Math.min(width, 12); c++){
+      const s = { c: c, text: 0, long: 0, code: 0, num: 0 };
+      for (let r = 0; r < n; r++){
+        const v = cellText((matrix[r] || [])[c]);
+        if (!v) continue;
+        const bare = v.replace(/[\s,]/g, '');
+        if (/^\d{8,}$/.test(bare)) s.code++;
+        else if (/^[\d,.]+$/.test(bare)) s.num++;
+        else { s.text++; if (bare.length >= 4) s.long++; }
+      }
+      stats.push(s);
+    }
+    const pick = function(fn, exclude){
+      let best = null;
+      stats.forEach(function(s){
+        if (exclude.indexOf(s.c) >= 0) return;
+        if (!best || fn(s) > fn(best)) best = s;
+      });
+      return best && fn(best) > 0 ? best.c : -1;
+    };
+    const nameI = pick(function(s){ return s.long; }, []);
+    if (nameI < 0) return null;
+    const noI = pick(function(s){ return s.code; }, [nameI]);
+    const priceI = pick(function(s){ return s.num; }, [nameI, noI]);
+    return { row: -1, start: 0, name: nameI, price: priceI, no: noI, how: 'infer' };
+  }
+
+  function rowsFromMatrix(matrix, cols){
+    const out = [];
+    let cut = false;
+    for (let i = cols.start; i < matrix.length; i++){
+      const r = matrix[i] || [];
+      const name = cellText(r[cols.name]);
+      if (!name) continue;
+      out.push({
+        no: cols.no >= 0 ? cleanNum(r[cols.no]) : '',
+        orig: name,
+        price: cols.price >= 0 ? cleanNum(r[cols.price]) : '',
+        edit: ''
+      });
+      if (out.length >= XL_MAX_ROWS){ cut = true; break; }
+    }
+    return { rows: out, cut: cut };
+  }
+
+  function setFileInfo(html, isErr){
+    const el = $('#xl-fileinfo');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.className = 'up-info' + (isErr ? ' err' : '');
+  }
+  function handleFile(file){
+    if (!file) return;
+    const name = file.name || '파일';
+    const ext = (String(name).split('.').pop() || '').toLowerCase();
+    if (['xlsx', 'xls', 'xlsm', 'csv', 'txt'].indexOf(ext) < 0){
+      setFileInfo('⚠️ <b>' + esc(name) + '</b> — .xlsx · .xls · .csv 파일만 올릴 수 있습니다.', true);
+      toast('.xlsx · .xls · .csv 파일만 올릴 수 있습니다');
+      return;
+    }
+    setFileInfo('📗 <b>' + esc(name) + '</b> 읽는 중… (엑셀 라이브러리를 처음 한 번만 받아 옵니다)');
+    const reader = new FileReader();
+    reader.onerror = function(){ setFileInfo('⚠️ 파일을 읽지 못했습니다 — 다시 시도해 주세요.', true); };
+    reader.onload = function(){
+      const buf = reader.result;
+      loadSheetJS().then(function(XLSX){
+        let wb = null;
+        try {
+          const bytes = new Uint8Array(buf);
+          if (ext === 'csv' || ext === 'txt'){
+            const txt = new TextDecoder('utf-8').decode(bytes);
+            wb = txt.indexOf('\uFFFD') >= 0
+              ? XLSX.read(bytes, { type: 'array', codepage: 949 })
+              : XLSX.read(txt, { type: 'string' });
+          } else {
+            wb = XLSX.read(bytes, { type: 'array', cellDates: true });
+          }
+        } catch (e) {
+          wb = null;
+        }
+        if (!wb || !wb.SheetNames || !wb.SheetNames.length){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — 엑셀 형식을 읽지 못했어요. 엑셀에서 <b>.xlsx</b>로 다시 저장한 뒤 올려 주세요.', true);
+          return;
+        }
+        const sheetName = wb.SheetNames[0];
+        const matrix = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: false, defval: '', blankrows: false });
+        const cols = detectColumns(matrix);
+        if (!cols){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — <b>상품명</b> 열을 찾지 못했습니다. 상품명·판매가 머리글이 있는 파일인지 확인해 주세요.', true);
+          return;
+        }
+        const res = rowsFromMatrix(matrix, cols);
+        if (!res.rows.length){
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — 상품명 열이 비어 있습니다. 다른 시트나 다른 파일을 확인해 주세요.', true);
+          return;
+        }
+        xl.rows = res.rows;
+        renderTable();
+        updateSummary();
+        $('#xl-drop').classList.add('done');
+        const headCells = matrix[cols.row] || [];
+        const label = function(i, fallback){ return i >= 0 ? '<b>' + esc(cellText(headCells[i]) || fallback) + '</b>' : '<b>' + fallback + '</b> 없음'; };
+        let info = '📗 <b>' + esc(name) + '</b>';
+        if (wb.SheetNames.length > 1) info += ' · 시트 <b>' + esc(sheetName) + '</b>';
+        info += '<br>읽은 열: ' + label(cols.no, '상품번호') + ' · ' + label(cols.name, '상품명') + ' · ' + label(cols.price, '판매가');
+        info += '<br><b>' + res.rows.length.toLocaleString('ko-KR') + '행</b>을 표에 채웠습니다';
+        if (cols.how === 'infer') info += ' — 머리글을 찾지 못해 값 모양으로 열을 잡았습니다. 표에서 맞는지 확인해 주세요';
+        if (res.cut) info += ' — 앞 ' + XL_MAX_ROWS.toLocaleString('ko-KR') + '행만 표시합니다';
+        setFileInfo(info, false);
+        toast(res.rows.length + '행을 표로 만들었습니다');
+      }).catch(function(){
+        setFileInfo('⚠️ 엑셀 읽기 라이브러리(SheetJS)를 불러오지 못했어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true);
+      });
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function renderTable(){
+    const body = $('#xl-body');
+    body.innerHTML = '';
+    xl.rows.forEach(function(r, i){
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="idx">' + (i + 1) + '</td>' +
+        '<td class="no" data-label="상품번호">' + esc(r.no || '—') + '</td>' +
+        '<td class="orig" data-label="기존 상품명">' + esc(r.orig) + '</td>' +
+        '<td class="price" data-label="판매가">' + esc(r.price || '—') + '</td>' +
+        '<td class="edit" data-label="수정 상품명">' +
+          '<input type="text" data-row="' + i + '" value="' + esc(r.edit) + '" placeholder="수정할 상품명" autocomplete="off" spellcheck="false">' +
+          '<div class="mini">' +
+            '<span class="len" data-len="' + i + '">0자</span>' +
+            '<button type="button" class="btn sm ghost" data-tidy="' + i + '">정리 제안</button>' +
+          '</div>' +
+        '</td>' +
+        '<td class="stat" data-stat="' + i + '" data-label="검사"></td>';
+      body.appendChild(tr);
+    });
+    $('#xl-wrap').hidden = xl.rows.length === 0;
+    $('#xl-sum').hidden = xl.rows.length === 0;
+    $('#xl-actions').hidden = xl.rows.length === 0;
+    xl.rows.forEach(function(r, i){ updateRow(i); });
+    updateSummary();
+  }
+
+  function rowReport(r){
+    const an = analyze(r.edit || '');
+    const sc = score(an);
+    return { an: an, sc: sc };
+  }
+
+  function updateRow(i){
+    const r = xl.rows[i];
+    if (!r) return;
+    const rep = rowReport(r);
+    const an = rep.an;
+    const lenEl = document.querySelector('[data-len="' + i + '"]');
+    if (lenEl) {
+      const has = (r.edit || '').trim().length > 0;
+      lenEl.textContent = has ? lenLabel(an.len) : '비어 있음';
+      lenEl.className = 'len ' + (has ? lenClass(an.band) : '');
+    }
+    const stat = document.querySelector('[data-stat="' + i + '"]');
+    if (!stat) return;
+    if (!(r.edit || '').trim()) {
+      const origAn = analyze(r.orig);
+      const bits = [];
+      if (origAn.hits.length) bits.push('기존 금지어 ' + origAn.hits.length);
+      if (origAn.dups.length) bits.push('기존 중복 ' + origAn.dups.length);
+      if (origAn.band === 'over' || origAn.band === 'long') bits.push(origAn.len + '자');
+      stat.innerHTML = '<div class="stat-line"><span class="bdg">' + (bits.length ? bits.join(' · ') : '수정 전') + '</span></div>';
+      return;
+    }
+    const badges = [];
+    if (an.hits.length) badges.push('<span class="bdg err">금지어</span>');
+    if (an.dups.length) badges.push('<span class="bdg err">중복</span>');
+    if (an.badChars.length) badges.push('<span class="bdg err">특수문자</span>');
+    if (an.partials.length) badges.push('<span class="bdg warn">겹침</span>');
+    if (an.band === 'long') badges.push('<span class="bdg warn">길이</span>');
+    if (an.band === 'over') badges.push('<span class="bdg err">50자 초과</span>');
+    if (!badges.length) badges.push('<span class="bdg ok">통과</span>');
+    let note = '';
+    if (an.hits.length) note = '<div class="stat-note">빼야 함: ' + an.hits.map(function(h){ return esc(h.word); }).join(', ') + '</div>';
+    else if (an.dups.length) note = '<div class="stat-note">중복: ' + an.dups.map(function(d){ return esc(d.word); }).join(', ') + '</div>';
+    else if (an.band === 'over') note = '<div class="stat-note warn">50자 초과 — 줄이세요</div>';
+    stat.innerHTML = '<div class="stat-line">' + badges.join('') + '</div>' + note;
+  }
+
+  function updateSummary(){
+    const total = xl.rows.length;
+    const edited = xl.rows.filter(function(r){ return (r.edit || '').trim().length > 0; }).length;
+    let problem = 0;
+    xl.rows.forEach(function(r){
+      if (!(r.edit || '').trim()) return;
+      const an = analyze(r.edit);
+      const sc = score(an);
+      if (an.hits.length || an.dups.length || an.badChars.length || an.band === 'over' || sc.score < 55) problem++;
+    });
+    $('#sum-total').textContent = total;
+    $('#sum-edit').textContent = edited;
+    $('#sum-problem').textContent = problem;
+  }
+
+  function tidyName(s){
+    let t = String(s || '').replace(/\s+/g, ' ').trim();
+    t = t.replace(/[^가-힣a-zA-Z0-9\s\-\.\+%&]/g, ' ');
+    FORBIDDEN_SORTED.forEach(function(w){
+      t = t.replace(new RegExp(escRe(w), 'gi'), ' ');
+    });
+    CAUTION.forEach(function(w){
+      t = t.replace(new RegExp(escRe(w), 'gi'), ' ');
+    });
+    const toks = t.split(/\s+/).filter(Boolean);
+    const seen = new Set(), out = [];
+    toks.forEach(function(tk){
+      const k = tk.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k); out.push(tk);
+    });
+    return out.join(' ').trim();
+  }
+
+  function download(filename, content, mime){
+    const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+
+  function stamp(){
+    const d = new Date();
+    const p = function(n){ return String(n).padStart(2, '0'); };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  /* ---------- 바로가기 도우미 ---------- */
+  function activateTab(id){
+    $$('.tab').forEach(function(x){
+      const on = x.getAttribute('data-tab') === id;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['compose', 'excel', 'guide'].forEach(function(k){
+      const sec = $('#tab-' + k);
+      if (sec) sec.hidden = (k !== id);
+    });
+  }
+  function scrollToEl(el, offset){
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - (offset == null ? 16 : offset);
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function focusSoft(el){
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch(e){ try { el.focus(); } catch(e2){ /* noop */ } }
+  }
+  function flash(el){
+    if (!el) return;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function(){ el.classList.remove('flash'); }, 2600);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind(){
+    // 탭
+    $$('.tab').forEach(function(t){
+      t.addEventListener('click', function(){
+        activateTab(t.getAttribute('data-tab'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* 상단 배지 2개 — 실제 바로가기 버튼 */
+    const qaExcel = $('#qa-excel');
+    if (qaExcel) qaExcel.addEventListener('click', function(){
+      activateTab('excel');
+      const drop = $('#xl-drop');
+      scrollToEl(drop, 12);
+      flash(drop);
+      focusSoft($('#xl-pick'));
+      toast('엑셀 파일을 고르세요 — 끌어다 놓아도 됩니다');
+      /* 사용자 클릭에 바로 이어지는 동작이라 파일 선택 창을 바로 연다.
+         브라우저가 막는 경우에도 업로드 박스가 강조되어 있어 [엑셀 파일 선택] 버튼을 누르면 된다. */
+      const file = $('#xl-file');
+      try { if (file) file.click(); } catch(e){ /* noop */ }
+    });
+
+    const qaBanned = $('#qa-banned');
+    if (qaBanned) qaBanned.addEventListener('click', function(){
+      activateTab('compose');
+      const curEl = $('#in-current');
+      const hasName = !!(curEl && curEl.value.trim());
+      refresh();                       /* 입력된 이름이 있으면 즉시 금지어 검사 실행 */
+      if (hasName) {
+        const an = analyze(curEl.value);
+        scrollToEl($('#card-diag'), 10);
+        flash($('#cur-text'));
+        if (an.hits.length) {
+          toast('금지어 ' + an.hits.length + '개 — ' + an.hits.map(function(h){ return h.word; }).join(', '));
+        } else if (an.dups.length) {
+          toast('금지어 없음 · 중복 단어 ' + an.dups.length + '개');
+        } else {
+          toast('금지어 없음 — 진단 결과를 확인하세요');
+        }
+      } else {
+        const fld = curEl ? curEl.closest('.fld') : null;
+        focusSoft(curEl);
+        scrollToEl(fld || $('#card-diag'), 10);
+        flash(fld || $('#card-diag'));
+        toast('지금 쓰는 상품명을 넣으면 금지어를 바로 검사합니다');
+      }
+    });
+
+    // 입력
+    Object.keys(FIELDS).forEach(function(k){
+      const el = $(FIELDS[k]);
+      if (!el) return;
+      el.addEventListener('input', refreshSoon);
+      el.addEventListener('change', refreshSoon);
+    });
+    $('#btn-sample').addEventListener('click', fillSample);
+    $('#btn-reset').addEventListener('click', function(){
+      Object.keys(FIELDS).forEach(function(k){ const el = $(FIELDS[k]); if (el) el.value = ''; });
+      refresh();
+      toast('입력을 비웠습니다');
+    });
+
+    // 추천 카드
+    $('#rec-body').addEventListener('click', function(e){
+      const copyBtn = e.target.closest('[data-copy-rec]');
+      if (copyBtn) {
+        const it = recState.items[Number(copyBtn.getAttribute('data-copy-rec'))];
+        if (!it) return;
+        copyText(it.name).then(function(ok){
+          if (!ok) return;
+          const old = copyBtn.textContent;
+          copyBtn.textContent = '복사됨';
+          setTimeout(function(){ copyBtn.textContent = old; }, 1300);
+        });
+        return;
+      }
+    });
+
+    // 엑셀 — 파일 업로드(드래그앤드롭 · 파일 선택)
+    const drop = $('#xl-drop');
+    const fileInp = $('#xl-file');
+    ['dragenter', 'dragover'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.add('hot'); });
+    });
+    ['dragleave', 'dragend'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.remove('hot'); });
+    });
+    drop.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.remove('hot');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    /* 파일을 잘못 떨구면 브라우저가 그 파일을 열어버리는 것을 막음 */
+    window.addEventListener('dragover', function(e){ e.preventDefault(); });
+    window.addEventListener('drop', function(e){ e.preventDefault(); });
+    $('#xl-pick').addEventListener('click', function(){ fileInp.click(); });
+    fileInp.addEventListener('change', function(){
+      const f = this.files && this.files[0];
+      if (f) handleFile(f);
+      this.value = '';
+    });
+
+    $('#xl-body').addEventListener('input', function(e){
+      const inp = e.target.closest('input[data-row]');
+      if (!inp) return;
+      const i = Number(inp.getAttribute('data-row'));
+      xl.rows[i].edit = inp.value;
+      updateRow(i);
+      updateSummary();
+    });
+    $('#xl-body').addEventListener('click', function(e){
+      const btn = e.target.closest('[data-tidy]');
+      if (!btn) return;
+      const i = Number(btn.getAttribute('data-tidy'));
+      const r = xl.rows[i];
+      const fixed = tidyName(r.orig);
+      r.edit = fixed;
+      const inp = document.querySelector('input[data-row="' + i + '"]');
+      if (inp) inp.value = fixed;
+      updateRow(i);
+      updateSummary();
+      toast('금지어·중복만 정리했습니다 — 확인 후 다듬으세요');
+    });
+    $('#xl-tidy').addEventListener('click', function(){
+      let n = 0;
+      xl.rows.forEach(function(r, i){
+        if ((r.edit || '').trim()) return;
+        const fixed = tidyName(r.orig);
+        if (fixed === r.orig.replace(/\s+/g, ' ').trim()) return;
+        r.edit = fixed;
+        const inp = document.querySelector('input[data-row="' + i + '"]');
+        if (inp) inp.value = fixed;
+        updateRow(i);
+        n++;
+      });
+      updateSummary();
+      toast(n ? n + '행을 정리했습니다 — 금지어·중복·감점어만 뺐습니다' : '정리할 것이 없습니다 (금지어·중복 없음)');
+    });
+    $('#xl-copycol').addEventListener('click', function(){
+      const vals = [];
+      xl.rows.forEach(function(r){
+        const v = (r.edit || '').trim();
+        if (v && v !== r.orig.replace(/\s+/g, ' ').trim()) vals.push(v);
+      });
+      if (!vals.length) { toast('기존과 다른 수정 상품명이 없습니다'); return; }
+      if (vals.length < xl.rows.length) {
+        toast(vals.length + '행만 복사됩니다 (나머지는 수정 전)');
+      }
+      copyText(vals.join('\n'));
+    });
+    $('#xl-tsv').addEventListener('click', function(){
+      const head = ['상품번호', '기존 상품명', '수정 상품명', '판매가'].join('\t');
+      const lines = xl.rows.map(function(r){
+        return [r.no, r.orig, (r.edit || '').trim() || r.orig, r.price].join('\t');
+      });
+      download('상품명_수정_' + stamp() + '.tsv', head + '\n' + lines.join('\n'), 'text/tab-separated-values');
+      toast('TSV 파일을 내려받았습니다');
+    });
+    $('#xl-csv').addEventListener('click', function(){
+      const q = function(v){ const s = String(v == null ? '' : v); return '"' + s.replace(/"/g, '""') + '"'; };
+      const head = ['상품번호', '기존 상품명', '수정 상품명', '판매가'].map(q).join(',');
+      const lines = xl.rows.map(function(r){
+        return [r.no, r.orig, (r.edit || '').trim() || r.orig, r.price].map(q).join(',');
+      });
+      download('상품명_수정_' + stamp() + '.csv', '\uFEFF' + head + '\n' + lines.join('\n'), 'text/csv');
+      toast('CSV 파일을 내려받았습니다');
+    });
+    $('#xl-xlsx').addEventListener('click', function(){
+      if (!xl.rows.length) { toast('먼저 엑셀 파일을 올리거나 표를 만드세요'); return; }
+      const btn = this;
+      btn.disabled = true;
+      loadSheetJS().then(function(XLSX){
+        const aoa = [['상품번호', '기존 상품명', '수정 상품명', '판매가']];
+        xl.rows.forEach(function(r){
+          const p = String(r.price == null ? '' : r.price).replace(/[^0-9.-]/g, '');
+          aoa.push([r.no, r.orig, (r.edit || '').trim() || r.orig, p === '' ? '' : Number(p)]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{ wch: 16 }, { wch: 46 }, { wch: 46 }, { wch: 10 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, '상품명 수정');
+        XLSX.writeFile(wb, '상품명_수정_' + stamp() + '.xlsx');
+        toast('엑셀 파일을 내려받았습니다');
+      }).catch(function(){
+        toast('엑셀 라이브러리를 불러오지 못했습니다 — CSV 다운로드를 쓰세요');
+      }).then(function(){ btn.disabled = false; });
+    });
+  }
+
+  /* ---------- init ---------- */
+  bind();
+  refresh();
+  /* 02 탭에서 바로 쓸 수 있게 엑셀 라이브러리를 미리 받아 둔다(실패해도 조용히) */
+  const prefetch = function(){ loadSheetJS().catch(function(){}); };
+  if (window.requestIdleCallback) window.requestIdleCallback(prefetch, { timeout: 4000 });
+  else setTimeout(prefetch, 1800);
+})();
+</script>
+</body>
+</html>
