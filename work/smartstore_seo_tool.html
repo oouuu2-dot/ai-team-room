@@ -7,7 +7,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="https://unpkg.com">
 <title>📊 스토어진단 — 스마트스토어 상품명 SEO 진단·추천</title>
-<meta name="description" content="상품 정보와 검색량을 넣으면 바로 쓸 상품명 1~2안과 이유를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다.">
+<meta name="description" content="상품 정보를 넣으면 바로 쓸 상품명 1~2안과 이유를, 상품명을 넣으면 금지어·중복·글자수를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다.">
 <style>
   :root{
     --paper:#FBF9F5;
@@ -102,10 +102,10 @@
   /* layout */
   .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:18px;align-items:start}
   @media(max-width:920px){
-    /* 모바일: 추천 결과가 검색량 표 아래로 밀리지 않게 카드 순서를 다시 잡음 */
+    /* 모바일: 추천 결과가 입력 카드 아래로 밀리지 않게 카드 순서를 다시 잡음 */
     .grid{grid-template-columns:1fr;gap:16px}
     .col{display:contents}
-    .card-form{order:1}.card-vol{order:2}.card-rec{order:3}.card-diag{order:4}.card-kw{order:5}
+    .card-form{order:1}.card-rec{order:2}.card-diag{order:3}
     .card + .card{margin-top:0}
   }
 
@@ -181,115 +181,6 @@
   .muted{font-size:12px;color:var(--ink-3)}
   .sample-note{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);background:var(--paper-2);border-radius:9px;padding:8px 10px;border-left:3px solid var(--line-2)}
 
-  /* search volume */
-  .vol-cols{margin-top:12px;font-size:12px;color:var(--ink-2);display:none;line-height:1.7}
-  .vol-cols.show{display:block}
-  .vol-cols .vpill{display:inline-block;font-size:11px;font-weight:700;color:var(--green);background:var(--green-3);border:1px solid #C9DCCD;border-radius:6px;padding:1px 6px;margin-right:5px}
-  .vol-cols .warnpill{color:var(--amber);background:var(--amber-bg);border-color:#E8D3AB}
-  .kwrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px dashed var(--line);font-size:12.5px;flex-wrap:wrap}
-  .kwrow:first-child{border-top:0}
-  .kwrow .kw-n{flex:1 1 130px;min-width:0;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-  .kwrow .kw-v{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;font-size:12px}
-  .kwrow .kw-s{font-weight:700;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .kwrow .kw-u{font-size:10.5px;font-weight:700;color:#fff;background:var(--green);border-radius:6px;padding:1px 6px;white-space:nowrap}
-  .kwrow.used{background:#F7FAF8}
-  .kwrow .kw-n .sub2{display:block;font-weight:400;font-size:11px;color:var(--ink-3)}
-
-  /* 검색량 붙여넣기 · 표 */
-  .pastebox{margin-top:12px;padding:10px 12px 12px;background:var(--paper-2);border:1px dashed var(--line-2);border-radius:12px;transition:border-color .15s,background .15s}
-  .pastebox:focus-within{border-color:var(--green);border-style:solid;background:#FCFBF7}
-  .paste-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-  .paste-hd b{font-size:12.5px;color:var(--green);letter-spacing:.01em}
-  .paste-hd span{font-size:11px;color:var(--ink-3)}
-  .pastebox textarea{
-    display:block;width:100%;min-height:52px;padding:9px 10px;border:1px solid var(--line-2);border-radius:9px;
-    background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.5;
-    white-space:pre;overflow-x:auto;resize:vertical;
-  }
-  .pastebox textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.08)}
-  .pastebox textarea::placeholder{color:#ADA79A;white-space:pre}
-  .vol-alert{margin-top:12px;padding:10px 13px;border-radius:10px;font-size:12.5px;line-height:1.55;font-weight:600;word-break:keep-all}
-  .vol-alert b{font-weight:700}
-  .vol-alert.ok{background:var(--green-3);color:var(--green);border:1px solid #C9DCCD}
-  .vol-alert.warn{background:var(--amber-bg);color:var(--amber);border:1px solid #E8D3AB}
-  .vol-alert.bad{background:var(--red-bg);color:var(--red);border:1px solid #EDC6BF}
-  .vol-alert .sub{display:block;font-weight:400;font-size:11.5px;color:var(--ink-2);margin-top:3px}
-  .vol-wrap{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto}
-  .vol-wrap.flash{animation:volflash 1.1s ease-out}
-  @keyframes volflash{0%{box-shadow:0 0 0 3px rgba(45,106,79,.35)}100%{box-shadow:0 0 0 3px rgba(45,106,79,0)}}
-  table.vol-tbl{width:100%;min-width:420px;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
-  .vol-tbl thead th{
-    position:static;background:var(--paper-2);color:var(--green);font-size:11px;font-weight:700;
-    letter-spacing:.03em;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-2);white-space:nowrap;
-  }
-  .vol-tbl thead th.h-pc,.vol-tbl thead th.h-mo{width:58px}
-  .vol-tbl thead th.h-tot{width:64px;text-align:right}
-  .vol-tbl thead th.h-comp{width:60px}
-  .vol-tbl thead th.h-score{width:36px;text-align:right}
-  .vol-tbl thead th.h-del{width:22px}
-  .vol-tbl tbody td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .vol-tbl tbody tr:last-child td{border-bottom:0}
-  .vol-tbl tbody tr.used{background:#F7FAF8}
-  .vol-tbl tbody tr:hover{background:#FCFBF8}
-  .vol-tbl input,.vol-tbl select{
-    width:100%;font-family:inherit;font-size:12.5px;color:var(--ink);background:#FEFDFB;
-    border:1px solid transparent;border-radius:7px;padding:5px 6px;
-  }
-  .vol-tbl input:hover,.vol-tbl select:hover{border-color:var(--line-2);background:#fff}
-  .vol-tbl input:focus,.vol-tbl select:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(27,67,50,.08)}
-  .vol-tbl td.kw{width:auto;min-width:120px}
-  .vol-tbl td.kw input{font-weight:600;font-size:12px;padding:5px 4px}
-  .vol-tbl td.pc,.vol-tbl td.mo{width:58px}
-  .vol-tbl td.pc input,.vol-tbl td.mo input{text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;padding:5px 3px}
-  .vol-tbl td.tot{width:64px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600;font-size:11.5px;padding-right:6px}
-  .vol-tbl td.comp{width:60px}
-  .vol-tbl td.comp select{font-size:11px;padding:5px 1px}
-  .vol-tbl td.score{width:36px;text-align:right;white-space:nowrap;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;font-size:12px;padding-right:6px}
-  .vol-tbl td.score.none{color:var(--ink-3);font-weight:400}
-  .vol-tbl td.del{width:22px;text-align:center;padding-right:0}
-  .vol-tbl .c-del{width:24px;height:24px;border:0;background:transparent;color:var(--ink-3);font-size:15px;line-height:1;border-radius:6px;cursor:pointer}
-  .vol-tbl .c-del:hover{background:var(--red-bg);color:var(--red)}
-  .vol-tbl .kw-meta{display:none}
-  .vol-tbl .used-bdg{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#fff;background:var(--green);border-radius:5px;padding:0 4px;vertical-align:1px}
-  .vol-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 9px;border-top:1px solid var(--line);background:var(--paper)}
-  .vol-foot .hint{margin:0;font-size:11px}
-  .vol-note{margin:0;padding:7px 9px 9px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);line-height:1.5}
-  .vol-note b{color:var(--ink-2)}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-  /* 검색량 표 — 모바일: 줄마다 카드 한 장 */
-  @media(max-width:760px){
-    .vol-wrap{border:0;background:transparent;overflow:visible;margin-top:10px}
-    table.vol-tbl{display:block;min-width:0}
-    .vol-tbl thead{display:none}
-    .vol-tbl tbody{display:block}
-    .vol-tbl tbody tr{
-      display:grid;grid-template-columns:1fr 1fr 1fr auto;grid-template-areas:"kw kw kw del" "pc mo comp comp";
-      gap:6px 8px;align-items:end;padding:9px 11px;margin:0 0 8px;
-      border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--shadow);
-    }
-    .vol-tbl tbody tr:hover{background:#fff}
-    .vol-tbl tbody td{display:block;padding:0;border:0;text-align:left}
-    .vol-tbl tbody td.kw{grid-area:kw;min-width:0}
-    .vol-tbl tbody td.pc{grid-area:pc;width:auto}
-    .vol-tbl tbody td.mo{grid-area:mo;width:auto}
-    .vol-tbl tbody td.comp{grid-area:comp;width:auto}
-    .vol-tbl tbody td.tot,.vol-tbl tbody td.score{display:none}
-    .vol-tbl tbody td.del{grid-area:del;width:auto;align-self:start}
-    .vol-tbl tbody td.pc::before,.vol-tbl tbody td.mo::before,.vol-tbl tbody td.comp::before{
-      content:attr(data-label);display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin:0 0 2px 6px;
-    }
-    .vol-tbl tbody td.kw::before,.vol-tbl tbody td.del::before{content:none}
-    .vol-tbl input,.vol-tbl select{font-size:14px;padding:7px 8px;border-color:var(--line-2);background:#fff}
-    .vol-tbl td.kw input{font-size:14.5px}
-    .vol-tbl td.pc input,.vol-tbl td.mo input{text-align:left;font-size:14px}
-    .vol-tbl td.comp select{font-size:13px;padding:7px 4px}
-    .vol-tbl .kw-meta{display:block;margin:3px 0 0 1px;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-    .vol-tbl .kw-meta b{color:var(--green)}
-    .vol-foot{background:transparent;border-top:0;padding:2px 0 0}
-  }
-  .kw-head{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);font-weight:700;padding:0 10px 4px;text-transform:uppercase}
-
   /* recommendation */
   .rec{padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--paper);}
   .rec.second{background:#fff;margin-top:12px;padding:13px}
@@ -316,14 +207,6 @@
   .why{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:12px 0 0;padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:9px;word-break:keep-all}
   .rec.second .why{background:var(--paper)}
   .why b{color:var(--green);font-weight:700;margin-right:3px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
-  .tag-h{font-size:11px;font-weight:700;color:var(--ink-3);margin-right:2px}
-  .tg{
-    appearance:none;font-family:inherit;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;
-    border:1px dashed var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;white-space:nowrap;
-  }
-  .tg:hover{border-color:var(--green);color:var(--green);border-style:solid}
-  .tg.copyall{background:var(--green-3);border-style:solid;border-color:#C9DCCD;color:var(--green);font-weight:700}
   .rec-empty{font-size:13px;color:var(--ink-2);line-height:1.7;margin:6px 0 0;padding:14px;border:1px dashed var(--line-2);border-radius:11px;background:var(--paper);word-break:keep-all}
   .rec-empty b{color:var(--ink)}
 
@@ -337,7 +220,6 @@
   .mark-f{background:#FADBD6;color:#8A2318;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 #D97668}
   .mark-d{box-shadow:inset 0 -2px 0 #C9932F;background:#FDF3E0;border-radius:3px}
   .mark-c{box-shadow:inset 0 -2px 0 #C7BFAF}
-  .mark-u{color:#B3261E;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:3px}
 
   .len{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-3);background:#fff;white-space:nowrap}
   .len.good{color:#14603C;border-color:#BBD8C4;background:var(--green-3)}
@@ -365,7 +247,6 @@
   .leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
   .leg .l1{background:#FADBD6}
   .leg .l2{background:#FDF3E0}
-  .leg .l3{background:transparent;border-bottom:2px dotted #B3261E}
 
   /* candidate badges */
   [hidden]{display:none !important}
@@ -392,17 +273,6 @@
   .up-info:empty{display:none}
   .up-info b{color:var(--green)}
   .up-info.err{color:var(--red);border-color:#EDC6BF;background:#FEF7F5}
-  .up-alt{margin-top:2px}
-  .up-alt summary{
-    cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);list-style:none;
-    padding:9px 2px;border-top:1px solid var(--line);
-  }
-  .up-alt summary::-webkit-details-marker{display:none}
-  .up-alt summary::before{content:'＋';color:var(--gold);font-weight:700;margin-right:6px}
-  .up-alt[open] summary::before{content:'－'}
-  .up-alt summary:hover{color:var(--green)}
-  .up-alt .up-body{padding:2px 0 2px}
-
   /* excel */
   .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
   table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:13px;table-layout:fixed}
@@ -536,10 +406,9 @@
     <div class="eyebrow">SMARTSTORE · SEO DIAGNOSIS</div>
     <h1>📊 스토어진단</h1>
     <p class="sub">스마트스토어 상품명 SEO 진단·추천</p>
-    <p class="lead">상품 정보와 검색량을 넣으면 바로 쓸 상품명 1~2안과 이유를, 엑셀 파일을 올리면 상품명을 한 번에 진단합니다</p>
+    <p class="lead">상품 정보를 넣으면 바로 쓸 상품명 1~2안과 이유를, 상품명을 넣으면 금지어·중복·글자수를 바로 검사하고, 엑셀 파일을 올리면 모든 상품명을 한 번에 진단합니다</p>
     <div class="meta-line" aria-label="바로가기">
       <button type="button" class="pill g" id="qa-excel" aria-label="엑셀·CSV 바로 업로드 — 엑셀 일괄 수정 탭으로 이동하고 파일 선택 창 열기">엑셀·CSV 바로 업로드<span class="ar" aria-hidden="true">↓</span></button>
-      <button type="button" class="pill" id="qa-vol" aria-label="검색량 표 붙여넣기 — 검색량 표 입력칸으로 이동">검색량 표 붙여넣기<span class="ar" aria-hidden="true">↓</span></button>
       <button type="button" class="pill" id="qa-banned" aria-label="금지어 자동 검사 — 현재 상품명 진단으로 이동해 바로 검사">금지어 자동 검사<span class="ar" aria-hidden="true">↓</span></button>
     </div>
   </header>
@@ -561,7 +430,7 @@
             <h2>1. 상품 정보</h2>
             <span class="muted">* 표시만 필수</span>
           </div>
-          <p class="hint">상품 종류와 특징을 넣으면 후보 키워드를 만들고, 붙여넣은 검색량과 맞춰 점수를 냅니다.</p>
+          <p class="hint">상품 종류와 특징을 넣으면 후보 키워드를 조합하고, 상품명 규칙으로 점수를 매겨 1~2안을 고릅니다.</p>
           <div class="rule"></div>
           <div class="frm">
             <label class="fld">
@@ -593,57 +462,9 @@
             <button class="btn primary" id="btn-sample">예시 데이터로 보기</button>
             <button class="btn ghost" id="btn-reset">비우기</button>
           </div>
-          <p class="sample-note">예시 데이터는 아기 수면조끼 샘플이고, 검색량은 <b>예시용 가상 수치</b>예요. 실제 수치는 키워드 도구에서 붙여넣으세요.</p>
+          <p class="sample-note">예시 데이터는 아기 수면조끼 샘플입니다. <b>[예시 데이터로 보기]</b>를 누르면 입력과 추천 1안까지 한 번에 채워집니다.</p>
         </div>
 
-        <div class="card card-vol" id="vol-card">
-          <div class="card-head">
-            <h2>2. 검색량 표</h2>
-            <span class="muted" id="vol-state">0줄</span>
-          </div>
-          <p class="hint">네이버 검색광고 <b>키워드 도구</b> 결과 표를 그대로 복사해 아래 칸에 붙여넣으세요. 붙이는 순간 표로 바뀌고, 표 칸을 눌러 직접 고칠 수 있습니다.</p>
-
-          <div class="pastebox" id="vol-pastebox">
-            <div class="paste-hd">
-              <b>👇 여기에 붙여넣기</b>
-              <span>Ctrl+V · 휴대폰은 칸을 길게 눌러 붙여넣기</span>
-            </div>
-            <textarea id="vol-input" rows="2" spellcheck="false" aria-label="검색량 표 붙여넣기" placeholder="키워드&#9;월간검색수(PC)&#9;월간검색수(모바일)&#9;경쟁정도&#10;수면조끼&#9;4200&#9;18600&#9;높음"></textarea>
-          </div>
-          <div class="btnrow" style="margin-top:10px">
-            <button class="btn primary" id="vol-parse">표로 만들기</button>
-            <button class="btn" id="vol-sample">샘플 검색량 채우기</button>
-            <button class="btn ghost" id="vol-clear">전체 지우기</button>
-          </div>
-
-          <div class="vol-alert" id="vol-alert" role="status" aria-live="polite" hidden></div>
-
-          <div class="vol-cols" id="vol-cols"></div>
-
-          <div class="vol-wrap" id="vol-wrap" hidden>
-            <table class="vol-tbl">
-              <thead>
-                <tr>
-                  <th class="h-kw">키워드</th>
-                  <th class="h-pc">PC</th>
-                  <th class="h-mo">모바일</th>
-                  <th class="h-tot">합계</th>
-                  <th class="h-comp">경쟁</th>
-                  <th class="h-score">점수</th>
-                  <th class="h-del"><span class="sr">삭제</span></th>
-                </tr>
-              </thead>
-              <tbody id="kw-rows"></tbody>
-            </table>
-            <div class="vol-foot">
-              <button type="button" class="btn sm" id="vol-add">＋ 행 추가</button>
-              <button type="button" class="btn sm ghost" id="vol-sort">점수 높은 순으로</button>
-              <span class="hint" id="vol-more"></span>
-            </div>
-            <p class="vol-note">점수는 <b>1번 상품 종류</b>를 넣으면 계산됩니다. 상품 종류 단어가 없는 줄은 —로 남습니다.</p>
-          </div>
-          <p class="hint" id="kw-empty-hint" style="margin:10px 0 0">붙여넣으면 여기에 키워드 표가 나옵니다. 키워드·PC·모바일·경쟁정도를 고치면 점수와 추천 상품명에 바로 반영됩니다.</p>
-        </div>
       </div>
 
       <!-- RIGHT -->
@@ -653,9 +474,9 @@
             <h2>추천 상품명</h2>
             <span class="muted" id="rec-state">대기</span>
           </div>
-          <p class="hint" id="rec-hint">상품 정보를 넣고 검색량 표를 붙여넣으면, 점수 높은 순으로 <b>1~2안만</b> 고릅니다.</p>
+          <p class="hint" id="rec-hint">상품 정보를 넣으면 점수 높은 순으로 <b>1~2안만</b> 고릅니다.</p>
           <div id="rec-body">
-            <p class="rec-empty"><b>처음이면 [예시 데이터로 보기]</b>를 눌러보세요. 수면조끼 샘플로 입력·검색량·추천 1안까지 한 번에 채워집니다.</p>
+            <p class="rec-empty"><b>처음이면 [예시 데이터로 보기]</b>를 눌러보세요. 수면조끼 샘플로 입력과 추천 1안까지 한 번에 채워집니다.</p>
           </div>
         </div>
 
@@ -664,13 +485,12 @@
             <h2>내 상품명 진단</h2>
             <span class="len" id="cur-len">0자</span>
           </div>
-          <p class="hint">지금 쓰는 상품명의 금지어·중복 단어·길이·검색량 표에 없는 단어를 빨간색으로 표시합니다.</p>
+          <p class="hint">지금 쓰는 상품명의 금지어·중복 단어·글자수·특수문자를 검사해 표시합니다.</p>
           <div id="cur-text" class="pv-text empty">내 현재 상품명을 넣으면 여기에 진단이 표시됩니다.</div>
           <ul id="cur-issues" class="issues"></ul>
           <div class="leg">
             <span><i class="l1"></i>금지·감점 수식어</span>
             <span><i class="l2"></i>중복 단어</span>
-            <span><i class="l3"></i>검색량 표에 없음</span>
           </div>
         </div>
       </div>
@@ -699,19 +519,6 @@
         <button class="btn primary" id="xl-pick" type="button">엑셀 파일 선택</button>
         <div class="up-info" id="xl-fileinfo"></div>
       </div>
-
-      <details class="up-alt">
-        <summary>엑셀 없이 표를 복사해 붙여넣기 (보조)</summary>
-        <div class="up-body">
-          <p class="hint" style="margin:6px 0 10px">엑셀에서 <b>상품번호 · 기존 상품명 · 판매가</b> 세 열을 복사해 붙여넣으세요. 탭·쉼표·세로줄(|) 구분 모두 인식합니다.</p>
-          <textarea id="xl-input" rows="5" placeholder="상품번호&#9;기존 상품명&#9;판매가&#10;8801234500012&#9;아동 아동 티셔츠 무지 특가 무료배송&#9;9900"></textarea>
-          <div class="btnrow" style="margin-top:12px">
-            <button class="btn primary" id="xl-parse">표로 만들기</button>
-            <button class="btn" id="xl-sample">샘플 3행 채우기</button>
-            <button class="btn ghost" id="xl-clear">초기화</button>
-          </div>
-        </div>
-      </details>
 
       <div class="sum" id="xl-sum" hidden>
         <span>전체 <b id="sum-total">0</b>행</span>
@@ -749,17 +556,17 @@
 
       <div class="note">
         <b>판매자센터에 반영하는 방법</b> — <b>상품 일괄수정 양식</b>에 올릴 파일을 <b>엑셀(XLSX) 다운로드</b>로 받아 <b>수정 상품명</b> 열만 골라 쓰세요.
-        한 행만 고칠 때는 <b>수정된 상품명만 복사</b>를 눌러 상품명 열 첫 칸에 붙여넣으면 판매가·재고·상품번호는 그대로 남습니다.
+        한 행만 고칠 때는 <b>수정된 상품명만 복사</b>로 복사해 판매자센터 상품명 칸에 넣으면 판매가·재고·상품번호는 그대로 남습니다.
         원본 파일의 다른 열은 건드리지 않습니다.
       </div>
     </div>
 
     <div class="card">
-      <h2 style="margin-bottom:12px">붙여넣기 전에 확인할 것</h2>
+      <h2 style="margin-bottom:12px">엑셀 반영 전에 확인할 것</h2>
       <ol class="steps">
         <li><b>스마트스토어 전용 상품명 체크 여부</b> — 이 항목을 켜 둔 상품은 엑셀 일괄수정의 상품명이 노출에 반영되지 않을 수 있습니다. 먼저 상품 화면에서 상태를 확인하세요.</li>
         <li><b>반영은 즉시가 아닙니다</b> — 저장 후 검색 노출에 반영되기까지 보통 1~2일 걸립니다. 같은 날 여러 번 고치면 어느 값이 적용됐는지 확인하기 어렵습니다.</li>
-        <li><b>수정한 열만 붙여넣기</b> — 상품번호·판매가·재고 열까지 함께 붙여넣으면 값이 밀려 들어갈 수 있습니다. 상품명 열만 선택해 붙여넣으세요.</li>
+        <li><b>수정한 열만 반영하기</b> — 상품번호·판매가·재고 값까지 함께 넣으면 값이 밀려 들어갈 수 있습니다. 상품명 열만 골라 반영하세요.</li>
         <li><b>한 번에 많이 바꾸지 않기</b> — 잘 팔리는 상품은 한두 개씩 바꾸고 며칠 뒤 노출을 비교해야 원인을 알 수 있습니다.</li>
       </ol>
     </div>
@@ -770,19 +577,18 @@
     <div class="g-grid">
       <div class="card">
         <h2 style="margin-bottom:10px">점수는 이렇게 매겨요</h2>
-        <p class="hint">키워드마다 100점 만점으로 계산하고, 점수가 높은 키워드로 상품명을 조립합니다.</p>
+        <p class="hint">이름마다 100점 만점으로 계산하고, 점수가 높은 이름을 1안·2안으로 보여줍니다.</p>
         <table class="score-tbl">
           <thead><tr><th>항목</th><th>비중</th><th>계산</th></tr></thead>
           <tbody>
-            <tr><td class="n">검색량</td><td class="n">40</td><td>붙여넣은 월간 검색량(PC+모바일)을 <b>로그 스케일</b>로. 대표어 하나가 점수를 다 먹지 않게 했습니다.</td></tr>
-            <tr><td class="n">경쟁</td><td class="n">25</td><td>경쟁정도 낮음 25 / 중간 15 / 높음 5</td></tr>
-            <tr><td class="n">적합도</td><td class="n">25</td><td>입력한 상품 종류·특징·카테고리 단어와 겹치는 정도. 상품 종류가 들어가면 크게 오릅니다.</td></tr>
-            <tr><td class="n">구체성</td><td class="n">10</td><td>2단어 이상 세부 키워드에 가산. '수면조끼'보다 '신생아 수면조끼'가 위로 옵니다.</td></tr>
+            <tr><td class="n">핵심 단어</td><td class="n">25</td><td>상품 종류가 이름에 그대로 들어간 비율. '아기 수면조끼'라면 두 단어가 모두 들어갈 때 만점입니다.</td></tr>
+            <tr><td class="n">특징 반영</td><td class="n">25</td><td>입력한 소재·계절·연령이 이름에 들어간 비율.</td></tr>
+            <tr><td class="n">글자수</td><td class="n">25</td><td>25~45자 만점 · 20~24자나 46~50자 15점 · 그 밖은 6점.</td></tr>
+            <tr><td class="n">정리 상태</td><td class="n">25</td><td>금지어·중복 단어·겹치는 단어·특수문자가 없으면 만점, 하나씩 감점.</td></tr>
           </tbody>
         </table>
         <div class="note">
-          점수는 <b>붙여넣은 검색량 값</b>으로만 계산합니다. 도구가 검색량을 직접 조회하지는 않아요.
-          표에 없는 단어는 후보에서 빠지고, 진단에서 빨간 점선으로 표시됩니다.
+          점수는 <b>입력한 상품 정보와 상품명 규칙</b>만으로 계산합니다. 실제 노출은 카테고리·속성·태그와 함께 판단하세요.
         </div>
       </div>
 
@@ -790,7 +596,7 @@
         <h2 style="margin-bottom:14px">상품명 조립 규칙</h2>
         <div class="kv">
           <div><i>1</i><span><b>브랜드</b> — 우리 가게만의 브랜드일 때만. 공용 도매 브랜드명은 같은 상품을 파는 다른 셀러를 돕는 꼴이 됩니다.</span></div>
-          <div><i>2</i><span><b>점수 높은 세부 키워드</b> — 검색량·경쟁·적합도를 합쳐 가장 높은 키워드를 앞쪽에.</span></div>
+          <div><i>2</i><span><b>점수 높은 세부 키워드</b> — 상품 종류·특징을 조합한 후보 중 점수가 가장 높은 것을 앞쪽에.</span></div>
           <div><i>3</i><span><b>핵심 특징</b> — 소재·계절·연령 중 키워드에 없는 것 하나를 덧붙입니다.</span></div>
           <div><i>4</i><span><b>제품명</b> — 고객이 실제로 검색하는 제품명이 상품명 안에 반드시 들어갑니다.</span></div>
           <div><i>5</i><span><b>중복 금지</b> — 한 상품명 안에서 같은 단어를 두 번 쓰지 않습니다. 30자 안팎을 권장합니다.</span></div>
@@ -829,36 +635,23 @@
       </div>
 
       <div class="card">
-        <h2 style="margin-bottom:12px">검색량 표, 이렇게 붙여넣어요</h2>
-        <ol class="steps">
-          <li>네이버 <b>검색광고 → 도구 → 키워드 도구</b>에서 상품 종류를 넣고 조회합니다.</li>
-          <li>결과 표에서 <b>키워드 · 월간검색수 · 경쟁정도</b> 열을 통째로 복사합니다.</li>
-          <li><b>2. 검색량 표</b>의 점선 칸에 붙이면 그 자리에서 표로 바뀝니다. 탭·쉼표·세로줄 모두 인식하고, 표 칸을 눌러 직접 고치거나 <b>＋ 행 추가</b>·<b>×</b>로 줄을 늘리고 지울 수 있습니다.</li>
-          <li>표에 없는 후보는 추천에서 빠집니다. 키워드를 더 넣고 싶으면 표를 다시 붙여넣으세요.</li>
-        </ol>
-        <div class="note">
-          검색량 칸이 <b>'&lt; 10'</b>처럼 나오면 10으로 읽습니다. 경쟁정도가 없으면 중간(15점)으로 계산하고 표에 '—'로 표시합니다.
-        </div>
-      </div>
-
-      <div class="card">
         <h2 style="margin-bottom:12px">엑셀 파일, 이렇게 올려요</h2>
         <ol class="steps">
           <li>판매자센터 → <b>상품 관리 → 상품 일괄등록·수정</b>에서 <b>양식(엑셀) 내려받기</b>를 하거나, 상품 목록을 엑셀로 저장합니다.</li>
           <li><b>02 엑셀 일괄 수정</b> 탭의 점선 박스에 파일을 끌어다 놓거나 <b>엑셀 파일 선택</b>을 누릅니다. <b>.xlsx · .xls · .csv</b> 모두 됩니다.</li>
           <li>첫 시트에서 <b>상품명·판매가·상품번호</b> 머리글 행을 찾아 열을 자동으로 맞춥니다. 머리글이 없으면 값 모양으로 열을 추정합니다.</li>
-          <li>읽은 열과 행 수가 박스 아래에 표시됩니다. 열이 다르게 잡혔다면 <b>표를 복사해 붙여넣기</b>를 쓰세요.</li>
+          <li>읽은 열과 행 수가 박스 아래에 표시됩니다. 열이 다르게 잡혔다면 엑셀에서 <b>상품번호·상품명·판매가</b> 머리글을 확인한 뒤 다시 올려 주세요.</li>
         </ol>
         <div class="note">
-          엑셀 읽기는 <b>SheetJS</b>라는 라이브러리를 파일을 처음 올릴 때 인터넷에서 한 번 받아 씁니다(파일은 브라우저 안에서만 읽고 어디로도 보내지 않습니다). 인터넷이 없으면 <b>표를 복사해 붙여넣기</b>가 그대로 동작합니다.
+          엑셀 읽기는 <b>SheetJS</b>라는 라이브러리를 파일을 처음 올릴 때 한 번 받아 씁니다(파일은 브라우저 안에서만 읽고 어디로도 보내지 않습니다). 연결이 없으면 엑셀 업로드만 되지 않으니 인터넷을 확인해 주세요.
         </div>
       </div>
 
       <div class="card">
         <h2 style="margin-bottom:12px">세 탭 쓰는 순서</h2>
         <ol class="steps">
-          <li><b>01 상품명 진단·추천</b> — 상품 정보와 검색량을 넣고 1안을 복사합니다. 태그 추천은 태그 칸에 따로 넣으세요.</li>
-          <li><b>내 상품명 진단</b> — 지금 쓰는 상품명을 넣어 금지어·중복·길이·검색량 없는 단어를 확인합니다.</li>
+          <li><b>01 상품명 진단·추천</b> — 상품 정보를 넣고 1안을 복사합니다.</li>
+          <li><b>내 상품명 진단</b> — 지금 쓰는 상품명을 넣어 금지어·중복·글자수·특수문자를 확인합니다.</li>
           <li><b>02 엑셀 일괄 수정</b> — 판매자센터에서 내려받은 <b>엑셀(.xlsx·.xls·.csv)</b>을 끌어다 놓으면 상품번호·상품명·판매가 열을 자동으로 찾아 표에 채웁니다. 행마다 검사받으며 고치고, <b>빈 칸 자동 정리 제안</b>은 금지어·중복만 걸러 낸 초안입니다.</li>
           <li>문제가 다 사라지면 <b>엑셀(XLSX)</b> 또는 <b>CSV</b>로 내려받아 판매자센터 일괄수정에 올리고, 이틀 뒤 노출을 확인합니다.</li>
         </ol>
@@ -890,7 +683,6 @@
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const cps = (s) => String(s || '').length;
-  const fmt = (n) => (n || n === 0) ? Number(n).toLocaleString('ko-KR') : '0';
   const normKey = (s) => String(s == null ? '' : s).replace(/[\s\u00a0]+/g, '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
 
   let toastTimer = null;
@@ -1098,224 +890,42 @@
     const current = fv('current');
 
     const productTokens = product.split(/\s+/).filter(Boolean);
-    const catTokens = category.split(/[>\/·,|]+/).join(' ').split(/\s+/).filter(function(t){ return t.length >= 2; });
-    const fitTokens = [];
-    function add(t){
-      String(t || '').split(/\s+/).filter(Boolean).forEach(function(x){
-        if (normKey(x) && fitTokens.indexOf(x) === -1) fitTokens.push(x);
-      });
-    }
-    add(product); add(material); add(season); add(age);
     const core = productTokens.length ? productTokens[productTokens.length - 1] : '';
     return {
       product: product, brand: brand, material: material, season: season, age: age,
-      category: category, current: current, productTokens: productTokens,
-      fitTokens: fitTokens, catTokens: catTokens, core: core
+      category: category, current: current, productTokens: productTokens, core: core
     };
   }
 
-  /* ---------- 검색량 표 파싱 ---------- */
-  const vol = { rows: [], cols: null, excluded: 0, sample: false, parsed: false, order: 'input', dirty: true };
-
-  function parseNum(s){
-    const raw = String(s == null ? '' : s).trim().replace(/^["']|["']$/g, '');
-    if (!raw) return null;
-    if (/^<\s*[\d,]+$/.test(raw)) return 10;
-    if (!/^[\d,\.\s]+$/.test(raw)) return null;
-    const n = raw.replace(/[^0-9.]/g, '');
-    if (!n) return null;
-    const v = Math.round(parseFloat(n));
-    return isFinite(v) ? v : null;
-  }
-  function isLowMark(s){ return /^<\s*[\d,]+$/.test(String(s || '').trim()); }
-
-  function normComp(s){
-    const t = String(s == null ? '' : s).trim().toLowerCase();
-    if (!t) return '';
-    if (/낮|low/.test(t)) return '낮음';
-    if (/높|high/.test(t)) return '높음';
-    if (/중|보통|med/.test(t)) return '중간';
-    const n = parseFloat(t.replace(/[^0-9.]/g, ''));
-    if (isFinite(n) && /^[\d\.]+$/.test(t)) {
-      if (n < 0.4) return '낮음';
-      if (n < 0.8) return '중간';
-      return '높음';
-    }
-    return '';
-  }
-
-  function splitLine(line){
-    const raw = String(line || '').replace(/\u00a0/g, ' ');
-    let cells, commaSplit = false;
-    if (raw.indexOf('\t') !== -1) cells = raw.split('\t');
-    else if (raw.indexOf('|') !== -1) cells = raw.split('|');
-    else if (raw.indexOf(',') !== -1) { cells = raw.split(','); commaSplit = true; }
-    else if (/\s{2,}/.test(raw)) cells = raw.split(/\s{2,}/);
-    else cells = raw.split(/\s+/);
-    cells = cells.map(function(c){ return c.trim().replace(/^["']|["']$/g, ''); });
-
-    // '4,200'처럼 쉼표로 끊긴 숫자 되붙이기
-    if (commaSplit) {
-      const out = [];
-      for (let i = 0; i < cells.length; i++) {
-        const c = cells[i];
-        if (out.length && /^\d{3}$/.test(c) && /^\d{1,2}$/.test(out[out.length - 1])) {
-          out[out.length - 1] = out[out.length - 1] + c;
-        } else {
-          out.push(c);
-        }
-      }
-      cells = out;
-    }
-    return cells;
-  }
-
-  function detectCols(header){
-    const c = { kw: -1, pc: -1, mo: -1, total: -1, comp: -1, other: [] };
-    header.forEach(function(h, i){
-      const t = String(h || '').toLowerCase().replace(/\s+/g, '');
-      if (c.kw < 0 && /키워드|검색어|연관/.test(t)) { c.kw = i; return; }
-      if (c.total < 0 && /합계|총검색|total|계$/.test(t)) { c.total = i; return; }
-      if (c.pc < 0 && /pc|데스크/.test(t)) { c.pc = i; return; }
-      if (c.mo < 0 && /모바일|mobile|^mo$/.test(t)) { c.mo = i; return; }
-      if (c.comp < 0 && /경쟁/.test(t)) { c.comp = i; return; }
-      c.other.push(i);
-    });
-    if (c.kw < 0) c.kw = 0;
-    return c;
-  }
-
-  function parseVolume(raw){
-    const lines = String(raw || '').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
-    let cols = null, start = 0, excluded = 0;
-    // 헤더 찾기 (앞 3줄까지)
-    for (let i = 0; i < Math.min(lines.length, 3); i++) {
-      const cells = splitLine(lines[i]);
-      if (cells.some(function(c){ return /키워드|검색어|연관/.test(c); })) {
-        cols = detectCols(cells); start = i + 1; break;
-      }
-    }
-    const map = new Map();
-    for (let li = start; li < lines.length; li++) {
-      const cells = splitLine(lines[li]);
-      if (!cells.length) continue;
-      if (/키워드|검색어/.test(cells.join(' ')) && cells.some(function(c){ return /월간|경쟁/.test(c); })) continue;
-
-      let kw = '', pc = null, mo = null, total = null, comp = '', pcLow = false, moLow = false;
-      if (cols) {
-        kw = cols.kw >= 0 ? (cells[cols.kw] || '') : (cells[0] || '');
-        if (cols.pc >= 0) { pc = parseNum(cells[cols.pc]); pcLow = isLowMark(cells[cols.pc]); }
-        if (cols.mo >= 0) { mo = parseNum(cells[cols.mo]); moLow = isLowMark(cells[cols.mo]); }
-        if (cols.total >= 0) total = parseNum(cells[cols.total]);
-        if (cols.comp >= 0) comp = normComp(cells[cols.comp]);
-        if (pc === null && mo === null && total === null) {
-          cells.forEach(function(c){ const n = parseNum(c); if (n !== null && n >= 10) { if (pc === null) pc = n; else if (mo === null) mo = n; } });
-        }
-      } else {
-        let firstNum = -1;
-        for (let i = 0; i < cells.length; i++) { if (parseNum(cells[i]) !== null) { firstNum = i; break; } }
-        if (firstNum === -1) kw = cells.join(' ');
-        else {
-          kw = cells.slice(0, firstNum).join(' ').trim();
-          const nums = [];
-          cells.slice(firstNum).forEach(function(c){
-            const n = parseNum(c);
-            if (n !== null && n >= 10) nums.push({ v: n, low: isLowMark(c) });
-            if (!comp) { const cc = normComp(c); if (cc && parseNum(c) === null) comp = cc; }
-          });
-          if (nums.length >= 3) { pc = nums[0].v; pcLow = nums[0].low; mo = nums[1].v; moLow = nums[1].low; total = nums[2].v; }
-          else if (nums.length === 2) { pc = nums[0].v; pcLow = nums[0].low; mo = nums[1].v; moLow = nums[1].low; }
-          else if (nums.length === 1) { total = nums[0].v; }
-        }
-      }
-      if (!comp) {
-        for (let i = 0; i < cells.length; i++) { const cc = normComp(cells[i]); if (cc && parseNum(cells[i]) === null) { comp = cc; break; } }
-      }
-      kw = String(kw || '').replace(/\s+/g, ' ').trim();
-      if (!kw || kw.length > 40) continue;
-      if (total === null) total = (pc || 0) + (mo || 0);
-      if (total === null) total = 0;
-      const an = analyze(kw);
-      if (an.hits.length) { excluded++; continue; }
-      const key = normKey(kw);
-      if (!key) continue;
-      const prev = map.get(key);
-      if (prev && prev.total >= total) continue;
-      map.set(key, { kw: kw, key: key, pc: pc, mo: mo, total: total, comp: comp, pcLow: pcLow, moLow: moLow, score: null });
-    }
-    return { rows: Array.from(map.values()), cols: cols, excluded: excluded };
-  }
-
-  /* ---------- 키워드 점수 ---------- */
-  function specScore(key, inp){
-    const k = normKey(key);
-    let others = 0;
+  /* ---------- 후보 키워드 — 상품 정보만으로 조합 ---------- */
+  function candidateKeywords(inp){
+    const out = [];
     const seen = new Set();
-    inp.fitTokens.forEach(function(t){
-      const nt = normKey(t);
-      if (!nt || nt === normKey(inp.core) || seen.has(nt)) return;
-      seen.add(nt);
-      if (k.indexOf(nt) !== -1) others++;
-    });
-    if (others === 0) return 4;
-    if (others === 1) return 8;
-    return 10;
-  }
-
-  function fitScore(key, inp){
-    const k = normKey(key);
-    const core = normKey(inp.core);
-    const coreHit = core && k.indexOf(core) !== -1 ? 1 : 0;
-    let hit = 0, total = 0;
-    inp.fitTokens.forEach(function(t){
-      const nt = normKey(t);
-      if (!nt) return;
-      total++;
-      if (k.indexOf(nt) !== -1) hit++;
-    });
-    const ratio = total ? hit / total : 0;
-    let s = 22 * (0.45 * coreHit + 0.55 * ratio);
-    if (inp.catTokens.some(function(t){ return k.indexOf(normKey(t)) !== -1; })) s += 3;
-    // 연령이 다르면 감점 (신생아 상품에 '유아' 등)
-    if (inp.age) {
-      const na = normKey(inp.age);
-      const prod = normKey(inp.product);
-      const wrong = AGE_WORDS.some(function(w){
-        const nw = normKey(w);
-        return nw !== na && k.indexOf(nw) !== -1 && prod.indexOf(nw) === -1;
-      });
-      if (wrong) s -= 6;
+    function add(words){
+      const parts = words.map(function(w){ return String(w == null ? '' : w).trim(); }).filter(Boolean);
+      if (!parts.length) return;
+      const kw = parts.join(' ').replace(/\s+/g, ' ').trim();
+      const key = normKey(kw);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      out.push({ kw: kw, key: key });
     }
-    return Math.max(0, Math.min(25, s));
+    const core = inp.core || inp.product;
+    if (!core) return out;
+    /* 구체적인 조합부터 — 앞쪽 후보일수록 특징이 많이 들어갑니다 */
+    add([inp.age, inp.season, inp.material, core]);
+    add([inp.season, inp.material, core]);
+    add([inp.age, inp.material, core]);
+    add([inp.age, inp.season, core]);
+    add([inp.material, core]);
+    add([inp.season, core]);
+    add([inp.age, core]);
+    add([core]);
+    add([inp.product]);
+    return out;
   }
 
-  function kwScore(row, maxVol, inp){
-    const v = row.total || 0;
-    const volScore = maxVol > 0 ? 40 * Math.log10(v + 1) / Math.log10(maxVol + 1) : 0;
-    const compScore = row.comp === '낮음' ? 25 : row.comp === '높음' ? 5 : 15;
-    const fit = fitScore(row.kw, inp);
-    const spec = specScore(row.kw, inp);
-    return {
-      vol: volScore, comp: compScore, fit: fit, spec: spec,
-      total: volScore + compScore + fit + spec
-    };
-  }
-
-  /* ---------- 후보 · 상품명 조립 ---------- */
-  function candidateRows(inp){
-    if (!vol.rows.length) return { rows: [], fallback: false };
-    const core = normKey(inp.core);
-    let rows = vol.rows.filter(function(r){ return r.key; });
-    let fallback = false;
-    if (!rows.length) return { rows: [], fallback: false };
-    if (core) {
-      const hit = rows.filter(function(r){ return r.key.indexOf(core) !== -1; });
-      if (hit.length) rows = hit;
-      else { fallback = true; }
-    }
-    return { rows: rows, fallback: fallback };
-  }
-
+  /* ---------- 상품명 조립 ---------- */
   function assemble(row, inp){
     const core = inp.core;
     const kw = row.kw;
@@ -1326,10 +936,9 @@
     if (inp.brand) head.push(inp.brand);
     if (pre) head.push(pre);
 
-    const added = [];
     const kwHasAge = AGE_WORDS.some(function(w){ return row.key.indexOf(normKey(w)) !== -1; });
     const feats = [];
-    // 키워드 뒤에 이미 수식어가 붙어 있으면(예: '수면조끼 누빔') 특징은 더 넣지 않음
+    /* 키워드 뒤에 이미 수식어가 붙어 있으면(예: '수면조끼 누빔') 특징은 더 넣지 않음 */
     [inp.material, inp.season, inp.age].forEach(function(f){
       if (post) return;
       const t = String(f || '').trim();
@@ -1338,7 +947,7 @@
       const cur = normKey(head.concat(feats, [core || '', post]).join(' '));
       const nt = normKey(t);
       if (!nt || cur.indexOf(nt) !== -1) return;
-      feats.push(t); added.push(t);
+      feats.push(t);
     });
 
     const tail = [];
@@ -1351,107 +960,122 @@
       if (extra && normKey(extra) !== normKey(kw)) tail.push(extra);
     }
 
-    let parts = head.concat(feats, tail);
-    // 토큰 중복 제거
+    const parts = head.concat(feats, tail);
     const seen = new Set();
-    let toks = parts.join(' ').split(/\s+/).filter(Boolean).filter(function(t){
+    const toks = parts.join(' ').split(/\s+/).filter(Boolean).filter(function(t){
       const n = normKey(t);
       if (!n) return false;
       if (seen.has(n)) return false;
       seen.add(n);
       return true;
     });
-    let name = toks.join(' ');
-    // 길면 뒤에 붙인 특징부터 버림
-    while (cps(name) > 45 && toks.length > 2) {
+
+    /* 길면 뒤쪽 수식어부터 버리되, 상품 종류·브랜드 단어는 남긴다 */
+    const keep = function(t){
+      const n = normKey(t);
+      if (core && n === normKey(core)) return true;
+      if (inp.brand && n === normKey(inp.brand)) return true;
+      if (inp.productTokens.some(function(p){ return normKey(p) === n; })) return true;
+      return false;
+    };
+    while (cps(toks.join(' ')) > LEN_MAX && toks.length > 2){
       let idx = -1;
-      for (let i = toks.length - 1; i >= 0; i--) { if (added.indexOf(toks[i]) !== -1) { idx = i; break; } }
-      if (idx === -1) toks.pop(); else toks.splice(idx, 1);
-      name = toks.join(' ');
+      for (let i = toks.length - 1; i >= 0; i--){
+        if (!keep(toks[i])) { idx = i; break; }
+      }
+      if (idx === -1) break;
+      toks.splice(idx, 1);
     }
+
+    const name = toks.join(' ');
     const an = analyze(name);
     if (!name || an.hits.length) return null;
-    return { name: name, added: added, an: an };
+    return { name: name, an: an };
   }
 
-  function whyLine(row, inp){
-    const v = row.total || 0;
-    const matched = inp.fitTokens.filter(function(t){
-      const nt = normKey(t);
-      return nt && row.key.indexOf(nt) !== -1;
+  /* ---------- 점수 — 입력 정보와 상품명 규칙만으로 계산 ---------- */
+  function nameScore(item, inp){
+    const nk = normKey(item.name);
+    const an = item.an;
+
+    const prodTokens = (inp.productTokens || []).filter(function(t){ return normKey(t); });
+    const coreHit = prodTokens.filter(function(t){ return nk.indexOf(normKey(t)) !== -1; }).length;
+    const coreScore = prodTokens.length ? 25 * (coreHit / prodTokens.length) : 0;
+
+    const given = [inp.material, inp.season, inp.age].filter(function(t){ return String(t || '').trim(); });
+    const featHit = given.filter(function(t){ return nk.indexOf(normKey(t)) !== -1; }).length;
+    const featScore = given.length ? 25 * (featHit / given.length) : 25;
+
+    let lenScore;
+    if (an.band === 'good') lenScore = 25;
+    else if (an.band === 'long' || an.band === 'short') lenScore = 15;
+    else lenScore = 6;
+
+    let clean = 25;
+    clean -= an.hits.length * 12;
+    clean -= an.dups.length * 8;
+    clean -= an.partials.length * 2;
+    clean -= an.badChars.length * 6;
+    clean = Math.max(0, clean);
+
+    return {
+      core: coreScore, feat: featScore, len: lenScore, clean: clean,
+      total: Math.round(coreScore + featScore + lenScore + clean)
+    };
+  }
+
+  function whyLine(item, inp){
+    const an = item.an;
+    const feats = [inp.material, inp.season, inp.age].filter(function(t){
+      return String(t || '').trim() && normKey(item.name).indexOf(normKey(t)) !== -1;
     });
-    const vtxt = v ? '월간 ' + fmt(v) + '회 검색' : '검색량 확인 안 됨';
-    const ctxt = row.comp ? '경쟁 ' + row.comp : '경쟁도 미확인';
-    let s = "'" + row.kw + "'는 " + vtxt + '·' + ctxt + '이고, ';
-    if (matched.length) s += "입력한 '" + matched.join('·') + "'와 겹쳐요.";
-    else s += "상품 종류 '" + (inp.product || inp.core) + "'를 그대로 담고 있어요.";
-    return s;
+    const lenTxt = an.band === 'good' ? '권장 길이(25~45자)에 들어갑니다'
+      : an.band === 'long' ? '45자를 조금 넘습니다'
+      : an.band === 'short' ? '25자보다 짧은 편입니다'
+      : '50자를 넘습니다';
+    return "'" + (inp.product || inp.core) + "'를 그대로 넣고" +
+      (feats.length ? ' 입력한 특징(' + feats.join('·') + ')을 더한 ' : ' ') +
+      an.len + '자 이름입니다. ' + lenTxt + '.';
   }
 
-  function tagList(rows, name, limit){
-    const nn = normKey(name);
-    const out = [];
-    rows.forEach(function(r){
-      if (out.length >= (limit || 8)) return;
-      const nk = normKey(r.kw);
-      if (!nk || nk.length < 2) return;
-      if (nn.indexOf(nk) !== -1) return;
-      out.push(r.kw);
-    });
-    return out;
-  }
-
-  const recState = { items: [], state: 'idle', fallback: false };
+  const recState = { items: [], state: 'idle' };
 
   function buildRecommendations(inp){
     recState.items = [];
-    recState.fallback = false;
     if (!inp.product) { recState.state = 'noproduct'; return; }
-    if (!vol.rows.length) { recState.state = 'novol'; return; }
-    const cand = candidateRows(inp);
-    recState.fallback = cand.fallback;
-    const rows = cand.rows;
-    if (!rows.length) { recState.state = 'empty'; return; }
-    const maxVol = vol.rows.reduce(function(m, r){ return Math.max(m, r.total || 0); }, 1);
-    rows.forEach(function(r){ r.score = kwScore(r, maxVol, inp); });
-    rows.sort(function(a, b){ return b.score.total - a.score.total; });
+    const built = [];
+    const seen = new Set();
+    candidateKeywords(inp).forEach(function(c){
+      const b = assemble(c, inp);
+      if (!b) return;
+      const k = normKey(b.name);
+      if (seen.has(k)) return;
+      seen.add(k);
+      built.push({ kw: c.kw, key: c.key, name: b.name, an: b.an });
+    });
+    if (!built.length) { recState.state = 'empty'; return; }
+    built.forEach(function(b){ b.score = nameScore(b, inp); });
+    built.sort(function(a, b){ return b.score.total - a.score.total; });
 
     const picked = [];
-    const used = new Set();
-    for (let i = 0; i < rows.length && picked.length < 2; i++) {
-      const r = rows[i];
-      if (used.has(r.key)) continue;
-      if (picked.length === 1) {
-        const a = normKey(picked[0].kw), b = normKey(r.kw);
-        if (a.indexOf(b) !== -1 || b.indexOf(a) !== -1) continue;
-      }
-      const built = assemble(r, inp);
-      if (!built) continue;
-      if (picked.some(function(p){ return normKey(p.name) === normKey(built.name); })) continue;
-      picked.push({
-        kw: r.kw, key: r.key, name: built.name, added: built.added, row: r,
-        score: r.score, an: built.an, why: whyLine(r, inp)
-      });
-      used.add(r.key);
+    for (let i = 0; i < built.length && picked.length < 2; i++){
+      const b = built[i];
+      if (picked.length === 1 && normKey(picked[0].name) === normKey(b.name)) continue;
+      b.why = whyLine(b, inp);
+      picked.push(b);
     }
-    recState.items = picked.map(function(p){
-      p.tags = tagList(rows, p.name, 8);
-      return p;
-    });
+    recState.items = picked;
     recState.state = picked.length ? 'ok' : 'empty';
   }
 
   function recCard(item, idx){
     const sc = item.score;
-    const pairs = [['검색량', sc.vol, 40], ['경쟁', sc.comp, 25], ['적합도', sc.fit, 25], ['구체성', sc.spec, 10]];
+    const pairs = [['핵심 단어', sc.core, 25], ['특징 반영', sc.feat, 25], ['글자수', sc.len, 25], ['정리 상태', sc.clean, 25]];
     const sub = pairs.map(function(p){
       const pct = Math.max(0, Math.min(100, Math.round(p[1] / p[2] * 100)));
       return '<div class="sb"><span class="sbl">' + p[0] + '</span>' +
         '<div class="bar sm"><i style="width:' + pct + '%"></i></div>' +
         '<span class="sbv">' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
-    }).join('');
-    const tags = item.tags.map(function(t){
-      return '<button type="button" class="tg" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
     return '<div class="rec' + (idx ? ' second' : '') + '">' +
       '<div class="rec-top"><span class="rec-no">' + (idx + 1) + '안</span>' +
@@ -1463,8 +1087,6 @@
       '</div>' +
       '<div class="subbars">' + sub + '</div>' +
       '<p class="why"><b>왜?</b> ' + esc(item.why) + '</p>' +
-      (tags ? '<div class="tags"><span class="tag-h">태그 추천</span>' + tags +
-        '<button type="button" class="tg copyall" data-copy-tags="' + idx + '">태그 전체 복사</button></div>' : '') +
       '</div>';
   }
 
@@ -1476,188 +1098,27 @@
       box.innerHTML = '<p class="rec-empty"><b>상품 종류</b>를 먼저 넣어주세요. 예: 아기 수면조끼</p>';
       return;
     }
-    if (recState.state === 'novol') {
-      stateEl.textContent = '검색량 필요';
-      box.innerHTML = '<p class="rec-empty"><b>검색량 표가 아직 없어요.</b> 2번 칸에 네이버 키워드 도구 결과를 붙여넣거나, [샘플 검색량 채우기]를 눌러 흐름을 먼저 보세요.</p>';      return;
-    }
     if (recState.state === 'empty' || !recState.items.length) {
       stateEl.textContent = '후보 없음';
-      box.innerHTML = '<p class="rec-empty">조건에 맞는 후보가 없습니다. 상품 종류를 바꾸거나 검색량 표를 더 넣어보세요.</p>';
+      box.innerHTML = '<p class="rec-empty">상품명을 만들지 못했습니다. 상품 종류를 조금 더 구체적으로 넣어보세요.</p>';
       return;
     }
     stateEl.textContent = recState.items.length + '안';
-    const notice = recState.fallback
-      ? '<p class="hint" style="margin:0 0 10px">검색량 표에 상품 종류의 핵심 단어가 든 키워드가 없어, 전체 키워드로 계산했어요. 상품 종류를 확인해 주세요.</p>'
-      : '';
-    box.innerHTML = notice + recState.items.map(recCard).join('');
-  }
-
-  /* ---------- 검색량 표 렌더 ---------- */
-  const VOL_SHOW_CAP = 200;
-
-  function volUsedMap(){
-    const m = {};
-    recState.items.forEach(function(it, i){ m[it.key] = (i + 1) + '안'; });
-    return m;
-  }
-
-  function volColNames(c){
-    if (!c) return '';
-    const out = [];
-    if (c.kw >= 0) out.push('키워드');
-    if (c.pc >= 0) out.push('PC 검색수');
-    if (c.mo >= 0) out.push('모바일 검색수');
-    if (c.total >= 0) out.push('합계');
-    if (c.comp >= 0) out.push('경쟁정도');
-    return out.join(' · ');
-  }
-
-  function volColsMarkup(){
-    const c = vol.cols;
-    const tail = (vol.excluded ? ' <span class="muted">· 금지어라 제외 ' + vol.excluded + '개</span>' : '') +
-      (vol.sample ? ' <span class="muted">· 예시용 가상 수치</span>' : '');
-    if (!c) {
-      return '<span class="vpill">열 자동 인식</span> <span class="vpill">키워드 · 숫자 · 경쟁정도 순서로 읽었어요</span>' + tail;
-    }
-    const names = [['키워드', c.kw >= 0], ['PC 검색수', c.pc >= 0], ['모바일 검색수', c.mo >= 0], ['합계', c.total >= 0], ['경쟁정도', c.comp >= 0]];
-    return '<span class="vpill">열 자동 인식</span>' + names.map(function(p){
-      return '<span class="vpill' + (p[1] ? '' : ' warnpill') + '">' + p[0] + (p[1] ? ' ✓' : ' —') + '</span>';
-    }).join('') + tail;
-  }
-
-  function volOrderIndices(){
-    const idx = vol.rows.map(function(_, i){ return i; });
-    if (vol.order === 'score') {
-      idx.sort(function(a, b){
-        const sa = vol.rows[a].score ? vol.rows[a].score.total : -1;
-        const sb = vol.rows[b].score ? vol.rows[b].score.total : -1;
-        if (sb !== sa) return sb - sa;
-        return (vol.rows[b].total || 0) - (vol.rows[a].total || 0);
-      });
-    }
-    return idx;
-  }
-
-  function volNumText(v, low){
-    if (v === null || v === undefined) return '';
-    return low ? '< 10' : fmt(v);
-  }
-
-  function volMetaText(r, use){
-    const tot = r.total ? '월 ' + fmt(r.total) + '회' : '검색량 없음';
-    const sc = r.score ? ' · <b>' + Math.round(r.score.total) + '점</b>' : '';
-    return tot + sc + (use ? ' · ' + use : '');
-  }
-
-  function volRowHtml(i, used){
-    const r = vol.rows[i];
-    const use = used[r.key] || '';
-    const comp = ['', '낮음', '중간', '높음'].map(function(v){
-      return '<option value="' + v + '"' + (v === r.comp ? ' selected' : '') + '>' + (v || '—') + '</option>';
-    }).join('');
-    return '<tr data-i="' + i + '"' + (use ? ' class="used"' : '') + '>' +
-      '<td class="kw"><input class="c-kw" type="text" value="' + esc(r.kw) + '" aria-label="키워드" autocomplete="off" spellcheck="false">' +
-        '<span class="kw-meta">' + volMetaText(r, use) + '</span></td>' +
-      '<td class="pc" data-label="PC"><input class="c-pc" type="text" inputmode="numeric" value="' + esc(volNumText(r.pc, r.pcLow)) + '" aria-label="PC 검색수"></td>' +
-      '<td class="mo" data-label="모바일"><input class="c-mo" type="text" inputmode="numeric" value="' + esc(volNumText(r.mo, r.moLow)) + '" aria-label="모바일 검색수"></td>' +
-      '<td class="tot c-tot" data-label="합계">' + (r.total ? fmt(r.total) : '—') + '</td>' +
-      '<td class="comp" data-label="경쟁"><select class="c-comp" aria-label="경쟁정도">' + comp + '</select></td>' +
-      '<td class="score c-score' + (r.score ? '' : ' none') + '" data-label="점수">' + (r.score ? Math.round(r.score.total) : '—') + '</td>' +
-      '<td class="del"><button type="button" class="c-del" title="이 줄 지우기" aria-label="이 줄 지우기">×</button></td>' +
-    '</tr>';
-  }
-
-  function volUpdateCells(used){
-    used = used || volUsedMap();
-    const host = $('#kw-rows');
-    if (!host) return;
-    Array.prototype.forEach.call(host.children, function(tr){
-      const i = Number(tr.getAttribute('data-i'));
-      const r = vol.rows[i];
-      if (!r) return;
-      const use = used[r.key] || '';
-      const tot = tr.querySelector('.c-tot');
-      const sc = tr.querySelector('.c-score');
-      const meta = tr.querySelector('.kw-meta');
-      if (tot) tot.textContent = r.total ? fmt(r.total) : '—';
-      if (sc) {
-        sc.textContent = r.score ? Math.round(r.score.total) : '—';
-        sc.classList.toggle('none', !r.score);
-      }
-      if (meta) meta.innerHTML = volMetaText(r, use);
-      tr.classList.toggle('used', !!use);
-    });
-  }
-
-  function renderVolume(){
-    const wrap = $('#vol-wrap');
-    const host = $('#kw-rows');
-    const colsEl = $('#vol-cols');
-    const stateEl = $('#vol-state');
-    const hint = $('#kw-empty-hint');
-    const moreEl = $('#vol-more');
-
-    if (!vol.rows.length) {
-      host.innerHTML = '';
-      wrap.hidden = true;
-      colsEl.classList.remove('show');
-      colsEl.innerHTML = '';
-      stateEl.textContent = '0줄';
-      if (hint) hint.hidden = false;
-      if (moreEl) moreEl.textContent = '';
-      vol.dirty = true;
-      return;
-    }
-    wrap.hidden = false;
-    if (hint) hint.hidden = true;
-    stateEl.textContent = fmt(vol.rows.length) + '줄';
-    colsEl.classList.add('show');
-    colsEl.innerHTML = volColsMarkup();
-
-    const used = volUsedMap();
-    if (vol.dirty || !host.children.length) {
-      const idx = volOrderIndices();
-      host.innerHTML = idx.slice(0, VOL_SHOW_CAP).map(function(i){ return volRowHtml(i, used); }).join('');
-      vol.dirty = false;
-    }
-    if (moreEl) {
-      moreEl.textContent = vol.rows.length > VOL_SHOW_CAP
-        ? '표에는 ' + fmt(VOL_SHOW_CAP) + '줄까지만 보입니다(점수·추천에는 전체 ' + fmt(vol.rows.length) + '줄 반영).'
-        : '';
-    }
-    volUpdateCells(used);
+    box.innerHTML = recState.items.map(recCard).join('');
   }
 
   /* ---------- 내 상품명 진단 ---------- */
-  function unknownRanges(an, inp){
-    if (!vol.rows.length) return [];
-    const keys = vol.rows.map(function(r){ return r.key; });
-    const known = new Set();
-    inp.fitTokens.forEach(function(t){ known.add(normKey(t)); });
-    if (inp.brand) known.add(normKey(inp.brand));
-    const out = [];
-    an.tokens.forEach(function(tk){
-      const n = tk.norm;
-      if (n.length < 2) return;
-      if (known.has(n)) return;
-      if (keys.some(function(k){ return k.indexOf(n) !== -1; })) return;
-      out.push({ start: tk.start, end: tk.end, word: tk.text });
-    });
-    return out;
-  }
-
-  function diagMarkup(an, unknown){
+  function diagMarkup(an){
     const text = an.text;
     if (!text) return '';
     const kind = new Array(text.length).fill(0);
     function paint(a, b, k){
       for (let i = a; i < b && i < text.length; i++) if (kind[i] < k) kind[i] = k;
     }
-    (unknown || []).forEach(function(r){ paint(r.start, r.end, 1); });
-    an.cautions.forEach(function(c){ paint(c.start, c.end, 2); });
-    an.dups.forEach(function(d){ (d.ranges || []).forEach(function(r){ paint(r.start, r.end, 3); }); });
-    an.hits.forEach(function(h){ paint(h.start, h.end, 4); });
-    const cls = ['', 'mark-u', 'mark-c', 'mark-d', 'mark-f'];
+    an.cautions.forEach(function(c){ paint(c.start, c.end, 1); });
+    an.dups.forEach(function(d){ (d.ranges || []).forEach(function(r){ paint(r.start, r.end, 2); }); });
+    an.hits.forEach(function(h){ paint(h.start, h.end, 3); });
+    const cls = ['', 'mark-c', 'mark-d', 'mark-f'];
     let out = '', run = 0, buf = '';
     function flush(){
       if (!buf) return;
@@ -1687,9 +1148,8 @@
       return;
     }
     const an = analyze(cur);
-    const unknown = unknownRanges(an, inp);
     pv.className = 'pv-text';
-    pv.innerHTML = diagMarkup(an, unknown);
+    pv.innerHTML = diagMarkup(an);
     lenEl.textContent = lenLabel(an.len);
     lenEl.className = 'len ' + lenClass(an.band);
 
@@ -1709,16 +1169,7 @@
     } else if (an.band === 'long') {
       items.push('<li class="warn"><span class="ic">·</span><span><b>' + an.len + '자</b> — 45자를 넘어 조금 깁니다.</span></li>');
     } else if (an.band === 'short') {
-      items.push('<li class="warn"><span class="ic">·</span><span><b>' + an.len + '자</b> — 25자보다 짧은 편입니다. 점수 높은 키워드를 하나 더 넣어도 좋습니다.</span></li>');
-    }
-    if (vol.rows.length) {
-      if (unknown.length) {
-        items.push('<li class="err"><span class="ic">!</span><span><b>검색량 표에 없는 단어 ' + unknown.length + '개</b> — ' +
-          unknown.map(function(u){ return '<span class="k">' + esc(u.word) + '</span>'; }).join(', ') +
-          ' 는 붙여넣은 표에서 확인되지 않았습니다.</span></li>');
-      }
-    } else {
-      items.push('<li class="warn"><span class="ic">·</span><span>검색량 표를 붙여넣으면 <b>표에 없는 단어</b>도 표시됩니다. 지금은 금지어·중복·길이만 검사했어요.</span></li>');
+      items.push('<li class="warn"><span class="ic">·</span><span><b>' + an.len + '자</b> — 25자보다 짧은 편입니다. 특징 단어를 하나 더 넣어도 좋습니다.</span></li>');
     }
     if (an.partials.length) {
       items.push('<li class="warn"><span class="ic">·</span><span><b>겹치는 단어</b> — ' +
@@ -1734,9 +1185,8 @@
       items.push('<li class="err"><span class="ic">!</span><span><b>특수문자</b> — ' +
         an.badChars.map(function(c){ return '<span class="k">' + esc(c) + '</span>'; }).join(' ') + ' 를 지우세요.</span></li>');
     }
-    if (!an.hits.length && !an.dups.length && !an.badChars.length && an.band !== 'over' && an.band !== 'long' && !(vol.rows.length && unknown.length)) {
-      items.push('<li class="ok"><span class="ic">✓</span><span>금지어·중복·특수문자·길이 모두 통과했습니다.' +
-        (vol.rows.length ? ' 표에 없는 단어도 없습니다.' : '') + '</span></li>');
+    if (!an.hits.length && !an.dups.length && !an.badChars.length && an.band !== 'over' && an.band !== 'long') {
+      items.push('<li class="ok"><span class="ic">✓</span><span>금지어·중복·특수문자·글자수 모두 통과했습니다.</span></li>');
     }
     host.innerHTML = items.join('');
   }
@@ -1747,7 +1197,6 @@
     const inp = readInputs();
     buildRecommendations(inp);
     renderRecommendations();
-    renderVolume();
     renderDiagnosis(inp);
   }
   function refreshSoon(){
@@ -1756,30 +1205,6 @@
   }
 
   /* ---------- 예시 데이터 ---------- */
-  const SAMPLE_VOL = [
-    ['키워드', '월간검색수(PC)', '월간검색수(모바일)', '월간검색수(합계)', '경쟁정도'],
-    ['수면조끼', '4,200', '18,600', '22,800', '높음'],
-    ['아기 수면조끼', '2,900', '14,200', '17,100', '중간'],
-    ['신생아 수면조끼', '760', '5,300', '6,060', '낮음'],
-    ['유아 수면조끼', '540', '4,100', '4,640', '낮음'],
-    ['겨울 수면조끼', '880', '6,200', '7,080', '중간'],
-    ['누빔 수면조끼', '390', '2,400', '2,790', '낮음'],
-    ['아기 겨울 수면조끼', '210', '1,500', '1,710', '낮음'],
-    ['신생아 겨울 수면조끼', '90', '720', '810', '낮음'],
-    ['수면조끼 누빔', '140', '980', '1,120', '낮음'],
-    ['아기 누빔 수면조끼', '110', '860', '970', '낮음'],
-    ['수면조끼 신생아', '260', '1,900', '2,160', '중간'],
-    ['유아 겨울 수면조끼', '320', '2,600', '2,920', '낮음'],
-    ['아기 수면조끼 누빔', '90', '640', '730', '낮음'],
-    ['수면조끼 겨울', '610', '4,300', '4,910', '중간'],
-    ['수면조끼 세트', '180', '1,200', '1,380', '낮음'],
-    ['신생아 수면조끼 누빔', '70', '560', '630', '낮음'],
-    ['아기 잠옷', '3,100', '16,800', '19,900', '높음'],
-    ['아기 우주복', '2,400', '12,100', '14,500', '높음'],
-    ['누빔 조끼', '150', '1,050', '1,200', '낮음'],
-    ['아기 누빔 조끼', '80', '620', '700', '낮음']
-  ];
-
   const SAMPLE_FIELDS = {
     product: '아기 수면조끼',
     brand: '아동복',
@@ -1795,116 +1220,14 @@
       const el = $(FIELDS[k]);
       if (el) el.value = SAMPLE_FIELDS[k];
     });
-    volFillSample(true);
-    toast('수면조끼 예시로 채웠습니다 — 검색량은 예시용 가상 수치예요');
+    refresh();
+    toast('수면조끼 예시로 채웠습니다 — 추천 1안까지 바로 나옵니다');
     const rec = $('.rec');
     if (rec && rec.scrollIntoView) {
       try { rec.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* noop */ }
     }
   }
 
-  /* ---------- 검색량 — 붙여넣기 · 샘플 · 알림 ---------- */
-  function setVolAlert(kind, html){
-    const el = $('#vol-alert');
-    if (!el) return;
-    if (!html) { el.hidden = true; el.innerHTML = ''; el.className = 'vol-alert'; return; }
-    el.hidden = false;
-    el.className = 'vol-alert ' + kind;
-    el.innerHTML = html;
-  }
-
-  function volFlash(){
-    const wrap = $('#vol-wrap');
-    if (!wrap || wrap.hidden) return;
-    wrap.classList.remove('flash');
-    void wrap.offsetWidth;
-    wrap.classList.add('flash');
-  }
-
-  function volReveal(){
-    const el = $('#vol-alert');
-    if (!el || el.hidden) return;
-    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* noop */ }
-  }
-
-  function volApply(parsed, sample){
-    vol.rows = parsed.rows;
-    vol.cols = parsed.cols;
-    vol.excluded = parsed.excluded || 0;
-    vol.sample = !!sample;
-    vol.dirty = true;
-  }
-
-  function volPasteText(text){
-    const raw = String(text == null ? '' : text);
-    if (!raw.trim()) {
-      setVolAlert('warn', '<b>붙여넣은 내용이 없어요.</b><span class="sub">네이버 키워드 도구 결과 표를 복사한 뒤 위 칸을 눌러 Ctrl+V 해 주세요.</span>');
-      return false;
-    }
-    const parsed = parseVolume(raw);
-    if (!parsed.rows.length) {
-      $('#vol-input').value = raw;
-      setVolAlert('bad', '<b>키워드를 찾지 못했어요.</b><span class="sub">표를 그대로 복사했는지 확인해 주세요 — 키워드와 검색량 숫자가 같은 줄에 있어야 읽습니다.</span>');
-      return false;
-    }
-    const wasEmpty = !vol.rows.length;
-    volApply(parsed, false);
-    $('#vol-input').value = '';
-    refresh();
-    const n = vol.rows.length;
-    setVolAlert('ok', '<b>' + fmt(n) + '개 키워드를 표에 넣었습니다.</b> 점수·추천에도 바로 반영됐어요.' +
-      '<span class="sub">' + (parsed.cols
-        ? '자동으로 찾은 열: ' + esc(volColNames(parsed.cols))
-        : '열 이름이 없어 키워드·숫자·경쟁 순서로 읽었어요. 표 칸에서 직접 고칠 수 있습니다.') +
-      (vol.excluded ? ' · 금지어라 제외 ' + vol.excluded + '개' : '') + '</span>');
-    volFlash();
-    if (wasEmpty) volReveal();
-    toast(fmt(n) + '개 키워드를 표에 넣었습니다');
-    return true;
-  }
-
-  function volFillSample(quiet){
-    const parsed = parseVolume(SAMPLE_VOL.map(function(r){ return r.join('\t'); }).join('\n'));
-    volApply(parsed, true);
-    $('#vol-input').value = '';
-    refresh();
-    setVolAlert('ok', '<b>샘플 ' + fmt(vol.rows.length) + '줄을 표에 채웠습니다.</b> 예시용 가상 수치예요.' +
-      '<span class="sub">표 칸을 눌러 고치거나, 위 칸에 실제 키워드 도구 표를 붙여넣어 바꿀 수 있어요.</span>');
-    volFlash();
-    volReveal();
-    if (!quiet) toast('샘플 ' + fmt(vol.rows.length) + '줄을 표에 채웠습니다');
-  }
-
-  function volClearAll(){
-    vol.rows = [];
-    vol.cols = null;
-    vol.excluded = 0;
-    vol.sample = false;
-    vol.dirty = true;
-    $('#vol-input').value = '';
-    setVolAlert('', '');
-    refresh();
-    toast('검색량 표를 비웠습니다');
-  }
-
-  function volAddRow(){
-    vol.rows.push({ kw: '', key: '', pc: null, mo: null, total: 0, comp: '', pcLow: false, moLow: false, score: null });
-    if (vol.order === 'score') {
-      vol.order = 'input';
-      const sb = $('#vol-sort');
-      if (sb) sb.textContent = '점수 높은 순으로';
-      setVolAlert('warn', '<b>빈 줄을 맨 아래에 추가했습니다.</b><span class="sub">점수 순서로 보던 중이라 입력 순서로 바꿨습니다.</span>');
-    }
-    vol.dirty = true;
-    refresh();
-    const trs = $('#kw-rows').children;
-    const last = trs[trs.length - 1];
-    if (last) {
-      const inp = last.querySelector('.c-kw');
-      if (inp) { try { inp.focus(); } catch (e) { /* noop */ } }
-    }
-    toast('빈 줄을 추가했습니다 — 키워드를 넣어 주세요');
-  }
   /* ---------- 엑셀 ---------- */
   const xl = { rows: [] };
 
@@ -2064,11 +1387,6 @@
     el.innerHTML = html || '';
     el.className = 'up-info' + (isErr ? ' err' : '');
   }
-  function openAlt(){
-    const d = document.querySelector('.up-alt');
-    if (d && !d.open) d.open = true;
-  }
-
   function handleFile(file){
     if (!file) return;
     const name = file.name || '파일';
@@ -2106,8 +1424,7 @@
         const matrix = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: false, defval: '', blankrows: false });
         const cols = detectColumns(matrix);
         if (!cols){
-          setFileInfo('⚠️ <b>' + esc(name) + '</b> — <b>상품명</b> 열을 찾지 못했습니다. 상품명·판매가 머리글이 있는 파일인지 확인하거나, 아래 <b>표를 복사해 붙여넣기</b>를 쓰세요.', true);
-          openAlt();
+          setFileInfo('⚠️ <b>' + esc(name) + '</b> — <b>상품명</b> 열을 찾지 못했습니다. 상품명·판매가 머리글이 있는 파일인지 확인해 주세요.', true);
           return;
         }
         const res = rowsFromMatrix(matrix, cols);
@@ -2130,52 +1447,10 @@
         setFileInfo(info, false);
         toast(res.rows.length + '행을 표로 만들었습니다');
       }).catch(function(){
-        setFileInfo('⚠️ 엑셀 읽기 라이브러리(SheetJS)를 불러오지 못했어요 — 인터넷 연결을 확인하거나, 아래 <b>표를 복사해 붙여넣기</b>로 진행해 주세요.', true);
-        openAlt();
+        setFileInfo('⚠️ 엑셀 읽기 라이브러리(SheetJS)를 불러오지 못했어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true);
       });
     };
     reader.readAsArrayBuffer(file);
-  }
-
-  const SAMPLE = [
-    ['8801234500012', '아동 아동 티셔츠 무지 티셔츠 특가 무료배송', '9900'],
-    ['8801234500029', '가온키즈 유아 코튼 반팔 티셔츠 여름 등원룩', '10900'],
-    ['8801234500036', '아동 데일리 무지티 1위 인기 최저가', '7900']
-  ];
-
-  function splitCells(line){
-    if (line.indexOf('\t') !== -1) return line.split('\t').map(function(c){ return c.trim(); });
-    if (line.indexOf('|') !== -1) return line.split('|').map(function(c){ return c.trim(); });
-    if (/ {2,}/.test(line)) return line.split(/ {2,}/).map(function(c){ return c.trim(); });
-    if (line.indexOf(',') !== -1) return line.split(',').map(function(c){ return c.trim(); });
-    return [line.trim()];
-  }
-
-  function parseTable(raw){
-    const lines = String(raw || '').split(/\r?\n/).filter(function(l){ return l.trim(); });
-    const rows = [];
-    lines.forEach(function(line, i){
-      const cells = splitCells(line).filter(function(c, idx, arr){ return !(idx === arr.length - 1 && c === ''); });
-      if (!cells.length) return;
-      const joined = cells.join(' ');
-      if (i === 0 && /상품번호|상품명|판매가/.test(joined)) return; // 헤더
-      let no = '', orig = '', price = '';
-      const digits = function(v){ return String(v || '').replace(/[^0-9]/g, ''); };
-      let cells2 = cells;
-      if (cells.length >= 4 && digits(cells[0]).length <= 4 && digits(cells[1]).length >= 8) {
-        cells2 = cells.slice(1);
-      }
-      if (cells2.length >= 3) { no = cells2[0]; orig = cells2[1]; price = cells2[2]; }
-      else if (cells2.length === 2) {
-        if (digits(cells2[0]).length >= 8) { no = cells2[0]; orig = cells2[1]; }
-        else { orig = cells2[0]; price = cells2[1]; }
-      } else {
-        orig = cells2[0];
-      }
-      if (!orig) return;
-      rows.push({ no: no, orig: orig, price: price, edit: '' });
-    });
-    return rows;
   }
 
   function renderTable(){
@@ -2338,7 +1613,7 @@
       });
     });
 
-    /* 상단 배지 3개 — 실제 바로가기 버튼 */
+    /* 상단 배지 2개 — 실제 바로가기 버튼 */
     const qaExcel = $('#qa-excel');
     if (qaExcel) qaExcel.addEventListener('click', function(){
       activateTab('excel');
@@ -2351,15 +1626,6 @@
          브라우저가 막는 경우에도 업로드 박스가 강조되어 있어 [엑셀 파일 선택] 버튼을 누르면 된다. */
       const file = $('#xl-file');
       try { if (file) file.click(); } catch(e){ /* noop */ }
-    });
-
-    const qaVol = $('#qa-vol');
-    if (qaVol) qaVol.addEventListener('click', function(){
-      activateTab('compose');
-      focusSoft($('#vol-input'));
-      scrollToEl($('#vol-card'), 10);
-      flash($('#vol-pastebox'));
-      toast('검색량 표를 그대로 붙여넣으세요 (Ctrl+V)');
     });
 
     const qaBanned = $('#qa-banned');
@@ -2399,149 +1665,7 @@
     $('#btn-reset').addEventListener('click', function(){
       Object.keys(FIELDS).forEach(function(k){ const el = $(FIELDS[k]); if (el) el.value = ''; });
       refresh();
-      toast('입력을 비웠습니다 (검색량 표는 그대로)');
-    });
-
-    // 검색량 — 붙여넣기 · 버튼
-    const volInput = $('#vol-input');
-
-    /* 붙여넣는 순간 바로 표로 */
-    volInput.addEventListener('paste', function(e){
-      const cd = e.clipboardData || window.clipboardData;
-      const text = cd ? cd.getData('text') : '';
-      if (!text) return;                 /* 클립보드 데이터가 없으면 브라우저 기본 동작에 맡김 */
-      e.preventDefault();
-      volInput.value = '';
-      volPasteText(text);
-    });
-
-    /* 붙여넣기 이벤트가 오지 않는 브라우저(일부 안드로이드 키보드) 대비:
-       칸에 표 모양 글자가 들어오면 잠긐 뒤 자동으로 표로 바꾼다 */
-    let volAutoTimer = null;
-    volInput.addEventListener('input', function(){
-      const v = volInput.value;
-      if (v.indexOf('\t') < 0 && v.indexOf('\n') < 0) return;
-      clearTimeout(volAutoTimer);
-      volAutoTimer = setTimeout(function(){
-        const txt = volInput.value;
-        if (txt.trim()) volPasteText(txt);
-      }, 700);
-    });
-
-    /* 페이지 아무 곳에서 Ctrl+V 해도 표 칸으로 (다른 입력칸에 넣을 때는 그대로) */
-    document.addEventListener('paste', function(e){
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-      const compose = $('#tab-compose');
-      if (compose && compose.hidden) return;
-      const cd = e.clipboardData || window.clipboardData;
-      const text = cd ? cd.getData('text') : '';
-      if (!text || (text.indexOf('\t') < 0 && text.indexOf('\n') < 0)) return;
-      e.preventDefault();
-      volPasteText(text);
-    });
-
-    $('#vol-parse').addEventListener('click', function(){
-      const text = volInput.value;
-      if (!text.trim()) {
-        const n = vol.rows.length;
-        setVolAlert('warn', n
-          ? '<b>표에 이미 ' + fmt(n) + '줄이 있어요.</b><span class="sub">새 표로 바꾸려면 위 칸에 표를 붙여넣고 [표로 만들기]를 눌러 주세요.</span>'
-          : '<b>먼저 표를 붙여넣어 주세요.</b><span class="sub">위 칸을 누르고 Ctrl+V — 휴대폰은 칸을 길게 눌러 붙여넣기 하면 바로 표로 바뀝니다.</span>');
-        toast('붙여넣은 내용이 없습니다');
-        return;
-      }
-      volPasteText(text);
-    });
-    $('#vol-sample').addEventListener('click', function(){ volFillSample(false); });
-    $('#vol-clear').addEventListener('click', volClearAll);
-    $('#vol-add').addEventListener('click', volAddRow);
-    $('#vol-sort').addEventListener('click', function(){
-      vol.order = vol.order === 'score' ? 'input' : 'score';
-      this.textContent = vol.order === 'score' ? '입력 순서로' : '점수 높은 순으로';
-      vol.dirty = true;
-      refresh();
-      toast(vol.order === 'score' ? '점수 높은 순으로 정렬했습니다' : '붙여넣은 순서로 돌렸습니다');
-    });
-
-    // 검색량 표 — 칸 고치기 · 줄 지우기
-    const volRows = $('#kw-rows');
-
-    /* 표 칸에 표를 통째로 붙여넣어도 표로 바꿈 (한 칸 값만 붙일 땐 그대로) */
-    volRows.addEventListener('paste', function(e){
-      const cd = e.clipboardData || window.clipboardData;
-      const text = cd ? cd.getData('text') : '';
-      if (!text || (text.indexOf('\t') < 0 && text.indexOf('\n') < 0)) return;
-      e.preventDefault();
-      volPasteText(text);
-    });
-
-    /* 점선 칸 어디를 눌러도 입력칸으로 (버튼은 제외) */
-    const pastebox = $('#vol-pastebox');
-    if (pastebox) {
-      pastebox.addEventListener('click', function(e){
-        if (e.target.closest('button')) return;
-        if (e.target.tagName === 'TEXTAREA') return;
-        try { volInput.focus(); } catch (err) { /* noop */ }
-      });
-    }
-
-    function volRowCtx(el){
-      const tr = el.closest('tr');
-      if (!tr) return null;
-      const i = Number(tr.getAttribute('data-i'));
-      const r = vol.rows[i];
-      return r ? { tr: tr, i: i, r: r } : null;
-    }
-    volRows.addEventListener('input', function(e){
-      const c = volRowCtx(e.target);
-      if (!c) return;
-      const el = e.target, r = c.r;
-      if (el.classList.contains('c-kw')) {
-        r.kw = el.value;
-        r.key = normKey(el.value);
-      } else if (el.classList.contains('c-pc')) {
-        r.pc = parseNum(el.value);
-        r.pcLow = isLowMark(el.value);
-        r.total = (r.pc === null && r.mo === null) ? 0 : ((r.pc || 0) + (r.mo || 0));
-      } else if (el.classList.contains('c-mo')) {
-        r.mo = parseNum(el.value);
-        r.moLow = isLowMark(el.value);
-        r.total = (r.pc === null && r.mo === null) ? 0 : ((r.pc || 0) + (r.mo || 0));
-      } else {
-        return;
-      }
-      refreshSoon();
-    });
-    volRows.addEventListener('change', function(e){
-      const c = volRowCtx(e.target);
-      if (!c) return;
-      const el = e.target, r = c.r;
-      if (el.classList.contains('c-comp')) {
-        r.comp = normComp(el.value) || '';
-        refreshSoon();
-        return;
-      }
-      if (el.classList.contains('c-pc') || el.classList.contains('c-mo')) {
-        const isPc = el.classList.contains('c-pc');
-        const n = isPc ? r.pc : r.mo;
-        const low = isPc ? r.pcLow : r.moLow;
-        el.value = n === null ? '' : (low ? '< 10' : fmt(n));
-        refreshSoon();
-      }
-    });
-    volRows.addEventListener('click', function(e){
-      const btn = e.target.closest('.c-del');
-      if (!btn) return;
-      const c = volRowCtx(btn);
-      if (!c) return;
-      vol.rows.splice(c.i, 1);
-      vol.dirty = true;
-      refresh();
-      if (!vol.rows.length) {
-        setVolAlert('warn', '<b>표를 모두 비웠습니다.</b><span class="sub">위 칸에 검색량 표를 다시 붙여넣으면 바로 만들어집니다.</span>');
-      }
-      toast('1줄을 지웠습니다');
+      toast('입력을 비웠습니다');
     });
 
     // 추천 카드
@@ -2556,15 +1680,6 @@
           copyBtn.textContent = '복사됨';
           setTimeout(function(){ copyBtn.textContent = old; }, 1300);
         });
-        return;
-      }
-      const tagBtn = e.target.closest('[data-tag]');
-      if (tagBtn) { copyText(tagBtn.getAttribute('data-tag')); return; }
-      const tagsAll = e.target.closest('[data-copy-tags]');
-      if (tagsAll) {
-        const it = recState.items[Number(tagsAll.getAttribute('data-copy-tags'))];
-        if (!it || !it.tags.length) return;
-        copyText(it.tags.join(', '));
         return;
       }
     });
@@ -2594,28 +1709,6 @@
       this.value = '';
     });
 
-    // 엑셀 — 붙여넣기(보조)
-    $('#xl-sample').addEventListener('click', function(){
-      $('#xl-input').value = SAMPLE.map(function(r){ return r.join('\t'); }).join('\n');
-      doParse();
-      toast('샘플 3행을 채웠습니다');
-    });
-    $('#xl-parse').addEventListener('click', doParse);
-    $('#xl-input').addEventListener('paste', function(){
-      setTimeout(doParse, 30);
-    });
-    $('#xl-input').addEventListener('change', function(){
-      if ($('#xl-input').value.trim() && !xl.rows.length) doParse();
-    });
-    $('#xl-clear').addEventListener('click', function(){
-      $('#xl-input').value = '';
-      xl.rows = [];
-      renderTable();
-      updateSummary();
-      $('#xl-drop').classList.remove('done');
-      setFileInfo('');
-      toast('초기화했습니다');
-    });
     $('#xl-body').addEventListener('input', function(e){
       const inp = e.target.closest('input[data-row]');
       if (!inp) return;
@@ -2701,15 +1794,6 @@
         toast('엑셀 라이브러리를 불러오지 못했습니다 — CSV 다운로드를 쓰세요');
       }).then(function(){ btn.disabled = false; });
     });
-  }
-
-  function doParse(){
-    const rows = parseTable($('#xl-input').value);
-    if (!rows.length) { toast('읽을 수 있는 행이 없습니다'); return; }
-    xl.rows = rows;
-    renderTable();
-    updateSummary();
-    toast(rows.length + '행을 표로 만들었습니다');
   }
 
   /* ---------- init ---------- */
