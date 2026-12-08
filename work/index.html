@@ -777,7 +777,7 @@ button{font-family:inherit;color:inherit}
       <span class="ic emoji">🧵</span><span class="lb">드레쓰 분석</span><span class="nb">4,238</span>
     </button>
     <button type="button" data-room="kakao">
-      <span class="ic emoji">💬</span><span class="lb">카톡 압축</span><span class="nb">38.7k</span>
+      <span class="ic emoji">💬</span><span class="lb">카톡 요약</span><span class="nb" id="kkNavN">2방</span>
     </button>
     <button type="button" data-room="excel">
       <span class="ic emoji">📦</span><span class="lb">엑셀 뚝딱</span><span class="nb" id="xlNavN"></span>
@@ -856,18 +856,15 @@ button{font-family:inherit;color:inherit}
       <div class="pload"><div><div class="spin"></div>드레쓰 &amp; 스레드 분석방을 불러오는 중…</div></div>
     </div>
   </section>
-  <section class="pane eb" data-room="kakao" aria-label="카톡 압축방">
+  <section class="pane eb" data-room="kakao" aria-label="카톡방 요약·프롬프트">
     <div class="ebar">
-      <span class="t"><span class="emoji">💬</span> 카톡 압축방</span>
-      <span class="n">대화 요약 · 링크 보관</span>
-      <a class="a" href="https://oouuu2.pythonanywhere.com/kakao" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
+      <span class="t"><span class="emoji">💬</span> 카톡방 요약·프롬프트</span>
+      <span class="n" id="kkBarN">2개 방 · 프롬프트·미디어 전용</span>
+      <a class="a" href="./kakao-room/index.html" target="_blank" rel="noopener">↗ 새 창에서 크게</a>
     </div>
     <div class="ebox">
-      <iframe data-src="https://oouuu2.pythonanywhere.com/kakao" title="카톡 압축방"></iframe>
-      <div class="pload">
-        <div><div class="spin"></div>카톡 압축방을 불러오는 중…<br>
-          <span style="font-size:11px;font-weight:700;color:var(--ink3)">화면이 비어 있으면 <a href="https://oouuu2.pythonanywhere.com/kakao" target="_blank" rel="noopener">새 창에서 열기 ↗</a></span></div>
-      </div>
+      <iframe data-src="./kakao-room/index.html?embed=1&v=20261208a" title="카톡방 요약·프롬프트 전용 방"></iframe>
+      <div class="pload"><div><div class="spin"></div>카톡방 요약·프롬프트를 불러오는 중…</div></div>
     </div>
   </section>
   <section class="pane xl" data-room="excel" aria-label="엑셀 뚝딱">
@@ -1069,7 +1066,7 @@ button{font-family:inherit;color:inherit}
     youtube:{label:'유튜브 채널·검색', short:'유튜브', title:'유튜브 채널·검색'},
     insta:{label:'인스타 · 릴스 조회수', short:'인스타', title:'인스타 · 릴스 조회수'},
     dreath:{label:'드레쓰 & 스레드 분석방', short:'드레쓰 분석방', title:'드레쓰 & 스레드 분석방'},
-    kakao:{label:'카톡 압축방', short:'카톡 압축방', title:'카톡 압축방'},
+    kakao:{label:'카톡방 요약·프롬프트', short:'카톡 요약', title:'카톡방 요약·프롬프트'},
     blog:{label:'📝 블로그 · 예약·작업현황', short:'블로그', title:'블로그 · 예약·작업현황'},
     excel:{label:'📦 엑셀 뚝딱', short:'엑셀 뚝딱', title:'엑셀 뚝딱'},
     chat:{label:'소통방 · 가자상노!!방', short:'소통방', title:'소통방'}
@@ -1137,6 +1134,21 @@ button{font-family:inherit;color:inherit}
       .then(function(r){ return r.ok ? r.json() : null; })
       .catch(function(){ return null; });
   }
+  function paintKakaoNav(){
+    var navb = $('#kkNavN'), barb = $('#kkBarN');
+    if(!navb) return;
+    fetch('kakao_feed.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d) return;
+        var p = (d.items || []).length, m = (d.media || []).length, rooms = (d.rooms || []).length;
+        var n = p + m;
+        navb.textContent = n ? String(n) : (rooms + '방');
+        if(barb) barb.textContent = rooms + '개 방 · 프롬프트 ' + p + ' · 미디어 ' + m;
+      })
+      .catch(function(){});
+  }
+
   function paintDeployNav(){
     var navb = $('#ovDepNav');
     if(!navb) return;
@@ -3521,6 +3533,7 @@ button{font-family:inherit;color:inherit}
   if(XLSUB !== 'rank') rrLoad();   /* 서브탭 배지 숫자를 실제 JSON으로 맞춰 둔다 */
   paintMemoState();
   paintDeployNav();
+  paintKakaoNav();
   if(chKey){ chLoad(true); }
 })();
 </script>
