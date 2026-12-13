@@ -109,6 +109,43 @@ class BridgeTests(unittest.TestCase):
             self.assertIn('gemini-9.9-flash',post.call_args.args[0])
             self.assertEqual(bot.LAST_MODEL,'gemini-9.9-flash')
 
+    def test_network_error_retries_the_same_model_once_before_answering(self):
+        class Response:
+            status_code=200
+            ok=True
+            def json(self):
+                return {'candidates':[{'content':{'parts':[{'text':'연결 확인'}]}}]}
+        with patch.object(bot,'AVAILABLE_MODELS',set()),patch.object(bot,'NETWORK_RETRY_SECONDS',0),patch.object(bot.requests,'post',side_effect=[bot.requests.ConnectionError('boom'),Response()]) as post:
+            self.assertEqual(bot.gemini_reply('secret','general','뮤즈','@Gemini 확인'),'연결 확인')
+            self.assertEqual(post.call_count,2)
+            self.assertIn(bot.MODEL,post.call_args.args[0])
+
+    def test_network_error_falls_back_to_the_next_model_instead_of_ending_the_run(self):
+        class Response:
+            status_code=200
+            ok=True
+            def json(self):
+                return {'candidates':[{'content':{'parts':[{'text':'연결 확인'}]}}]}
+        with patch.object(bot,'AVAILABLE_MODELS',{bot.FALLBACK_MODEL}),patch.object(bot,'NETWORK_RETRY_SECONDS',0),patch.object(bot.requests,'post',side_effect=[bot.requests.ConnectionError('boom'),bot.requests.ConnectionError('boom'),Response()]) as post:
+            self.assertEqual(bot.gemini_reply('secret','general','뮤즈','@Gemini 확인'),'연결 확인')
+            self.assertEqual(post.call_count,3)
+            self.assertIn(bot.FALLBACK_MODEL,post.call_args.args[0])
+
+    def test_network_error_on_every_model_raises_redacted_error(self):
+        with patch.object(bot,'AVAILABLE_MODELS',set()),patch.object(bot,'NETWORK_RETRY_SECONDS',0),patch.object(bot.requests,'post',side_effect=bot.requests.ConnectionError('secret-key-in-url')) as post:
+            with self.assertRaisesRegex(bot.BridgeError,'Gemini generate network error') as raised:
+                bot.gemini_reply('private-google-key','general','뮤즈','@Gemini 확인')
+            self.assertNotIn('private-google-key',str(raised.exception))
+            self.assertNotIn('secret-key-in-url',str(raised.exception))
+            self.assertEqual(post.call_count,2)
+
+    def test_request_timeout_never_outlives_the_run_budget(self):
+        import time as _time
+        self.assertEqual(bot.generate_timeout(None),bot.REQUEST_SECONDS)
+        self.assertLessEqual(bot.generate_timeout(_time.monotonic()+30),bot.REQUEST_SECONDS)
+        self.assertEqual(bot.generate_timeout(_time.monotonic()),bot.MIN_REQUEST_SECONDS)
+        self.assertLessEqual(bot.generate_timeout(_time.monotonic()+2),bot.MIN_REQUEST_SECONDS)
+
     def test_daily_quota_exhaustion_stops_the_run_and_keeps_the_queue(self):
         class Response:
             status_code=429

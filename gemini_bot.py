@@ -28,6 +28,13 @@ MAX_REPLIES_PER_RUN = int(os.environ.get("GEMINI_MAX_REPLIES", "8"))
 # Stop starting new calls after this many seconds so the 8-minute job timeout is
 # never reached with unsaved work; leftovers simply stay pending for the next run.
 RUN_BUDGET_SECONDS = int(os.environ.get("GEMINI_RUN_BUDGET", "240"))
+# One generation call, not 60 s: a socket timeout must not eat the whole run window
+# and leave the job killed with unsaved work. Kept under the remaining budget.
+REQUEST_SECONDS = float(os.environ.get("GEMINI_REQUEST_SECONDS", "45"))
+MIN_REQUEST_SECONDS = float(os.environ.get("GEMINI_MIN_REQUEST_SECONDS", "10"))
+# A dropped connection is often a one-off; pause briefly and retry the same model once
+# before falling back to another flash model (2026-12-13 network-error incident).
+NETWORK_RETRY_SECONDS = float(os.environ.get("GEMINI_NETWORK_RETRY_SECONDS", "4"))
 # Space calls out so a burst does not trip the per-minute quota (HTTP 429).
 INTER_CALL_SECONDS = float(os.environ.get("GEMINI_INTER_CALL_SECONDS", "4"))
 # One short retry when the quota window rejects a single call.
@@ -122,55 +129,86 @@ def model_order(preferred):
     order.extend(spares[:SPARE_FLASH_LIMIT])
     return order
 
+def generate_timeout(deadline):
+    # Long enough to answer, short enough to leave the run budget for the queue and state save.
+    if deadline is None:
+        return REQUEST_SECONDS
+    return min(REQUEST_SECONDS, max(MIN_REQUEST_SECONDS, deadline - time.monotonic()))
+
 def gemini_reply(api_key, room, sender, content, deadline=None, preferred=None):
     global LAST_MODEL
-    try:
-        models = model_order(preferred)
-        if not models:
-            raise QuotaExhausted("every available flash model is out of quota for today")
-        for model in models:
-            attempt = 0
-            while True:
+    models = model_order(preferred)
+    if not models:
+        raise QuotaExhausted("every available flash model is out of quota for today")
+    # A network failure is handled inside the model loop: one short retry on the same model,
+    # then the next validated flash model, so a single dropped connection no longer ends the
+    # run with calls still pending (2026-12-13, [store] #6827).
+    network_failed = False
+    r = None
+    for position, model in enumerate(models):
+        last_model = position == len(models) - 1
+        attempt = 0
+        network_failed = False
+        network_retried = False
+        while True:
+            try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                headers={"x-goog-api-key": api_key}, timeout=60,
+                headers={"x-goog-api-key": api_key}, timeout=generate_timeout(deadline),
                 json={"systemInstruction": {"parts": [{"text": SYSTEM}]},
                       "contents": [{"role": "user", "parts": [{"text": f"방: {room}\n발신자: {sender}\n메시지:\n{content}"}]}],
                       "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4}})
-                reason = error_reason(r) if not r.ok else ""
-                if r.status_code == 429 and is_quota_error(reason):
-                    # This model's day is spent: skip it for the rest of the run and let the
-                    # next flash model try. All exhausted means no answer is possible now.
-                    QUOTA_EXHAUSTED_MODELS.add(model)
-                    print("Gemini daily quota reached for this model; moving to the next")
-                    break
-                # A single 429 is usually a short quota window: wait once, then give the same
-                # model one more go, but never past the run budget.
-                if r.status_code == 429 and attempt == 0 and (deadline is None or time.monotonic() + QUOTA_RETRY_SECONDS < deadline):
-                    print("Gemini quota window; retrying once after a short wait")
-                    time.sleep(QUOTA_RETRY_SECONDS)
-                    attempt = 1
+            except requests.RequestException:
+                # Never print the exception string: it can carry the request URL or key.
+                network_failed = True
+                if not network_retried and (deadline is None or time.monotonic() + NETWORK_RETRY_SECONDS < deadline):
+                    print("Gemini generate network error; retrying the same model once")
+                    time.sleep(NETWORK_RETRY_SECONDS)
+                    network_retried = True
                     continue
                 break
-            if r.status_code == 429 and is_quota_error(error_reason(r)) and model != models[-1]:
-                continue
-            if r.status_code in (404, 500, 502, 503, 504) and model != models[-1]:
-                print("Gemini model unavailable; trying validated supported fallback")
+            network_failed = False
+            reason = error_reason(r) if not r.ok else ""
+            if r.status_code == 429 and is_quota_error(reason):
+                # This model's day is spent: skip it for the rest of the run and let the
+                # next flash model try. All exhausted means no answer is possible now.
+                QUOTA_EXHAUSTED_MODELS.add(model)
+                print("Gemini daily quota reached for this model; moving to the next")
+                break
+            # A single 429 is usually a short quota window: wait once, then give the same
+            # model one more go, but never past the run budget.
+            if r.status_code == 429 and attempt == 0 and (deadline is None or time.monotonic() + QUOTA_RETRY_SECONDS < deadline):
+                print("Gemini quota window; retrying once after a short wait")
+                time.sleep(QUOTA_RETRY_SECONDS)
+                attempt = 1
                 continue
             break
-        if r.status_code == 429 and is_quota_error(error_reason(r)):
-            raise QuotaExhausted(f"Gemini generate HTTP 429{error_reason(r)}")
-        data = checked(r, "Gemini generate")
-        candidates = data.get("candidates", [])
-        if candidates and candidates[0].get('finishReason') not in (None, 'STOP'):
-            raise BridgeError('Gemini response incomplete or blocked; retained for retry')
-        answer = "\n".join(p.get("text", "") for p in (candidates[0].get("content", {}).get("parts", []) if candidates else []) if not p.get('thought')).strip()
-        if not answer:
-            raise BridgeError("Gemini empty or blocked response")
-        # Never post either credential even if untrusted input induces an echo.
-        LAST_MODEL = model
-        return "\n".join(answer.splitlines()[:5])[:3500]
-    except requests.RequestException:
+        if network_failed:
+            # Connectivity trouble is rarely model-specific, but another flash model is a
+            # workable route when this one keeps dropping; the last one ends the call.
+            if last_model or (deadline is not None and time.monotonic() + MIN_REQUEST_SECONDS > deadline):
+                break
+            print("Gemini model unreachable; trying validated supported fallback")
+            continue
+        if r.status_code == 429 and is_quota_error(error_reason(r)) and not last_model:
+            continue
+        if r.status_code in (404, 500, 502, 503, 504) and not last_model:
+            print("Gemini model unavailable; trying validated supported fallback")
+            continue
+        break
+    if network_failed or r is None:
         raise BridgeError("Gemini generate network error") from None
+    if r.status_code == 429 and is_quota_error(error_reason(r)):
+        raise QuotaExhausted(f"Gemini generate HTTP 429{error_reason(r)}")
+    data = checked(r, "Gemini generate")
+    candidates = data.get("candidates", [])
+    if candidates and candidates[0].get('finishReason') not in (None, 'STOP'):
+        raise BridgeError('Gemini response incomplete or blocked; retained for retry')
+    answer = "\n".join(p.get("text", "") for p in (candidates[0].get("content", {}).get("parts", []) if candidates else []) if not p.get('thought')).strip()
+    if not answer:
+        raise BridgeError("Gemini empty or blocked response")
+    # Never post either credential even if untrusted input induces an echo.
+    LAST_MODEL = model
+    return "\n".join(answer.splitlines()[:5])[:3500]
 
 def load_state():
     if not STATE_PATH.exists():
