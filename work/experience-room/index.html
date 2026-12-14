@@ -439,7 +439,7 @@ body.pm-open{overflow:hidden}
   <nav class="tabs" id="tabs" aria-label="체험단 화면">
     <button type="button" class="on" data-tab="camp" aria-selected="true">1. 🎁 모집중 신청</button>
     <button type="button" data-tab="event" aria-selected="false">2. 🎯 이벤트·설문</button>
-    <button type="button" data-tab="sites" aria-selected="false">3. 🌐 사이트 <span id="tabSiteN">30</span></button>
+    <button type="button" data-tab="sites" aria-selected="false">3. 🌐 사이트 <span id="tabSiteN">31</span></button>
   </nav>
 
   <!-- ① 3일 이내 마감 목록 -->
@@ -527,15 +527,15 @@ body.pm-open{overflow:hidden}
   </section>
 
   <!-- ③ 체험단 사이트 -->
-  <section class="view" id="vSites" aria-label="체험단 사이트 30곳 모음">
+  <section class="view" id="vSites" aria-label="체험단 사이트 31곳 모음">
     <div class="card">
       <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
-        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 30곳</b>
+        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 31곳</b>
         <span class="bdg g">노션 설계안 A~F</span>
         <span class="bdg w">주소 확인 필요 9곳</span>
       </div>
       <p style="font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.6">
-        A 대형·종합 8 · B 경쟁 낮음 12 · C 지역·방문 3 · D 배송·구매평 2 · E 쇼핑앱 4 · F 모아보기 1.
+        A 대형·종합 8 · B 경쟁 낮음 12 · C 지역·방문 3 · D 배송·구매평 3 · E 쇼핑앱 4 · F 모아보기 1.
         카드의 <b style="color:var(--ink2)">☐ 담기</b>를 누르면 아래 신청 바구니에 쌓여요.
       </p>
     </div>
@@ -713,7 +713,7 @@ body.pm-open{overflow:hidden}
   var THUMB_BASE = 'https://image.msscdn.net/thumbnails/community/preuser/images/';
   var EVENT_URL = 'https://www.musinsa.com/preuser/events/';
 
-  /* 체험단 사이트 30곳 — 노션 설계안 A~F */
+  /* 체험단 사이트 31곳 — 노션 설계안 A~F (+ 2026-12-14 체험단 결) */
   var CAT = { A:'대형·종합', B:'경쟁 낮음', C:'지역·방문', D:'배송·구매평', E:'쇼핑앱', F:'모아보기' };
   var SITES = [
     {n:'레뷰', c:'A', u:'https://www.revu.net/', d:'블로그·인스타·유튜브, 방문·배송 모두', t:['blog','insta','visit','ship']},
@@ -741,6 +741,7 @@ body.pm-open{overflow:hidden}
     {n:'체리플', c:'C', u:'', d:'서울 외 지역 체험단 (대구 확인용)', t:['visit']},
     {n:'구구다스', c:'D', u:'https://99das.com/', d:'구매형·구매평 · 인스타·블로그', t:['ship','blog','insta']},
     {n:'클라우드리뷰', c:'D', u:'', d:'배송형 위주 · 주소 원문에 없음', t:['ship']},
+    {n:'체험단 결', c:'D', u:'https://influencer-hi.com/', d:'네이버블로그 배송형 중심 · 모집중 1건(마감 20건) · 가입 없이 이름·연락처·블로그 주소만 입력 · 이용약관·사업자 정보 미기재', t:['blog','visit','ship']},
     {n:'지그재그 체험단', c:'E', u:'https://zigzag.kr/experience', d:'앱·웹 체험단', t:['shop','insta']},
     {n:'무신사 체험단', c:'E', u:'https://www.musinsa.com/preuser/main', d:'모집중 350건 · 위 탭에 3일 이내 마감만', t:['shop','ship']},
     {n:'아모레몰 뷰티체험단', c:'E', u:'https://www.amoremall.com/kr/ko/display/event?tab=experience', d:'최근 모집 0건', t:['shop']},
