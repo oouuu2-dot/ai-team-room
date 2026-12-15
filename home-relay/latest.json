@@ -1,4 +1,6 @@
 {
-  "version": "1.0.9",
-  "url": "https://oouuu2-dot.github.io/ai-team-room/home-relay/home-relay-windows-1.0.9.zip"
+  "version": "1.0.10",
+  "url": "https://oouuu2-dot.github.io/ai-team-room/home-relay/home-relay-windows-1.0.10.zip",
+  "sha256": "1ca222de3fe390bd0425f64ffccd241b47792dc4ffbdb44ca08a30e12d2b0d5b",
+  "notes": "네이버 글쓰기 제목 칸 15초 대기·작성 중인 글 안내창 자동 닫기·실패 화면 사진 업로드"
 }
