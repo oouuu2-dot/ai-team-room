@@ -31,11 +31,36 @@ HDRS = {
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'data', 'others-open.json')
 
-CHANNEL_TOKENS = {
-    '구매평': 'purchase', '릴스': 'reels', '클립': 'clip', '블로그': 'blog',
-    '인스타': 'insta', '인스타그램': 'insta', '유튜브': 'yt',
-    '숏츠': 'short', '쇼츠': 'short', '방문': 'visit', '기자단': 'visit',
-}
+CHANNEL_PATTERNS = [
+    (('구매평', '스마트스토어', '스스', '쿠팡', '자사몰', '지마켓', '마켓컬리', '옥션', '11번가', '올리브영', '오늘의집',
+      '로켓프레시', '에이블리', '크몽', '코스트코', '포토리뷰', '멀티리뷰'), 'purchase'),
+    (('릴스',), 'reels'),
+    (('클립',), 'clip'),
+    (('블로그',), 'blog'),
+    (('유튜브',), 'yt'),
+    (('쇼츠', '숏츠'), 'short'),
+    (('방문', '기자단'), 'visit'),
+    (('인스타',), 'insta'),
+]
+
+
+def extract_channels(token_text):
+    found = []
+    parts = [p.strip() for p in re.split(r'[/+,·]+', token_text) if p.strip()]
+    for part in parts:
+        matched_part = False
+        for keywords, key in CHANNEL_PATTERNS:
+            if any(kw in part for kw in keywords):
+                if key not in found:
+                    found.append(key)
+                matched_part = True
+                # '인스타릴스'는 '릴스'만 넣고 '인스타' 중복 방지, '인스타/릴스'는 각각 별도 part로 들어옴
+                if key == 'reels' and '인스타릴스' in part:
+                    break
+        if not matched_part and part == '블':
+            if 'blog' not in found:
+                found.append('blog')
+    return found
 
 
 def get(url):
@@ -62,12 +87,20 @@ def parse_cards(html, today):
         toks = re.findall(r'\[([^\]]+)\]', t)
         chans, places = [], []
         for tk in toks:
-            key = CHANNEL_TOKENS.get(tk.strip())
-            if key:
+            tk_s = tk.strip()
+            extracted = extract_channels(tk_s)
+            for key in extracted:
                 if key not in chans:
                     chans.append(key)
-            else:
-                places.append(tk.strip())
+            # 순수 단일 채널 키워드(예: [블로그], [릴스])가 아니면 장소/구분 표기 유지
+            pure_channel = tk_s in ('구매평', '릴스', '클립', '블로그', '블', '인스타', '인스타그램', '유튜브', '숏츠', '쇼츠', '방문', '기자단')
+            if not pure_channel:
+                places.append(tk_s)
+        # 소괄호 (스스) 등 제목 내 보조 채널 토큰도 보완
+        for ptk in re.findall(r'\(([^)]+)\)', t):
+            for key in extract_channels(ptk.strip()):
+                if key not in chans:
+                    chans.append(key)
         # 첫 대괄호 앞까지의 잡음(NEW/D-day) 제거한 제목
         mt = re.search(r'((?:\[[^\]]+\]\s*)+)(.+?)\s+(?:D\s*-\s*\d+|D-DAY|오늘\s*마감|신청\s*\d+)', t)
         title = mt.group(2).strip() if mt else ''
@@ -101,7 +134,7 @@ def main():
     today = datetime.date.today()
     seen, items = {}, []
     empty = 0
-    for page in range(0, 20):
+    for page in range(0, 26):
         try:
             html = get(AJAX % page)
         except Exception as e:  # noqa: BLE001
