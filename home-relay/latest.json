@@ -1,6 +1,6 @@
 {
-  "version": "1.0.10",
-  "url": "https://oouuu2-dot.github.io/ai-team-room/home-relay/home-relay-windows-1.0.10.zip",
-  "sha256": "1ca222de3fe390bd0425f64ffccd241b47792dc4ffbdb44ca08a30e12d2b0d5b",
-  "notes": "네이버 글쓰기 제목 칸 15초 대기·작성 중인 글 안내창 자동 닫기·실패 화면 사진 업로드"
+  "version": "1.0.17",
+  "url": "https://oouuu2-dot.github.io/ai-team-room/home-relay/home-relay-windows-1.0.17.zip",
+  "sha256": "1c6262621aa283214094d849d6c915967495359d3ffa56da549fe8874af193f8",
+  "notes": "사진 자리 선택·삭제(Home+Shift+End) 및 파일명 조각 잔여 검증 보완 (1.0.17)"
 }
