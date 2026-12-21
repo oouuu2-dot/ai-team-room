@@ -1,0 +1,62 @@
+{
+ "title": [
+  "물이 안 빠지는 진짜 이유가",
+  "배수관이 아니었음"
+ ],
+ "hook_lines": [
+  "남편이 또 세면대에 드라이버를 꽂았음",
+  "설마 세면대를 뜯어낼 줄은 몰랐음"
+ ],
+ "title_tokens": [
+  "물이",
+  "배수관이",
+  "빠지는",
+  "아니었음",
+  "안",
+  "이유가",
+  "진짜"
+ ],
+ "hook_tokens": [
+  "꽂았음",
+  "남편이",
+  "드라이버를",
+  "또",
+  "뜯어낼",
+  "몰랐음",
+  "설마",
+  "세면대를",
+  "세면대에",
+  "줄은"
+ ],
+ "token_overlap": [],
+ "bigram_overlap": [],
+ "longest_common_substring": "이",
+ "pass_zero_overlap": true,
+ "widths_px": {
+  "title": [
+   624,
+   429
+  ],
+  "hook": [
+   884,
+   780
+  ]
+ },
+ "caption_check": {
+  "caption_yt.txt": {
+   "chars": 273,
+   "hits": {},
+   "opens_with_hook": true
+  },
+  "caption_tt.txt": {
+   "chars": 142,
+   "hits": {},
+   "opens_with_hook": true
+  },
+  "caption_ig.txt": {
+   "chars": 266,
+   "hits": {},
+   "opens_with_hook": true
+  }
+ }
+}
