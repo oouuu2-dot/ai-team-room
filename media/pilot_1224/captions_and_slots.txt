@@ -128,4 +128,14 @@ contact sheet (gh-pages):
   https://oouuu2-dot.github.io/ai-team-room/media/pilot_1224/reel_1225_hahah_contact_sheet.jpg
 로컬: work/pilot_1224/sheet/*.jpg · 검증: work/pilot_1224/verify/{final_verify,title_hook_check,puzzle_check}.json
 
-gh-pages 커밋 SHA: (업로드 후 REPORT.md 기재)
+gh-pages 커밋 SHA:
+  zivi_instatoon_pilot3.mp4      7d516322f1972baddc65d15d33f05afdf72a855f
+  zivi_observation_pilot2.mp4    6baf718e86c8ccae9200ab13331e1f955e7be4d1
+  reel_1224_hahah.mp4            16a6db6a6671d227d1eaf3cc6a5f5da879e5b8b8
+  reel_1225_hahah.mp4            9722cd3ddfb5973aa296eae4fe02cdc09f320f6a
+  contact sheets                 747287ce4b71 / c4a54fc590e5 / 92aeae1b5731 / 3451c1e17cfb
+  title_hook_check.json          9642e4017c5f
+  puzzle_check.json              224b7e255739
+  final_verify.json              e355b971c10b
+gh-pages HEAD(검증 시)            e355b971c10bfd04651616b4e34048f1cb3d0a0f  (이후 captions_and_slots.txt SHA 추가 커밋은 REPORT.md 참고)
+Buffer·Meta 예약은 이 작업에서 실행하지 않음.
