@@ -1,0 +1,196 @@
+{
+ "method": "token=공백 분리 토큰(구두점 제거) 교집합; bigram=구두점·공백 제거 후 2글자 연속 부분문자열 교집합; pass=둘 다 0건",
+ "all_pass": true,
+ "results": [
+  {
+   "video": "zivi_instatoon_pilot3.mp4",
+   "title": [
+    "크리스마스 이브 특:",
+    "밤 열두 시의 거실"
+   ],
+   "hook_lines": [
+    "산타 잡으려고 소파 뒤에 숨었다"
+   ],
+   "title_tokens": [
+    "크리스마스",
+    "이브",
+    "특",
+    "밤",
+    "열두",
+    "시의",
+    "거실"
+   ],
+   "hook_tokens": [
+    "산타",
+    "잡으려고",
+    "소파",
+    "뒤에",
+    "숨었다"
+   ],
+   "token_overlap": [],
+   "bigram_overlap": [],
+   "longest_common_substring": "",
+   "pass_zero_overlap": true,
+   "note": "상단 제목=컷1 상단 제목(전 구간), 본문 첫 줄=하단 자막 1줄(0.00s~1.15s). 2번째 줄('그런데 누가 먼저 와 있었다')도 토큰·bigram 겹침 0.",
+   "widths_px": {
+    "title": [
+     765,
+     613
+    ],
+    "hook": [
+     560
+    ]
+   },
+   "line2_check": {
+    "hook_lines": [
+     "그런데 누가 먼저 와 있었다"
+    ],
+    "token_overlap": [],
+    "bigram_overlap": [],
+    "pass_zero_overlap": true
+   }
+  },
+  {
+   "video": "zivi_observation_pilot2.mp4",
+   "title": [
+    "틀린 글자 찾기",
+    "2탄 · 3문제"
+   ],
+   "hook_lines": [
+    "3초 안에 다 찾으면 천재"
+   ],
+   "title_tokens": [
+    "틀린",
+    "글자",
+    "찾기",
+    "2탄",
+    "3문제"
+   ],
+   "hook_tokens": [
+    "3초",
+    "안에",
+    "다",
+    "찾으면",
+    "천재"
+   ],
+   "token_overlap": [],
+   "bigram_overlap": [],
+   "longest_common_substring": "찾",
+   "pass_zero_overlap": true,
+   "note": "상단 제목=전 구간 고정(0.00s~16.00s), 본문 첫 줄=0~1초 스플래시 '3초 안에 / 다 찾으면 천재'(0.00s~1.00s). 스플래시 부제 '3단계 난이도 · 점점 어려워집니다'도 겹침 0.",
+   "widths_px": {
+    "title": [
+     552,
+     304
+    ],
+    "hook": [
+     461,
+     670
+    ]
+   },
+   "splash_sub_check": {
+    "hook_lines": [
+     "3단계 난이도",
+     "1단계 → 2단계 → 3단계, 점점 어려워집니다"
+    ],
+    "token_overlap": [],
+    "bigram_overlap": [],
+    "pass_zero_overlap": true
+   }
+  },
+  {
+   "video": "reel_1224_hahah.mp4",
+   "title": [
+    "신호 보고 정상 직진했는데",
+    "뒤에서 누가 쾅!…ㄷㄷ"
+   ],
+   "hook_lines": [
+    "야간 삼거리, 초록불에 똑바로 달리던 차량의 뒷부분을 시내버스가 들이받았습니다."
+   ],
+   "title_tokens": [
+    "신호",
+    "보고",
+    "정상",
+    "직진했는데",
+    "뒤에서",
+    "누가",
+    "쾅",
+    "ㄷㄷ"
+   ],
+   "hook_tokens": [
+    "야간",
+    "삼거리",
+    "초록불에",
+    "똑바로",
+    "달리던",
+    "차량의",
+    "뒷부분을",
+    "시내버스가",
+    "들이받았습니다"
+   ],
+   "token_overlap": [],
+   "bigram_overlap": [],
+   "longest_common_substring": "에",
+   "pass_zero_overlap": true,
+   "note": "hahah 릴스: 상단 제목=2줄 후킹 박스(y360~618, 0~3s), 본문 첫 줄=캡션 첫 줄(영상 내 본문 자막 없음).",
+   "widths_px": {
+    "title": [
+     813,
+     684
+    ],
+    "hook": [
+     0
+    ]
+   },
+   "caption_first_line": "야간 삼거리, 초록불에 똑바로 달리던 차량의 뒷부분을 시내버스가 들이받았습니다."
+  },
+  {
+   "video": "reel_1225_hahah.mp4",
+   "title": [
+    "골목길에 비틀대던 남성",
+    "제 차에 그대로…ㄷㄷ"
+   ],
+   "hook_lines": [
+    "좁은 길을 서행하던 제보자 앞에서 한 남자가 갑자기 휘청거리더니 그 자리에서 넘어졌습니다."
+   ],
+   "title_tokens": [
+    "골목길에",
+    "비틀대던",
+    "남성",
+    "제",
+    "차에",
+    "그대로",
+    "ㄷㄷ"
+   ],
+   "hook_tokens": [
+    "좁은",
+    "길을",
+    "서행하던",
+    "제보자",
+    "앞에서",
+    "한",
+    "남자가",
+    "갑자기",
+    "휘청거리더니",
+    "그",
+    "자리에서",
+    "넘어졌습니다"
+   ],
+   "token_overlap": [],
+   "bigram_overlap": [],
+   "longest_common_substring": "길",
+   "pass_zero_overlap": true,
+   "note": "hahah 릴스: 상단 제목=2줄 후킹 박스(y360~618, 0~3s), 본문 첫 줄=캡션 첫 줄(영상 내 본문 자막 없음).",
+   "widths_px": {
+    "title": [
+     726,
+     658
+    ],
+    "hook": [
+     0
+    ]
+   },
+   "caption_first_line": "좁은 길을 서행하던 제보자 앞에서 한 남자가 갑자기 휘청거리더니 그 자리에서 넘어졌습니다."
+  }
+ ]
+}
