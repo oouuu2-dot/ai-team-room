@@ -1,0 +1,322 @@
+{
+ "zivi_instatoon_pilot3.mp4": {
+  "file": "zivi_instatoon_pilot3.mp4",
+  "size": 2728450,
+  "duration": 16.0,
+  "width": 1080,
+  "height": 1920,
+  "sar": "1:1",
+  "dar": "9:16",
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "pix_fmt": "yuv420p",
+  "codec": "h264",
+  "profile": "High",
+  "level": 40,
+  "nb_frames": "480",
+  "vbit": "1225439",
+  "audio": {
+   "codec": "aac",
+   "profile": "LC",
+   "sample_rate": "48000",
+   "channels": 2,
+   "channel_layout": "stereo",
+   "bit_rate": "129714",
+   "duration": "16.000000"
+  },
+  "I_lufs": -14.5,
+  "peak_dbfs": -1.1,
+  "silence_events": 0,
+  "decode_err": "",
+  "faststart": true,
+  "format_tags": [
+   "compatible_brands",
+   "major_brand",
+   "minor_version"
+  ],
+  "ad_check": [
+   {
+    "t": 0.0,
+    "white": 1171,
+    "black": 2366,
+    "ok": true
+   },
+   {
+    "t": 1.0,
+    "white": 1184,
+    "black": 2370,
+    "ok": true
+   },
+   {
+    "t": 5.6,
+    "white": 12122,
+    "black": 1788,
+    "ok": true
+   },
+   {
+    "t": 10.4,
+    "white": 12122,
+    "black": 1788,
+    "ok": true
+   },
+   {
+    "t": 15.5,
+    "white": 12122,
+    "black": 1788,
+    "ok": true
+   }
+  ],
+  "ad_all_ok": true
+ },
+ "zivi_observation_pilot2.mp4": {
+  "file": "zivi_observation_pilot2.mp4",
+  "size": 1229264,
+  "duration": 16.0,
+  "width": 1080,
+  "height": 1920,
+  "sar": "1:1",
+  "dar": "9:16",
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "pix_fmt": "yuv420p",
+  "codec": "h264",
+  "profile": "High",
+  "level": 40,
+  "nb_frames": "480",
+  "vbit": "474414",
+  "audio": {
+   "codec": "aac",
+   "profile": "LC",
+   "sample_rate": "48000",
+   "channels": 2,
+   "channel_layout": "stereo",
+   "bit_rate": "131128",
+   "duration": "16.000000"
+  },
+  "I_lufs": -14.7,
+  "peak_dbfs": -1.6,
+  "silence_events": 0,
+  "decode_err": "",
+  "faststart": true,
+  "format_tags": [
+   "compatible_brands",
+   "major_brand",
+   "minor_version"
+  ],
+  "ad_check": [
+   {
+    "t": 0.0,
+    "white": 1168,
+    "black": 1949,
+    "ok": true
+   },
+   {
+    "t": 1.0,
+    "white": 1181,
+    "black": 1950,
+    "ok": true
+   },
+   {
+    "t": 5.6,
+    "white": 1180,
+    "black": 1944,
+    "ok": true
+   },
+   {
+    "t": 10.4,
+    "white": 1180,
+    "black": 1944,
+    "ok": true
+   },
+   {
+    "t": 15.5,
+    "white": 1180,
+    "black": 1944,
+    "ok": true
+   }
+  ],
+  "ad_all_ok": true
+ },
+ "reel_1224_hahah.mp4": {
+  "file": "reel_1224_hahah.mp4",
+  "size": 11401414,
+  "duration": 19.784,
+  "width": 1080,
+  "height": 1920,
+  "sar": "1:1",
+  "dar": "9:16",
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "pix_fmt": "yuv420p",
+  "codec": "h264",
+  "profile": "High",
+  "level": 40,
+  "nb_frames": "593",
+  "vbit": "4470253",
+  "audio": {
+   "codec": "aac",
+   "profile": "LC",
+   "sample_rate": "48000",
+   "channels": 2,
+   "channel_layout": "stereo",
+   "bit_rate": "135052",
+   "duration": "19.784000"
+  },
+  "I_lufs": -14.8,
+  "peak_dbfs": -1.6,
+  "silence_events": 0,
+  "decode_err": "",
+  "faststart": true,
+  "format_tags": [
+   "compatible_brands",
+   "major_brand",
+   "minor_version"
+  ],
+  "ad_check": [
+   {
+    "t": 0.0,
+    "white": 1171,
+    "black": 12908,
+    "ok": true
+   },
+   {
+    "t": 1.0,
+    "white": 1183,
+    "black": 12907,
+    "ok": true
+   },
+   {
+    "t": 6.9243999999999994,
+    "white": 1179,
+    "black": 12908,
+    "ok": true
+   },
+   {
+    "t": 12.8596,
+    "white": 1179,
+    "black": 12909,
+    "ok": true
+   },
+   {
+    "t": 19.284,
+    "white": 1188,
+    "black": 12909,
+    "ok": true
+   }
+  ],
+  "ad_all_ok": true,
+  "hook_check": [
+   {
+    "t": 0.0,
+    "white": 35913
+   },
+   {
+    "t": 1.0,
+    "white": 36179
+   },
+   {
+    "t": 2.5,
+    "white": 36181
+   },
+   {
+    "t": 3.5,
+    "white": 0
+   },
+   {
+    "t": 5.0,
+    "white": 0
+   }
+  ]
+ },
+ "reel_1225_hahah.mp4": {
+  "file": "reel_1225_hahah.mp4",
+  "size": 7160964,
+  "duration": 19.833333,
+  "width": 1080,
+  "height": 1920,
+  "sar": "1:1",
+  "dar": "9:16",
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "pix_fmt": "yuv420p",
+  "codec": "h264",
+  "profile": "High",
+  "level": 40,
+  "nb_frames": "595",
+  "vbit": "2747205",
+  "audio": {
+   "codec": "aac",
+   "profile": "LC",
+   "sample_rate": "48000",
+   "channels": 2,
+   "channel_layout": "stereo",
+   "bit_rate": "132411",
+   "duration": "19.818667"
+  },
+  "I_lufs": -14.8,
+  "peak_dbfs": -2.7,
+  "silence_events": 0,
+  "decode_err": "",
+  "faststart": true,
+  "format_tags": [
+   "compatible_brands",
+   "major_brand",
+   "minor_version"
+  ],
+  "ad_check": [
+   {
+    "t": 0.0,
+    "white": 1163,
+    "black": 1856,
+    "ok": true
+   },
+   {
+    "t": 1.0,
+    "white": 1181,
+    "black": 1851,
+    "ok": true
+   },
+   {
+    "t": 6.94166655,
+    "white": 1179,
+    "black": 1870,
+    "ok": true
+   },
+   {
+    "t": 12.89166645,
+    "white": 1179,
+    "black": 1825,
+    "ok": true
+   },
+   {
+    "t": 19.333333,
+    "white": 1178,
+    "black": 8625,
+    "ok": true
+   }
+  ],
+  "ad_all_ok": true,
+  "hook_check": [
+   {
+    "t": 0.0,
+    "white": 35968
+   },
+   {
+    "t": 1.0,
+    "white": 36185
+   },
+   {
+    "t": 2.5,
+    "white": 36178
+   },
+   {
+    "t": 3.5,
+    "white": 0
+   },
+   {
+    "t": 5.0,
+    "white": 0
+   }
+  ]
+ }
+}
