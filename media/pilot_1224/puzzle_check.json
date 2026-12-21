@@ -1,0 +1,153 @@
+{
+ "video": "zivi_observation_pilot2.mp4",
+ "all_ok": true,
+ "stages": {
+  "1단계": {
+   "grid": "4x5",
+   "base": "밥",
+   "ans": "밤",
+   "answer_pos": [
+    1,
+    3
+   ],
+   "string_check": {
+    "n_ans": 1,
+    "n_base": 19,
+    "ok": true
+   },
+   "pixel_check": {
+    "outlier": [
+     1,
+     3
+    ],
+    "top3": [
+     [
+      [
+       1,
+       3
+      ],
+      7.83
+     ],
+     [
+      [
+       3,
+       0
+      ],
+      0.47
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      0.45
+     ]
+    ],
+    "ok": true
+   },
+   "reveal_ring": {
+    "red_ans": 1842,
+    "red_other": 0,
+    "ok": true
+   }
+  },
+  "2단계": {
+   "grid": "6x7",
+   "base": "집",
+   "ans": "짚",
+   "answer_pos": [
+    4,
+    1
+   ],
+   "string_check": {
+    "n_ans": 1,
+    "n_base": 41,
+    "ok": true
+   },
+   "pixel_check": {
+    "outlier": [
+     4,
+     1
+    ],
+    "top3": [
+     [
+      [
+       4,
+       1
+      ],
+      15.82
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      0.93
+     ],
+     [
+      [
+       2,
+       3
+      ],
+      0.9
+     ]
+    ],
+    "ok": true
+   },
+   "reveal_ring": {
+    "red_ans": 1215,
+    "red_other": 0,
+    "ok": true
+   }
+  },
+  "3단계": {
+   "grid": "7x8",
+   "base": "손",
+   "ans": "솜",
+   "answer_pos": [
+    2,
+    6
+   ],
+   "string_check": {
+    "n_ans": 1,
+    "n_base": 55,
+    "ok": true
+   },
+   "pixel_check": {
+    "outlier": [
+     2,
+     6
+    ],
+    "top3": [
+     [
+      [
+       2,
+       6
+      ],
+      30.29
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      0.99
+     ],
+     [
+      [
+       6,
+       1
+      ],
+      0.98
+     ]
+    ],
+    "ok": true
+   },
+   "reveal_ring": {
+    "red_ans": 1157,
+    "red_other": 0,
+    "ok": true
+   }
+  }
+ }
+}
