@@ -1,0 +1,125 @@
+[인스타 12/22~23 파일럿 1차 배치 4편 — 피클3 제작·검수·호스팅 (2026-12-21)]
+
+공통 규격: 1080x1920 (9:16), SAR 1:1, H.264 High L4.0 yuv420p, 30fps, AAC 48kHz 2ch 128k,
++-faststart, -map_metadata -1 -bitexact(encoder 태그 제거), -14.0~-14.8 LUFS, 전 구간 우측 상단 '광고'(흰 글씨+검은 테두리, Bold 46/stroke 4).
+호스팅 경로: oouuu2-dot/ai-team-room gh-pages `media/pilot_1222/` (HTTP 200/206 + MD5 일치 확인).
+
+────────────────────────────────────────────────────────────
+1) @zivizizi · 12/22(화) 23:15 KST · 인스타툰 파일럿 2편 「아빠 TV 볼 때 특」
+파일: zivi_instatoon_pilot2.mp4 (16.0s, 480f, 2,782,871 B)
+MD5: 44e8a10e4e5874748e1e1f506e201a98
+SHA256: 9434d6b197dc5f439fe15fc61bc69a86ada6850dba03c6d5fe0b214196fa9ce1
+URL: https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/zivi_instatoon_pilot2.mp4
+음량: -14.2 LUFS / peak -1.1 dBFS / 무음 0건
+
+캡션:
+아빠 TV 볼 때 특.
+리모컨은 늘 아빠 손에, 채널은 1초에 세 번 바뀌는데
+드라마 시작하면 5분 만에 꾸벅꾸벅…
+근데 내가 리모컨만 들면 0.1초 만에 눈을 뜬다: "누가 바꿔!!"
+
+우리 집 TV 리모컨은 누가 차지하고 있나요?
+
+#인스타툰 #지비 #아빠 #가족공감 #리모컨 #일상툰
+
+첫 댓글: "아빠들 리모컨만 들면 0.1초 만에 깨어나는 거 다 아시죠? ㅋㅋ"
+
+슬롯: 12/22(화) 23:15 KST  (피클1 측 Meta IG+FB 동시 예약 — 피클3는 예약 미실행)
+
+────────────────────────────────────────────────────────────
+2) @zivizizi · 12/23(수) 23:15 KST · 관찰력 퍼즐 파일럿 1편 「틀린 글자 찾기 · 2단계」
+파일: zivi_observation_pilot1.mp4 (16.0s 루프, 480f, 1,118,317 B)
+MD5: 155b843521976c4a35c4505acf3e0e5b
+SHA256: 3ed2a8489be56c54d4b0bf27bf1304a1fb3aa7fe524fcfe148648a6d6fc04b95
+URL: https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/zivi_observation_pilot1.mp4
+음량: -14.1 LUFS / peak -0.9 dBFS / 무음 0건
+
+캡션:
+틀린 글자 1개 찾기, 2단계.
+1단계 '웃' 속 '옷' 하나, 2단계 '빗' 속 '빛' 하나.
+다 찾으셨으면 몇 초 걸렸는지 댓글로! (영상은 16초마다 반복)
+
+#관찰력테스트 #눈썰미 #틀린글자찾기 #퀴즈 #인스타툰 #지비
+
+첫 댓글: "1단계는 몇 초 만에 찾으셨나요? 2단계는…?ㅋㅋ"
+
+슬롯: 12/23(수) 23:15 KST  (피클1 측 Meta IG+FB 동시 예약 — 피클3는 예약 미실행)
+구성: 0~1s 스플래시(관찰력 테스트·2단계 난이도) → 1~7s 1단계(6x5 '웃' 속 '옷', 5초 타이머 → 정답 공개) →
+      7~13s 2단계(7x6 '빗' 속 '빛', 5초 타이머 → 정답 공개) → 13~16s 아웃트로(정답 카드·댓글 유도).
+      핵심 요소 전부 3:4 피드 안전영역 y 356~1520 안(제목 356, 아웃트로 560~1130, 워터마크 1484).
+
+────────────────────────────────────────────────────────────
+3) @hahah.zip · 12/22(화) 22:45 KST · 바이럴 릴스 「주차장 출구로 들어온 차」
+원본: 연합뉴스 [블랙박스] `FD_UkqnBzjc.mp4` (64.7s) — '이렇게 당당할 수가'…주차장 출구로 들어선 차량
+파일: reel_1222_hahah.mp4 (19.7s, 591f, 14,015,562 B)
+MD5: 2935121856a477f1b00ce49b86e73753
+SHA256: 8ad3435f1fbff274ec0140cfed1b9f9f047b29a5741a4e747896bb1529786220
+URL: https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1222_hahah.mp4
+음량: -14.4 LUFS / peak -1.2 dBFS / 무음 0건 / 원본 속도 1.40x
+
+컷 구성(원본 초): 0.0~6.55(출구로 마주 오는 차량 전조등·"근데 내가 왜 후진을…?") /
+                18.2~26.2("제보자를 향해 달려오고 있는 차?"→"눈앞에 나타난 차… 양보를 위해 후진하는데…") /
+                34.0~38.25("알고 보니 나가는 곳에서 올라오고 있던 차") /
+                40.4~45.4("길 잘못 들어오고도 뭐꼬당당") / 52.4~56.2("사과 한마디 없이 너무하시네~~")
+컷아웃: BLACK BOX 인트로 카드 6.7~8.8s, 아웃트로 56.4~, 빈 주차장·"그런데" 타이틀 8.8~17.5s
+후킹(0~3s, y 360~618): "나가는 출구로" / "차가 들어온다…ㄷㄷ"
+
+캡션(1줄): 주차장 나가는 출구로 차가 들어온다…? 후진까지 해줬더니 돌아온 한마디 ㅋㅋ
+첫 댓글(밈 1줄): 출구도 못 알아보고 들어온 것도 모자라 사과 한마디가 없네요…ㄷㄷ
+  (Buffer 무료 플랜 firstComment API 불가 → 발행 직후 수동/스케줄 표시)
+
+Buffer IG 단독 선예약 완료:
+  post ID 6b28849869ca630ae265d4bc · status scheduled · shareMode customScheduled · schedulingType automatic
+  dueAt 2026-12-22T13:45:00.000Z (12/22 22:45 KST) · metadata.type reel · shouldShareToFeed true
+  asset https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1222_hahah.mp4
+  ※ FB 동시 게시는 피클1 측 연결(IG_HAHAHZIP_PW 입력 후) 전까지 Buffer IG 단독.
+
+────────────────────────────────────────────────────────────
+4) @hahah.zip · 12/23(수) 22:45 KST · 바이럴 릴스 「갑툭튀 오토바이 충돌」
+원본: 연합뉴스 [블랙박스] `hzV2QdajsRY.mp4` (93.5s) — 쿵! 하더니 뺑소니…달리는 오토바이 들이받은 갑툭튀 오토바이
+파일: reel_1223_hahah.mp4 (19.533s, 586f, 8,984,323 B)
+MD5: b85b83cbe7151e227a59163f966b5669
+SHA256: 0546f3a2807c14dc90169f4f90b4b953c2621a38ae4ed24f16e0257f659bead1
+URL: https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1223_hahah.mp4
+음량: -14.4 LUFS / peak -1.2 dBFS / 무음 0건 / 원본 속도 1.30x
+
+컷 구성(원본 초): 34.75~50.75(충돌 직전 "어디선가 나타난 또 다른 오토바이"→충돌→"별안간 튀어나와 들이받아 놓고선"→"그냥…간다???"→"사라져버린 가해 오토바이") /
+                72.8~76.95("하지만 바로 뺑소니!!") / 78.2~83.45("부상으로 생업까지 지장을 받고 있다는 두 피해자")
+컷아웃: BLACK BOX 인트로 11~12.6s, 77.0~77.5s 흰색 플래시 전환, 아웃트로 88~, 사고 전/해설 구간 0~34.7s·50.8~72.8s
+후킹(0~3s, y 360~618): "달리는 오토바이 앞에" / "갑툭튀 오토바이…ㄷㄷ"
+
+캡션(1줄): 밤길 달리는 오토바이 앞에 갑자기 나타난 또 다른 오토바이… 들이받고 그냥 가버린다?ㄷㄷ
+첫 댓글(밈 1줄): 쿵! 하고는 유유히 사라지는 저 오토바이… 어디까지 간 걸까요 ㅋㅋ
+  (Buffer 무료 플랜 firstComment API 불가 → 발행 직후 수동/스케줄 표시)
+
+Buffer IG 단독 선예약 완료:
+  post ID 6b288498f2c012c1b7966586 · status scheduled · shareMode customScheduled · schedulingType automatic
+  dueAt 2026-12-23T13:45:00.000Z (12/23 22:45 KST) · metadata.type reel · shouldShareToFeed true
+  asset https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1223_hahah.mp4
+  ※ FB 동시 게시는 피클1 측 연결(IG_HAHAHZIP_PW 입력 후) 전까지 Buffer IG 단독.
+
+────────────────────────────────────────────────────────────
+@hahah.zip 4대 개선 기준 체크 (12/18 기준)
+① t=0.0s 첫 프레임 핵심 장면: reel_1222 = t0.00s 주차장 출구로 마주 오는 차량 전조등 / reel_1223 = t0.00s 충돌 직전 도로+전조등("어디선가 나타난 또 다른 오토바이").
+② 상단 검은 박스 2줄 후킹 0~3s(y 360~618, 글자 y 390~), 스포일러 없는 질문·…ㄷㄷ형. 3.5s~ 박스 0픽셀(페이드아웃 완료).
+③ 캡션 1줄 + 첫 댓글 밈 1줄(위 기재).
+④ 중간 뉴스 삽화·다른 클립 없음: BLACK BOX 인트로/아웃트로 카드 구간만 컷, 그 외 삽입 일러스트 없음.
+   연합뉴스 'BLACK BOX'·'연합뉴스' 로고는 피클1 회신(2026-12-21 10:20)대로 크롭·마스킹 없이 원본 비율 그대로 유지,
+   하단에 출처 표기 "영상 · 연합뉴스 [블랙박스]" 고정.
+
+contact sheet (gh-pages):
+  https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/zivi_instatoon_pilot2_contact_sheet.jpg
+  https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/zivi_observation_pilot1_contact_sheet.jpg
+  https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1222_hahah_contact_sheet.jpg
+  https://oouuu2-dot.github.io/ai-team-room/media/pilot_1222/reel_1223_hahah_contact_sheet.jpg
+로컬: work/pilot_1222/sheet/*.jpg · 검증: work/pilot_1222/verify/final_verify.json
+
+gh-pages 커밋 SHA:
+  zivi_instatoon_pilot2.mp4      5bf525573df89a01e4701e94ac3b2c62ccf6affb
+  zivi_observation_pilot1.mp4    263429aef4c57b41de409e61e30f26f80656ad53
+  reel_1222_hahah.mp4            0f58be0ce8c6b8a9834e7792ef15539c6a333c58
+  reel_1223_hahah.mp4            c49d3e1fe01d7be2bd339f63d8773d5f9f0fe07b
+  contact sheets                  1e7ce3735ad0 / d1c2a4d416ab / f6b022322238 / 23595ce4a2dd
+  gh-pages HEAD (업로드 후)       9d391b9a106d192ea704390c55fbbe8512663d4f
+Buffer 예약 후 상태(10:47 KST): @hahah.zip scheduled 5건(카드뉴스 3 + 신규 릴스 2), 중복 0건.
+@zivizizi·@unic.130 Buffer 예약은 이번 작업에서 실행하지 않음.
