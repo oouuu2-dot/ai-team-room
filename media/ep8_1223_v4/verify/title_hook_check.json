@@ -1,0 +1,36 @@
+{
+ "title": "기름때 찌든 가스레인지 벽 통째로 뜯어낸 이유",
+ "hook": "냄비가 넘쳐 국물이 바닥까지 흘렀음 그런데 그 자리에서 아예 벗겨냈음",
+ "title_tokens": [
+  "기름때",
+  "찌든",
+  "가스레인지",
+  "벽",
+  "통째로",
+  "뜯어낸",
+  "이유"
+ ],
+ "hook_tokens": [
+  "냄비가",
+  "넘쳐",
+  "국물이",
+  "바닥까지",
+  "흘렀음",
+  "그런데",
+  "그",
+  "자리에서",
+  "아예",
+  "벗겨냈음"
+ ],
+ "common_tokens": [],
+ "common_bigrams": [],
+ "longest_common_substring": "가",
+ "title_widths": [
+  611,
+  442
+ ],
+ "max_caption_width": 832,
+ "wide_lines": [],
+ "forbidden_hits": [],
+ "pass_token_bigram": true
+}
