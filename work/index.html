@@ -741,6 +741,56 @@ button{font-family:inherit;color:inherit}
   .cm .cb{max-width:min(1020px,calc(100% - 30px))}
   .cgbox{max-width:360px}
 }
+
+/* ── 🧩 AI 팀 역할 카드 (직원 1~6) ── */
+.trsec{flex:0 0 auto;background:#F7F4EE;border-bottom:1px solid var(--line);padding:5px 10px 9px}
+.trhead{width:100%;max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:3px 0;border:0;background:none;cursor:pointer;text-align:left}
+.trhead .tricon{flex:0 0 auto;font-size:14px;line-height:1}
+.trhead b{flex:1 1 auto;font-size:12.5px;font-weight:900;letter-spacing:-.35px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.trhead b .trn{font-weight:800;color:var(--ink2)}
+.trhead .trchev{flex:0 0 auto;margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px;letter-spacing:-.2px;white-space:nowrap}
+.trhead:hover .trchev{color:var(--ink2);border-color:#DCD5C9}
+.trhead:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.trsub{max-width:1180px;margin:0 auto;font-size:11px;font-weight:700;color:var(--ink2);opacity:.82;letter-spacing:-.2px;line-height:1.3}
+.trgrid{max-width:1180px;margin:6px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.trsec.collapsed{padding-bottom:3px}
+.trsec.collapsed .trsub,.trsec.collapsed .trgrid{display:none}
+.trcard{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 14px -12px rgba(50,40,20,.45)}
+.trtop{display:flex;align-items:center;gap:4px;background:#23262C;padding:5px 6px 5px 9px;color:#fff}
+.trwho{font-size:11px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.trwhen{flex:0 0 auto;margin-left:auto;background:#fff;color:#1B1E24;border-radius:999px;padding:2px 6px;font-size:9.5px;font-weight:900;letter-spacing:-.3px;line-height:1.25;white-space:nowrap}
+.trbody{display:flex;align-items:flex-start;gap:8px;padding:7px 9px 8px}
+.trico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;line-height:1}
+.trtxt{min-width:0;flex:1 1 auto}
+.trrole{margin:0;font-size:13.5px;font-weight:900;letter-spacing:-.45px;line-height:1.25;word-break:keep-all;text-wrap:balance;color:var(--ink)}
+.trdesc{margin:2px 0 0;font-size:10.8px;font-weight:600;color:var(--ink2);line-height:1.42;letter-spacing:-.15px;word-break:keep-all}
+@media(min-width:760px){
+  .trsec{padding:6px 16px 11px}
+  .trhead b{font-size:13px}
+  .trsub{font-size:11.5px}
+  .trgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .trtop{padding:6px 7px 6px 10px}
+  .trwho{font-size:11.5px}
+  .trwhen{font-size:10px;padding:2px 7px}
+  .trbody{gap:9px;padding:10px 11px 11px}
+  .trico{width:34px;height:34px;border-radius:10px;font-size:18px}
+  .trrole{font-size:15px}
+  .trdesc{font-size:11.5px}
+}
+/* 아주 좁은 폰(360px 미만): 상단 띠 안에서 이름·언제 배지가 잘리지 않게 조금 줄인다 */
+@media(max-width:359px){
+  .trtop{gap:3px;padding:4px 4px 4px 6px}
+  .trwho{font-size:10px}
+  .trwhen{font-size:8.5px;padding:2px 4px}
+  .trbody{gap:6px;padding:7px 7px 8px}
+  .trico{width:26px;height:26px;font-size:14px}
+  .trrole{font-size:12.5px}
+  .trdesc{font-size:10.2px}
+}
+/* 화면이 짧을 때(가로 회전·작은 폰)는 역할 카드 영역만 안에서 스크롤해 작업방 높이를 지킨다 */
+@media(max-height:680px){
+  .trsec:not(.collapsed){max-height:45vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
 </style>
 </head>
 <body>
@@ -791,6 +841,41 @@ button{font-family:inherit;color:inherit}
     <span class="emoji">📝</span><span>메모</span><i class="dot"></i>
   </button>
 </header>
+
+<section class="trsec" id="trSec" aria-label="AI 팀 역할 카드 (직원 1~6)">
+  <button type="button" class="trhead" id="trToggle" aria-expanded="true" aria-controls="trGrid">
+    <span class="tricon emoji" aria-hidden="true">🧩</span>
+    <b>AI 팀 역할 카드 <span class="trn">(직원 1~6)</span></b>
+    <span class="trchev" id="trChev">접기 ▴</span>
+  </button>
+  <p class="trsub">각자 잘하는 걸 알아서 나눠 맡아요</p>
+  <div class="trgrid" id="trGrid">
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 1 · 클로드</span><span class="trwhen">일 받으면 바로</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#FFE9DF">📋</span><div class="trtxt"><h3 class="trrole">순서 정리 팀장 &amp; 글쓰기</h3><p class="trdesc">일 순서 정리·배분, 블로그 원고 작성 메인</p></div></div>
+    </article>
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 2 · 뮤즈</span><span class="trwhen">트렌드 볼 때</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#FFF1D6">🔥</span><div class="trtxt"><h3 class="trrole">트렌드·소재 분석가</h3><p class="trdesc">뜨는 릴스·해시태그·소재 발굴</p></div></div>
+    </article>
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 3 · 챗GPT</span><span class="trwhen">막막할 때</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#E2F6EC">💡</span><div class="trtxt"><h3 class="trrole">아이디어 뱅크</h3><p class="trdesc">글감·제목·후킹 아이디어 도출</p></div></div>
+    </article>
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 4 · 피클3</span><span class="trwhen">실행할 때</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#E4EDFF">🎬</span><div class="trtxt"><h3 class="trrole">제작·배포 총괄</h3><p class="trdesc">영상/카드 제작, 호스팅, 예약·실행</p></div></div>
+    </article>
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 5 · 피클5</span><span class="trwhen">검수할 때</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#EEE9FE">🔍</span><div class="trtxt"><h3 class="trrole">벤치·규격 검수</h3><p class="trdesc">벤치마킹 리서치, 규격·첫 댓글 검수</p></div></div>
+    </article>
+    <article class="trcard">
+      <div class="trtop"><span class="trwho">직원 6 · 피클2</span><span class="trwhen">수치 볼 때</span></div>
+      <div class="trbody"><span class="trico emoji" style="background:#E1F1FB">📊</span><div class="trtxt"><h3 class="trrole">실측·반박검증</h3><p class="trdesc">스토어 순위 실측, 교차 반박검증</p></div></div>
+    </article>
+  </div>
+</section>
 
 <div class="stage" id="stage">
   <section class="pane on" data-room="deploy" aria-label="한방배포">
@@ -3515,6 +3600,25 @@ button{font-family:inherit;color:inherit}
       }
     }
   };
+
+  /* ── 🧩 AI 팀 역할 카드 접기/펼치기 (이 기기에 기억) ── */
+  (function(){
+    var sec = $('#trSec'), btn = $('#trToggle'), chev = $('#trChev');
+    if(!sec || !btn) return;
+    var RK = 'portal.roles.open.v1';
+    function paint(open){
+      sec.classList.toggle('collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(chev) chev.textContent = open ? '접기 ▴' : '펼치기 ▾';
+    }
+    var open = read(RK, true);
+    paint(open !== false);
+    btn.addEventListener('click', function(){
+      var next = sec.classList.contains('collapsed');
+      paint(next);
+      write(RK, next);
+    });
+  })();
 
   /* ── 시작 ── */
   var start = (location.hash || '').replace('#','');
