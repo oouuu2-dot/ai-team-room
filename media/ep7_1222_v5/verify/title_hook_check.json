@@ -1,0 +1,35 @@
+{
+ "title": "드라이버로 뜯어내던 세면대 배수구의 최후",
+ "hook": "머리카락 낄 때마다 뚜껑을 뽑았음 안에 낀 건 손으로도 못 빼냈음",
+ "title_tokens": [
+  "드라이버로",
+  "뜯어내던",
+  "세면대",
+  "배수구의",
+  "최후"
+ ],
+ "hook_tokens": [
+  "머리카락",
+  "낄",
+  "때마다",
+  "뚜껑을",
+  "뽑았음",
+  "안에",
+  "낀",
+  "건",
+  "손으로도",
+  "못",
+  "빼냈음"
+ ],
+ "common_tokens": [],
+ "common_bigrams": [],
+ "longest_common_substring": "로",
+ "title_widths": [
+  481,
+  494
+ ],
+ "max_caption_width": 780,
+ "wide_lines": [],
+ "forbidden_hits": [],
+ "pass_token_bigram": true
+}
