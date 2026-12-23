@@ -1,0 +1,23 @@
+{
+ "hook": "물 버리다 면 다 쏟은 뒤",
+ "hook_lines": [
+  "물 버리다",
+  "면 다 쏟은 뒤"
+ ],
+ "hook_chars_with_space": 14,
+ "hook_chars_no_space": 9,
+ "hook_widths": [
+  374,
+  506
+ ],
+ "max_caption_width": 748,
+ "wide_lines": [],
+ "forbidden_hits": [],
+ "overlap_bigram_with_1256_title": [],
+ "excluded_candidate_in_script": false,
+ "first_cut": {
+  "src": "04",
+  "src_in": 15.9,
+  "dur": 1.5
+ }
+}
