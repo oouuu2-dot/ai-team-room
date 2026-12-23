@@ -1,0 +1,11 @@
+{
+ "frames": 1125,
+ "ad_ok": 1125,
+ "ad_missing": 0,
+ "ad_min_white_frac": 0.135,
+ "top_navy_max_frac": 0.0,
+ "top_navy_mean_frac": 0.0,
+ "top_white_max_frac": 0.09444,
+ "whole_white_mean_frac": 0.0057,
+ "whole_white_max_frac": 0.03419
+}

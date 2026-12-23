@@ -1,0 +1,13 @@
+{
+ "hook_end": 2.5,
+ "frames": 1125,
+ "frames_hook_on": 75,
+ "frames_hook_off": 1050,
+ "yellow_frac_on_min": 0.06092,
+ "yellow_frac_on_mean": 0.06215,
+ "yellow_frac_off_max": 0.00028,
+ "yellow_frac_off_mean": 0.0,
+ "off_frames_over_0p1pct": 0,
+ "first_on_frame": 0,
+ "last_on_frame": 74
+}

@@ -1,0 +1,361 @@
+{
+ "total": 37.5,
+ "bpm": 120.0,
+ "cut_times": [
+  0.0,
+  1.5,
+  3.0,
+  4.5,
+  6.0,
+  8.5,
+  10.0,
+  11.5,
+  14.0,
+  15.5,
+  17.0,
+  19.5,
+  21.0,
+  22.5,
+  25.0,
+  26.5,
+  28.0,
+  30.5,
+  32.0,
+  33.5,
+  35.5,
+  37.5
+ ],
+ "cut_intervals": [
+  1.5,
+  1.5,
+  1.5,
+  1.5,
+  2.5,
+  1.5,
+  1.5,
+  2.5,
+  1.5,
+  1.5,
+  2.5,
+  1.5,
+  1.5,
+  2.5,
+  1.5,
+  1.5,
+  2.5,
+  1.5,
+  1.5,
+  2.0,
+  2.0
+ ],
+ "bgm": {
+  "kind": "자체 합성 업비트 일렉트로닉 (120 BPM, 19마디, C-G-Am-F, 신스 베이스/아르페지오/킥/클랩/하이햇/패드) — v5와 동일",
+  "copyright": "100% 자체 합성(numpy) — 외부 음원·샘플 없음, 저작권 이슈 0",
+  "first_beat_sec": 0.5,
+  "duck_db": -14.05,
+  "gap_boost_db": 6.0,
+  "voice_active_rms_db": -18.56,
+  "bgm_during_speech_rms_db": -32.37,
+  "measured_duck_diff_db": -13.8,
+  "bgm_gap_rms_db": -26.36
+ },
+ "sfx": {
+  "kind": "자체 합성 whoosh/pop/impact/ding",
+  "events": [
+   {
+    "tag": "hook_impact",
+    "at": 0.0,
+    "dur": 0.55,
+    "pan": 0.0,
+    "target_db": -11.0,
+    "measured_peak_db": -10.81,
+    "gain_db": -15.7
+   },
+   {
+    "tag": "whoosh",
+    "at": 1.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -16.55,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 1.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.62,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 2.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.72,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 4.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -13.32,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 4.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -13.12,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 5.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.92,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 8.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.46,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 8.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -11.76,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 9.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.5,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 11.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.67,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 11.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.54,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 13.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.41,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 15.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.72,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 15.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.95,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 16.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.47,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 19.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.66,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 19.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.55,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 20.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.61,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 22.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.64,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 22.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.28,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 24.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -13.89,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 26.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -13.95,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 26.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -11.77,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 27.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.6,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 30.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -16.11,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 30.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -11.92,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 31.76,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.6,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "whoosh",
+    "at": 33.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.38,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "pop",
+    "at": 33.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.55,
+    "gain_db": -16.65
+   },
+   {
+    "tag": "whoosh",
+    "at": 35.26,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.28,
+    "gain_db": -17.46
+   },
+   {
+    "tag": "ding",
+    "at": 35.62,
+    "dur": 0.45,
+    "pan": 0.0,
+    "target_db": -13.0,
+    "measured_peak_db": -12.87,
+    "gain_db": -20.3
+   }
+  ]
+ },
+ "loudness": {
+  "target": -14.4,
+  "integrated_lufs": -14.4,
+  "true_peak_db": -1.5
+ },
+ "mix_chain": "voice(wav) + bgm(duck -14dB, gap +6dB) → loudnorm 2-pass -14.4 LUFS TP-1.5 LRA11 → + sfx(dynamic gains) → -14.4 LUFS → AAC 128k 48k stereo"
+}
