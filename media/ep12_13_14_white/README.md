@@ -1,4 +1,4 @@
-# 실링홈 12·13·14편 — 흰 카드형(779회·357회 포맷) 재제작 · 검증 완료 (2026-12-27 KST, 피클3)
+# 실링홈 12·13·14편 + 15편 — 흰 카드형(779회·357회 포맷) 재제작 · 검증 완료 (2026-12-27 KST, 피클3)
 
 업로드·예약·셋톡·앱 채팅 게시 **0건** (검수용 파일만 gh-pages `media/ep12_13_14_white/`에 올림).
 근거: 대표님 직접 지시 `#49645` → 클로드 `#645` 확정 제목·사연 줄 → 피클5 `#643` 흰 카드 실측 규격 → 피클3 스티어링(사연 줄 0~2.5s 단독, 2.5s~ 본문 자막 교체).
@@ -74,9 +74,23 @@
 - 시트: `ep12_white_sheet.jpg` · `ep13_white_sheet.jpg` · `ep14_white_sheet.jpg` (0.00s 사연 줄 → 1.25s 사연 줄 → 2.70s 교체 후 → 블록별 → END, 4열 360×640).
 - 추가: `verify/ep14_blur_check.jpg` · `verify/preview/`(대표 프레임).
 
+## 15편 `v2_white` 현관 정리템 3가지 — 추가 (2026-12-27 19:36 KST · `#645` 확정 문구 · `#658` 21:00 마감)
+
+- **출력**: `ep15_entry_v2_white_kr_ad.mp4` · **29.300s / 879f** · **13,089,128 B** · MD5 **`a87a9b4d1de83044b87de6a90e27a749`**
+- **확정 문구(`#645`)**: 제목 `13년차 주부가` / `현관 신발을 올린 이유`(Black 56 · 폭 341 / 507px) · 사연 줄 `현관 바닥, 신발로 꽉 차 있죠?`(Black 56 · 폭 687px)
+- **소스**: `work/ep15_entry_v1/build/broll.mp4`(클린 1080×1920 879f — GG 버클 5.0~5.5s · 샤넬 가방 8.6~11.5s 0프레임, 7번 줄 교체 완료본) + `build/mix.wav`(v1과 동일 믹스). 템플릿·상수는 12~14편 `render_white.py` 그대로.
+- **오디오**: AAC 스트림 MD5 **`a5870de0a7d6bfad0e62517d4514d015`** = 이전 최종본 `ep15_entry_v1_kr_ad.mp4`와 **바이트 동일** (라우드니스 실측 −14.74 LUFS / TP −1.35 dBFS — v1과 동일값).
+- **검증**: 전 프레임 감사 **16/16 PASS**(`verify/ep15_auto_checks.json` · 879f) · `sync_check` **exit 0 / PASS 8/8**(`verify/sync/sync_ep15.md`) · faststart moov@36 < mdat@33556 · 영상 H.264 High L4.0 yuv420p 3.43 Mbps · AAC-LC 48k stereo ~138k.
+- **전 프레임 감사 값**: 네이비 헤더 (25,55,118) 전 프레임 일정 · 광고 흰픽셀 min 893 · 실링홈 흰픽셀 min 4,926 · 제목 검정 min 18,194 · 부제 min 1,777 · 구분선 min 1,360 · **0~2.5s(f0–f74) 사연 줄 단독**(검정 min 14,090 · 그 아래 y600~990 전부 흰색 min 253=이중 자막 0) · 2.5s~ 본문 1줄 min 7,144 · 2줄째는 블록 시작+1.0s부터만(그 전 0px, min 8,434) · 자막↔영상 사이 y696~990 흰색 255 · 하단 여백 흰색 min 252 · 영상 창 평균 81.13~174.61 · r20 모서리 흰색 min 248.
+- **본문 자막 2줄 분할**(원문 그대로, 8블록 모두 56px — 960px 초과 0): `13년차 주부가 현관에` / `두는 쿠팡템 3가지예요` · `첫 번째, 기둥식 텐션 거치대 —` / `기둥을 세우고 트레이를 끼워요` · `바닥 공간을 줄이고` / `위쪽으로 신발을 쌓아요` · `두 번째, 문 뒤 오버도어 정리대 —` / `문 위 후크에 걸고 신발을 끼워요` · `문 뒤 빈 공간이` / `한눈에 보이는 신발장이 돼요` · `세 번째, 신발 수납 벤치 —` / `앉는 자리 아래에 신발을 넣어요` · `벤치 아래 칸마다` / `신발이 가지런히 들어가요` · `궁금하면 "현관"` / `댓글 남겨 주세요`
+  - 0~2.5s는 사연 줄이 대체, 2.5~3.5s는 1번 블록 자막(ep13·14와 동일하게 블록1이 0s 시작이라 2줄 동시 표시).
+- **시트/썸네일**: `ep15_white_sheet.jpg`(11샘플 · 4열 360×640) · `ep15_white_thumb.jpg`(0.00s 프레임, 1080×1920).
+- **재현**: `config.json`의 `ep15` · `render_white.py ep15 all` · `make_verify.py ep15` · `verify/sync/script_split_ep15.json`(표시용 2줄 대본 — 참고 리포트 `sync_ep15_splitlines.md`).
+
 ## 재현 (코드)
 
-- `config.json` — 편별 확정 제목·사연 줄·본문 2줄 분할·shot_cy·TAMPAX blur 여부
+- `config.json` — 편별 확정 제목·사연 줄·본문 2줄 분할·shot_cy·TAMPAX blur 여부 (`ep12`·`ep13`·`ep14`·`ep15`)
+- `render_white.py <ep12|ep13|ep14|ep15|all> [preview|video|mux|all]` — ep15도 같은 명령으로 렌더 (`ep15 all`)
 - `render_white.py <ep12|ep13|ep14|all> [preview|video|mux|all]` — 흰 카드 합성·인코드·먹스 (중간물 `build/<ep>/video.mp4` · `white_timeline.json` · `blur_log.json`)
 - `make_verify.py [ep12|ep13|ep14|all]` — 컨택트 시트·전 프레임 감사·블러 비교 시트
 - `host.py` · `host_verify.py` — gh-pages `media/ep12_13_14_white/` 커밋(force=false, base_tree 추가만)·HTTP 200/MD5 검증
