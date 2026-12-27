@@ -94,3 +94,13 @@
 - `render_white.py <ep12|ep13|ep14|all> [preview|video|mux|all]` — 흰 카드 합성·인코드·먹스 (중간물 `build/<ep>/video.mp4` · `white_timeline.json` · `blur_log.json`)
 - `make_verify.py [ep12|ep13|ep14|all]` — 컨택트 시트·전 프레임 감사·블러 비교 시트
 - `host.py` · `host_verify.py` — gh-pages `media/ep12_13_14_white/` 커밋(force=false, base_tree 추가만)·HTTP 200/MD5 검증
+
+## 15편 `v3_white` 현관 정리템 3가지 — BGM 볼륨 대폭 축소 재믹스 (2026-12-27 20:35 KST · 대표님 `#49931` "배경 소리가 너무 커.")
+
+- **출력**: `ep15_entry_v3_white_kr_ad.mp4` · **29.300s / 879f** · **13,087,246 B** · MD5 **`d7866b1dccf8af2ffed3841b7326d401`**
+- **변경(오디오만)**: BGM만 대폭 축소 — `BGM_DUCK_DB` −14.05 → **−25.05 dB(−11.0 dB)**, 무음 gap boost +6 dB 유지. 말소리 구간 실측 보이스 대비 BGM 차이 **−14.00 → −25.00 dB**(분리 11 dB 확대), 최종 음원 절대 BGM 레벨 −11.73 dB(mp4 디코드 무음 구간 실측 −11.74 dB). 보이스·SFX·자막·영상은 그대로.
+- **비디오**: `ep15_entry_v2_white_kr_ad.mp4`의 H.264 스트림 `-c:v copy` 재사용(영상 스트림 MD5 `4077e71452d45a79ee64f923e714481f` 동일, 재인코딩 0).
+- **오디오**: AAC-LC 48k stereo ~138k · 스트림 MD5 `e4f1128102bd222048e56cd559cea578` · 라우드니스 **−14.444 LUFS**(ebur128; loudnorm `input_i` −14.74 = v2와 동일) · True Peak **−1.87 dBFS** · LRA 2.6 LU · faststart moov@36 < mdat@33556.
+- **검증**: `sync_check` exit 0 / **PASS 8/8**(`verify/sync/sync_ep15_v3.md`) · v2 파라미터 재현 mix.wav MD5 `3bfe28c8…` 완전 일치 · SFX 59개 동일 절대 피크 타깃 재수렴(평균 오차 0.00 dB) · 비교표 `verify/ep15_v3_bgm_compare.md`.
+- **재현**: `work/ep15_entry_v3/remix_v3.py` → `build_v3/mix_v3.wav`(MD5 `d3cddc9b…`) → ffmpeg `-c:v copy` mux.
+- 기존 v2·12·13·14 파일 보존(삭제 0). 셋톡·앱 채팅 게시 0건.
