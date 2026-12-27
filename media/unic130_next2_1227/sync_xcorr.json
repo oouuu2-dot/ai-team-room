@@ -1,0 +1,117 @@
+{
+ "ep2": [
+  {
+   "measured_start": 0.1,
+   "offset_ms": 0.0,
+   "corr": 0.975,
+   "block": 1,
+   "clip": "ep2_s1a",
+   "text": "더 끌리는 카드, 하나만 골라 보세요.",
+   "planned_start": 0.1,
+   "planned_end": 2.7794,
+   "planned_dur": 2.6794,
+   "clip_dur": 2.6794
+  },
+  {
+   "measured_start": 2.8694,
+   "offset_ms": -0.0,
+   "corr": 0.973,
+   "block": 2,
+   "clip": "ep2_s1b",
+   "text": "그 카드, 몰래 바꿔치기했어요.",
+   "planned_start": 2.8694,
+   "planned_end": 5.4412,
+   "planned_dur": 2.5718,
+   "clip_dur": 2.5718
+  },
+  {
+   "measured_start": 5.7333,
+   "offset_ms": 0.0,
+   "corr": 0.988,
+   "block": 3,
+   "clip": "ep2_s2",
+   "text": "사진 두 장 중 하나를 고르게 했어요.",
+   "planned_start": 5.7333,
+   "planned_end": 7.6908,
+   "planned_dur": 1.9575,
+   "clip_dur": 1.9575
+  },
+  {
+   "measured_start": 8.0,
+   "offset_ms": 0.0,
+   "corr": 0.978,
+   "block": 4,
+   "clip": "ep2_s3",
+   "text": "고른 사진 대신, 반대 사진을 건넸습니다.",
+   "planned_start": 8.0,
+   "planned_end": 10.8698,
+   "planned_dur": 2.8698,
+   "clip_dur": 2.8698
+  },
+  {
+   "measured_start": 11.2,
+   "offset_ms": 0.0,
+   "corr": 0.985,
+   "block": 5,
+   "clip": "ep2_s4",
+   "text": "바꿔 준 것 중 눈치챈 건, 삼백오십사 번 중 마흔여섯 번, 십삼 퍼센트뿐이었어요.",
+   "planned_start": 11.2,
+   "planned_end": 16.7485,
+   "planned_dur": 5.5485,
+   "clip_dur": 5.5485
+  },
+  {
+   "measured_start": 18.4667,
+   "offset_ms": -0.0,
+   "corr": 0.986,
+   "block": 6,
+   "clip": "ep2_s6",
+   "text": "좋아서 고른 게 아니라, 고르고 나서 이유를 만드는 걸지도요.",
+   "planned_start": 18.4667,
+   "planned_end": 22.1937,
+   "planned_dur": 3.727,
+   "clip_dur": 3.727
+  },
+  {
+   "measured_start": 22.5667,
+   "offset_ms": -0.0,
+   "corr": 0.981,
+   "block": 7,
+   "clip": "ep2_s7",
+   "text": "고르신 카드, 댓글로 알려 주세요.",
+   "planned_start": 22.5667,
+   "planned_end": 25.0436,
+   "planned_dur": 2.4769,
+   "clip_dur": 2.4769
+  }
+ ],
+ "ep3": [
+  {
+   "measured_start": 0.1,
+   "offset_ms": 0.0,
+   "corr": 0.993,
+   "clip": "ep3_a",
+   "planned_start": 0.1,
+   "planned_end": 2.388,
+   "clip_dur": 2.2879
+  },
+  {
+   "measured_start": 8.6,
+   "offset_ms": 0.0,
+   "corr": 0.985,
+   "clip": "ep3_b",
+   "planned_start": 8.6,
+   "planned_end": 9.463,
+   "clip_dur": 0.8626
+  },
+  {
+   "measured_start": 9.5,
+   "offset_ms": 0.0,
+   "corr": 0.986,
+   "clip": "ep3_c",
+   "planned_start": 9.5,
+   "planned_end": 10.479,
+   "clip_dur": 0.9792
+  }
+ ]
+}

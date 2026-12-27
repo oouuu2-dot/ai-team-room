@@ -1,0 +1,357 @@
+{
+ "ep2": {
+  "video": {
+   "file": "unic130_1227_ep2_choice_blindness.mp4",
+   "size": 1590215,
+   "duration": 25.4,
+   "width": 1080,
+   "height": 1920,
+   "sar": "1:1",
+   "dar": "9:16",
+   "r_frame_rate": "30/1",
+   "avg_frame_rate": "30/1",
+   "pix_fmt": "yuv420p",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "nb_frames": "762",
+   "vbit": "364418",
+   "audio": {
+    "codec": "aac",
+    "profile": "LC",
+    "sample_rate": "48000",
+    "channels": 2,
+    "channel_layout": "stereo",
+    "bit_rate": "127701",
+    "duration": "25.400000"
+   },
+   "md5": "188ed24551ef6b17eafc48ce64d7739e",
+   "lufs": -14.5,
+   "true_peak_db": -2.1,
+   "silencedetect": []
+  },
+  "hook_bbox_t0.2": {
+   "y0": 359,
+   "y1": 513,
+   "x0": 308,
+   "x1": 771
+  },
+  "hook_bbox_t0.0": {
+   "y0": 359,
+   "y1": 513,
+   "x0": 308,
+   "x1": 771
+  },
+  "subtitle_bbox": {
+   "s1": {
+    "y0": 1284,
+    "y1": 1398,
+    "x0": 355,
+    "x1": 726
+   },
+   "s2": {
+    "y0": 1284,
+    "y1": 1405,
+    "x0": 263,
+    "x1": 817
+   },
+   "s3": {
+    "y0": 1284,
+    "y1": 1398,
+    "x0": 314,
+    "x1": 767
+   },
+   "s4": {
+    "y0": 1284,
+    "y1": 1398,
+    "x0": 202,
+    "x1": 878
+   },
+   "s5": {
+    "y0": 1284,
+    "y1": 1398,
+    "x0": 321,
+    "x1": 760
+   },
+   "s7": {
+    "y0": 1284,
+    "y1": 1398,
+    "x0": 341,
+    "x1": 736
+   }
+  },
+  "text_separation": {
+   "hook_vs_s1_common_substr_len": 1,
+   "same_2char_overlap": false,
+   "shared_tokens": [
+    "요"
+   ]
+  },
+  "plan": {
+   "total": 25.4,
+   "blocks": [
+    {
+     "idx": 1,
+     "start": 0.1,
+     "dur": 2.6794,
+     "end": 2.7794,
+     "scene": "S1"
+    },
+    {
+     "idx": 2,
+     "start": 2.8694,
+     "dur": 2.5718,
+     "end": 5.4412,
+     "scene": "S1"
+    },
+    {
+     "idx": 3,
+     "start": 5.7333,
+     "dur": 1.9575,
+     "end": 7.6908,
+     "scene": "S2"
+    },
+    {
+     "idx": 4,
+     "start": 8.0,
+     "dur": 2.8698,
+     "end": 10.8698,
+     "scene": "S3"
+    },
+    {
+     "idx": 5,
+     "start": 11.2,
+     "dur": 5.5485,
+     "end": 16.7485,
+     "scene": "S4"
+    },
+    {
+     "idx": 6,
+     "start": 18.4667,
+     "dur": 3.727,
+     "end": 22.1937,
+     "scene": "S6"
+    },
+    {
+     "idx": 7,
+     "start": 22.5667,
+     "dur": 2.4769,
+     "end": 25.0436,
+     "scene": "S7"
+    }
+   ]
+  },
+  "audio_mix": {
+   "lufs": -14.5,
+   "true_peak": -2.0,
+   "target": -14.5,
+   "total": 25.4,
+   "voice_starts": {
+    "ep2_s1a": 0.1,
+    "ep2_s1b": 2.8693999999999997,
+    "ep2_s2": 5.733333333333333,
+    "ep2_s3": 8.0,
+    "ep2_s4": 11.2,
+    "ep2_s6": 18.46666666666667,
+    "ep2_s7": 22.566666666666666
+   },
+   "flip": [
+    2.6294,
+    2.8693999999999997
+   ]
+  }
+ },
+ "ep3": {
+  "video": {
+   "file": "unic130_1227_ep3_hidden5s.mp4",
+   "size": 1350255,
+   "duration": 11.9,
+   "width": 1080,
+   "height": 1920,
+   "sar": "1:1",
+   "dar": "9:16",
+   "r_frame_rate": "30/1",
+   "avg_frame_rate": "30/1",
+   "pix_fmt": "yuv420p",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "nb_frames": "357",
+   "vbit": "770877",
+   "audio": {
+    "codec": "aac",
+    "profile": "LC",
+    "sample_rate": "48000",
+    "channels": 2,
+    "channel_layout": "stereo",
+    "bit_rate": "127468",
+    "duration": "11.900000"
+   },
+   "md5": "183360df3323fa00920f3f14473a77e8",
+   "lufs": -14.5,
+   "true_peak_db": -1.1,
+   "silencedetect": []
+  },
+  "hook_bbox_t0.2": {
+   "y0": 359,
+   "y1": 514,
+   "x0": 240,
+   "x1": 839
+  },
+  "hook_bbox_t0.0": {
+   "y0": 359,
+   "y1": 514,
+   "x0": 240,
+   "x1": 839
+  },
+  "loop_diff": {
+   "frame356_t11.8667_vs_frame0_mean_abs": 0.0,
+   "frame354_t11.800_vs_frame0_mean_abs": 1.5605,
+   "frame339_t11.300_vs_frame0_mean_abs": 17.0608
+  },
+  "ring_match": [
+   {
+    "name": "열쇠",
+    "hidden_xy": [
+     118,
+     1270
+    ],
+    "expected_zoomed": [
+     108.7,
+     1276.8
+    ],
+    "measured_ring_center": [
+     108.5,
+     1276.5
+    ],
+    "dist_px": 0.4
+   },
+   {
+    "name": "하트",
+    "hidden_xy": [
+     645,
+     1170
+    ],
+    "expected_zoomed": [
+     647.3,
+     1174.6
+    ],
+    "measured_ring_center": [
+     646.5,
+     1174.5
+    ],
+    "dist_px": 0.8
+   },
+   {
+    "name": "별",
+    "hidden_xy": [
+     855,
+     1160
+    ],
+    "expected_zoomed": [
+     861.9,
+     1164.4
+    ],
+    "measured_ring_center": [
+     861.5,
+     1164.0
+    ],
+    "dist_px": 0.6
+   },
+   {
+    "name": "물고기",
+    "hidden_xy": [
+     800,
+     1540
+    ],
+    "expected_zoomed": [
+     805.7,
+     1552.8
+    ],
+    "measured_ring_center": [
+     805.5,
+     1552.5
+    ],
+    "dist_px": 0.3
+   }
+  ],
+  "ring_cluster_count": 4,
+  "countdown": {
+   "start": 1.5,
+   "end": 6.5,
+   "seconds": 5.0,
+   "frames": 150,
+   "digit_frames": {
+    "5": [
+     45,
+     74
+    ],
+    "4": [
+     75,
+     104
+    ],
+    "3": [
+     105,
+     134
+    ],
+    "2": [
+     135,
+     164
+    ],
+    "1": [
+     165,
+     194
+    ]
+   },
+   "answer_from_frame": 195,
+   "answer_from_t": 6.5
+  },
+  "audio_mix": {
+   "lufs": -14.5,
+   "true_peak": -1.2,
+   "target": -14.5,
+   "total": 11.9,
+   "voice_starts": {
+    "ep3_a": 0.1,
+    "ep3_b": 8.6,
+    "ep3_c": 9.5
+   }
+  },
+  "hidden": [
+   {
+    "name": "열쇠",
+    "xy": [
+     118,
+     1270
+    ],
+    "ring_r": 46
+   },
+   {
+    "name": "하트",
+    "xy": [
+     645,
+     1170
+    ],
+    "ring_r": 46
+   },
+   {
+    "name": "별",
+    "xy": [
+     855,
+     1160
+    ],
+    "ring_r": 52
+   },
+   {
+    "name": "물고기",
+    "xy": [
+     800,
+     1540
+    ],
+    "ring_r": 60
+   }
+  ]
+ },
+ "ad_label_present": false,
+ "ad_label_note": "#144 자체 리메이크 편 — 광고 표기 미삽입(렌더 코드에 '광고' 텍스트 0건)"
+}
