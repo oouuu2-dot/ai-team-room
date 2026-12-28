@@ -1,0 +1,188 @@
+{
+ "ep12": {
+  "path": "/workspace/work/silring_jp_white_1228/ep12_washer_v3_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "5157703"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "138992"
+  },
+  "duration": 15.0,
+  "size": 9949536,
+  "bitrate": 5306419,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 17856,
+  "I": -14.7,
+  "LRA": 3.8,
+  "TP": -3.7
+ },
+ "ep13": {
+  "path": "/workspace/work/silring_jp_white_1228/ep13_fridge_v3_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "2830514"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "139621"
+  },
+  "duration": 29.0,
+  "size": 10800432,
+  "bitrate": 2979429,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 33312,
+  "I": -14.5,
+  "LRA": 2.9,
+  "TP": -2.8
+ },
+ "ep14": {
+  "path": "/workspace/work/silring_jp_white_1228/ep14_bath_v2_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "2678013"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "138579"
+  },
+  "duration": 29.0,
+  "size": 10243432,
+  "bitrate": 2825774,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 33016,
+  "I": -14.7,
+  "LRA": 2.0,
+  "TP": -3.3
+ },
+ "ep15": {
+  "path": "/workspace/work/silring_jp_white_1228/ep15_entry_v3_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "3429360"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "136707"
+  },
+  "duration": 29.3,
+  "size": 13094509,
+  "bitrate": 3575292,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 33556,
+  "I": -14.6,
+  "LRA": 2.0,
+  "TP": -2.1
+ },
+ "ep16_A": {
+  "path": "/workspace/work/silring_jp_white_1228/ep16_sink_A_v2_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "2575951"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "138555"
+  },
+  "duration": 20.0,
+  "size": 6810084,
+  "bitrate": 2724033,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 23444,
+  "I": -14.6,
+  "LRA": 7.9,
+  "TP": -2.0
+ },
+ "ep16_B": {
+  "path": "/workspace/work/silring_jp_white_1228/ep16_sink_B_v2_white_jp_ad.mp4",
+  "v": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "bit_rate": "2575424"
+  },
+  "a": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "bit_rate": "138555"
+  },
+  "duration": 20.0,
+  "size": 6808768,
+  "bitrate": 2723507,
+  "faststart": true,
+  "moov": 36,
+  "mdat": 23444,
+  "I": -14.6,
+  "LRA": 7.9,
+  "TP": -2.0
+ }
+}
