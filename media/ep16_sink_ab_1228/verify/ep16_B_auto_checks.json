@@ -1,0 +1,47 @@
+{
+ "variant": "B",
+ "nframes": 558,
+ "banner_rgb_min": [
+  25.0,
+  55.0,
+  118.0
+ ],
+ "banner_rgb_max": [
+  25.0,
+  55.0,
+  118.0
+ ],
+ "ad_white_min": 893,
+ "logo_white_min": 4927,
+ "title_dark_min": 13898,
+ "meta_gray_min": 1777,
+ "rule_dark_min": 1360,
+ "pre_block_cap_max": 0,
+ "cap_line1_dark_min": 3372,
+ "cap_line2_dark_min": 6256,
+ "cap_line2_absent_max": 0,
+ "cap_line1_absent_max": 0,
+ "gap_white_min": 253,
+ "bottom_white_min": 252,
+ "window_mean_max": 184.5,
+ "window_mean_min": 113.01,
+ "corner_white_min": 250,
+ "frames_decoded": 558,
+ "checks": {
+  "frames_ok": true,
+  "banner_ok": true,
+  "ad_ok": true,
+  "logo_ok": true,
+  "title_ok": true,
+  "meta_ok": true,
+  "rule_ok": true,
+  "pre_block_result_blank_ok": true,
+  "caption_line1_ok": true,
+  "caption_line2_ok": true,
+  "caption_line2_timing_ok": true,
+  "gap_white_ok": true,
+  "bottom_white_ok": true,
+  "window_filled_ok": true,
+  "corner_round_ok": true
+ }
+}

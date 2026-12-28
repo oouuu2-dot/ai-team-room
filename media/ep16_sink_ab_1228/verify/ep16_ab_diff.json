@@ -1,0 +1,25 @@
+{
+ "frames": 558,
+ "diff_bbox_xyxy": [
+  80,
+  77,
+  1001,
+  1823
+ ],
+ "title_region_y": [
+  220,
+  400
+ ],
+ "outside_title_mean_abs_diff": 0.6144,
+ "outside_title_frac_pix_gt12": 0.000915,
+ "outside_title_max_diff": 71,
+ "note": "제목 영역(220<=y<400) 차이 = A/B 의도된 유일 차이. 그 밖은 H.264 인터프레임 예측으로 인한 산발적 소수 픽셀 차이(동일 소스·동일 mix).",
+ "ok": true,
+ "preencode_compose_n200_diff_bbox": [
+  287,
+  244,
+  790,
+  364
+ ],
+ "preencode_compose_n200_diff_only_title": true
+}

@@ -1,0 +1,151 @@
+{
+ "total": 18.6,
+ "nframes": 558,
+ "fps": 30,
+ "blocks": [
+  {
+   "idx": 1,
+   "start": 1.5,
+   "end": 4.5,
+   "dur": 3.0,
+   "lines": [
+    "누르면 바로 묻어요"
+   ],
+   "narration": "누르면 바로 묻어요."
+  },
+  {
+   "idx": 2,
+   "start": 6.0,
+   "end": 9.0,
+   "dur": 3.0,
+   "lines": [
+    "설거지 물이 밖으로 안 튀어요"
+   ],
+   "narration": "설거지 물이 밖으로 안 튀어요."
+  },
+  {
+   "idx": 3,
+   "start": 10.5,
+   "end": 14.0,
+   "dur": 3.5,
+   "lines": [
+    "꽂아 두면 물이 빠져요"
+   ],
+   "narration": "꽂아 두면 물이 빠져요."
+  },
+  {
+   "idx": 4,
+   "start": 14.0,
+   "end": 18.6,
+   "dur": 4.6,
+   "lines": [
+    "셋 중에 제일 먼저 살 건?"
+   ],
+   "narration": "셋 중에 제일 먼저 살 건?"
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 10.0,
+   "sp": 1.0
+  },
+  {
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 8.1,
+   "sp": 1.0
+  },
+  {
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 9.6,
+   "sp": 0.56
+  },
+  {
+   "start": 6.0,
+   "dur": 3.0,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 6.8,
+   "sp": 0.9333
+  },
+  {
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 21.9,
+   "sp": 0.667
+  },
+  {
+   "start": 10.5,
+   "dur": 3.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 17.9,
+   "sp": 1.0
+  },
+  {
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 10.3,
+   "sp": 1.0
+  },
+  {
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 9.7,
+   "sp": 1.0
+  },
+  {
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 22.05,
+   "sp": 1.0
+  },
+  {
+   "start": 16.2,
+   "dur": 2.4,
+   "kind": "split",
+   "punch": true,
+   "src": [
+    "P1A",
+    "P2A",
+    "P3A"
+   ],
+   "src_in": [
+    9.5,
+    8.04,
+    20.5
+   ],
+   "sp": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

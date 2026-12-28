@@ -1,0 +1,191 @@
+{
+ "allowed": {
+  "P1A": [
+   [
+    8.0,
+    12.0
+   ]
+  ],
+  "P2A": [
+   [
+    6.7,
+    10.5
+   ]
+  ],
+  "P3A": [
+   [
+    17.7,
+    23.04
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 10.0,
+     "out_s": 11.5,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 8.1,
+     "out_s": 11.1,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 9.6,
+     "out_s": 10.44,
+     "sp": 0.56,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start": 6.0,
+   "dur": 3.0,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 6.8,
+     "out_s": 9.6,
+     "sp": 0.9333,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 21.9,
+     "out_s": 22.9,
+     "sp": 0.667,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start": 10.5,
+   "dur": 3.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 17.9,
+     "out_s": 21.4,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 10.3,
+     "out_s": 11.033,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 9.7,
+     "out_s": 10.433,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 22.05,
+     "out_s": 22.783,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start": 16.2,
+   "dur": 2.4,
+   "kind": "split",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 9.5,
+     "out_s": 11.9,
+     "sp": 1.0,
+     "ok": true
+    },
+    {
+     "src": "P2A",
+     "in_s": 8.04,
+     "out_s": 10.44,
+     "sp": 1.0,
+     "ok": true
+    },
+    {
+     "src": "P3A",
+     "in_s": 20.5,
+     "out_s": 22.9,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "bad_intervals": [],
+ "forbidden_p3a_0_1p7s_min_mae": 28.56,
+ "ok": true
+}

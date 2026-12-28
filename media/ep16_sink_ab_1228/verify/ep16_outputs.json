@@ -1,0 +1,20 @@
+{
+ "A": {
+  "file": "ep16_sink_A_white_kr_ad.mp4",
+  "bytes": 6524159,
+  "md5": "24ea9fd6c289cf07382dcb07a6d6a3e6",
+  "audio_stream_md5": "416f903ceb7f903b4688b41078504143",
+  "video_stream_md5": "95d5343e0bcfaaf1f03562765d609748",
+  "lufs": -14.7,
+  "true_peak_dbfs": -1.2
+ },
+ "B": {
+  "file": "ep16_sink_B_white_kr_ad.mp4",
+  "bytes": 6481905,
+  "md5": "de30183bc3e5bb1e84af029b2a42c10e",
+  "audio_stream_md5": "416f903ceb7f903b4688b41078504143",
+  "video_stream_md5": "c3d48bb38f058ca816d6b61bbab1c750",
+  "lufs": -14.7,
+  "true_peak_dbfs": -1.2
+ }
+}
