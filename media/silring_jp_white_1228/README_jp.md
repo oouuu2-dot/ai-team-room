@@ -97,5 +97,16 @@
 6. `sync_check_jp.py --video … --script build_jp/<ep>/script_sync_jp.json` (venv `/workspace/work/tools/.venv/bin/python`)
 7. `host_jp.py` · `host_verify_jp.py` — gh-pages `media/silring_jp_white_1228/` 업로드·HTTP 200/MD5 검증
 
-## gh-pages
-(아래는 `host_result_jp.json` 기준 — 업로드 후 갱신)
+## gh-pages (`media/silring_jp_white_1228/`)
+- 커밋 **`63b84e137b6d2644fa27acbf305aca044984c7b0`** (parent `1860d378dbedb04d4080ca567a1cfe1a1782751a`, additions 33 / deletions 0, force=false) · Pages `built` 2026-12-28T12:35:10Z
+- github.io · raw.githubusercontent · jsDelivr **99/99 HTTP 200 + MD5 일치** (`host_verify_jp.json`)
+- 직링크(영상):
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep12_washer_v3_white_jp_ad.mp4
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep13_fridge_v3_white_jp_ad.mp4
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep14_bath_v2_white_jp_ad.mp4
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep15_entry_v3_white_jp_ad.mp4
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep16_sink_A_v2_white_jp_ad.mp4
+  - https://oouuu2-dot.github.io/ai-team-room/media/silring_jp_white_1228/ep16_sink_B_v2_white_jp_ad.mp4
+- 썸네일: 같은 폴더 `ep12_jp_thumb.jpg` · `ep13_jp_thumb.jpg` · `ep14_jp_thumb.jpg` · `ep15_jp_thumb.jpg` · `ep16_A_jp_thumb.jpg` · `ep16_B_jp_thumb.jpg`
+- 시트: `ep12_jp_sheet.jpg` … `ep16_B_jp_sheet.jpg` · 검증: `verify/sync_ep*_jp.md` · `verify/ep*_auto_checks.json` · `verify/probe_summary.json`
+- 캡션·제목 초안: `captions_jp.json`
