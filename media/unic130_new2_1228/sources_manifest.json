@@ -1,0 +1,347 @@
+{
+ "task": "🎬 유닉(@unic.130) 새 2편 유로파·금성 실사 제작",
+ "generated_at": "2026-12-28T16:50:00+09:00",
+ "output_dir": "work/unic130_new2_1228",
+ "deliverables": {
+  "videos": [
+   "epA_europa_ice_kr.mp4",
+   "epB_venus_day_kr.mp4"
+  ],
+  "contact_sheets": [
+   "epA_contact.jpg",
+   "epB_contact.jpg"
+  ],
+  "compare": "compare_new_vs_top3.jpg",
+  "captions": "captions.md",
+  "manifest": "sources_manifest.json"
+ },
+ "common_spec": {
+  "resolution": "1080x1920",
+  "aspect": "9:16 (SAR 1:1)",
+  "fps": 30,
+  "video_codec": "H.264 High L4.0 yuv420p +faststart (-crf 16 -preset slow)",
+  "audio": "AAC LC 48kHz stereo, silence (anullsrc)",
+  "tts": 0,
+  "vector_ui": 0,
+  "ai_images": 0,
+  "ad_label": 0,
+  "background": "#000000",
+  "hook": {
+   "lines": 2,
+   "box": false,
+   "fixed_from": "0.00s",
+   "fixed_to": "end",
+   "line1_color": "#FBC440",
+   "line2_color": "#FFFFFF",
+   "font": "Noto Sans KR Black 94px",
+   "hook_top_y": 360,
+   "hook_bottom_y": 554,
+   "extra_text": "none (no captions, no mid card, no answer text)"
+  },
+  "band": {
+   "x": 0,
+   "y": 626,
+   "w": 1080,
+   "h": 720,
+   "aspect": "3:2",
+   "note": "full-bleed real NASA imagery"
+  },
+  "motion": "slow Ken Burns zoom/pan from NASA still images (supersampled 2160x1440 buffer)"
+ },
+ "episodes": {
+  "epA": {
+   "file": "epA_europa_ice_kr.mp4",
+   "topic": "목성의 달 유로파 — 얼음 밑 바다 가정형",
+   "hook_lines": [
+    "목성의 달 얼음 밑에",
+    "바다가 있다면?"
+   ],
+   "hook_meta": {
+    "size": 94,
+    "blocks": [
+     {
+      "kind": "yellow",
+      "text": "목성의 달 얼음 밑에",
+      "ink": [
+       163,
+       360,
+       917,
+       449
+      ],
+      "color": "#FBC440"
+     },
+     {
+      "kind": "white",
+      "text": "바다가 있다면?",
+      "ink": [
+       246,
+       465,
+       834,
+       554
+      ],
+      "color": "#FFFFFF"
+     }
+    ],
+    "bottom": 554,
+    "max_w": 960
+   },
+   "video": {
+    "file": "epA_europa_ice_kr.mp4",
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "codec": "h264",
+    "profile": "High",
+    "level": 40,
+    "pix_fmt": "yuv420p",
+    "sar": "1:1",
+    "dar": "9:16",
+    "nb_frames": "270",
+    "duration": 9.0,
+    "size": 9558279,
+    "bit_rate": 8496248,
+    "audio_codec": "aac",
+    "audio_sample_rate": "48000",
+    "audio_channels": 2,
+    "audio_streams": 1,
+    "md5": "85123a7e9cd77b530b40aacffb57f4af",
+    "decode_errors": "",
+    "decode_rc": 0
+   },
+   "shots": [
+    {
+     "t_start": 0.0,
+     "t_end": 4.5,
+     "frames": "0-134",
+     "source_id": "PIA19048",
+     "source_page": "https://images.nasa.gov/details/PIA19048",
+     "crop_xywh_on_orig": [
+      220,
+      128,
+      1848,
+      1232
+     ],
+     "motion": "zoom 1.00x→1.20x, focus (0.50,0.50)→(0.46,0.44) ease-in-out",
+     "content": "Galileo color view of Europa's icy surface (lineae/cracks)"
+    },
+    {
+     "t_start": 4.5,
+     "t_end": 9.0,
+     "frames": "135-269",
+     "source_id": "PIA20028",
+     "source_page": "https://images.nasa.gov/details/PIA20028",
+     "crop_xywh_on_orig": [
+      0,
+      0,
+      1252,
+      2448
+     ],
+     "motion": "vertical pan top→bottom + zoom 1.00x→1.10x",
+     "content": "Galileo close-up of Europa's linear fractures (enhanced color)"
+    }
+   ]
+  },
+  "epB": {
+   "file": "epB_venus_day_kr.mp4",
+   "topic": "금성의 하루 vs 1년 — 반박 유발형",
+   "hook_lines": [
+    "금성에서는 하루가",
+    "1년보다 더 길다?"
+   ],
+   "hook_meta": {
+    "size": 94,
+    "blocks": [
+     {
+      "kind": "yellow",
+      "text": "금성에서는 하루가",
+      "ink": [
+       185,
+       360,
+       895,
+       449
+      ],
+      "color": "#FBC440"
+     },
+     {
+      "kind": "white",
+      "text": "1년보다 더 길다?",
+      "ink": [
+       206,
+       465,
+       873,
+       554
+      ],
+      "color": "#FFFFFF"
+     }
+    ],
+    "bottom": 554,
+    "max_w": 960
+   },
+   "video": {
+    "file": "epB_venus_day_kr.mp4",
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "codec": "h264",
+    "profile": "High",
+    "level": 40,
+    "pix_fmt": "yuv420p",
+    "sar": "1:1",
+    "dar": "9:16",
+    "nb_frames": "270",
+    "duration": 9.0,
+    "size": 4550751,
+    "bit_rate": 4045112,
+    "audio_codec": "aac",
+    "audio_sample_rate": "48000",
+    "audio_channels": 2,
+    "audio_streams": 1,
+    "md5": "f0e8e1a8e4ecfd654f1ce8953cce9c34",
+    "decode_errors": "",
+    "decode_rc": 0
+   },
+   "shots": [
+    {
+     "t_start": 0.0,
+     "t_end": 4.5,
+     "frames": "0-134",
+     "source_id": "PIA23791",
+     "source_page": "https://images.nasa.gov/details/PIA23791",
+     "crop_xywh_on_orig": [
+      1172,
+      214,
+      1000,
+      667
+     ],
+     "motion": "zoom 1.00x→1.22x, focus (0.50,0.50)→(0.53,0.47) ease-in-out",
+     "content": "Mariner 10 (1974) color view of Venus' thick cloud globe (right globe of the pair)"
+    },
+    {
+     "t_start": 4.5,
+     "t_end": 9.0,
+     "frames": "135-269",
+     "source_id": "PIA00271",
+     "source_page": "https://images.nasa.gov/details/PIA00271",
+     "crop_xywh_on_orig": [
+      248,
+      848,
+      3600,
+      2400
+     ],
+     "motion": "zoom 1.00x→1.25x, focus (0.50,0.50)→(0.54,0.47) ease-in-out",
+     "content": "Magellan synthetic aperture radar global view of Venus surface (golden globe)"
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "PIA19048",
+   "title": "Europa Stunning Surface",
+   "agency": "NASA/JPL-Caltech/SETI Institute",
+   "date_created": "2014-11-21T18:20:00Z",
+   "spacecraft": "Galileo (Solid-State Imaging, 1995 & 1998 orbits; images taken late 1990s)",
+   "page_url": "https://images.nasa.gov/details/PIA19048",
+   "photojournal_url": "https://photojournal.jpl.nasa.gov/catalog/PIA19048",
+   "asset_url": "https://images-assets.nasa.gov/image/PIA19048/PIA19048~orig.jpg",
+   "downloaded_file": "src/PIA19048_orig.jpg",
+   "license": "NASA Public Domain (PD)",
+   "license_basis": "NASA Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA content images generally are not subject to copyright in the United States; NASA should be acknowledged as the source. No NASA insignia/logotype appears in the used imagery; PIA pages carry no third-party copyright notice.",
+   "credit_line": "NASA/JPL-Caltech/SETI Institute",
+   "local_md5": "10e533502770e119e6ef8261f2307ee1",
+   "bytes": 368548,
+   "dimensions": "2300x1700",
+   "nasa_description": "The puzzling, fascinating surface of Jupiter icy moon Europa looms large in this newly-reprocessed [sic] color view, made from images taken by NASA Galileo spacecraft in the late 1990s. This is the color view of Europa from Galileo that shows the largest portion of the moon's surface at the highest resolution.  The view was previously released as a mosaic with lower resolution and strongly enhanced color (see PIA02590). To create this new version, the images were assembled into a realistic color view of the surface that approximates how Europa would appear to the human eye.  The scene shows the stunning diversity of Europa's surface geology. Long, linear cracks and ridges crisscross the surface, interrupted by regions of disrupted terrain where the surface ice crust has been broken up and re-frozen into new patterns.  Color variations across the surface are associated with differences in geologic feature type and location. For example, areas that appear blue or white contain relatively pure water ice, while reddish and brownish areas include non-ice components in higher concentrations. The polar regions, visible at the left and right of this view, are noticeably bluer than the more equatorial latitudes, which look more white. This color variation is thought to be due to differences in ice grain size in the two locations.  Images taken through near-infrared, green and violet filters have been combined to produce this view. The images have been corrected for light scattered outside of the image, to provide a color correction that is calibrated by wavelength. Gaps in the images have been filled with simulated color based on the color of nearby surface areas with similar terrain types.  This global color view consists of images acquired by the Galileo Solid-State Imaging (SSI) experiment on the spacecraft's first and fourteenth orbits through the Jupiter system, in 1995 and 1998, respectively. Image scale is 1 mile (1.6 kilometers) per pixel. North on Europa is at right.  http://photojournal.jpl.nasa.gov/catalog/PIA19048"
+  },
+  {
+   "id": "PIA20028",
+   "title": "Europa Varied Surface Features",
+   "agency": "NASA/JPL-Caltech/SETI Institute",
+   "date_created": "2016-05-17T16:52:25Z",
+   "spacecraft": "Galileo (image obtained 1998-09-25, enhanced color)",
+   "page_url": "https://images.nasa.gov/details/PIA20028",
+   "photojournal_url": "https://photojournal.jpl.nasa.gov/catalog/PIA20028",
+   "asset_url": "https://images-assets.nasa.gov/image/PIA20028/PIA20028~orig.jpg",
+   "downloaded_file": "src/PIA20028_orig.jpg",
+   "license": "NASA Public Domain (PD)",
+   "license_basis": "NASA Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA content images generally are not subject to copyright in the United States; NASA should be acknowledged as the source. No NASA insignia/logotype appears in the used imagery; PIA pages carry no third-party copyright notice.",
+   "credit_line": "NASA/JPL-Caltech/SETI Institute",
+   "local_md5": "1791137c76081535932468164537fb56",
+   "bytes": 830172,
+   "dimensions": "1252x2448",
+   "nasa_description": "This enhanced-color view obtained on September 25, 1998 from NASA Galileo spacecraft shows an intricate pattern of linear fractures on the icy surface of Jupiter moon Europa."
+  },
+  {
+   "id": "PIA23791",
+   "title": "Venus from Mariner 10",
+   "agency": "NASA/JPL-Caltech",
+   "date_created": "2020-06-08T00:00:00Z",
+   "spacecraft": "Mariner 10 (images acquired 1974-02-07/08; archived data reprocessed by JPL engineer Kevin M. Gill)",
+   "page_url": "https://images.nasa.gov/details/PIA23791",
+   "photojournal_url": "https://photojournal.jpl.nasa.gov/catalog/PIA23791",
+   "asset_url": "https://images-assets.nasa.gov/image/PIA23791/PIA23791~orig.jpg",
+   "downloaded_file": "src/PIA23791_orig.jpg",
+   "license": "NASA Public Domain (PD)",
+   "license_basis": "NASA Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA content images generally are not subject to copyright in the United States; NASA should be acknowledged as the source. No NASA insignia/logotype appears in the used imagery; PIA pages carry no third-party copyright notice.",
+   "credit_line": "NASA/JPL-Caltech (processed from archived Mariner 10 data by Kevin M. Gill)",
+   "local_md5": "f5e8f5e1e57e30c77729285c1c4b2d7a",
+   "bytes": 94315,
+   "dimensions": "2245x1096",
+   "nasa_description": "As it sped away from Venus, NASA's Mariner 10 spacecraft captured this seemingly peaceful view of a planet the size of Earth, wrapped in a dense, global cloud layer. But, contrary to its serene appearance, the clouded globe of Venus is a world of intense heat, crushing atmospheric pressure and clouds of corrosive acid.  This newly processed image revisits the original data with modern image processing software. A contrast-enhanced version of this view, also provided here, makes features in the planet's thick cloud cover visible in greater detail.  The clouds seen here are located about 40 miles (60 kilometers) above the planet's surface, at altitudes where Earth-like atmospheric pressures and temperatures exist. They are comprised of sulfuric acid particles, as opposed to water droplets or ice crystals, as on Earth. These cloud particles are mostly white in appearance; however, patches of red-tinted clouds also can be seen. This is due to the presence of a mysterious material that absorbs light at blue and ultraviolet wavelengths. Many chemicals have been suggested for this mystery component, from sulfur compounds to even biological materials, but a consensus has yet to be reached among researchers.  The clouds of Venus whip around the planet at nearly over 200 miles per hour (100 meters per second), circling the globe in about four and a half days. That these hurricane-force winds cover nearly the entire planet is another unexplained mystery, especially given that the solid planet itself rotates at a very slow 4 mph (less than 2 meters per second) — much slower than Earth's rotation rate of about 1,000 mph (450 meters per second).  The winds and clouds also blow to the west, not to the east as on the Earth. This is because the planet itself rotates to the west, backward compared to Earth and most of the other planets. As the clouds travel westward, they also typically progress toward the poles; this can be seen in the Mariner 10 view as a curved spiral pattern at mid latitudes. Near the equator, instead of long streaks, areas of more clumpy, discrete clouds can be seen, indicating enhanced upwelling and cloud formation in the equatorial region, spurred on by the enhanced power of sunlight there.  This view is a false color composite created by combining images taken using orange and ultraviolet spectral filters on the spacecraft's imaging camera. These were used for the red and blue channels of the color image, respectively, with the green channel synthesized by combining the other two images.  Flying past Venus en route to the first-ever flyby of Mercury, Mariner 10 became the first spacecraft to use a gravity assist to change its flight path in order to reach another planet. The images used to create this view were acquired by Mariner 10 on Feb. 7 and 8, 1974, a couple of days after the spacecraft's closest approach to Venus on Feb. 5.  Despite their many differences, comparisons between Earth and Venus are valuable for helping to understand their distinct climate histories. Nearly 50 years after this view was obtained, many fundamental questions about Venus remain unanswered. Did Venus have oceans long ago? How has its atmosphere evolved over time, and when did its runaway greenhouse effect begin? How does Venus lose its heat? How volcanically and tectonically active has Venus been over the last billion years?  This image was processed from archived Mariner 10 data by JPL engineer Kevin M. Gill.  The Mariner 10 mission was managed by NASA's Jet Propulsion Laboratory.  https://photojournal.jpl.nasa.gov/catalog/PIA23791"
+  },
+  {
+   "id": "PIA00271",
+   "title": "Venus - Computer Simulated Global View of the Northern Hemisphere",
+   "agency": "NASA/JPL",
+   "date_created": "1996-07-18T21:25:34Z",
+   "spacecraft": "Magellan (synthetic aperture radar mosaics mapped onto a simulated globe)",
+   "page_url": "https://images.nasa.gov/details/PIA00271",
+   "photojournal_url": "https://photojournal.jpl.nasa.gov/catalog/PIA00271",
+   "asset_url": "https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg",
+   "downloaded_file": "src/PIA00271_orig.jpg",
+   "license": "NASA Public Domain (PD) — Magellan radar data visualization",
+   "license_basis": "NASA Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA content images generally are not subject to copyright in the United States; NASA should be acknowledged as the source. No NASA insignia/logotype appears in the used imagery; PIA pages carry no third-party copyright notice.",
+   "credit_line": "NASA/JPL",
+   "local_md5": "586e504cc2b39913fb42283779fa8190",
+   "bytes": 1768399,
+   "dimensions": "4096x4096",
+   "nasa_description": "The northern hemisphere is displayed in this global view of the surface of Venus as seen by NASA Magellan spacecraft.  http://photojournal.jpl.nasa.gov/catalog/PIA00271"
+  }
+ ],
+ "fact_check_sources": {
+  "epA": [
+   "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/",
+   "https://science.nasa.gov/mission/europa-clipper/mission-faq/",
+   "https://science.nasa.gov/mission/europa-clipper/"
+  ],
+  "epB": [
+   "https://science.nasa.gov/venus/venus-facts/",
+   "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+  ]
+ },
+ "topic_overlap_check": {
+  "csv": "work/unic130_top_analysis_1227/reels_146_views.csv",
+  "keywords": [
+   "유로파",
+   "금성",
+   "목성"
+  ],
+  "hits": 0,
+  "note": "기존 146편에 유로파·금성·목성 주제 없음(비슷한 '바다' 편은 번개/오일페인팅으로 무관)"
+ },
+ "verification": {
+  "summary_json": "verify/verify_summary.json",
+  "frames": [
+   "verify/frames/epA_0.0s.png",
+   "verify/frames/epA_2.0s.png",
+   "verify/frames/epA_5.0s.png",
+   "verify/frames/epA_last.png",
+   "verify/frames/epB_0.0s.png",
+   "verify/frames/epB_2.0s.png",
+   "verify/frames/epB_5.0s.png",
+   "verify/frames/epB_last.png"
+  ],
+  "hook_static_check": "0.0s/2.0s/5.0s/last 프레임 모두 훅 bbox y360-553 동일, 밴드 아래 순검정(비검정 픽셀 0), 오디오 mean/max -91.0dB(무음)",
+  "decode_errors": 0
+ }
+}
