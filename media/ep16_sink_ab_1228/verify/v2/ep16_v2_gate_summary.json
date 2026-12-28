@@ -1,0 +1,576 @@
+{
+ "episode": "실링홈 16편 「싱크대 정리템 3가지」 A/B v2 (흰 카드형 · 20.0초 · 제품명 내레이션 · 끝질문 큰 자막 · 0.00s 손동작 결과 컷)",
+ "spec": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "video": "H.264 High L4.0 yuv420p",
+  "audio": "AAC-LC 48k stereo 128~140k",
+  "faststart": true,
+  "frames": 600,
+  "duration_s": 20.0,
+  "ad": "광고 (우상단, 전 프레임)",
+  "banner": "실링홈",
+  "meta": "실링홈 | 살림템"
+ },
+ "variants": {
+  "A": {
+   "title": [
+    "13년차 주부가",
+    "싱크대 위를 비운 이유"
+   ],
+   "file": "ep16_sink_A_v2_white_kr_ad.mp4",
+   "bytes": 6786251,
+   "md5": "6a4f8db7cc959da2274c782bae4298f8",
+   "audio_stream_md5": "ec5fbc8530dfec5072f44a3ef9ed97db",
+   "video_stream_md5": "362567627c6f8b45512c0f591b3d5e5f",
+   "lufs": -14.5,
+   "true_peak_dbfs": -1.2,
+   "lra_lu": 11.2,
+   "frames": 600,
+   "duration_s": 20.0,
+   "momentary_lufs": {
+    "n": 197,
+    "min": -32.6,
+    "p5": -31.6,
+    "p10": -31.3,
+    "p25": -28.2,
+    "med": -25.6,
+    "p75": -13.7,
+    "p95": -10.8,
+    "max": -9.9,
+    "per_sec_mean": {
+     "0": -27.3,
+     "1": -20.4,
+     "2": -15.1,
+     "3": -19.0,
+     "4": -28.1,
+     "5": -28.9,
+     "6": -17.2,
+     "7": -11.9,
+     "8": -22.7,
+     "9": -29.9,
+     "10": -21.7,
+     "11": -15.3,
+     "12": -17.4,
+     "13": -30.7,
+     "14": -13.9,
+     "15": -25.7,
+     "16": -23.6,
+     "17": -26.7,
+     "18": -26.2,
+     "19": -25.8
+    }
+   }
+  },
+  "B": {
+   "title": [
+    "세제통, 아직도",
+    "따로 두세요?"
+   ],
+   "file": "ep16_sink_B_v2_white_kr_ad.mp4",
+   "bytes": 6696879,
+   "md5": "66c1b82f8105738522a3dc896ab48a6c",
+   "audio_stream_md5": "ec5fbc8530dfec5072f44a3ef9ed97db",
+   "video_stream_md5": "243bd9ef4d2011d57d8b6621a29af23c",
+   "lufs": -14.5,
+   "true_peak_dbfs": -1.2,
+   "lra_lu": 11.2,
+   "frames": 600,
+   "duration_s": 20.0,
+   "momentary_lufs": {
+    "n": 197,
+    "min": -32.6,
+    "p5": -31.6,
+    "p10": -31.3,
+    "p25": -28.2,
+    "med": -25.6,
+    "p75": -13.7,
+    "p95": -10.8,
+    "max": -9.9,
+    "per_sec_mean": {
+     "0": -27.3,
+     "1": -20.4,
+     "2": -15.1,
+     "3": -19.0,
+     "4": -28.1,
+     "5": -28.9,
+     "6": -17.2,
+     "7": -11.9,
+     "8": -22.7,
+     "9": -29.9,
+     "10": -21.7,
+     "11": -15.3,
+     "12": -17.4,
+     "13": -30.7,
+     "14": -13.9,
+     "15": -25.7,
+     "16": -23.6,
+     "17": -26.7,
+     "18": -26.2,
+     "19": -25.8
+    }
+   }
+  }
+ },
+ "speech": {
+  "speech_sec": 7.209,
+  "speech_ratio_pct": 36.05,
+  "silence_sec": 12.791,
+  "voice_blocks": [
+   {
+    "idx": 1,
+    "text": "펌프 디스펜서, 누르면 바로 묻어요.",
+    "dur": 1.9335
+   },
+   {
+    "idx": 2,
+    "text": "물튀김 가드, 설거지 물이 밖으로 안 튀어요.",
+    "dur": 2.2236
+   },
+   {
+    "idx": 3,
+    "text": "칼·도마 거치대, 꽂아 두면 물이 빠져요.",
+    "dur": 2.0468
+   },
+   {
+    "idx": 4,
+    "text": "셋 중에 제일 먼저 살 건?",
+    "dur": 1.0052
+   }
+  ]
+ },
+ "audio": {
+  "voice": "edge-tts ko-KR-InJoonNeural +60% (v1·10~15편과 동일 보이스)",
+  "bgm_duck_db": -25.05,
+  "bgm_gap_boost_db": 6.0,
+  "voice_active_rms_db": -18.55,
+  "bgm_during_speech_rms_db": -43.17,
+  "measured_duck_diff_db": -24.62,
+  "lufs": -14.5,
+  "true_peak_dbfs": -1.2,
+  "lra_lu": 11.2,
+  "audio_stream_md5_identical": true,
+  "momentary_lufs_a": {
+   "min": -32.6,
+   "p5": -31.6,
+   "p10": -31.3,
+   "p25": -28.2,
+   "med": -25.6,
+   "p75": -13.7,
+   "p95": -10.8,
+   "max": -9.9
+  }
+ },
+ "big_caption": {
+  "block": 4,
+  "font": 78,
+  "normal_font": 56,
+  "size_ratio": 1.393,
+  "top_center": 562,
+  "line_h": 108,
+  "line1_color": [
+   12,
+   12,
+   12
+  ],
+  "line2_color": [
+   27,
+   57,
+   119
+  ],
+  "both_at_once": true
+ },
+ "captions": {
+  "1": [
+   "펌프 디스펜서,",
+   "누르면 바로 묻어요"
+  ],
+  "2": [
+   "물튀김 가드,",
+   "설거지 물이 밖으로 안 튀어요"
+  ],
+  "3": [
+   "칼·도마 거치대,",
+   "꽂아 두면 물이 빠져요"
+  ],
+  "4": [
+   "셋 중에",
+   "제일 먼저 살 건?"
+  ]
+ },
+ "blocks": [
+  {
+   "idx": 1,
+   "start": 1.5,
+   "end": 4.5,
+   "dur": 3.0,
+   "lines": [
+    "펌프 디스펜서, 누르면 바로 묻어요"
+   ],
+   "narration": "펌프 디스펜서, 누르면 바로 묻어요."
+  },
+  {
+   "idx": 2,
+   "start": 6.0,
+   "end": 9.0,
+   "dur": 3.0,
+   "lines": [
+    "물튀김 가드, 설거지 물이 밖으로 안 튀어요"
+   ],
+   "narration": "물튀김 가드, 설거지 물이 밖으로 안 튀어요."
+  },
+  {
+   "idx": 3,
+   "start": 10.5,
+   "end": 14.0,
+   "dur": 3.5,
+   "lines": [
+    "칼·도마 거치대, 꽂아 두면 물이 빠져요"
+   ],
+   "narration": "칼·도마 거치대, 꽂아 두면 물이 빠져요."
+  },
+  {
+   "idx": 4,
+   "start": 14.0,
+   "end": 20.0,
+   "dur": 6.0,
+   "lines": [
+    "셋 중에 제일 먼저 살 건?"
+   ],
+   "narration": "셋 중에 제일 먼저 살 건?"
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 8.53,
+   "sp": 1.0
+  },
+  {
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 8.1,
+   "sp": 1.0
+  },
+  {
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 9.6,
+   "sp": 0.56
+  },
+  {
+   "start": 6.0,
+   "dur": 3.0,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 6.8,
+   "sp": 0.9333
+  },
+  {
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 21.9,
+   "sp": 0.667
+  },
+  {
+   "start": 10.5,
+   "dur": 3.5,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 17.9,
+   "sp": 1.0
+  },
+  {
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P1A",
+   "src_in": 10.3,
+   "sp": 1.0
+  },
+  {
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P2A",
+   "src_in": 9.7,
+   "sp": 1.0
+  },
+  {
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "P3A",
+   "src_in": 22.05,
+   "sp": 1.0
+  },
+  {
+   "start": 16.2,
+   "dur": 3.8,
+   "kind": "split",
+   "punch": true,
+   "src": [
+    "P1A",
+    "P2A",
+    "P3A"
+   ],
+   "src_in": [
+    9.2,
+    8.04,
+    20.5
+   ],
+   "sp": [
+    0.633,
+    0.633,
+    0.633
+   ]
+  }
+ ],
+ "sync_check": {
+  "gate": "work/tools/sync_check.py (faster-whisper small, Silero VAD)",
+  "result": {
+   "A": "PASS 4/4",
+   "B": "PASS 4/4"
+  },
+  "A": [
+   {
+    "idx": 1,
+    "sub": 1.5,
+    "speech": 1.44,
+    "off_ms": -60,
+    "end_ms": -600,
+    "sim": 0.93,
+    "text": "펌프 디스펜서, 누르면 바로 묻어요",
+    "heard": "펌프 디스팬서 누르면 바로 묻어요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 2,
+    "sub": 6.0,
+    "speech": 6.11,
+    "off_ms": 112,
+    "end_ms": -408,
+    "sim": 0.94,
+    "text": "물튀김 가드, 설거지 물이 밖으로 안 튀어요",
+    "heard": "물튀김 가득 설거지 물이 밖으로 안 튀어요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 3,
+    "sub": 10.5,
+    "speech": 10.62,
+    "off_ms": 124,
+    "end_ms": -456,
+    "sim": 1.0,
+    "text": "칼·도마 거치대, 꽂아 두면 물이 빠져요",
+    "heard": "칼 도마 거치대 꽂아 두면 물이 빠져요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 4,
+    "sub": 14.0,
+    "speech": 14.14,
+    "off_ms": 144,
+    "end_ms": -4636,
+    "sim": 0.78,
+    "text": "셋 중에 제일 먼저 살 건?",
+    "heard": "세 중에 제일 먼저 살 거?",
+    "verdict": "PASS"
+   }
+  ],
+  "B": [
+   {
+    "idx": 1,
+    "sub": 1.5,
+    "speech": 1.44,
+    "off_ms": -60,
+    "end_ms": -600,
+    "sim": 0.93,
+    "text": "펌프 디스펜서, 누르면 바로 묻어요",
+    "heard": "펌프 디스팬서 누르면 바로 묻어요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 2,
+    "sub": 6.0,
+    "speech": 6.11,
+    "off_ms": 112,
+    "end_ms": -408,
+    "sim": 0.94,
+    "text": "물튀김 가드, 설거지 물이 밖으로 안 튀어요",
+    "heard": "물튀김 가득 설거지 물이 밖으로 안 튀어요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 3,
+    "sub": 10.5,
+    "speech": 10.62,
+    "off_ms": 124,
+    "end_ms": -456,
+    "sim": 1.0,
+    "text": "칼·도마 거치대, 꽂아 두면 물이 빠져요",
+    "heard": "칼 도마 거치대 꽂아 두면 물이 빠져요.",
+    "verdict": "PASS"
+   },
+   {
+    "idx": 4,
+    "sub": 14.0,
+    "speech": 14.14,
+    "off_ms": 144,
+    "end_ms": -4636,
+    "sim": 0.78,
+    "text": "셋 중에 제일 먼저 살 건?",
+    "heard": "세 중에 제일 먼저 살 거?",
+    "verdict": "PASS"
+   }
+  ],
+  "report": [
+   "verify_v2/sync_ep16_v2_A.md",
+   "verify_v2/sync_ep16_v2_B.md"
+  ]
+ },
+ "layout_audit": {
+  "A": {
+   "frames_ok": true,
+   "banner_ok": true,
+   "ad_ok": true,
+   "logo_ok": true,
+   "title_ok": true,
+   "meta_ok": true,
+   "rule_ok": true,
+   "result_cuts_blank_ok": true,
+   "caption_line1_ok": true,
+   "caption_line2_timing_ok": true,
+   "caption_line2_ok": true,
+   "gap_white_ok": true,
+   "big_caption_present_ok": true,
+   "big_caption_from_block_start_ok": true,
+   "big_caption_margin_ok": true,
+   "big_caption_only_block4_ok": true,
+   "bottom_white_ok": true,
+   "window_filled_ok": true,
+   "corner_round_ok": true
+  },
+  "B": {
+   "frames_ok": true,
+   "banner_ok": true,
+   "ad_ok": true,
+   "logo_ok": true,
+   "title_ok": true,
+   "meta_ok": true,
+   "rule_ok": true,
+   "result_cuts_blank_ok": true,
+   "caption_line1_ok": true,
+   "caption_line2_timing_ok": true,
+   "caption_line2_ok": true,
+   "gap_white_ok": true,
+   "big_caption_present_ok": true,
+   "big_caption_from_block_start_ok": true,
+   "big_caption_margin_ok": true,
+   "big_caption_only_block4_ok": true,
+   "bottom_white_ok": true,
+   "window_filled_ok": true,
+   "corner_round_ok": true
+  },
+  "all_pass": true,
+  "count": 19,
+  "big_bbox": [
+   277,
+   529,
+   799,
+   710
+  ],
+  "big_margin_excess_max": 0,
+  "big_ink_min": 26191,
+  "big_navy_min": 15863
+ },
+ "ab_diff": {
+  "frames": 600,
+  "diff_bbox_xyxy": [
+   80,
+   77,
+   1001,
+   1823
+  ],
+  "title_region_y": [
+   220,
+   400
+  ],
+  "outside_title_mean_abs_diff": 0.5863,
+  "outside_title_frac_pix_gt12": 0.000696,
+  "outside_title_max_diff": 71,
+  "note": "제목 영역(220<=y<400) 차이 = A/B 의도된 유일 차이. 큰 자막(y~529-710)은 A·B 동일.",
+  "ok": true,
+  "preencode_compose_diff": {
+   "200": {
+    "diff_bbox": [
+     287,
+     244,
+     790,
+     364
+    ],
+    "only_title": true
+   },
+   "500": {
+    "diff_bbox": [
+     287,
+     244,
+     790,
+     364
+    ],
+    "only_title": true
+   }
+  },
+  "preencode_compose_diff_only_title": true
+ },
+ "source_map": {
+  "bad_intervals": [],
+  "forbidden_p3a_0_1p7s_min_mae": 28.56,
+  "first_cut": {
+   "v2_0s": {
+    "best_src_t": 8.5,
+    "best_mae": 1.98,
+    "mae_at_1000": 57.11,
+    "mae_sorted_top3": [
+     1.98,
+     3.19,
+     3.93
+    ]
+   },
+   "v1_0s": {
+    "best_src_t": 10.033,
+    "best_mae": 2.78,
+    "mae_at_1000": 53.92,
+    "mae_sorted_top3": [
+     2.78,
+     6.22,
+     7.5
+    ]
+   },
+   "v2_src_in": 8.53,
+   "v2_window": 1.5,
+   "note": "0.00s 첫 컷 = P1_A 8.50(손이 펌프 누름)부터 1.5s (8.53~10.03, 손 누름→수세미 대고 거품). v1 첫 컷은 P1_A 10.03(손 없는 거품 수세미 클로즈업)이었음.",
+   "ok": true
+  },
+  "ok": true
+ }
+}

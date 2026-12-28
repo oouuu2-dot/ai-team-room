@@ -1,0 +1,39 @@
+{
+ "frames": 600,
+ "diff_bbox_xyxy": [
+  80,
+  77,
+  1001,
+  1823
+ ],
+ "title_region_y": [
+  220,
+  400
+ ],
+ "outside_title_mean_abs_diff": 0.5863,
+ "outside_title_frac_pix_gt12": 0.000696,
+ "outside_title_max_diff": 71,
+ "note": "제목 영역(220<=y<400) 차이 = A/B 의도된 유일 차이. 큰 자막(y~529-710)은 A·B 동일.",
+ "ok": true,
+ "preencode_compose_diff": {
+  "200": {
+   "diff_bbox": [
+    287,
+    244,
+    790,
+    364
+   ],
+   "only_title": true
+  },
+  "500": {
+   "diff_bbox": [
+    287,
+    244,
+    790,
+    364
+   ],
+   "only_title": true
+  }
+ },
+ "preencode_compose_diff_only_title": true
+}

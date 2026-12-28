@@ -1,0 +1,217 @@
+{
+ "allowed": {
+  "P1A": [
+   [
+    8.0,
+    12.0
+   ]
+  ],
+  "P2A": [
+   [
+    6.7,
+    10.5
+   ]
+  ],
+  "P3A": [
+   [
+    17.7,
+    23.04
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 8.53,
+     "out_s": 10.03,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 8.1,
+     "out_s": 11.1,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 9.6,
+     "out_s": 10.44,
+     "sp": 0.56,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start": 6.0,
+   "dur": 3.0,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 6.8,
+     "out_s": 9.6,
+     "sp": 0.9333,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 21.9,
+     "out_s": 22.9,
+     "sp": 0.667,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start": 10.5,
+   "dur": 3.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 17.9,
+     "out_s": 21.4,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 10.3,
+     "out_s": 11.033,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P2A",
+     "in_s": 9.7,
+     "out_s": 10.433,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "P3A",
+     "in_s": 22.05,
+     "out_s": 22.783,
+     "sp": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start": 16.2,
+   "dur": 3.8,
+   "kind": "split",
+   "cols": [
+    {
+     "src": "P1A",
+     "in_s": 9.2,
+     "out_s": 11.605,
+     "sp": 0.633,
+     "ok": true
+    },
+    {
+     "src": "P2A",
+     "in_s": 8.04,
+     "out_s": 10.445,
+     "sp": 0.633,
+     "ok": true
+    },
+    {
+     "src": "P3A",
+     "in_s": 20.5,
+     "out_s": 22.905,
+     "sp": 0.633,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "bad_intervals": [],
+ "forbidden_p3a_0_1p7s_min_mae": 28.56,
+ "first_cut": {
+  "v2_0s": {
+   "best_src_t": 8.5,
+   "best_mae": 1.98,
+   "mae_at_1000": 57.11,
+   "mae_sorted_top3": [
+    1.98,
+    3.19,
+    3.93
+   ]
+  },
+  "v1_0s": {
+   "best_src_t": 10.033,
+   "best_mae": 2.78,
+   "mae_at_1000": 53.92,
+   "mae_sorted_top3": [
+    2.78,
+    6.22,
+    7.5
+   ]
+  },
+  "v2_src_in": 8.53,
+  "v2_window": 1.5,
+  "note": "0.00s 첫 컷 = P1_A 8.50(손이 펌프 누름)부터 1.5s (8.53~10.03, 손 누름→수세미 대고 거품). v1 첫 컷은 P1_A 10.03(손 없는 거품 수세미 클로즈업)이었음.",
+  "ok": true
+ },
+ "ok": true
+}
