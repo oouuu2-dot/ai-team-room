@@ -200,6 +200,11 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .site-row .go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 9px;
   border:1px solid var(--line);background:#fff;border-radius:999px;font-size:10px;font-weight:800;color:var(--brand-d);white-space:nowrap}
 .site-note{font-size:10px;color:var(--ink3);font-weight:700;margin-top:1px}
+.srtitle{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.sconn{flex:0 0 auto;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;line-height:1.6;white-space:nowrap;
+  background:var(--brand-soft);color:var(--brand-d);border:1px solid #C4E9D8}
+.sx{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.6;white-space:nowrap;
+  background:#F5F3EE;color:#6B7280;border:1px solid #E3DFD6}
 .sgrid{display:grid;grid-template-columns:1fr;gap:7px}
 @media(min-width:620px){.sgrid{grid-template-columns:1fr 1fr}}
 .scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -454,7 +459,7 @@ body.pm-open{overflow:hidden}
   <nav class="tabs" id="tabs" aria-label="체험단 화면">
     <button type="button" class="on" data-tab="camp" aria-selected="true">1. 🎁 모집중 신청</button>
     <button type="button" data-tab="event" aria-selected="false">2. 🎯 이벤트·설문</button>
-    <button type="button" data-tab="sites" aria-selected="false">3. 🌐 사이트 <span id="tabSiteN">31</span></button>
+    <button type="button" data-tab="sites" aria-selected="false">3. 🌐 사이트 <span id="tabSiteN">36</span></button>
   </nav>
 
   <!-- ① 3일 이내 마감 목록 -->
@@ -544,21 +549,22 @@ body.pm-open{overflow:hidden}
   </section>
 
   <!-- ③ 체험단 사이트 -->
-  <section class="view" id="vSites" aria-label="체험단 사이트 31곳 모음">
+  <section class="view" id="vSites" aria-label="체험단 사이트 36곳 모음">
     <div class="card">
       <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
-        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 31곳</b>
+        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 36곳</b>
         <span class="bdg g">노션 설계안 A~F</span>
-        <span class="bdg w">주소 확인 필요 9곳</span>
+        <span class="bdg w">주소 확인 필요 7곳</span>
       </div>
       <p style="font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.6">
-        A 대형·종합 8 · B 경쟁 낮음 12 · C 지역·방문 3 · D 배송·구매평 3 · E 쇼핑앱 4 · F 모아보기 1.
+        A 대형·종합 11 · B 경쟁 낮음 11 · C 지역·방문 3 · D 배송·구매평 3 · E 쇼핑앱 7 · F 모아보기 1.
         카드의 <b style="color:var(--ink2)">☐ 담기</b>를 누르면 아래 신청 바구니에 쌓여요.
       </p>
     </div>
     <div id="siteGroups" style="margin-top:10px"></div>
     <p class="notes">
-      <b>주소는 2026-12-01에 직접 열어 확인</b>했어요. 열리지 않는 곳은 링크 대신 <b>🔍 검색</b>으로 바꿔 뒀어요.
+      <b>주소는 2026-12-01에 직접 열어 확인</b>했고, 2026-12-29 추가 6곳은 그날 주소·응답을 확인했어요. 열리지 않는 곳은 링크 대신 <b>🔍 검색</b>으로 바꿔 뒀어요.<br>
+      <b>2026-12-29</b> · 미블(네이버 연동)은 뺐고, 링블·포블로그·오마이블로그·구구다스·클라우드리뷰 5곳은 금고에 카카오 로그인이 저장돼 <b>🔑 연결됨</b>으로 표시했어요(오마이블로그·클라우드리뷰는 검색 → 열기로 바뀜). 솔리샵·리워딩스·퍼그샵·스타일씨·포포몬·태그바이 6곳을 더했어요.
       ‘대구 가능’ 여부는 사이트마다 공고에 적혀 있어서, 체크하면 피클이 신청 전에 지역 조건부터 확인해요.
     </p>
   </section>
@@ -731,7 +737,7 @@ body.pm-open{overflow:hidden}
   var THUMB_BASE = 'https://image.msscdn.net/thumbnails/community/preuser/images/';
   var EVENT_URL = 'https://www.musinsa.com/preuser/events/';
 
-  /* 체험단 사이트 31곳 — 노션 설계안 A~F (+ 2026-12-14 체험단 결) */
+  /* 체험단 사이트 36곳 — 노션 설계안 A~F (+ 2026-12-14 체험단 결 · 2026-12-29 미블 제외, 링블·포블로그·오마이블로그·구구다스·클라우드리뷰 연결됨, 신규 6곳) */
   var CAT = { A:'대형·종합', B:'경쟁 낮음', C:'지역·방문', D:'배송·구매평', E:'쇼핑앱', F:'모아보기' };
   var SITES = [
     {n:'레뷰', c:'A', u:'https://www.revu.net/', d:'블로그·인스타·유튜브, 방문·배송 모두', t:['blog','insta','visit','ship']},
@@ -742,12 +748,14 @@ body.pm-open{overflow:hidden}
     {n:'뷰티의여왕', c:'A', u:'https://bqueens.net/', d:'뷰티 전문', t:['blog','insta']},
     {n:'서울오빠', c:'A', u:'', d:'블로그·인스타·유튜브 · 포인트 적립', t:['blog','insta']},
     {n:'슈퍼멤버스', c:'A', u:'https://www.supermembers.co.kr/', d:'블로그 지수 따라 할인 · 당일 예약', t:['blog']},
-    {n:'링블', c:'B', u:'https://ringble.co.kr/', d:'블로그·인스타, 방문·배송', t:['blog','insta','visit','ship']},
-    {n:'미블', c:'B', u:'https://www.mrblog.net/', d:'블로그 체험단', t:['blog','ship']},
+    {n:'스타일씨', c:'A', u:'https://www.stylec.co.kr/', d:'블로그·인스타·구매평·방문·배달 체험단 (영상리뷰 포함)', t:['purchase','blog','insta']},
+    {n:'포포몬', c:'A', u:'https://popomon.com/', d:'인플루언서 체험단 협찬 매칭 · 배송·구매평·블로그·인스타', t:['ship','purchase','blog','insta']},
+    {n:'태그바이', c:'A', u:'https://tagby.io/recruit', d:'모집 중인 체험단/구매평 캠페인 · 구매평·블로그·인스타·릴스', t:['purchase','blog','insta','reels']},
+    {n:'링블', c:'B', u:'https://www.ringble.co.kr/', d:'블로그·인스타, 방문·배송', t:['blog','insta','visit','ship'], conn:'kakao'},
     {n:'리뷰플레이스', c:'B', u:'https://reviewplace.co.kr/', d:'블로그 체험단', t:['blog','ship']},
-    {n:'포블로그', c:'B', u:'https://4blog.net/', d:'블로그 체험단', t:['blog']},
+    {n:'포블로그', c:'B', u:'https://4blog.net/', d:'블로그 체험단', t:['blog'], conn:'kakao'},
     {n:'놀러와체험단', c:'B', u:'https://cometoplay.kr/', d:'방문형 체험단', t:['blog','visit']},
-    {n:'오마이블로그', c:'B', u:'', d:'블로그 체험단', t:['blog']},
+    {n:'오마이블로그', c:'B', u:'https://www.ohmyblog.co.kr/', d:'블로그 체험단', t:['blog'], conn:'kakao'},
     {n:'티블', c:'B', u:'https://tble.kr/', d:'블로그·인스타', t:['blog','insta']},
     {n:'모블', c:'B', u:'https://modublog.co.kr/', d:'블로그·인스타·숏폼', t:['blog','insta']},
     {n:'유앤준', c:'B', u:'', d:'블로그·인스타·유튜브', t:['blog','insta']},
@@ -757,13 +765,16 @@ body.pm-open{overflow:hidden}
     {n:'핫블', c:'C', u:'https://hotble.co.kr/', d:'GPS 기반 · 당일 예약 · 맛집', t:['visit']},
     {n:'스토리앤미디어', c:'C', u:'https://storyn.kr/', d:'맛집 방문', t:['visit']},
     {n:'체리플', c:'C', u:'', d:'서울 외 지역 체험단 (대구 확인용)', t:['visit']},
-    {n:'구구다스', c:'D', u:'https://99das.com/', d:'구매형·구매평 · 인스타·블로그', t:['ship','blog','insta']},
-    {n:'클라우드리뷰', c:'D', u:'', d:'배송형 위주 · 주소 원문에 없음', t:['ship']},
+    {n:'구구다스', c:'D', u:'https://99das.com/', d:'구매형·구매평 · 인스타·블로그', t:['ship','blog','insta'], conn:'kakao'},
+    {n:'클라우드리뷰', c:'D', u:'https://cloudreview.co.kr/', d:'배송형 위주 · 구매평', t:['ship','purchase'], conn:'kakao'},
     {n:'체험단 결', c:'D', u:'https://influencer-hi.com/', d:'네이버블로그 배송형 중심 · 모집중 1건(마감 20건) · 가입 없이 이름·연락처·블로그 주소만 입력 · 이용약관·사업자 정보 미기재', t:['blog','visit','ship']},
     {n:'지그재그 체험단', c:'E', u:'https://zigzag.kr/experience', d:'앱·웹 체험단', t:['shop','insta']},
     {n:'무신사 체험단', c:'E', u:'https://www.musinsa.com/preuser/main', d:'모집중 350건 · 위 탭에 3일 이내 마감만', t:['shop','ship']},
     {n:'아모레몰 뷰티체험단', c:'E', u:'https://www.amoremall.com/kr/ko/display/event?tab=experience', d:'최근 모집 0건', t:['shop']},
     {n:'오늘의집 오감리뷰', c:'E', u:'https://ohou.se/advices/10606', d:'공개 응모 없음 — 초대제', t:['shop']},
+    {n:'솔리샵', c:'E', u:'https://www.solishop.kr/', d:'돈버는 솔직한 리뷰샵 · 구매평·리워드', t:['purchase'], x:['리워드']},
+    {n:'리워딩스', c:'E', u:'https://rewardings.co.kr/', d:'구매평·리워드 · 앱 전용', t:['purchase'], x:['리워드','앱 전용']},
+    {n:'퍼그샵', c:'E', u:'https://www.pugshop.co.kr/', d:'미션으로 즐기는 리워드 쇼핑 플랫폼 · 구매평·미션·리워드', t:['purchase'], x:['미션','리워드']},
     {n:'모아스픽', c:'F', u:'https://www.moaspick.com/', d:'여러 체험단 사이트 캠페인을 한곳에', t:['shop','blog','insta']}
   ];
 
@@ -1230,9 +1241,9 @@ body.pm-open{overflow:hidden}
   function tagLabel(t){ return chLabel(t) || '쇼핑앱'; }
   function tagChips(s, skipCat){
     var tags = el('div', 'srtags');
-    ['visit','ship','insta','blog','shop'].forEach(function(t){
-      if(s.t.indexOf(t) < 0) return;
-      var lb = tagLabel(t);
+    (s.t || []).forEach(function(t){
+      var lb = chLabel(t);
+      if(!lb) return;
       if(skipCat && lb === CAT[s.c]) return;
       tags.appendChild(el('span', 't', lb));
     });
@@ -1245,7 +1256,11 @@ body.pm-open{overflow:hidden}
     var box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', s.n + ' 선택');
     d.appendChild(box);
     var nm = el('div', null); nm.style.minWidth = '0';
-    nm.appendChild(el('div', 'srname', s.n));
+    var ttl = el('div', 'srtitle');
+    ttl.appendChild(el('span', 'srname', s.n));
+    if(s.conn) ttl.appendChild(el('span', 'sconn', '🔑 연결됨'));
+    (s.x || []).forEach(function(x){ ttl.appendChild(el('span', 'sx', x)); });
+    nm.appendChild(ttl);
     nm.appendChild(el('div', 'site-note', s.c + ' · ' + CAT[s.c]));
     d.appendChild(nm);
     d.appendChild(tagChips(s, true));
@@ -1358,6 +1373,8 @@ body.pm-open{overflow:hidden}
     h += '<h3 class="pm-title" id="pmTitle">' + esc(s.n) + '</h3>';
     h += '<div class="pm-chips"><span class="pm-chip">' + esc(s.c) + ' · ' + esc(CAT[s.c]) + '</span>';
     (s.t || []).forEach(function(t){ h += '<span class="pm-chip">' + esc(tagLabel(t)) + '</span>'; });
+    if(s.conn) h += '<span class="pm-chip ok">🔑 카카오 로그인 연결됨 · 금고 저장</span>';
+    (s.x || []).forEach(function(x){ h += '<span class="pm-chip">' + esc(x) + '</span>'; });
     h += '</div>';
     h += '<p class="pm-note" style="color:#545C6A;font-size:11.5px">' + esc(s.d || '') + '</p>';
     if(s.u){
@@ -1406,7 +1423,7 @@ body.pm-open{overflow:hidden}
   });
 
   /* 사이트 미리보기가 막힌 곳은 미리 알려 줘요 (2026-12-02 헤더 확인) */
-  ['무신사 체험단','아모레몰 뷰티체험단','오늘의집 오감리뷰','모아스픽','리뷰노트','포블로그','티블','구구다스','체험단 결'].forEach(function(n){
+  ['무신사 체험단','아모레몰 뷰티체험단','오늘의집 오감리뷰','모아스픽','리뷰노트','포블로그','티블','구구다스','체험단 결','링블','오마이블로그'].forEach(function(n){
     SITES.forEach(function(s){ if(s.n === n) s.nf = 1; });
   });
 
