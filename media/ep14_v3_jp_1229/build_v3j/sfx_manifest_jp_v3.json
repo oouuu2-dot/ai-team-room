@@ -1,0 +1,312 @@
+{
+ "ep": "ep14_v3_jp",
+ "total": 20.0,
+ "bpm": 120.0,
+ "cut_times": [
+  0.0,
+  1.5,
+  4.5,
+  6.0,
+  6.4667,
+  7.2667,
+  8.2,
+  9.0,
+  10.5,
+  11.7333,
+  12.8667,
+  14.0,
+  14.7333,
+  15.4667,
+  16.2,
+  20.0
+ ],
+ "cut_intervals": [
+  1.5,
+  3.0,
+  1.5,
+  0.467,
+  0.8,
+  0.933,
+  0.8,
+  1.5,
+  1.233,
+  1.133,
+  1.133,
+  0.733,
+  0.733,
+  0.733,
+  3.8
+ ],
+ "bgm": {
+  "kind": "자체 합성 업비트 일렉트로닉 (120 BPM, C-G-Am-F) — 한국판 v3 와 동일",
+  "copyright": "100% 자체 합성(numpy) — 외부 음원·샘플 없음, 저작권 이슈 0",
+  "first_beat_sec": 0.5,
+  "duck_db": -25.05,
+  "gap_boost_db": 6.0,
+  "voice_active_rms_db": -15.57,
+  "bgm_during_speech_rms_db": -40.45,
+  "measured_duck_diff_db": -24.88,
+  "bgm_gap_rms_db": -34.8
+ },
+ "sfx": {
+  "kind": "자체 합성 whoosh/pop/impact/ding (한국판 v3 와 같은 이벤트)",
+  "events": [
+   {
+    "tag": "hook_impact",
+    "at": 0.0,
+    "dur": 0.55,
+    "pan": 0.0,
+    "target_db": -11.0,
+    "measured_peak_db": -10.91,
+    "gain_db": -15.07
+   },
+   {
+    "tag": "whoosh",
+    "at": 1.26,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.61,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 1.5,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -10.69,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 4.26,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.12,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 5.76,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -13.1,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 6.0,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -13.03,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 6.2267,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.22,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 7.0267,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.94,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 7.2667,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.03,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 7.96,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.13,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 8.76,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.72,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 9.0,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.75,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 10.26,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.82,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 11.4933,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.61,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 11.7333,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -13.43,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 12.6267,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.16,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 13.76,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.25,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 14.0,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -13.24,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 14.4933,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -15.08,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "whoosh",
+    "at": 15.2267,
+    "dur": 0.24,
+    "pan": 0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.93,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "pop",
+    "at": 15.4667,
+    "dur": 0.1,
+    "pan": -0.175,
+    "target_db": -12.5,
+    "measured_peak_db": -12.1,
+    "gain_db": -14.04
+   },
+   {
+    "tag": "whoosh",
+    "at": 15.96,
+    "dur": 0.24,
+    "pan": -0.35,
+    "target_db": -15.0,
+    "measured_peak_db": -14.07,
+    "gain_db": -14.72
+   },
+   {
+    "tag": "ding",
+    "at": 16.32,
+    "dur": 0.45,
+    "pan": 0.0,
+    "target_db": -13.0,
+    "measured_peak_db": -12.95,
+    "gain_db": -17.27
+   }
+  ]
+ },
+ "loudness": {
+  "target": -14.7,
+  "integrated_lufs": -14.7,
+  "true_peak_db": -1.8,
+  "lra_lu": 7.3
+ },
+ "voice": [
+  {
+   "idx": 1,
+   "voice_start": 1.55,
+   "voice_end": 4.0096,
+   "dur": 2.4596,
+   "block": [
+    1.5,
+    4.5
+   ]
+  },
+  {
+   "idx": 2,
+   "voice_start": 6.05,
+   "voice_end": 8.5492,
+   "dur": 2.4992,
+   "block": [
+    6.0,
+    9.0
+   ]
+  },
+  {
+   "idx": 3,
+   "voice_start": 10.55,
+   "voice_end": 12.8556,
+   "dur": 2.3056,
+   "block": [
+    10.5,
+    14.0
+   ]
+  },
+  {
+   "idx": 4,
+   "voice_start": 14.05,
+   "voice_end": 16.0308,
+   "dur": 1.9808,
+   "block": [
+    14.0,
+    20.0
+   ]
+  }
+ ],
+ "voice_value": "ja-JP-NanamiNeural"
+}

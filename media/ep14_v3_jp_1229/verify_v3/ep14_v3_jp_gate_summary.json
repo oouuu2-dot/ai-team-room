@@ -1,0 +1,139 @@
+{
+ "file": "ep14_bathroom_v3_white_jp_ad.mp4",
+ "bytes": 6832946,
+ "md5": "1bb5bce10076cf5144a363bbe4b82907",
+ "frames": 600,
+ "duration_s": 20.0,
+ "lufs": -14.7,
+ "true_peak_dbfs": -2.0,
+ "lra_lu": 7.4,
+ "speech_sec": 9.245,
+ "speech_ratio_pct": 46.23,
+ "audio_stream_md5": "8c4dfdbe713259f5d59ab82955b5c706",
+ "video_stream_md5": "eb21782a281eb2d52debb71bc1f7b911",
+ "layout_checks": {
+  "frames_ok": true,
+  "banner_ok": true,
+  "ad_ok": true,
+  "logo_ok": true,
+  "title_ok": true,
+  "meta_ok": true,
+  "rule_ok": true,
+  "result_cuts_blank_ok": true,
+  "caption_line1_ok": true,
+  "caption_line2_timing_ok": true,
+  "caption_line2_ok": true,
+  "gap_white_ok": true,
+  "big_caption_present_ok": true,
+  "big_caption_from_block_start_ok": true,
+  "big_caption_margin_ok": true,
+  "big_caption_only_block4_ok": true,
+  "bottom_white_ok": true,
+  "window_filled_ok": true,
+  "corner_round_ok": true
+ },
+ "layout_all_pass": true,
+ "layout_pass": "19/19",
+ "source_map_ok": true,
+ "forbidden_intro_min_mae": 33.53,
+ "first_cut": {
+  "best_src_t": 4.433,
+  "best_mae": 0.2,
+  "mae_at_4p43": 0.2,
+  "mae_sorted_top3": [
+   0.2,
+   1.23,
+   2.63
+  ],
+  "timeline_src_in": 4.4333,
+  "ok": true
+ },
+ "tampax_blur": {
+  "t0": 7.133,
+  "t1": 8.9,
+  "source_frames": 54,
+  "blurred_output_frames": 158,
+  "missing": [],
+  "missing_n": 0,
+  "ok": true
+ },
+ "bgm": {
+  "kind": "자체 합성 업비트 일렉트로닉 (120 BPM, C-G-Am-F) — 한국판 v3 와 동일",
+  "copyright": "100% 자체 합성(numpy) — 외부 음원·샘플 없음, 저작권 이슈 0",
+  "first_beat_sec": 0.5,
+  "duck_db": -25.05,
+  "gap_boost_db": 6.0,
+  "voice_active_rms_db": -15.57,
+  "bgm_during_speech_rms_db": -40.45,
+  "measured_duck_diff_db": -24.88,
+  "bgm_gap_rms_db": -34.8
+ },
+ "sfx_events": 23,
+ "sync_pass": true,
+ "sync_start_offsets_ms": [
+  "+132",
+  "+80",
+  "+124",
+  "+80"
+ ],
+ "sync_similarity": [
+  "0.88",
+  "0.91",
+  "0.90",
+  "0.86"
+ ],
+ "big_bbox": [
+  153,
+  528,
+  911,
+  711
+ ],
+ "voice": [
+  {
+   "idx": 1,
+   "voice_start": 1.55,
+   "voice_end": 4.0096,
+   "dur": 2.4596,
+   "block": [
+    1.5,
+    4.5
+   ]
+  },
+  {
+   "idx": 2,
+   "voice_start": 6.05,
+   "voice_end": 8.5492,
+   "dur": 2.4992,
+   "block": [
+    6.0,
+    9.0
+   ]
+  },
+  {
+   "idx": 3,
+   "voice_start": 10.55,
+   "voice_end": 12.8556,
+   "dur": 2.3056,
+   "block": [
+    10.5,
+    14.0
+   ]
+  },
+  {
+   "idx": 4,
+   "voice_start": 14.05,
+   "voice_end": 16.0308,
+   "dur": 1.9808,
+   "block": [
+    14.0,
+    20.0
+   ]
+  }
+ ],
+ "rates": {
+  "1": "+40%",
+  "2": "+55%",
+  "3": "+40%",
+  "4": "+40%"
+ }
+}

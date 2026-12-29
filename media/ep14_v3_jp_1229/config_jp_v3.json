@@ -1,0 +1,60 @@
+{
+ "shared": {
+  "meta": "ママのラク家事 | 家事ラクグッズ",
+  "banner": "ママのラク家事",
+  "ad": "広告",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "broll": "/workspace/work/ep14_bathroom_v3_1229/build_v3/broll.mp4",
+ "mix": "/workspace/work/ep14_bathroom_v3_jp_1229/build_v3j/mix.wav",
+ "timeline": "/workspace/work/ep14_bathroom_v3_jp_1229/build_v3j/timeline.json",
+ "kr_timeline_src": "/workspace/work/ep14_bathroom_v3_1229/build_v3/timeline.json",
+ "captions": {
+  "1": [
+   "シャワーコーナー棚、",
+   "段ごとにシャンプーを置くだけ"
+  ],
+  "2": [
+   "トイレ上収納、",
+   "タンクの上に置いてペーパーを入れる"
+  ],
+  "3": [
+   "ドア裏タオル棚、",
+   "タオルをどんどん詰めるだけ"
+  ],
+  "4": [
+   "3つの中で",
+   "最初に買うならどれ？"
+  ]
+ },
+ "big_caption": {
+  "block": 4,
+  "font": 78,
+  "line_h": 108,
+  "top_center": 562,
+  "line1_color": [
+   12,
+   12,
+   12
+  ],
+  "line2_color": [
+   27,
+   57,
+   119
+  ],
+  "both_at_once": true
+ },
+ "title": [
+  "13年目の主婦が",
+  "お風呂場の床を空けた方法"
+ ],
+ "out": "/workspace/work/ep14_bathroom_v3_jp_1229/ep14_bathroom_v3_white_jp_ad.mp4",
+ "base_out": "/workspace/work/ep14_bathroom_v3_jp_1229/build_v3j/video",
+ "voice_at": {},
+ "rate": {
+  "1": "+40%",
+  "2": "+55%",
+  "3": "+40%",
+  "4": "+40%"
+ }
+}
