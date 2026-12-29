@@ -1,0 +1,87 @@
+{
+ "nframes": 600,
+ "duration": 20.0,
+ "banner_rgb_min": [
+  25.0,
+  55.0,
+  118.0
+ ],
+ "banner_rgb_max": [
+  25.0,
+  55.0,
+  118.0
+ ],
+ "ad_white_min": 893,
+ "logo_white_min": 4926,
+ "title_dark_min": 18322,
+ "meta_gray_min": 1780,
+ "rule_dark_min": 1360,
+ "result_blank_min": 242,
+ "result_ink_max": 0,
+ "cap_line1_dark_min": 6858,
+ "cap_line2_dark_min": 14636,
+ "cap_line2_early_max": 0,
+ "cap_navy_early_max": 0,
+ "gap_white_min": 254,
+ "bottom_white_min": 253,
+ "window_mean_max": 193.27,
+ "window_mean_min": 119.67,
+ "corner_white_min": 252,
+ "big_ink_min": 26211,
+ "big_dark_min": 7861,
+ "big_navy_min": 15864,
+ "big_line1_ink_min": 8738,
+ "big_line2_ink_min": 17473,
+ "big_first_frame_ink": 26333,
+ "big_margin_excess_max": 0,
+ "big_bbox": [
+  277,
+  529,
+  799,
+  710
+ ],
+ "big_frames": 180,
+ "normal_frames": 285,
+ "result_frames": 135,
+ "frames_decoded": 600,
+ "big_caption": {
+  "block": 4,
+  "font": 78,
+  "normal_font": 56,
+  "size_ratio": 1.393,
+  "top_center": 562,
+  "line_h": 108,
+  "line1_color": [
+   12,
+   12,
+   12
+  ],
+  "line2_color": [
+   27,
+   57,
+   119
+  ],
+  "both_at_once": true
+ },
+ "checks": {
+  "frames_ok": true,
+  "banner_ok": true,
+  "ad_ok": true,
+  "logo_ok": true,
+  "title_ok": true,
+  "meta_ok": true,
+  "rule_ok": true,
+  "result_cuts_blank_ok": true,
+  "caption_line1_ok": true,
+  "caption_line2_timing_ok": true,
+  "caption_line2_ok": true,
+  "gap_white_ok": true,
+  "big_caption_present_ok": true,
+  "big_caption_from_block_start_ok": true,
+  "big_caption_margin_ok": true,
+  "big_caption_only_block4_ok": true,
+  "bottom_white_ok": true,
+  "window_filled_ok": true,
+  "corner_round_ok": true
+ }
+}

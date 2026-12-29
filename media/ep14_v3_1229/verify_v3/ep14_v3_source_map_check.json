@@ -1,0 +1,304 @@
+{
+ "allowed": {
+  "caddy": [
+   [
+    1.3,
+    13.315
+   ]
+  ],
+  "find": [
+   [
+    0.533,
+    8.95
+   ]
+  ],
+  "small": [
+   [
+    2.1667,
+    17.448
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "caddy",
+     "in_s": 4.433,
+     "out_s": 5.933,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "caddy",
+     "in_s": 5.967,
+     "out_s": 8.967,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 7.867,
+     "out_s": 8.867,
+     "sp": 0.667,
+     "ok": true,
+     "tampax_zone": true
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start": 6.0,
+   "dur": 0.4667,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 6.233,
+     "out_s": 6.7,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start": 6.4667,
+   "dur": 0.8,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 3.1,
+     "out_s": 3.9,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start": 7.2667,
+   "dur": 0.9333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 4.5,
+     "out_s": 5.433,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start": 8.2,
+   "dur": 0.8,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 5.433,
+     "out_s": 6.233,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "small",
+     "in_s": 9.233,
+     "out_s": 10.234,
+     "sp": 0.667,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "start": 10.5,
+   "dur": 1.2333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "small",
+     "in_s": 10.3,
+     "out_s": 11.533,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start": 11.7333,
+   "dur": 1.1333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "small",
+     "in_s": 11.533,
+     "out_s": 12.667,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start": 12.8667,
+   "dur": 1.1333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "small",
+     "in_s": 12.667,
+     "out_s": 13.8,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "caddy",
+     "in_s": 8.8,
+     "out_s": 9.533,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "find",
+     "in_s": 7.95,
+     "out_s": 8.683,
+     "sp": 1.0,
+     "ok": true,
+     "tampax_zone": true
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "cols": [
+    {
+     "src": "small",
+     "in_s": 14.2,
+     "out_s": 14.689,
+     "sp": 0.667,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start": 16.2,
+   "dur": 3.8,
+   "kind": "split",
+   "cols": [
+    {
+     "src": "caddy",
+     "in_s": 10.867,
+     "out_s": 13.272,
+     "sp": 0.633,
+     "ok": true,
+     "tampax_zone": false
+    },
+    {
+     "src": "find",
+     "in_s": 6.7,
+     "out_s": 8.866,
+     "sp": 0.57,
+     "ok": true,
+     "tampax_zone": true
+    },
+    {
+     "src": "small",
+     "in_s": 12.667,
+     "out_s": 14.833,
+     "sp": 0.57,
+     "ok": true,
+     "tampax_zone": false
+    }
+   ]
+  }
+ ],
+ "bad_intervals": [],
+ "forbidden_intro_min_mae": 33.53,
+ "first_cut": {
+  "best_src_t": 4.433,
+  "best_mae": 0.2,
+  "mae_at_4p43": 0.2,
+  "mae_sorted_top3": [
+   0.2,
+   1.23,
+   2.63
+  ],
+  "timeline_src_in": 4.4333,
+  "ok": true
+ },
+ "tampax_blur_coverage": {
+  "t0": 7.133,
+  "t1": 8.9,
+  "source_frames": 54,
+  "blurred_output_frames": 158,
+  "missing": [],
+  "missing_n": 0,
+  "ok": true
+ },
+ "ok": true
+}

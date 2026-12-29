@@ -1,0 +1,196 @@
+{
+ "total": 20.0,
+ "nframes": 600,
+ "fps": 30,
+ "blocks": [
+  {
+   "idx": 1,
+   "start": 1.5,
+   "end": 4.5,
+   "dur": 3.0,
+   "lines": [
+    "샤워 코너 선반, 칸마다 샴푸를 올려 두면 돼요"
+   ],
+   "narration": "샤워 코너 선반, 칸마다 샴푸를 올려 두면 돼요."
+  },
+  {
+   "idx": 2,
+   "start": 6.0,
+   "end": 9.0,
+   "dur": 3.0,
+   "lines": [
+    "변기 위 수납함, 물탱크 위에 두고 휴지를 넣어요"
+   ],
+   "narration": "변기 위 수납함, 물탱크 위에 두고 휴지를 넣어요."
+  },
+  {
+   "idx": 3,
+   "start": 10.5,
+   "end": 14.0,
+   "dur": 3.5,
+   "lines": [
+    "문 뒤 수건 선반, 수건을 칸칸이 채워 두면 돼요"
+   ],
+   "narration": "문 뒤 수건 선반, 수건을 칸칸이 채워 두면 돼요."
+  },
+  {
+   "idx": 4,
+   "start": 14.0,
+   "end": 20.0,
+   "dur": 6.0,
+   "lines": [
+    "셋 중에 제일 먼저 살 건?"
+   ],
+   "narration": "셋 중에 제일 먼저 살 건?"
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "caddy",
+   "src_in": 4.4333,
+   "sp": 1.0
+  },
+  {
+   "start": 1.5,
+   "dur": 3.0,
+   "kind": "band",
+   "punch": true,
+   "src": "caddy",
+   "src_in": 5.9667,
+   "sp": 1.0
+  },
+  {
+   "start": 4.5,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 7.8667,
+   "sp": 0.667
+  },
+  {
+   "start": 6.0,
+   "dur": 0.4667,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 6.2333,
+   "sp": 1.0
+  },
+  {
+   "start": 6.4667,
+   "dur": 0.8,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 3.1,
+   "sp": 1.0
+  },
+  {
+   "start": 7.2667,
+   "dur": 0.9333,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 4.5,
+   "sp": 1.0
+  },
+  {
+   "start": 8.2,
+   "dur": 0.8,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 5.4333,
+   "sp": 1.0
+  },
+  {
+   "start": 9.0,
+   "dur": 1.5,
+   "kind": "band",
+   "punch": true,
+   "src": "small",
+   "src_in": 9.2333,
+   "sp": 0.667
+  },
+  {
+   "start": 10.5,
+   "dur": 1.2333,
+   "kind": "band",
+   "punch": true,
+   "src": "small",
+   "src_in": 10.3,
+   "sp": 1.0
+  },
+  {
+   "start": 11.7333,
+   "dur": 1.1333,
+   "kind": "band",
+   "punch": true,
+   "src": "small",
+   "src_in": 11.5333,
+   "sp": 1.0
+  },
+  {
+   "start": 12.8667,
+   "dur": 1.1333,
+   "kind": "band",
+   "punch": true,
+   "src": "small",
+   "src_in": 12.6667,
+   "sp": 1.0
+  },
+  {
+   "start": 14.0,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "caddy",
+   "src_in": 8.8,
+   "sp": 1.0
+  },
+  {
+   "start": 14.7333,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "find",
+   "src_in": 7.95,
+   "sp": 1.0
+  },
+  {
+   "start": 15.4667,
+   "dur": 0.7333,
+   "kind": "band",
+   "punch": true,
+   "src": "small",
+   "src_in": 14.2,
+   "sp": 0.667
+  },
+  {
+   "start": 16.2,
+   "dur": 3.8,
+   "kind": "split",
+   "punch": true,
+   "src": [
+    "caddy",
+    "find",
+    "small"
+   ],
+   "src_in": [
+    10.8667,
+    6.7,
+    12.6667
+   ],
+   "sp": [
+    0.633,
+    0.57,
+    0.57
+   ]
+  }
+ ]
+}

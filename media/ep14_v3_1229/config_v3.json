@@ -1,0 +1,51 @@
+{
+ "shared": {
+  "meta": "실링홈 | 살림템",
+  "banner": "실링홈",
+  "ad": "광고"
+ },
+ "broll": "/workspace/work/ep14_bathroom_v3_1229/build_v3/broll.mp4",
+ "mix": "/workspace/work/ep14_bathroom_v3_1229/build_v3/mix.wav",
+ "timeline": "/workspace/work/ep14_bathroom_v3_1229/build_v3/timeline.json",
+ "captions": {
+  "1": [
+   "샤워 코너 선반,",
+   "칸마다 샴푸를 올려 두면 돼요"
+  ],
+  "2": [
+   "변기 위 수납함,",
+   "물탱크 위에 두고 휴지를 넣어요"
+  ],
+  "3": [
+   "문 뒤 수건 선반,",
+   "수건을 칸칸이 채워 두면 돼요"
+  ],
+  "4": [
+   "셋 중에",
+   "제일 먼저 살 건?"
+  ]
+ },
+ "big_caption": {
+  "block": 4,
+  "font": 78,
+  "line_h": 108,
+  "top_center": 562,
+  "line1_color": [
+   12,
+   12,
+   12
+  ],
+  "line2_color": [
+   27,
+   57,
+   119
+  ],
+  "both_at_once": true
+ },
+ "title": [
+  "13년차 주부가",
+  "욕실 바닥을 비운 방법"
+ ],
+ "out": "/workspace/work/ep14_bathroom_v3_1229/ep14_bathroom_v3_white_kr_ad.mp4",
+ "base_out": "/workspace/work/ep14_bathroom_v3_1229/build_v3/video"
+}

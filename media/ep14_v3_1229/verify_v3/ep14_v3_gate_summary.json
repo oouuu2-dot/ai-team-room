@@ -1,0 +1,78 @@
+{
+ "file": "ep14_bathroom_v3_white_kr_ad.mp4",
+ "bytes": 6753576,
+ "md5": "d5949d2941b9f8fc53aa2bde1cc410bd",
+ "frames": 600,
+ "duration_s": 20.0,
+ "lufs": -14.6,
+ "true_peak_dbfs": -1.1,
+ "lra_lu": 11.3,
+ "speech_sec": 7.727,
+ "speech_ratio_pct": 38.63,
+ "audio_stream_md5": "a58776d6fdfc7e40c151477a957fa2d5",
+ "video_stream_md5": "cf27c574afdcdc3a8db90794f3d0e564",
+ "layout_checks": {
+  "frames_ok": true,
+  "banner_ok": true,
+  "ad_ok": true,
+  "logo_ok": true,
+  "title_ok": true,
+  "meta_ok": true,
+  "rule_ok": true,
+  "result_cuts_blank_ok": true,
+  "caption_line1_ok": true,
+  "caption_line2_timing_ok": true,
+  "caption_line2_ok": true,
+  "gap_white_ok": true,
+  "big_caption_present_ok": true,
+  "big_caption_from_block_start_ok": true,
+  "big_caption_margin_ok": true,
+  "big_caption_only_block4_ok": true,
+  "bottom_white_ok": true,
+  "window_filled_ok": true,
+  "corner_round_ok": true
+ },
+ "layout_all_pass": true,
+ "layout_pass": "19/19",
+ "source_map_ok": true,
+ "forbidden_intro_min_mae": 33.53,
+ "first_cut": {
+  "best_src_t": 4.433,
+  "best_mae": 0.2,
+  "mae_at_4p43": 0.2,
+  "mae_sorted_top3": [
+   0.2,
+   1.23,
+   2.63
+  ],
+  "timeline_src_in": 4.4333,
+  "ok": true
+ },
+ "tampax_blur": {
+  "t0": 7.133,
+  "t1": 8.9,
+  "source_frames": 54,
+  "blurred_output_frames": 158,
+  "missing": [],
+  "missing_n": 0,
+  "ok": true
+ },
+ "bgm": {
+  "kind": "자체 합성 업비트 일렉트로닉 (120 BPM, C-G-Am-F)",
+  "copyright": "100% 자체 합성(numpy) — 외부 음원·샘플 없음, 저작권 이슈 0",
+  "first_beat_sec": 0.5,
+  "duck_db": -25.05,
+  "gap_boost_db": 6.0,
+  "voice_active_rms_db": -18.76,
+  "bgm_during_speech_rms_db": -43.48,
+  "measured_duck_diff_db": -24.72
+ },
+ "sfx_events": 23,
+ "sync_json_keys": [
+  "model",
+  "segments",
+  "text",
+  "vad_starts",
+  "duration"
+ ]
+}
