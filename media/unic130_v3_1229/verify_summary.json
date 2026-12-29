@@ -1,0 +1,362 @@
+{
+ "videos": {
+  "epA_europa_v3": {
+   "file": "epA_europa_v3_kr.mp4",
+   "size": 19689195,
+   "md5": "3ef9b7c283d84afc8b27f18c4d84409a",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "avg_frame_rate": "30/1",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "pix_fmt": "yuv420p",
+   "nb_frames": 570,
+   "duration": 19.0,
+   "bit_rate": 8290187,
+   "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": 19.0,
+    "bit_rate": 163808
+   },
+   "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 5.4,
+    "true_peak_dbfs": -3.3
+   },
+   "silence": {
+    "noise_db": -40,
+    "min_dur_s": 0.25,
+    "count": 0,
+    "silences": []
+   },
+   "decode": {
+    "decode_rc": 0,
+    "decode_stderr": ""
+   },
+   "motion": [
+    {
+     "id": "A1_hook",
+     "frames": 60,
+     "mean_abs_diff": 0.422,
+     "min_abs_diff": 0.171,
+     "max_abs_diff": 1.861
+    },
+    {
+     "id": "A2_ice",
+     "frames": 120,
+     "mean_abs_diff": 2.186,
+     "min_abs_diff": 1.947,
+     "max_abs_diff": 2.423
+    },
+    {
+     "id": "A3_cracks",
+     "frames": 150,
+     "mean_abs_diff": 2.488,
+     "min_abs_diff": 2.269,
+     "max_abs_diff": 2.595
+    },
+    {
+     "id": "A4_ocean",
+     "frames": 120,
+     "mean_abs_diff": 1.112,
+     "min_abs_diff": 0.01,
+     "max_abs_diff": 3.399
+    },
+    {
+     "id": "A5_moon",
+     "frames": 60,
+     "mean_abs_diff": 0.516,
+     "min_abs_diff": 0.312,
+     "max_abs_diff": 2.139
+    },
+    {
+     "id": "A6_sub",
+     "frames": 60,
+     "mean_abs_diff": 0.452,
+     "min_abs_diff": 0.33,
+     "max_abs_diff": 0.549
+    }
+   ],
+   "motion_frames_counted": 570
+  },
+  "epB_venus_v3": {
+   "file": "epB_venus_v3_kr.mp4",
+   "size": 11441562,
+   "md5": "0ff782d48faa1438ce1635ec58a28387",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "avg_frame_rate": "30/1",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "pix_fmt": "yuv420p",
+   "nb_frames": 570,
+   "duration": 19.0,
+   "bit_rate": 4817499,
+   "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": 19.0,
+    "bit_rate": 162727
+   },
+   "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 6.6,
+    "true_peak_dbfs": -3.2
+   },
+   "silence": {
+    "noise_db": -40,
+    "min_dur_s": 0.25,
+    "count": 0,
+    "silences": []
+   },
+   "decode": {
+    "decode_rc": 0,
+    "decode_stderr": ""
+   },
+   "motion": [
+    {
+     "id": "B1_hook",
+     "frames": 60,
+     "mean_abs_diff": 0.854,
+     "min_abs_diff": 0.554,
+     "max_abs_diff": 1.891
+    },
+    {
+     "id": "B2_heat",
+     "frames": 120,
+     "mean_abs_diff": 0.287,
+     "min_abs_diff": 0.018,
+     "max_abs_diff": 0.995
+    },
+    {
+     "id": "B3_air",
+     "frames": 150,
+     "mean_abs_diff": 0.93,
+     "min_abs_diff": 0.228,
+     "max_abs_diff": 4.817
+    },
+    {
+     "id": "B4_volcano",
+     "frames": 120,
+     "mean_abs_diff": 0.836,
+     "min_abs_diff": 0.046,
+     "max_abs_diff": 25.001
+    },
+    {
+     "id": "B5_ocean",
+     "frames": 60,
+     "mean_abs_diff": 0.327,
+     "min_abs_diff": 0.12,
+     "max_abs_diff": 1.21
+    },
+    {
+     "id": "B6a_vs_venus",
+     "frames": 24,
+     "mean_abs_diff": 0.266,
+     "min_abs_diff": 0.242,
+     "max_abs_diff": 0.294
+    },
+    {
+     "id": "B6b_vs_mars",
+     "frames": 36,
+     "mean_abs_diff": 0.088,
+     "min_abs_diff": 0.072,
+     "max_abs_diff": 0.106
+    }
+   ],
+   "motion_frames_counted": 570
+  }
+ },
+ "captions": {
+  "all_ok": true,
+  "changed": {
+   "A1_hook": {
+    "lines": [
+     "얼음 밑에",
+     "뭐가 숨어 있을까?"
+    ],
+    "line_count": 2,
+    "char_counts": [
+     5,
+     10
+    ],
+    "max_chars_in_line": 10,
+    "limit_chars": 12,
+    "limit_lines": 2,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "얼음 밑에 뭐가 숨어 있을까?",
+    "v2_lines": [
+     "목성 옆 이 하얀 달,",
+     "땅 아래에 뭐가",
+     "숨어 있을까?"
+    ]
+   },
+   "A6_sub": {
+    "lines": [
+     "뭐가 나올 것 같아?"
+    ],
+    "line_count": 1,
+    "char_counts": [
+     11
+    ],
+    "max_chars_in_line": 11,
+    "limit_chars": 12,
+    "limit_lines": 1,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "뭐가 나올 것 같아?",
+    "v2_lines": [
+     "여기 잠수함 보내면",
+     "뭐가 나올 것 같아?"
+    ]
+   },
+   "B1_hook": {
+    "lines": [
+     "수성보다 먼데",
+     "왜 더 뜨거울까?"
+    ],
+    "line_count": 2,
+    "char_counts": [
+     7,
+     9
+    ],
+    "max_chars_in_line": 9,
+    "limit_chars": 12,
+    "limit_lines": 2,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "수성보다 먼데 왜 더 뜨거울까?",
+    "v2_lines": [
+     "태양에서 두 번째인데,",
+     "왜 제일 가까운 수성보다",
+     "더 뜨거울까?"
+    ]
+   },
+   "B4_volcano": {
+    "lines": [
+     "지금도 화산이",
+     "살아 있을지 모른대요"
+    ],
+    "line_count": 2,
+    "char_counts": [
+     7,
+     11
+    ],
+    "max_chars_in_line": 11,
+    "limit_chars": 12,
+    "limit_lines": 2,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "지금도 화산이 살아 있을지 모른대요",
+    "v2_lines": [
+     "실제로 구 소련 탐사선도",
+     "착륙 후 약 2시간 만에",
+     "열과 압력을 못 버티고",
+     "멈췄어요"
+    ]
+   },
+   "B6a_vs_venus": {
+    "lines": [
+     "금성 vs 화성?"
+    ],
+    "line_count": 1,
+    "char_counts": [
+     9
+    ],
+    "max_chars_in_line": 9,
+    "limit_chars": 12,
+    "limit_lines": 1,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "금성 vs 화성?",
+    "v2_lines": [
+     "지구 다음 이사 갈 행성,",
+     "금성 vs 화성?"
+    ]
+   },
+   "B6b_vs_mars": {
+    "lines": [
+     "금성 vs 화성?"
+    ],
+    "line_count": 1,
+    "char_counts": [
+     9
+    ],
+    "max_chars_in_line": 9,
+    "limit_chars": 12,
+    "limit_lines": 1,
+    "exact_match": true,
+    "within_limit": true,
+    "text": "금성 vs 화성?",
+    "v2_lines": [
+     "지구 다음 이사 갈 행성,",
+     "금성 vs 화성?"
+    ]
+   }
+  },
+  "unchanged": {
+   "A2_ice": {
+    "same_as_v2": true,
+    "lines": [
+     "겉은 영하 160도 아래,",
+     "단단한 얼음 껍데기뿐인데"
+    ]
+   },
+   "A3_cracks": {
+    "same_as_v2": true,
+    "lines": [
+     "붉은 균열은 얼음 밑 물이",
+     "밀려 올라온 자국으로 봐요"
+    ]
+   },
+   "A4_ocean": {
+    "same_as_v2": true,
+    "lines": [
+     "지구 바다의 2배 넘는",
+     "액체 바다가 얼음 밑에",
+     "통째로 숨어 있음"
+    ]
+   },
+   "A5_moon": {
+    "same_as_v2": true,
+    "lines": [
+     "사실은 태양계에서",
+     "'외계 생명체 1순위'로",
+     "꼽히는 얼음 달"
+    ]
+   },
+   "B2_heat": {
+    "same_as_v2": true,
+    "lines": [
+     "밤낮없이 460도,",
+     "납이 물처럼 녹는 지옥 같은 온도"
+    ]
+   },
+   "B3_air": {
+    "same_as_v2": true,
+    "lines": [
+     "하늘을 덮은 두꺼운",
+     "이산화탄소 공기가 열기를",
+     "한 번 들어가면",
+     "못 빠져나가게 가둠"
+    ]
+   },
+   "B5_ocean": {
+    "same_as_v2": true,
+    "lines": [
+     "사실 금성에도 아주 옛날엔",
+     "바다가 있었을지 모른다는",
+     "연구가 있어요"
+    ]
+   }
+  }
+ }
+}
