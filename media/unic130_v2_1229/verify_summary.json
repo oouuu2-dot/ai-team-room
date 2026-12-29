@@ -1,0 +1,165 @@
+{
+ "videos": {
+  "epA_europa_v2": {
+   "file": "epA_europa_v2_kr.mp4",
+   "size": 19768693,
+   "md5": "8094937be0fecb740ccd66f1dc016a8e",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "avg_frame_rate": "30/1",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "pix_fmt": "yuv420p",
+   "nb_frames": 570,
+   "duration": 19.0,
+   "bit_rate": 8323660,
+   "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": 19.0,
+    "bit_rate": 163808
+   },
+   "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 5.4,
+    "true_peak_dbfs": -3.3
+   },
+   "decode": {
+    "decode_rc": 0,
+    "decode_stderr": ""
+   },
+   "motion": [
+    {
+     "id": "A1_hook",
+     "frames": 60,
+     "mean_abs_diff": 0.426,
+     "min_abs_diff": 0.178,
+     "max_abs_diff": 1.86
+    },
+    {
+     "id": "A2_ice",
+     "frames": 120,
+     "mean_abs_diff": 2.186,
+     "min_abs_diff": 1.947,
+     "max_abs_diff": 2.423
+    },
+    {
+     "id": "A3_cracks",
+     "frames": 150,
+     "mean_abs_diff": 2.488,
+     "min_abs_diff": 2.269,
+     "max_abs_diff": 2.595
+    },
+    {
+     "id": "A4_ocean",
+     "frames": 120,
+     "mean_abs_diff": 1.112,
+     "min_abs_diff": 0.01,
+     "max_abs_diff": 3.399
+    },
+    {
+     "id": "A5_moon",
+     "frames": 60,
+     "mean_abs_diff": 0.516,
+     "min_abs_diff": 0.312,
+     "max_abs_diff": 2.139
+    },
+    {
+     "id": "A6_sub",
+     "frames": 60,
+     "mean_abs_diff": 0.452,
+     "min_abs_diff": 0.323,
+     "max_abs_diff": 0.546
+    }
+   ],
+   "motion_frames_counted": 570
+  },
+  "epB_venus_v2": {
+   "file": "epB_venus_v2_kr.mp4",
+   "size": 11478887,
+   "md5": "704d46ea0fc83cd39354ac718f95680e",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "avg_frame_rate": "30/1",
+   "codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "pix_fmt": "yuv420p",
+   "nb_frames": 570,
+   "duration": 19.0,
+   "bit_rate": 4833215,
+   "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": 19.0,
+    "bit_rate": 162727
+   },
+   "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 6.6,
+    "true_peak_dbfs": -3.2
+   },
+   "decode": {
+    "decode_rc": 0,
+    "decode_stderr": ""
+   },
+   "motion": [
+    {
+     "id": "B1_hook",
+     "frames": 60,
+     "mean_abs_diff": 0.855,
+     "min_abs_diff": 0.557,
+     "max_abs_diff": 1.891
+    },
+    {
+     "id": "B2_heat",
+     "frames": 120,
+     "mean_abs_diff": 0.287,
+     "min_abs_diff": 0.018,
+     "max_abs_diff": 0.995
+    },
+    {
+     "id": "B3_air",
+     "frames": 150,
+     "mean_abs_diff": 0.93,
+     "min_abs_diff": 0.228,
+     "max_abs_diff": 4.817
+    },
+    {
+     "id": "B4_lander",
+     "frames": 120,
+     "mean_abs_diff": 0.836,
+     "min_abs_diff": 0.044,
+     "max_abs_diff": 24.999
+    },
+    {
+     "id": "B5_ocean",
+     "frames": 60,
+     "mean_abs_diff": 0.327,
+     "min_abs_diff": 0.12,
+     "max_abs_diff": 1.21
+    },
+    {
+     "id": "B6a_vs_venus",
+     "frames": 24,
+     "mean_abs_diff": 0.266,
+     "min_abs_diff": 0.241,
+     "max_abs_diff": 0.301
+    },
+    {
+     "id": "B6b_vs_mars",
+     "frames": 36,
+     "mean_abs_diff": 0.088,
+     "min_abs_diff": 0.074,
+     "max_abs_diff": 0.104
+    }
+   ],
+   "motion_frames_counted": 570
+  }
+ }
+}

@@ -1,0 +1,639 @@
+{
+ "task": "🪐 유닉 유로파·금성 v2 실사 영상 렌더 (2026-12-29)",
+ "output_dir": "work/unic130_v2_1229",
+ "script_source": "handoffs/🪐-유닉-유로파-금성-v2-실사-영상-렌더/plan.md (#900 수정 반영 대본, 토씨 그대로)",
+ "common_spec": {
+  "resolution": "1080x1920 (9:16, SAR 1:1)",
+  "fps": 30,
+  "video_codec": "H.264 High L4.0 yuv420p +faststart (crf 14, preset slow)",
+  "audio": "AAC LC 48kHz stereo 160k — 자체 합성 저음 앰비언트(make_audio.py, numpy) · 통합 -15.0 LUFS · TP -3.3/-3.2 dBFS",
+  "duration": 19.0,
+  "frames": 570,
+  "layout": {
+   "canvas": "#000000 (유닉 TOP 공식: 검은 배경 + 상단 자막 + 중앙 실사 밴드)",
+   "band": "1080x720 (3:2) at y=626..1346, 원본 클립을 3:2 크롭해 풀블리드",
+   "subtitle_font": "Noto Serif CJK KR Regular (명조체, 가벼운 톤) — SIL OFL 1.1",
+   "subtitle_area": "y 279..605 (상단 안전 여백 250px 아래, 밴드 시작 626 위) — 하단 1346..1920 비움(릴스 UI 안전)",
+   "hook": "0~2s 대본 문장을 화면 상단 중앙에 84px 명조체, 1줄 앰버 #FBC440 강조 + 흰색",
+   "readability": "명조체 67~84px, 검정 배경 위 흰색/앰버, 자막 그림자(blur 5) — 명암비 충분",
+   "no_blur": "상표·로고 블러 일절 없음(사용 클립 원본에 로고·워터마크 없음/해당 구간 회피)",
+   "no_tts": true,
+   "no_vector_ui": true,
+   "no_ai_images": true,
+   "no_ad_label": true
+  },
+  "audio_note": "외부 음원 0건 — numpy 합성 저음 드론(55Hz/49Hz 계열) + 저역 노이즈 + 컷 스웰. 라이선스 100% 안전"
+ },
+ "episodes": {
+  "epA_europa_v2": {
+   "file": "epA_europa_v2_kr.mp4",
+   "video": {
+    "file": "epA_europa_v2_kr.mp4",
+    "size": 19768693,
+    "md5": "8094937be0fecb740ccd66f1dc016a8e",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_frame_rate": "30/1",
+    "codec": "h264",
+    "profile": "High",
+    "level": 40,
+    "pix_fmt": "yuv420p",
+    "nb_frames": 570,
+    "duration": 19.0,
+    "bit_rate": 8323660,
+    "audio": {
+     "codec": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "duration": 19.0,
+     "bit_rate": 163808
+    },
+    "loudness": {
+     "integrated_lufs": -15.0,
+     "lra_lu": 5.4,
+     "true_peak_dbfs": -3.3
+    },
+    "decode": {
+     "decode_rc": 0,
+     "decode_stderr": ""
+    },
+    "motion": [
+     {
+      "id": "A1_hook",
+      "frames": 60,
+      "mean_abs_diff": 0.426,
+      "min_abs_diff": 0.178,
+      "max_abs_diff": 1.86
+     },
+     {
+      "id": "A2_ice",
+      "frames": 120,
+      "mean_abs_diff": 2.186,
+      "min_abs_diff": 1.947,
+      "max_abs_diff": 2.423
+     },
+     {
+      "id": "A3_cracks",
+      "frames": 150,
+      "mean_abs_diff": 2.488,
+      "min_abs_diff": 2.269,
+      "max_abs_diff": 2.595
+     },
+     {
+      "id": "A4_ocean",
+      "frames": 120,
+      "mean_abs_diff": 1.112,
+      "min_abs_diff": 0.01,
+      "max_abs_diff": 3.399
+     },
+     {
+      "id": "A5_moon",
+      "frames": 60,
+      "mean_abs_diff": 0.516,
+      "min_abs_diff": 0.312,
+      "max_abs_diff": 2.139
+     },
+     {
+      "id": "A6_sub",
+      "frames": 60,
+      "mean_abs_diff": 0.452,
+      "min_abs_diff": 0.323,
+      "max_abs_diff": 0.546
+     }
+    ],
+    "motion_frames_counted": 570
+   },
+   "segments": [
+    {
+     "id": "A1_hook",
+     "dur": 2.0,
+     "src": "13163_WaterVaporEuropa.mp4",
+     "src_t": 0.4,
+     "crop": [
+      100,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "목성 옆 이 하얀 달,",
+      "땅 아래에 뭐가",
+      "숨어 있을까?"
+     ],
+     "highlights": {
+      "0": [
+       "하얀 달"
+      ]
+     },
+     "note": "SVS 13163 Water Vapor Plumes on Europa — Jupiter + Europa crescent (0.4–2.4s)",
+     "src_clip_in_out": [
+      0.4,
+      2.4
+     ]
+    },
+    {
+     "id": "A2_ice",
+     "dur": 4.0,
+     "src": "Shot-011B.mp4",
+     "src_t": 11.0,
+     "crop": [
+      300,
+      0,
+      3240,
+      2160
+     ],
+     "lines": [
+      "겉은 영하 160도 아래,",
+      "단단한 얼음 껍데기뿐인데"
+     ],
+     "highlights": {
+      "0": [
+       "160도 아래"
+      ]
+     },
+     "note": "Europa Clipper Mission Animation: Europa Flyby (Shot-011B) — 11.0–15.0s",
+     "src_clip_in_out": [
+      11.0,
+      15.0
+     ]
+    },
+    {
+     "id": "A3_cracks",
+     "dur": 5.0,
+     "src": "Shot-011B.mp4",
+     "src_t": 15.5,
+     "crop": [
+      300,
+      0,
+      3240,
+      2160
+     ],
+     "lines": [
+      "붉은 균열은 얼음 밑 물이",
+      "밀려 올라온 자국으로 봐요"
+     ],
+     "highlights": {
+      "0": [
+       "붉은 균열"
+      ]
+     },
+     "note": "Europa Clipper Mission Animation: Europa Flyby (Shot-011B) 4K — 15.5–20.5s 표면 균열/lineae 비행",
+     "src_clip_in_out": [
+      15.5,
+      20.5
+     ]
+    },
+    {
+     "id": "A4_ocean",
+     "dur": 4.0,
+     "src": "13163_WaterVaporEuropa.mp4",
+     "src_t": 18.4,
+     "crop": [
+      150,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "지구 바다의 2배 넘는",
+      "액체 바다가 얼음 밑에",
+      "통째로 숨어 있음"
+     ],
+     "highlights": {
+      "0": [
+       "2배"
+      ]
+     },
+     "note": "SVS 13163 — Europa interior cutaway, blue ocean layer (18.4–22.4s)",
+     "src_clip_in_out": [
+      18.4,
+      22.4
+     ]
+    },
+    {
+     "id": "A5_moon",
+     "dur": 2.0,
+     "src": "13163_WaterVaporEuropa.mp4",
+     "src_t": 16.0,
+     "crop": [
+      270,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "사실은 태양계에서",
+      "'외계 생명체 1순위'로",
+      "꼽히는 얼음 달"
+     ],
+     "highlights": {
+      "1": [
+       "1순위"
+      ]
+     },
+     "note": "SVS 13163 — Europa globe in front of Jupiter (16.0–18.0s)",
+     "src_clip_in_out": [
+      16.0,
+      18.0
+     ]
+    },
+    {
+     "id": "A6_sub",
+     "dur": 2.0,
+     "src": "13163_WaterVaporEuropa.mp4",
+     "src_t": 75.0,
+     "crop": [
+      150,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "여기 잠수함 보내면",
+      "뭐가 나올 것 같아?"
+     ],
+     "highlights": {
+      "0": [
+       "잠수함"
+      ]
+     },
+     "note": "SVS 13163 — Europa surface geyser plumes with Jupiter (75.0–77.0s)",
+     "src_clip_in_out": [
+      75.0,
+      77.0
+     ]
+    }
+   ]
+  },
+  "epB_venus_v2": {
+   "file": "epB_venus_v2_kr.mp4",
+   "video": {
+    "file": "epB_venus_v2_kr.mp4",
+    "size": 11478887,
+    "md5": "704d46ea0fc83cd39354ac718f95680e",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_frame_rate": "30/1",
+    "codec": "h264",
+    "profile": "High",
+    "level": 40,
+    "pix_fmt": "yuv420p",
+    "nb_frames": 570,
+    "duration": 19.0,
+    "bit_rate": 4833215,
+    "audio": {
+     "codec": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "duration": 19.0,
+     "bit_rate": 162727
+    },
+    "loudness": {
+     "integrated_lufs": -15.0,
+     "lra_lu": 6.6,
+     "true_peak_dbfs": -3.2
+    },
+    "decode": {
+     "decode_rc": 0,
+     "decode_stderr": ""
+    },
+    "motion": [
+     {
+      "id": "B1_hook",
+      "frames": 60,
+      "mean_abs_diff": 0.855,
+      "min_abs_diff": 0.557,
+      "max_abs_diff": 1.891
+     },
+     {
+      "id": "B2_heat",
+      "frames": 120,
+      "mean_abs_diff": 0.287,
+      "min_abs_diff": 0.018,
+      "max_abs_diff": 0.995
+     },
+     {
+      "id": "B3_air",
+      "frames": 150,
+      "mean_abs_diff": 0.93,
+      "min_abs_diff": 0.228,
+      "max_abs_diff": 4.817
+     },
+     {
+      "id": "B4_lander",
+      "frames": 120,
+      "mean_abs_diff": 0.836,
+      "min_abs_diff": 0.044,
+      "max_abs_diff": 24.999
+     },
+     {
+      "id": "B5_ocean",
+      "frames": 60,
+      "mean_abs_diff": 0.327,
+      "min_abs_diff": 0.12,
+      "max_abs_diff": 1.21
+     },
+     {
+      "id": "B6a_vs_venus",
+      "frames": 24,
+      "mean_abs_diff": 0.266,
+      "min_abs_diff": 0.241,
+      "max_abs_diff": 0.301
+     },
+     {
+      "id": "B6b_vs_mars",
+      "frames": 36,
+      "mean_abs_diff": 0.088,
+      "min_abs_diff": 0.074,
+      "max_abs_diff": 0.104
+     }
+    ],
+    "motion_frames_counted": 570
+   },
+   "segments": [
+    {
+     "id": "B1_hook",
+     "dur": 2.0,
+     "src": "viam_13640.mp4",
+     "src_t": 62.2,
+     "crop": [
+      180,
+      0,
+      1080,
+      720
+     ],
+     "lines": [
+      "태양에서 두 번째인데,",
+      "왜 제일 가까운 수성보다",
+      "더 뜨거울까?"
+     ],
+     "highlights": {
+      "0": [
+       "두 번째"
+      ]
+     },
+     "note": "SVS 13640 Venus in a Minute — 태양 + 행성 궤도 줌아웃(금성/수성 transit) 62.2–64.2s",
+     "src_clip_in_out": [
+      62.2,
+      64.2
+     ]
+    },
+    {
+     "id": "B2_heat",
+     "dur": 4.0,
+     "src": "VenusEvo_4k.mp4",
+     "src_t": 24.0,
+     "crop": [
+      902,
+      0,
+      3240,
+      2160
+     ],
+     "lines": [
+      "밤낮없이 460도,",
+      "납이 물처럼 녹는 지옥 같은 온도"
+     ],
+     "highlights": {
+      "0": [
+       "460도"
+      ]
+     },
+     "note": "SVS 20308 Evolution of Venus (4K master) — volcanic/lava surface (24.0–28.0s)",
+     "src_clip_in_out": [
+      24.0,
+      28.0
+     ]
+    },
+    {
+     "id": "B3_air",
+     "dur": 5.0,
+     "src": "mysterious_13339.mp4",
+     "src_t": 105.0,
+     "crop": [
+      150,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "하늘을 덮은 두꺼운",
+      "이산화탄소 공기가 열기를",
+      "한 번 들어가면",
+      "못 빠져나가게 가둠"
+     ],
+     "highlights": {
+      "1": [
+       "이산화탄소"
+      ]
+     },
+     "note": "SVS 13339 The Mysterious Planet — thick global cloud deck → globe (105.0–110.0s)",
+     "src_clip_in_out": [
+      105.0,
+      110.0
+     ]
+    },
+    {
+     "id": "B4_lander",
+     "dur": 4.0,
+     "src": "viam_13640.mp4",
+     "src_t": 33.5,
+     "crop": [
+      100,
+      0,
+      1080,
+      720
+     ],
+     "lines": [
+      "실제로 구 소련 탐사선도",
+      "착륙 후 약 2시간 만에",
+      "열과 압력을 못 버티고",
+      "멈췄어요"
+     ],
+     "highlights": {
+      "1": [
+       "2시간"
+      ]
+     },
+     "note": "SVS 13640 Venus in a Minute — 금성 화산 폭발 → 칼데라 지표 (33.5–37.5s)",
+     "src_clip_in_out": [
+      33.5,
+      37.5
+     ]
+    },
+    {
+     "id": "B5_ocean",
+     "dur": 2.0,
+     "src": "VenusEvo_4k.mp4",
+     "src_t": 0.0,
+     "crop": [
+      902,
+      0,
+      3240,
+      2160
+     ],
+     "lines": [
+      "사실 금성에도 아주 옛날엔",
+      "바다가 있었을지 모른다는",
+      "연구가 있어요"
+     ],
+     "highlights": {
+      "1": [
+       "바다"
+      ]
+     },
+     "note": "SVS 20308 Evolution of Venus — early Venus with ocean (0.0–2.0s)",
+     "src_clip_in_out": [
+      0.0,
+      2.0
+     ]
+    },
+    {
+     "id": "B6a_vs_venus",
+     "dur": 0.8,
+     "src": "venus_topo_1080p30.mp4",
+     "src_t": 9.0,
+     "crop": [
+      150,
+      0,
+      1620,
+      1080
+     ],
+     "lines": [
+      "지구 다음 이사 갈 행성,",
+      "금성 vs 화성?"
+     ],
+     "highlights": {},
+     "note": "SVS 3728 — Magellan radar Venus globe 회전 (9.0–9.8s)",
+     "src_clip_in_out": [
+      9.0,
+      9.8
+     ]
+    },
+    {
+     "id": "B6b_vs_mars",
+     "dur": 1.2,
+     "src": "rotating_mars_1080p.mp4",
+     "src_t": 30.0,
+     "crop": [
+      563,
+      204,
+      1010,
+      673
+     ],
+     "lines": [
+      "지구 다음 이사 갈 행성,",
+      "금성 vs 화성?"
+     ],
+     "highlights": {},
+     "note": "SVS 30338 Rotating Mars — Mars globe (30.0–31.2s)",
+     "src_clip_in_out": [
+      30.0,
+      31.2
+     ]
+    }
+   ]
+  }
+ },
+ "sources": {
+  "13163_WaterVaporEuropa.mp4": {
+   "title": "Water Vapor Plumes on Europa (NASA SVS #13163)",
+   "page": "https://svs.gsfc.nasa.gov/13163/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013100/a013163/13163_WaterVaporEuropa_YouTubeHD.mp4",
+   "credit": "NASA's Goddard Space Flight Center / Scientific Visualization Studio",
+   "license": "NASA Media Usage Guidelines — NASA content generally not copyrighted (public domain), free to use with credit",
+   "src_spec": "1920x1080 · 30fps · 106.3s",
+   "content_type": "official NASA SVS animation (moving CG visualization)",
+   "caveat": "원본 8.2~14s 'EUROPA' 라벨, 63~67s 'OVER 2,000 TONS OF WATER' 자막(타인/원본 자막) 구간은 사용하지 않음",
+   "local_file": "work/unic130_v2_1229/src_raw/13163_WaterVaporEuropa.mp4",
+   "size_bytes": 211137748,
+   "md5": "2b8d84e62f8342f699832bb1b1569983"
+  },
+  "Shot-011B.mp4": {
+   "title": "Mission Animation: Europa Flyby (Shot-011B_v008) — Europa Clipper",
+   "page": "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/mission-animation-europa-flyby/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/missions/europa-clipper/videos/Shot-011B_v008.mp4",
+   "credit": "NASA/JPL-Caltech",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "3840x2160 · 60fps · 39.68s",
+   "content_type": "official NASA/JPL Europa Clipper mission animation (moving CG)",
+   "caveat": "온보드 자막·워터마크 없음",
+   "local_file": "work/unic130_v2_1229/src_raw/Shot-011B.mp4",
+   "size_bytes": 199242491,
+   "md5": "a92b1a3f0e81e3e7021aa2d6ba8981f9"
+  },
+  "VenusEvo_4k.mp4": {
+   "title": "Evolution of Venus Animations (#20308) — VenusEvoSeq01to03_21_9_4k",
+   "page": "https://svs.gsfc.nasa.gov/20308/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020308/VenusEvoSeq01to03_21_9_4k.mp4",
+   "credit": "NASA's Scientific Visualization Studio (Michael Lentz)",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "5044x2160 (21:9) · 59.94fps · 43.86s",
+   "content_type": "official NASA SVS evolution-of-Venus animation (moving CG)",
+   "caveat": "온보드 자막·워터마크 없음",
+   "local_file": "work/unic130_v2_1229/src_raw/VenusEvo_4k.mp4",
+   "size_bytes": 11142506,
+   "md5": "9b564d6477af0c67fca04c6d1871f715"
+  },
+  "viam_13640.mp4": {
+   "title": "Venus in a Minute (#13640) — VIAM_MASTER_13640_facebook_720",
+   "page": "https://svs.gsfc.nasa.gov/13640/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013600/a013640/VIAM_MASTER_13640_facebook_720.mp4",
+   "credit": "NASA's Goddard Space Flight Center / SVS (producer James Tralie)",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "1280x720 · 29.97fps · 72.38s (원본 4K VIAM_MASTER_13640.mp4 3840x2160 존재; 밴드 1080x720 크롭이 1:1 무스케일이 되도록 720 버전 사용)",
+   "content_type": "official NASA SVS animation (moving CG)",
+   "caveat": "온보드 자막·로고('VENUS' 타이틀 2~6s) 구간은 사용하지 않음; 사용 구간 자막 없음",
+   "local_file": "work/unic130_v2_1229/src_raw/viam_13640.mp4",
+   "size_bytes": 92433482,
+   "md5": "3662d47e566d82866fb8a471e9841755"
+  },
+  "mysterious_13339.mp4": {
+   "title": "The Mysterious Planet (#13339) — 13339_The_Mysterious_Planet_youtubeHD",
+   "page": "https://svs.gsfc.nasa.gov/13339/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013300/a013339/13339_The_Mysterious_Planet_youtubeHD.mp4",
+   "credit": "NASA's Scientific Visualization Studio (David Ladd / Michael Lentz)",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "1920x1080 · 29.97fps · 133.97s",
+   "content_type": "official NASA SVS animation (moving CG)",
+   "caveat": "122s~ 'VENUS' 타이틀·엔드카드 구간은 사용하지 않음",
+   "local_file": "work/unic130_v2_1229/src_raw/mysterious_13339.mp4",
+   "size_bytes": 268603383,
+   "md5": "2d5844ab2571ea18e0c7444db0b5fbe1"
+  },
+  "venus_topo_1080p30.mp4": {
+   "title": "Magellan: Venus False-Color Terrain (#3728) — venus_topo_1080p30",
+   "page": "https://science.nasa.gov/svs/magellan-venus-false-color-terrain/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003700/a003728/venus_topo_1080p30.mp4",
+   "credit": "NASA's Scientific Visualization Studio (Ernie Wright)",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "1920x1080 · 30fps · 60.0s",
+   "content_type": "official NASA SVS Magellan radar Venus globe animation (moving CG)",
+   "caveat": "온보드 자막·워터마크 없음",
+   "local_file": "work/unic130_v2_1229/src_raw/venus_topo_1080p30.mp4",
+   "size_bytes": 30197780,
+   "md5": "495ea5b8f51b54c4bca8bbd68c717585"
+  },
+  "rotating_mars_1080p.mp4": {
+   "title": "Rotating Mars (#30338) — rotating_mars_1080p",
+   "page": "https://science.nasa.gov/svs/rotating-mars/",
+   "direct_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030300/a030338/rotating_mars_1080p.mp4",
+   "credit": "NASA's Scientific Visualization Studio / NASA/JPL-Caltech (Scott David Hulme, Viking data)",
+   "license": "NASA Media Usage Guidelines — public domain, free to use with credit",
+   "src_spec": "1920x1080 · 30fps · 119.97s",
+   "content_type": "official NASA SVS rotating Mars globe animation (moving CG)",
+   "caveat": "온보드 자막·워터마크 없음",
+   "local_file": "work/unic130_v2_1229/src_raw/rotating_mars_1080p.mp4",
+   "size_bytes": 25716625,
+   "md5": "1201017609c0b8fbeff41720e3c2b8bb"
+  }
+ },
+ "not_used_candidates": [
+  "GreatLakesEuropa.mp4 (SVS #11176 Europa's Chaos Terrains, 960x540) — 붉은 균열 접사는 있으나 NASA 애니메이션의 정지 이미지 줌 구간이라 '움직이는 클립' 기준에서 제외",
+  "Shot-013A.mp4 / Shot-009.mp4 / PIA26463.mp4 (Europa Clipper) — 후보로 확인, 최종 미사용",
+  "underwater_robots.mp4 (JPL SWIM 수영 로봇) — 자막 오버레이가 있어 미사용",
+  "VenusEvoSequence01_1080p60.mp4 · VenusEvoSequence02_1080p60.mp4 · VenusEvoSequence03_1080p60.mp4 — 4K 통합본(VenusEvo_4k.mp4)으로 대체",
+  "3728_Venus_music-540-MASTER_high.mp4 (540p) — 1080p venus_topo로 대체"
+ ]
+}
