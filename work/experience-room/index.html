@@ -83,6 +83,21 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
 .seg.on .n{background:rgba(255,255,255,.2);color:#fff}
 .seg.applied{color:var(--ink3)}
 .seg.applied.has{color:var(--brand-d);border-color:var(--green);background:var(--brand-soft)}
+/* ── 유형 체크 필터 (구매평·블로그·쿠팡·인스타·기타) ── */
+.tfilter{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.tfilter .tchip{display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 9px 0 8px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:11px;font-weight:800;color:var(--ink3);cursor:pointer;white-space:nowrap;letter-spacing:-.2px;line-height:1;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tfilter .tchip input{-webkit-appearance:none;appearance:none;width:14px;height:14px;flex:0 0 auto;margin:0;border-radius:4px;border:1.5px solid #C7D3CA;background:#fff;position:relative;cursor:pointer}
+.tfilter .tchip input:checked{background:var(--brand);border-color:var(--brand)}
+.tfilter .tchip input:checked::after{content:"";position:absolute;left:3.4px;top:1px;width:3.6px;height:7px;border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(40deg)}
+.tfilter .tchip input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tfilter .tchip.on{border-color:var(--green-2);background:var(--brand-soft);color:var(--brand-d)}
+.tfilter .tchip .n{margin-left:1px;font-size:9.5px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tfilter .tchip.on .n{color:var(--brand-d);opacity:.85}
+.tfilter .tall{margin-left:auto;height:29px;padding:0 4px;border:0;background:none;font-size:10.5px;font-weight:800;color:var(--brand-d);
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.tfilter .tall:active{opacity:.6}
 .fmeta{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;font-weight:800;color:var(--ink3);flex-wrap:wrap}
 .fmeta .sq{width:4px;height:4px;border-radius:50%;background:var(--green-2);flex:0 0 auto}
 .fmeta .sp{margin-left:auto;color:var(--brand-d);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -469,6 +484,7 @@ body.pm-open{overflow:hidden}
         <button type="button" class="seg" data-range="all">전체 기간 보기 <span class="n" id="segAllN">0</span></button>
         <button type="button" class="seg applied" id="segApplied">🧾 신청완료 <span class="n" id="segDoneN">0</span>건 · 보기</button>
       </div>
+      <div class="tfilter" id="typeFilter" role="group" aria-label="유형 필터"></div>
       <div class="fmeta">
         <span class="sq"></span><span id="fState">—</span>
         <span class="sp" id="sortBtn">마감 임박순</span>
@@ -490,6 +506,7 @@ body.pm-open{overflow:hidden}
       사이트마다 모집 기간이 달라서 3일 이내 마감만 담았고, 리뷰플레이스는 3일 이내 건이 많아 <b>위 사이트 칩</b>으로 좁혀 보세요.
       마감일(D-day)은 접속한 날짜로 다시 계산되니, 내일 열면 오늘 마감 건은 자동으로 빠져요.<br>
       <b>사이트</b> · 무신사(preuser) · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰(revu.net) 다섯 곳을 직접 확인했어요. 레뷰는 로그인 후 제품 캠페인 최신 목록에서 모집중·마감 3일 이내만 담았어요.<br>
+      <b>유형</b> · 위 체크박스 칩으로 보고 싶은 유형만 고를 수 있어요(고른 유형끼리는 OR, 사이트·기간·신청완료 제외와는 AND). <b>구매평</b>은 구매평·배송형 구매평·스마트스토어/자사몰 리뷰와 무신사 상품 후기, <b>블로그</b>는 블로그 글, <b>쿠팡</b>은 브랜드 칸에 ‘쿠팡’이 붙은 캠페인(구매평과 함께 매칭), <b>인스타</b>는 인스타·릴스, <b>기타</b>는 클립·쇼츠·유튜브·방문형처럼 앞 4개에 안 들어가는 캠페인이에요. 고른 유형은 이 기기에 저장돼요.<br>
       <b>중복 제외</b> · <code>신청완료</code>를 누르면 이 기기(<code>localStorage</code>)에 저장돼 목록에서 숨겨요. 실제 무신사 응모 기록과는 별개라, 응모한 건은 직접 한 번 표시해 주세요.<br>
       <b>경쟁률</b> = 신청자 ÷ 모집 인원. 신청자 수는 조회 시점 값이라 계속 늘어나요.
     </p>
@@ -592,6 +609,7 @@ body.pm-open{overflow:hidden}
   var KCHECK = 'portal.exp.checks.v1';
   var KSENT = 'portal.exp.sent.v1';
   var KAPPLIED = 'portal.exp.applied.v1';   /* 신청완료(중복 제외) 기록 */
+  var KTYPE = 'portal.exp.types.v1';        /* 보고 싶은 유형 체크(구매평·블로그·쿠팡·인스타·기타) */
   var DATA_JSON = './data/musinsa-open.json'; /* 없으면 무시 (단일 파일 배포용) */
   var OTHER_JSON = './data/others-open.json';  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 */
   var REVU_JSON = './data/revu-open.json';     /* 레뷰(revu.net) 로그인 수집분 */
@@ -771,6 +789,22 @@ body.pm-open{overflow:hidden}
   /* applied: { "m50555": "2026-12-02 12:05", ... } */
   var applied = lsGet(KAPPLIED, {}); if(!applied || typeof applied !== 'object' || Array.isArray(applied)) applied = {};
 
+  /* 유형 체크 — 기본은 구매평·블로그·쿠팡만 ON, 인스타·기타는 OFF. 바꾼 값은 이 기기에 저장 */
+  var TYPE_DEFS = [
+    { k:'purchase', label:'구매평', tip:'구매평 · 배송형 구매평 · 스마트스토어/자사몰 리뷰 · 무신사 상품 후기' },
+    { k:'blog',     label:'블로그', tip:'블로그' },
+    { k:'coupang',  label:'쿠팡',   tip:'쿠팡 · 쿠팡/로켓프레시 · 쿠팡/블로그' },
+    { k:'insta',    label:'인스타', tip:'인스타 · 릴스' },
+    { k:'etc',      label:'기타',   tip:'클립 · 쇼츠 · 유튜브 · 방문형 등' }
+  ];
+  var TYPE_KEYS = TYPE_DEFS.map(function(d){ return d.k; });
+  var TYPE_DEFAULT = ['purchase','blog','coupang'];
+  var typeSel = (function(){
+    var v = lsGet(KTYPE, null);
+    if(!Array.isArray(v)) return TYPE_DEFAULT.slice();
+    return TYPE_KEYS.filter(function(k){ return v.indexOf(k) >= 0; });
+  })();
+
   /* ───────── 날짜 / D-day ───────── */
   function pad(n){ return (n<10?'0':'')+n; }
   function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
@@ -812,9 +846,89 @@ body.pm-open{overflow:hidden}
   }
   function isOn(id){ return checked.indexOf(id) >= 0; }
 
+  /* ───────── 유형 버킷 (구매평 · 블로그 · 쿠팡 · 인스타 · 기타) ─────────
+     수집 데이터 필드 기준 —
+       · 리뷰플레이스·리뷰노트·택배의여왕(t 배열): purchase→구매평, blog→블로그,
+         insta/reels→인스타, visit/clip/yt/short→기타
+       · 쿠팡: 브랜드(b) 칸에 '쿠팡' 포함(쿠팡 · 쿠팡/로켓프레시/블로그 등) → 쿠팡 (t에 purchase가 있으면 구매평에도 매칭)
+       · 레뷰(mt): '인스타그램'→인스타, '블로그'→블로그, 유튜브·클립·기타→기타
+       · 무신사(preuser): 채널 태그가 없고 무신사 상품 후기(체험단 후기)라 구매평으로 분류
+       · 위 4개(구매평·블로그·쿠팡·인스타)에 하나도 안 들어가는 캠페인(채널 태그 없음 포함)만 기타 */
+  function typeSetOf(it){
+    if(it._ty) return it._ty;
+    var s = siteOf(it), out = [], t = it.t || [];
+    if(s === 'm'){
+      out.push('purchase');
+    } else if(s === 'rv'){
+      var mt = String(it.mt || '');
+      if(mt.indexOf('인스타') >= 0) out.push('insta');
+      if(mt.indexOf('블로그') >= 0) out.push('blog');
+      if(!out.length) out.push('etc');
+    } else {
+      if(t.indexOf('purchase') >= 0) out.push('purchase');
+      if(t.indexOf('blog') >= 0) out.push('blog');
+      if(String(it.b || '').indexOf('쿠팡') >= 0) out.push('coupang');
+      if(t.indexOf('insta') >= 0 || t.indexOf('reels') >= 0) out.push('insta');
+      if(!out.length) out.push('etc');
+    }
+    it._ty = out;
+    return out;
+  }
+  function typeMatch(it){
+    var ts = typeSetOf(it);
+    for(var i = 0; i < ts.length; i++){ if(typeSel.indexOf(ts[i]) >= 0) return true; }
+    return false;
+  }
+  function typeLabelList(){
+    if(!typeSel.length) return '유형 없음';
+    if(typeSel.length === TYPE_KEYS.length) return '모든 유형';
+    return TYPE_DEFS.filter(function(d){ return typeSel.indexOf(d.k) >= 0; }).map(function(d){ return d.label; }).join('·');
+  }
+  /* 유형 칩 줄 — 개수(N)는 지금 조건(기간·사이트·신청완료 제외) 안에서 그 유형에 해당하는 건수 */
+  function paintTypeFilter(all){
+    var host = $('#typeFilter');
+    if(!host) return;
+    var pool = all.filter(function(it){
+      if(isApplied(it.id)) return false;
+      if(siteFilter !== 'all' && siteOf(it) !== siteFilter) return false;
+      return inRange(it);
+    });
+    var counts = {};
+    TYPE_KEYS.forEach(function(k){ counts[k] = 0; });
+    pool.forEach(function(it){
+      typeSetOf(it).forEach(function(k){ if(counts[k] != null) counts[k]++; });
+    });
+    host.innerHTML = '';
+    TYPE_DEFS.forEach(function(d){
+      var on = typeSel.indexOf(d.k) >= 0;
+      var lb = document.createElement('label');
+      lb.className = 'tchip' + (on ? ' on' : '');
+      lb.setAttribute('data-type', d.k);
+      lb.title = d.tip;
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = on;
+      cb.setAttribute('data-type', d.k);
+      cb.setAttribute('aria-label', d.label + ' ' + counts[d.k] + '건 보기');
+      lb.appendChild(cb);
+      lb.appendChild(document.createTextNode(d.label));
+      lb.appendChild(el('span', 'n', fmt(counts[d.k])));
+      host.appendChild(lb);
+    });
+    var allOn = typeSel.length === TYPE_KEYS.length;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'typeAll';
+    b.className = 'tall';
+    b.textContent = allOn ? '전체해제' : '전체선택';
+    b.setAttribute('aria-label', allOn ? '유형 전체 해제' : '유형 전체 선택');
+    host.appendChild(b);
+  }
+
   function baseList(){
     return Object.keys(ITEMS).map(function(id){ return ITEMS[id]; }).filter(function(it){
       if(siteFilter !== 'all' && siteOf(it) !== siteFilter) return false;
+      if(!typeMatch(it)) return false;
       return !isApplied(it.id);
     });
   }
@@ -875,6 +989,8 @@ body.pm-open{overflow:hidden}
       var lb = chLabel(t);
       if(lb) meta.appendChild(el('span', 'tchip ch-' + t, lb));
     });
+    /* 무신사 체험단은 채널 태그가 없지만 무신사 상품 후기라 '구매평' 유형 — 배지로도 보여 준다 */
+    if(siteOf(it) === 'm') meta.appendChild(el('span', 'tchip ch-purchase', '구매평'));
     if(it.n != null && it.a != null){
       meta.appendChild(el('span', null, fmt(it.n) + '명 모집'));
       meta.appendChild(el('i', null, '·'));
@@ -912,7 +1028,7 @@ body.pm-open{overflow:hidden}
   }
 
   function paintSiteLine(all){
-    var soon = all.filter(function(it){ var d = dday(it.e); return d >= 0 && d <= 3; });
+    var soon = all.filter(function(it){ return !isApplied(it.id) && typeMatch(it); }).filter(function(it){ var d = dday(it.e); return d >= 0 && d <= 3; });
     var parts = [];
     SITE_ORDER.forEach(function(s){
       var n = soon.filter(function(it){ return siteOf(it) === s; }).length;
@@ -928,6 +1044,8 @@ body.pm-open{overflow:hidden}
     var host = $('#siteFilter');
     host.innerHTML = '';
     var pool = all.filter(function(it){ return !isApplied(it.id); }).filter(function(it){
+      return typeMatch(it);
+    }).filter(function(it){
       return range === 'all' ? true : (function(){ var d = dday(it.e); return d >= 0 && d <= 3; })();
     });
     function chip(key, label, n, cls){
@@ -965,12 +1083,14 @@ body.pm-open{overflow:hidden}
     $('#todayChip').textContent = wd(TODAY_S) + ' 기준';
     paintSiteLine(all);
     paintSiteFilter(all);
+    paintTypeFilter(all);
 
     var segA = $('#segApplied');
     segA.classList.toggle('has', Object.keys(applied).length > 0);
     $$('.seg[data-range]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-range') === range); });
     $('#sortBtn').textContent = sortMode === 'due' ? '마감 임박순 (D-day → 경쟁률)' : '경쟁률 낮은 순';
     $('#fState').textContent = (siteFilter === 'all' ? '' : SITE[siteFilter].n + ' · ') +
+      typeLabelList() + ' · ' +
       (range === '3' ? '3일 이내 마감 ' : '전체 기간 ') + list.length + '건' +
       (list.length > visible ? ' 중 ' + visible + '건 표시' : '') +
       (Object.keys(applied).length ? ' · 신청완료 ' + Object.keys(applied).length + '건 숨김' : '');
@@ -978,9 +1098,13 @@ body.pm-open{overflow:hidden}
     if(!list.length){
       var e = $('#emptyBox');
       e.classList.remove('hidden');
-      e.innerHTML = range === '3'
-        ? '<b>3일 이내 마감이 지금은 없어요</b>“전체 기간 보기”나 다른 사이트 칩으로 바꾸면 마감이 남은 캠페인을 볼 수 있어요.'
-        : '<b>표시할 캠페인이 없어요</b>수집분을 모두 신청완료로 정리했어요. 위 “신청완료 보기”에서 되돌릴 수 있어요.';
+      if(!typeSel.length){
+        e.innerHTML = '<b>유형이 하나도 체크되지 않았어요</b>위 유형 칩에서 보고 싶은 유형(구매평·블로그·쿠팡 등)을 체크하거나 “전체선택”을 눌러 주세요.';
+      } else if(range === '3'){
+        e.innerHTML = '<b>3일 이내 마감이 지금은 없어요</b>“전체 기간 보기”·다른 사이트 칩·유형 칩(전체선택)을 바꾸면 마감이 남은 캠페인을 볼 수 있어요.';
+      } else {
+        e.innerHTML = '<b>표시할 캠페인이 없어요</b>사이트·유형 칩을 바꾸거나, 모두 신청완료로 정리했다면 위 “신청완료 보기”에서 되돌릴 수 있어요.';
+      }
     } else {
       $('#emptyBox').classList.add('hidden');
     }
@@ -1199,6 +1323,7 @@ body.pm-open{overflow:hidden}
     h += '<span class="pm-chip ' + ddChipClass(d) + '">' + esc(ddText(d)) + ' · ' + esc(it.e) + '</span>';
     h += '<span class="pm-chip">' + esc(siteName(it)) + '</span>';
     (it.t || []).forEach(function(t){ var lb = chLabel(t); if(lb) h += '<span class="pm-chip">' + esc(lb) + '</span>'; });
+    if(siteOf(it) === 'm') h += '<span class="pm-chip">구매평 · 무신사 상품 후기</span>';
     if(it.mt) h += '<span class="pm-chip">🎬 ' + esc(it.mt) + '</span>';
     if(applied) h += '<span class="pm-chip ok">🧾 신청완료 · 목록에서 숨김</span>';
     else if(on) h += '<span class="pm-chip ok">☑ 체크됨</span>';
@@ -1372,6 +1497,13 @@ body.pm-open{overflow:hidden}
       render();
       return;
     }
+    if(e.target.closest('#typeAll')){
+      typeSel = (typeSel.length === TYPE_KEYS.length) ? [] : TYPE_KEYS.slice();
+      lsSet(KTYPE, typeSel);
+      visible = VISIBLE;
+      render();
+      return;
+    }
     var sfb = e.target.closest('[data-site]');
     if(sfb){
       siteFilter = sfb.getAttribute('data-site');
@@ -1447,6 +1579,21 @@ body.pm-open{overflow:hidden}
     }
     if(e.target.closest('#bkSend')){ requestSend(); return; }
     if(e.target.closest('#bMark')){ markApplied(checked.slice()); return; }
+  });
+
+  /* 유형 체크박스 변경 — 이 기기에 저장하고 다시 그린다 */
+  document.addEventListener('change', function(e){
+    var cb = e.target;
+    if(!cb || cb.tagName !== 'INPUT' || cb.type !== 'checkbox') return;
+    if(!cb.closest || !cb.closest('#typeFilter')) return;
+    var k = cb.getAttribute('data-type');
+    if(TYPE_KEYS.indexOf(k) < 0) return;
+    var i = typeSel.indexOf(k);
+    if(cb.checked){ if(i < 0) typeSel.push(k); } else if(i >= 0){ typeSel.splice(i, 1); }
+    typeSel = TYPE_KEYS.filter(function(x){ return typeSel.indexOf(x) >= 0; });
+    lsSet(KTYPE, typeSel);
+    visible = VISIBLE;
+    render();
   });
 
   /* ───────── 시작 ───────── */
