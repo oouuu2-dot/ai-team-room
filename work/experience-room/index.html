@@ -43,7 +43,7 @@ header.top{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-width:0
   padding:5px 9px;border-radius:999px;white-space:nowrap}
 
 /* ── 탭 ── */
-.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:10px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 1 auto;border:0;background:transparent;font-size:12px;font-weight:800;color:var(--ink3);
   padding:9px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;letter-spacing:-.25px}
@@ -319,6 +319,16 @@ body.pm-open{overflow:hidden}
 .sbadge.s-rn{background:#EAF1FE;color:#1D4ED8;border-color:#C7D8FB}
 .sbadge.s-tq{background:#FBEFE7;color:#A9521F;border-color:#F0D6C2}
 .sbadge.s-rv{background:#FFF0E4;color:#C2410C;border-color:#F5CBAB}
+.sbadge.s-rb{background:#EAF7F0;color:#0B7A4B;border-color:#BFE6D0}
+.sbadge.s-fb{background:#EEF2FF;color:#3730A3;border-color:#CBD5FE}
+.sbadge.s-ob{background:#FFF4E5;color:#B45309;border-color:#F5D9B0}
+.sbadge.s-gd{background:#E6F4FB;color:#0B5E86;border-color:#BFE0F0}
+.sbadge.s-cr{background:#E9F6F8;color:#0E6F7E;border-color:#BFE4EA}
+.sbadge.s-sl{background:#F3E8FF;color:#6D28D9;border-color:#DDC8FA}
+.sbadge.s-pg{background:#FDECEF;color:#BE185D;border-color:#F6C7D3}
+.sbadge.s-sc{background:#FFF1F0;color:#B42318;border-color:#F4C7C3}
+.sbadge.s-pm{background:#EFF6E8;color:#4B7A1E;border-color:#CBE0B2}
+.sbadge.s-tb{background:#E8F0FE;color:#1D4ED8;border-color:#C3D4FB}
 /* 캠페인 채널 칩 (구매평·릴스·클립·블로그·인스타 …) */
 .tchip{flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 5px;line-height:1.7;letter-spacing:-.2px;
   white-space:nowrap;border:1px solid #E3E7DD;background:#F8FAF4;color:#4B5563}
@@ -451,7 +461,7 @@ body.pm-open{overflow:hidden}
     <span class="logo emoji">🎁</span>
     <div class="brand-h">
       <h1>체험단 · 3일 이내 마감</h1>
-      <p>무신사 · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰 · 신청한 건은 자동으로 빼요</p>
+      <p>무신사 · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰 + 링블 · 포블로그 · 오마이블로그 · 구구다스 · 클라우드리뷰 · 솔리샵 · 퍼그샵 · 스타일씨 · 포포몬 · 태그바이 · 신청한 건은 자동으로 빼요</p>
     </div>
     <span class="date-chip" id="todayChip">—</span>
   </header>
@@ -459,7 +469,6 @@ body.pm-open{overflow:hidden}
   <nav class="tabs" id="tabs" aria-label="체험단 화면">
     <button type="button" class="on" data-tab="camp" aria-selected="true">1. 🎁 모집중 신청</button>
     <button type="button" data-tab="event" aria-selected="false">2. 🎯 이벤트·설문</button>
-    <button type="button" data-tab="sites" aria-selected="false">3. 🌐 사이트 <span id="tabSiteN">36</span></button>
   </nav>
 
   <!-- ① 3일 이내 마감 목록 -->
@@ -509,8 +518,9 @@ body.pm-open{overflow:hidden}
     <p class="notes">
       <b>데이터</b> · <b id="noteTime">—</b> 기준으로 무신사 체험단(preuser)과 리뷰플레이스·리뷰노트·택배의여왕에서 직접 긁어온 마감 임박 캠페인이에요.
       사이트마다 모집 기간이 달라서 3일 이내 마감만 담았고, 리뷰플레이스는 3일 이내 건이 많아 <b>위 사이트 칩</b>으로 좁혀 보세요.
+      <b>2026-12-29</b>부터는 금고에 카카오 로그인으로 연결한 체험단 10곳(링블·포블로그·오마이블로그·구구다스·클라우드리뷰·솔리샵·퍼그샵·스타일씨·포포몬·태그바이)의 3일 이내 모집중 캠페인도 함께 담았어요 — 사이트별 마감 임박순 최대 100건.
       마감일(D-day)은 접속한 날짜로 다시 계산되니, 내일 열면 오늘 마감 건은 자동으로 빠져요.<br>
-      <b>사이트</b> · 무신사(preuser) · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰(revu.net) 다섯 곳을 직접 확인했어요. 레뷰는 로그인 후 제품 캠페인 최신 목록에서 모집중·마감 3일 이내만 담았어요.<br>
+      <b>사이트</b> · 무신사(preuser) · 리뷰플레이스 · 리뷰노트 · 택배의여왕 · 레뷰(revu.net) + 링블 · 포블로그 · 오마이블로그 · 구구다스 · 클라우드리뷰 · 솔리샵 · 퍼그샵 · 스타일씨 · 포포몬 · 태그바이 열 곳을 직접 확인했어요. 레뷰는 로그인 후 제품 캠페인 최신 목록에서 모집중·마감 3일 이내만 담았어요.<br>
       <b>유형</b> · 위 체크박스 칩으로 보고 싶은 유형만 고를 수 있어요(고른 유형끼리는 OR, 사이트·기간·신청완료 제외와는 AND). <b>구매평</b>은 구매평·배송형 구매평·스마트스토어/자사몰 리뷰와 무신사 상품 후기, <b>블로그</b>는 블로그 글, <b>쿠팡</b>은 브랜드 칸에 ‘쿠팡’이 붙은 캠페인(구매평과 함께 매칭), <b>인스타</b>는 인스타·릴스, <b>기타</b>는 클립·쇼츠·유튜브·방문형처럼 앞 4개에 안 들어가는 캠페인이에요. 고른 유형은 이 기기에 저장돼요.<br>
       <b>중복 제외</b> · <code>신청완료</code>를 누르면 이 기기(<code>localStorage</code>)에 저장돼 목록에서 숨겨요. 실제 무신사 응모 기록과는 별개라, 응모한 건은 직접 한 번 표시해 주세요.<br>
       <b>경쟁률</b> = 신청자 ÷ 모집 인원. 신청자 수는 조회 시점 값이라 계속 늘어나요.
@@ -548,26 +558,6 @@ body.pm-open{overflow:hidden}
     <p class="ebfoot">완료·패스는 이 기기에만 저장돼요 (localStorage · <code>done_&lt;id&gt;</code> / <code>skip_&lt;id&gt;</code>).<br>마감이 지난 항목과 패스한 항목은 목록에서 자동으로 빠지고, 완료한 건은 마감 뒤에도 응모완료·당첨결과에 남아요.</p>
   </section>
 
-  <!-- ③ 체험단 사이트 -->
-  <section class="view" id="vSites" aria-label="체험단 사이트 36곳 모음">
-    <div class="card">
-      <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
-        <b style="font-size:14px;letter-spacing:-.4px">체험단 사이트 36곳</b>
-        <span class="bdg g">노션 설계안 A~F</span>
-        <span class="bdg w">주소 확인 필요 7곳</span>
-      </div>
-      <p style="font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.6">
-        A 대형·종합 11 · B 경쟁 낮음 11 · C 지역·방문 3 · D 배송·구매평 3 · E 쇼핑앱 7 · F 모아보기 1.
-        카드의 <b style="color:var(--ink2)">☐ 담기</b>를 누르면 아래 신청 바구니에 쌓여요.
-      </p>
-    </div>
-    <div id="siteGroups" style="margin-top:10px"></div>
-    <p class="notes">
-      <b>주소는 2026-12-01에 직접 열어 확인</b>했고, 2026-12-29 추가 6곳은 그날 주소·응답을 확인했어요. 열리지 않는 곳은 링크 대신 <b>🔍 검색</b>으로 바꿔 뒀어요.<br>
-      <b>2026-12-29</b> · 미블(네이버 연동)은 뺐고, 링블·포블로그·오마이블로그·구구다스·클라우드리뷰 5곳은 금고에 카카오 로그인이 저장돼 <b>🔑 연결됨</b>으로 표시했어요(오마이블로그·클라우드리뷰는 검색 → 열기로 바뀜). 솔리샵·리워딩스·퍼그샵·스타일씨·포포몬·태그바이 6곳을 더했어요.
-      ‘대구 가능’ 여부는 사이트마다 공고에 적혀 있어서, 체크하면 피클이 신청 전에 지역 조건부터 확인해요.
-    </p>
-  </section>
 </div>
 
 <div class="basket" role="region" aria-label="신청 바구니">
@@ -619,12 +609,15 @@ body.pm-open{overflow:hidden}
   var DATA_JSON = './data/musinsa-open.json'; /* 없으면 무시 (단일 파일 배포용) */
   var OTHER_JSON = './data/others-open.json';  /* 리뷰플레이스·리뷰노트·택배의여왕 수집분 */
   var REVU_JSON = './data/revu-open.json';     /* 레뷰(revu.net) 로그인 수집분 */
+  var CRAWL_JSON = './data/crawl10-open.json';  /* 2026-12-29 체험단 10곳(링블·포블로그·오마이블로그·구구다스·클라우드리뷰·솔리샵·퍼그샵·스타일씨·포포몬·태그바이) 3일 이내 수집분 */
   var OTHER_AT = '';                          /* 그 수집분의 수집 시각 */
   var REVU_AT = '';
+  var CRAWL_AT = '';
   function collectAt(){
     var a = SNAPSHOT.updated || '';
     if(OTHER_AT && OTHER_AT > a) a = OTHER_AT;
     if(REVU_AT && REVU_AT > a) a = REVU_AT;
+    if(CRAWL_AT && CRAWL_AT > a) a = CRAWL_AT;
     return a;
   }
 
@@ -634,9 +627,19 @@ body.pm-open{overflow:hidden}
     rp:{ n:'리뷰플레이스', cls:'s-rp' },
     rn:{ n:'리뷰노트', cls:'s-rn' },
     tq:{ n:'택배의여왕', cls:'s-tq' },
-    rv:{ n:'레뷰', cls:'s-rv' }
+    rv:{ n:'레뷰', cls:'s-rv' },
+    rb:{ n:'링블', cls:'s-rb' },
+    fb:{ n:'포블로그', cls:'s-fb' },
+    ob:{ n:'오마이블로그', cls:'s-ob' },
+    gd:{ n:'구구다스', cls:'s-gd' },
+    cr:{ n:'클라우드리뷰', cls:'s-cr' },
+    sl:{ n:'솔리샵', cls:'s-sl' },
+    pg:{ n:'퍼그샵', cls:'s-pg' },
+    sc:{ n:'스타일씨', cls:'s-sc' },
+    pm:{ n:'포포몬', cls:'s-pm' },
+    tb:{ n:'태그바이', cls:'s-tb' }
   };
-  var SITE_ORDER = ['m','rp','rn','tq','rv'];
+  var SITE_ORDER = ['m','rp','rn','tq','rv','rb','fb','ob','gd','cr','sl','pg','sc','pm','tb'];
   function siteOf(it){ var s = (it && it.s) || 'm'; return SITE[s] ? s : 'm'; }
   function siteName(it){ return SITE[siteOf(it)].n; }
   function thumbSrc(it, w){
@@ -878,7 +881,7 @@ body.pm-open{overflow:hidden}
     } else {
       if(t.indexOf('purchase') >= 0) out.push('purchase');
       if(t.indexOf('blog') >= 0) out.push('blog');
-      if(String(it.b || '').indexOf('쿠팡') >= 0) out.push('coupang');
+      if(it.cg || String(it.b || '').indexOf('쿠팡') >= 0) out.push('coupang');
       if(t.indexOf('insta') >= 0 || t.indexOf('reels') >= 0) out.push('insta');
       if(!out.length) out.push('etc');
     }
@@ -1010,6 +1013,11 @@ body.pm-open{overflow:hidden}
       var rt = el('span', null, '경쟁률 ');
       rt.appendChild(el('b', ratioOf(it) < 100 ? 'ez' : '', ratioOf(it).toFixed(1) + ':1'));
       meta.appendChild(rt);
+    } else if(it.n != null || it.a != null){
+      if(it.n != null){ meta.appendChild(el('span', null, fmt(it.n) + '명 모집')); }
+      if(it.a != null){ if(it.n != null) meta.appendChild(el('i', null, '·')); meta.appendChild(el('span', null, fmt(it.a) + '명 신청')); }
+      meta.appendChild(el('i', null, '·'));
+      meta.appendChild(el('span', null, '인원 일부 미표시'));
     } else {
       meta.appendChild(el('span', null, '인원 정보 미표시'));
     }
@@ -1276,6 +1284,7 @@ body.pm-open{overflow:hidden}
   }
   function paintSites(){
     var host = $('#siteGroups');
+    if(!host) return;   /* 3번 '사이트 36' 탭 제거(2026-12-29) — SITES 데이터는 백업으로만 남김 */
     host.innerHTML = '';
     ['A','B','C','D','E','F'].forEach(function(c){
       var group = SITES.map(function(s, i){ return {s:s, i:i}; }).filter(function(o){ return o.s.c === c; });
@@ -1288,7 +1297,7 @@ body.pm-open{overflow:hidden}
       group.forEach(function(o){ grid.appendChild(siteRow(o.s, o.i)); });
       host.appendChild(grid);
     });
-    $('#tabSiteN').textContent = String(SITES.length);
+    var tsn = $('#tabSiteN'); if(tsn) tsn.textContent = String(SITES.length);
   }
 
   /* ───────── 작업실 안 제품 상세 팝업 ───────── */
@@ -1587,7 +1596,6 @@ body.pm-open{overflow:hidden}
       var t = tab.getAttribute('data-tab');
       $$('.tabs button').forEach(function(x){ x.classList.toggle('on', x === tab); x.setAttribute('aria-selected', x === tab ? 'true' : 'false'); });
       $('#vCamp').classList.toggle('on', t === 'camp');
-      $('#vSites').classList.toggle('on', t === 'sites');
       var vE = $('#vEvent'); if(vE) vE.classList.toggle('on', t === 'event');
       var bk = document.querySelector('.basket');
       if(bk) bk.style.display = (t === 'event') ? 'none' : '';
@@ -1632,7 +1640,7 @@ body.pm-open{overflow:hidden}
       .catch(function(){});
   }
 
-  /* 리뷰플레이스·리뷰노트·택배의여왕 + 레뷰 수집분 (별도 JSON 두 개를 함께 불러 합침) */
+  /* 리뷰플레이스·리뷰노트·택배의여왕 + 레뷰 + 체험단 10곳 수집분 (별도 JSON을 함께 불러 합침) */
   function loadOthers(){
     if(!window.fetch) return;
     function get(u){
@@ -1640,10 +1648,11 @@ body.pm-open{overflow:hidden}
         .then(function(r){ return r.ok ? r.json() : null; })
         .catch(function(){ return null; });
     }
-    Promise.all([get(OTHER_JSON), get(REVU_JSON)]).then(function(res){
-      var list = [], a = res[0], b = res[1];
+    Promise.all([get(OTHER_JSON), get(REVU_JSON), get(CRAWL_JSON)]).then(function(res){
+      var list = [], a = res[0], b = res[1], c = res[2];
       if(a && Array.isArray(a.items)){ list = list.concat(a.items); if(a.updated) OTHER_AT = a.updated; }
       if(b && Array.isArray(b.items)){ list = list.concat(b.items); if(b.updated) REVU_AT = b.updated; }
+      if(c && Array.isArray(c.items)){ list = list.concat(c.items); if(c.updated) CRAWL_AT = c.updated; }
       if(!list.length) return;
       OTHER = list;
       reloadItems(); render();
@@ -1653,7 +1662,7 @@ body.pm-open{overflow:hidden}
   boot();
   tryFresh();
   loadOthers();
-  var mt = /[?&]tab=(sites|event)/.exec(location.search);
+  var mt = /[?&]tab=(event)/.exec(location.search);
   if(mt){ $$('.tabs button').forEach(function(b){ if(b.getAttribute('data-tab') === mt[1]) b.click(); }); }
 })();
 </script>
