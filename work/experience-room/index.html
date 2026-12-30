@@ -1791,10 +1791,14 @@ body.pm-open{overflow:hidden}
 
   /* ── 데이터 (예시·샘플 4건) ──
      필드: id title org prize capacity end found kind big ownerfix why note quiz url announce sample */
-// 두두리 작업실 체험단 탭 > 2. 이벤트·설문 보드용 EVENTS 데이터 (2026-12-31 기준, 457건)
+// 두두리 작업실 체험단 탭 > 2. 이벤트·설문 보드용 EVENTS 데이터 (2026-12-31 기준, 461건)
 // 기준일 2026-12-31: end_rel = 기준일로부터 며칠 뒤 마감(rel(N)), end = 실제 마감일.
 // 페이지의 rel() 은 "보는 날" 기준이므로, 날짜가 바뀌면 end_rel 대신 end 를 보고 다시 계산해야 한다.
 var EVENTS = [
+  { id:"hp-20261231-744", title:"제이웍스 타자 챌린지", org:"jayworks_korea", prize:"구름젤 팜레스트 (인원 미표기)", capacity:"", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 이벤트 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/26720", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-745", title:"한성 TFG Cloud Max CF 1대 증정 이벤트", org:"official.hansung", prize:"한성 TFG Cloud Max CF 1대 1명", capacity:"1명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 이벤트, 공고 제목이 기호로만 표시됨 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/26717", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-746", title:"단톡방에 공유하고 선물 받아가세요!", org:"aihappycompany", prize:"경품 5명 (내역 미표기)", capacity:"5명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"이벤트 참여형", note:"이벤트 참여 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/26715", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-747", title:"2026 통일플러스센터 홈페이지 만족도 조사", org:"통일플러스센터(통일부)", prize:"스타벅스 아메리카노 Tall 모바일 상품권 50명", capacity:"50명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"설문 응답형", note:"홈페이지 방문자 대상 설문, 12.23~12.31 진행·1.4 발표 (공식 통일플러스센터 공지 확인)", quiz:"", url:"https://unipluscenter.go.kr/web/main/bbs/gangwon_program/2242?cp=", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-737", title:"COWAY 아이콘 정수기3 유튜브 댓글 이벤트", org:"COWAY", prize:"투썸플레이스 아메리카노 R 10명", capacity:"10명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"유튜브 구독·좋아요·정답 댓글 후 구글폼 제출 (앤서픽 12.31 확인)", quiz:"", url:"https://minmax10.com/events/coway-icon-purifier-quiz-2026.html", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-738", title:"한국산업은행 올해 나의 미담 댓글 이벤트", org:"한국산업은행", prize:"투썸플레이스 커피 20명", capacity:"20명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"댓글 이벤트, 마감 시각 화면 표기 17시전 (이벤트하우스 오늘 마감 확인)", quiz:"", url:"https://www.eventhouse.kr/sites/catalog.php?no=324166", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-739", title:"경인 아라뱃길 새해 소원 댓글 이벤트", org:"경인 아라뱃길", prize:"투썸 케이크 세트 43명", capacity:"43명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"댓글 이벤트 (이벤트하우스 오늘 마감 확인)", quiz:"", url:"https://www.eventhouse.kr/sites/catalog.php?no=324393", announce:"" }, // end 2026-12-31
