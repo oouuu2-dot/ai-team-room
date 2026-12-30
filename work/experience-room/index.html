@@ -1791,10 +1791,15 @@ body.pm-open{overflow:hidden}
 
   /* ── 데이터 (예시·샘플 4건) ──
      필드: id title org prize capacity end found kind big ownerfix why note quiz url announce sample */
-// 두두리 작업실 체험단 탭 > 2. 이벤트·설문 보드용 EVENTS 데이터 (2026-12-31 기준, 430건)
+// 두두리 작업실 체험단 탭 > 2. 이벤트·설문 보드용 EVENTS 데이터 (2026-12-31 기준, 435건)
 // 기준일 2026-12-31: end_rel = 기준일로부터 며칠 뒤 마감(rel(N)), end = 실제 마감일.
 // 페이지의 rel() 은 "보는 날" 기준이므로, 날짜가 바뀌면 end_rel 대신 end 를 보고 다시 계산해야 한다.
 var EVENTS = [
+  { id:"hp-20261231-717", title:"데이너 12월 소망질러 댓글 추첨 이벤트", org:"데이너", prize:"티라미수 1종 선택 + 아메리카노 1잔 7명", capacity:"7명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 댓글, 2027년 소망 남기기 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/u1797756130862-6315a169", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-718", title:"mioclinic_kr Instagram Follow Event", org:"미오클리닉", prize:"스타벅스 1만원 기프트카드 20명", capacity:"20명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"me", why:"댓글·SNS 참여형", note:"인스타그램 팔로우·댓글, 비공개 계정 제외 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/24967", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-719", title:"nomadays.official Follow Event", org:"nomadays", prize:"스타벅스 1만원 기프티콘 3명", capacity:"3명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 팔로우·댓글 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/24984", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-720", title:"웰컴평택 이용 만족도 설문조사 이벤트", org:"평택 외국인 상담센터", prize:"평택시국제교류재단 2027년 달력 선착순 20명", capacity:"20명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"설문 응답형", note:"홈페이지 설문 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/u1798657222407-25304984", announce:"" }, // end 2026-12-31
+  { id:"hp-20261231-721", title:"순금 골드바 1g 추첨 1명", org:"응모픽", prize:"순금 골드바 1g 1명 · 인스탁스 1명 · 네이버페이 5,000원 10명", capacity:"10명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"유튜브 팔로우·댓글 (이벤트모아 오늘 마감 확인)", quiz:"", url:"https://eventmoa.net/event/26693", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-675", title:"한결에스테틱 연말 홈케어 감사 이벤트 (구매 증정·픽업)", org:"한결에스테틱", prize:"홈케어 제품 2+1·1+1 증정 (인원 미표기)", capacity:"", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 참여 (한푼줍줍 03:32 확인)", quiz:"", url:"https://hanpun.xyz/e/51d8f7f809.html", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-676", title:"삼양라운드힐 새해 소원 이벤트", org:"여러 정보 이야기", prize:"당첨자 대상 선물 5명", capacity:"5명", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"유튜브 댓글 (한푼줍줍 03:32 확인)", quiz:"", url:"https://hanpun.xyz/e/4e357a70ed.html", announce:"" }, // end 2026-12-31
   { id:"hp-20261231-677", title:"SLP 크리스마스 카드 자랑하기 이벤트", org:"서강SLP", prize:"SLP 캐릭터 키링 (인원 미표기)", capacity:"", end:rel(0), found:rel(0), kind:"lottery", big:false, ownerfix:"hp", why:"댓글·SNS 참여형", note:"인스타그램 팔로우 (한푼줍줍 03:32 확인)", quiz:"", url:"https://hanpun.xyz/e/83ac8c8855.html", announce:"" }, // end 2026-12-31
